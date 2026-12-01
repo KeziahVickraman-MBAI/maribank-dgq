@@ -522,6 +522,7 @@ export const BIRTHDAY_SCENE = {
   customer: "Jack",
   headline: "Happy birthday, Jack!",
   body: "Claim your birthday code for Shopee spend with Mari Credit Card",
+  cardName: "Mari Credit Card", // part of `body`; the detail scene points a callout at it
   cta: "Claim my code",
   code: "BDAY-7F3K",
   validity: "Valid for 7 days",
@@ -660,6 +661,7 @@ export interface PointCard {
   label: string; // small caps
   body: string;
   chips?: string[]; // shown as small pills under the body
+  chipKeys?: string[]; // one per chip: links a chip to the callouts that use it (customer experience scene)
   warning?: boolean; // the static "if the data is wrong" card
 }
 
@@ -694,19 +696,58 @@ export const CUSTOMER_EXPERIENCE_DETAIL = {
   cards: [
     { id: "what", label: "What it is", body: "Personal, well-timed moments in the app that make the card feel like it knows you." },
     { id: "example", label: "Example", body: "Birthday treat: a Shopee spend code for Mari Credit Card holders." },
-    { id: "data", label: "Data used", body: "", chips: ["Date of birth (Singpass MyInfo)", "Marketing consent and time", "Card status", "Spending by category"] },
+    {
+      id: "data",
+      label: "Data used",
+      body: "",
+      chips: ["Date of birth (Singpass MyInfo)", "Marketing consent and time", "Card status", "Spending by category"],
+      chipKeys: ["dob", "consent", "card", "spending"],
+    },
     { id: "rule", label: "Rule", body: "We store the date of birth, not the age; the age group is derived." },
     { id: "value", label: "Value and owner", body: "Engagement → loyalty → retention · Head of Digital Experience accountable · [Placeholder] value figure." },
     { id: "wrong", label: "If the data is wrong", body: "A wrong date of birth sends “Happy birthday” in the wrong month; a duplicate record sends it twice.", warning: true },
   ] as PointCard[],
-  highlight: { 1: "example", 2: "data", 3: "rule", 4: "value" } as Record<number, string>,
+  /** Cards that stay emphasised on every step (no step-by-step highlight on this slide). */
+  emphasis: ["data", "value"],
   captions: {
-    1: "Jack opens the app on his birthday. Tap the phone to claim the code.",
-    2: "The code reveals: one tap, valid for 7 days.",
-    3: "An insight follows, with an action button. Tap the phone to open it.",
-    4: "“My spending this month”, with one tap to set a budget.",
+    1: "Jack opens the app on his birthday. Three checks pass before the prompt is shown.",
+    2: "He claims the code; the response returns as data.",
+    3: "The insight compares him with his age group, derived from his date of birth.",
+    4: "“My spending this month”: spending by category, with one tap to set a budget.",
   } as Record<number, string>,
+  /**
+   * Callouts beside the phone. Each shows from step `from` to step `to`, sits on `side`, and points at the
+   * `anchor` (a data-anchor in BirthdayScreen). `chips` link it to the DATA USED chips on the left.
+   */
+  callouts: [
+    { id: "dob", from: 1, to: 3, side: "left", label: "Data used", chips: ["dob"], anchor: "headline", text: "Date of birth: 14 Dec (Singpass MyInfo) → today is his birthday ✓" },
+    { id: "consent", from: 1, to: 3, side: "right", label: "Data used", chips: ["consent"], anchor: "prompt", text: "Marketing consent: Y, read at send time ✓" },
+    { id: "card", from: 1, to: 3, side: "right", label: "Data used", chips: ["card"], anchor: "card-name", text: "Card status: active ✓" },
+    { id: "response", from: 2, to: 3, side: "right", label: "Data returned", chips: [], anchor: "code", text: "Response logged: code claimed 09:12 → back to profile" },
+    {
+      id: "age",
+      from: 3,
+      to: 3,
+      side: "left",
+      label: "Data used",
+      chips: ["dob", "spending"],
+      anchor: "insight",
+      text: "Age group 30–34 derived from date of birth (not stored) + spending by category → dining 12% below peers",
+    },
+    { id: "spending", from: 4, to: 4, side: "right", label: "Data used", chips: ["spending"], anchor: "spending", text: "Spending by category from card transactions and merchant category codes" },
+  ] as CxCallout[],
 };
+
+export interface CxCallout {
+  id: string;
+  from: number;
+  to: number;
+  side: "left" | "right";
+  label: string;
+  chips: string[];
+  anchor: "headline" | "prompt" | "card-name" | "code" | "insight" | "spending";
+  text: string;
+}
 
 /** Targeting: callouts beside the phone. `target` is the part of the screen the line points at. */
 export interface Callout {

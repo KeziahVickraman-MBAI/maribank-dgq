@@ -196,17 +196,23 @@ export function BirthdayScreen({
     <>
       {confetti && <Confetti />}
       <Greeting name={B.customer} />
-      <div className="relative z-[6] mt-[12px] overflow-hidden rounded-[20px] bg-orange px-[18px] pb-[16px] pt-[16px] text-white">
+      <div data-anchor="prompt" className="relative z-[6] mt-[12px] overflow-hidden rounded-[20px] bg-orange px-[18px] pb-[16px] pt-[16px] text-white">
         <Illustration kind="birthday" />
-        <div className="pr-[66px] font-serif text-[27px] italic leading-[1.05]">{B.headline}</div>
-        <p className="mt-[8px] text-[13px] font-medium leading-[1.35]">{B.body}</p>
+        <div className="pr-[66px] font-serif text-[27px] italic leading-[1.05]">
+          <span data-anchor="headline">{B.headline}</span>
+        </div>
+        <p className="mt-[8px] text-[13px] font-medium leading-[1.35]">
+          {B.body.split(B.cardName)[0]}
+          <span data-anchor="card-name">{B.cardName}</span>
+          {B.body.split(B.cardName)[1]}
+        </p>
         {step === 1 ? (
           <button onClick={stop(onClaim)} className="mt-[12px] inline-flex items-center gap-[6px] rounded-full bg-white px-[16px] py-[8px] text-[13px] font-bold text-ink">
             {B.cta}
             <ArrowRight size={14} strokeWidth={2.5} />
           </button>
         ) : (
-          <div key={`code-${run}`} className="pop-in mt-[12px]">
+          <div key={`code-${run}`} data-anchor="code" className="pop-in mt-[12px]">
             <div className="flex items-center justify-between rounded-[12px] bg-white px-[12px] py-[8px] text-ink">
               <span className="font-mono text-[17px] font-bold tracking-[0.12em]">{B.code}</span>
               <Copy size={15} strokeWidth={2.25} className="text-orange" />
@@ -216,7 +222,7 @@ export function BirthdayScreen({
         )}
       </div>
       {step >= 3 ? (
-        <div key={`ins-${run}`} className="rise-in relative z-[6] mt-[12px] rounded-[18px] border border-line bg-white px-[14px] py-[12px]">
+        <div key={`ins-${run}`} data-anchor="insight" className="rise-in relative z-[6] mt-[12px] rounded-[18px] border border-line bg-white px-[14px] py-[12px]">
           <div className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-orange">{B.insightTitle}</div>
           <p className="mt-[4px] text-[13px] leading-[1.3] text-ink">{B.insight}</p>
           <button
@@ -248,7 +254,7 @@ function SpendingScreen({ onBack }: { onBack?: () => void }) {
       <div className="mt-[6px] text-[11px] text-muted">1 to 7 December · Mari Credit Card</div>
       <div className="font-serif text-[21px] leading-tight text-ink">{B.spendingTitle}</div>
       <div className="mt-[4px] font-serif text-[28px] leading-none text-ink">S${total.toLocaleString("en-SG")}</div>
-      <div className="mt-[10px] flex flex-col gap-[7px]">
+      <div data-anchor="spending" className="mt-[10px] flex flex-col gap-[7px]">
         {B.spending.map((x) => (
           <div key={x.name} className="rounded-[12px] bg-white px-[10px] py-[7px]">
             <div className="flex justify-between text-[12px] leading-tight">

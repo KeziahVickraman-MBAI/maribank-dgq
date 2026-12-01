@@ -1,7 +1,7 @@
 "use client";
 
 /** Shared layout for the cross-sell and customer experience detail scenes: point cards left, demo frame right. */
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { At, Caps, pt } from "./frame";
 import type { PointCard } from "@/data/scenarios";
@@ -9,17 +9,37 @@ import type { PointCard } from "@/data/scenarios";
 export const LEFT = { x: 0.6, y: 1.5, w: 5.7, h: 5.35 };
 export const FRAME = { x: 6.55, y: 1.5, w: 6.15, h: 5.35 };
 
-/** Stacked point cards. The card for the current step gets an orange left border; the rest dim slightly. */
-export function PointCards({ cards, active }: { cards: PointCard[]; active?: string }) {
+/**
+ * Stacked point cards. Two modes:
+ * - `active` (cross-sell): the card for the current step gets an orange left border; the rest dim slightly.
+ * - `emphasis` (customer experience): those cards keep the orange left border on every step, nothing dims,
+ *   and chips with `chipKeys` get icons and link to callouts through `hot` / `onHot`.
+ */
+export function PointCards({
+  cards,
+  active,
+  emphasis,
+  chipIcons = {},
+  hot,
+  onHot,
+}: {
+  cards: PointCard[];
+  active?: string;
+  emphasis?: string[];
+  chipIcons?: Record<string, LucideIcon>;
+  hot?: string | null;
+  onHot?: (key: string | null) => void;
+}) {
+  const fixed = !!emphasis;
   return (
     <At x={LEFT.x} y={LEFT.y} w={LEFT.w} h={LEFT.h} className="flex flex-col gap-[8px]">
       {cards.map((c) => {
-        const on = c.id === active;
-        const dim = !!active && !on && !c.warning;
+        const on = fixed ? emphasis.includes(c.id) : c.id === active;
+        const dim = !fixed && !!active && !on && !c.warning;
         return (
           <div
             key={c.id}
-            className={`flex flex-1 flex-col justify-center rounded-[8px] py-[8px] pr-[16px] transition-all duration-500 ${c.warning ? "bg-ink text-white" : on ? "bg-white" : "bg-cream"}`}
+            className={`flex flex-1 flex-col justify-center rounded-[8px] py-[8px] pr-[16px] transition-all duration-500 ${c.warning ? "bg-ink text-white" : on ? "bg-white text-ink" : "bg-cream text-ink"}`}
             style={{
               opacity: dim ? 0.5 : 1,
               borderLeft: `5px solid ${on ? "#FF6100" : "transparent"}`,
@@ -38,11 +58,32 @@ export function PointCards({ cards, active }: { cards: PointCard[]; active?: str
             )}
             {c.chips && (
               <div className="mt-[5px] flex flex-wrap gap-[5px]">
-                {c.chips.map((x) => (
-                  <span key={x} className={`rounded-full px-[9px] py-[1px] font-sans ${on ? "bg-peach" : "bg-white"}`} style={{ fontSize: pt(10.5) }}>
-                    {x}
-                  </span>
-                ))}
+                {c.chips.map((x, i) => {
+                  const key = c.chipKeys?.[i];
+                  const Icon = key ? chipIcons[key] : undefined;
+                  if (!fixed || !key)
+                    return (
+                      <span key={x} className={`rounded-full px-[9px] py-[1px] font-sans ${on ? "bg-peach" : "bg-white"}`} style={{ fontSize: pt(10.5) }}>
+                        {x}
+                      </span>
+                    );
+                  return (
+                    <span
+                      key={x}
+                      onMouseEnter={() => onHot?.(key)}
+                      onMouseLeave={() => onHot?.(null)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onHot?.(key);
+                      }}
+                      className={`inline-flex cursor-default items-center gap-[5px] rounded-full border bg-white px-[9px] py-[2px] font-sans font-medium text-ink transition-colors ${hot === key ? "pulse-hot border-orange" : "border-line"}`}
+                      style={{ fontSize: pt(10.5) }}
+                    >
+                      {Icon && <Icon size={13} strokeWidth={2} className="text-orange" />}
+                      {x}
+                    </span>
+                  );
+                })}
               </div>
             )}
           </div>
