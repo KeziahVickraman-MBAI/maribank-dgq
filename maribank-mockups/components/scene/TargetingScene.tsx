@@ -10,7 +10,8 @@ import { bankView, TARGET_CUSTOMERS, TARGETING_DETAIL as T } from "@/data/scenar
 
 export type View = "customer" | "bank";
 const CONTENT_Y = 2.32;
-const BANK_Y = 1.96; // the bank view has a one-line title, so the toggle and content start higher
+const BANK_Y = 1.7; // the bank view has a one-line title and a smaller toggle, so the content starts higher
+const BANK_BOTTOM = 6.92;
 const PHONE_SCALE = (4.26 * IN) / 620;
 const PHONE_W = (300 * PHONE_SCALE) / IN;
 const PHONE_X = (13.333 - PHONE_W) / 2;
@@ -65,13 +66,13 @@ export function TargetingScene({
   return (
     <SceneSlide num={m.num} label={m.label} title={view === "bank" ? bankView.title : m.title} page={m.page}>
       {/* the toggle */}
-      <At x={(13.333 - 6.0) / 2} y={view === "bank" ? 1.4 : 1.76} w={6.0} h={0.42} className="flex rounded-full transition-[top] duration-500 border border-line bg-white p-[3px] font-sans">
+      <At x={(13.333 - (view === "bank" ? 4.6 : 6.0)) / 2} y={view === "bank" ? 1.28 : 1.76} w={view === "bank" ? 4.6 : 6.0} h={view === "bank" ? 0.32 : 0.42} className="flex rounded-full border border-line bg-white p-[3px] font-sans transition-all duration-500">
         {(["customer", "bank"] as View[]).map((v, i) => (
           <button
             key={v}
             onClick={() => setView(v)}
             className={`flex-1 rounded-full font-bold transition-colors duration-300 ${view === v ? "bg-orange text-white" : "text-muted hover:text-ink"}`}
-            style={{ fontSize: pt(13) }}
+            style={{ fontSize: pt(view === "bank" ? 11 : 13), transition: "font-size 500ms" }}
           >
             {T.toggle[i]}
           </button>
@@ -311,8 +312,8 @@ function BankView({ on, from, openCustomer }: { on: boolean; from: (typeof TARGE
   const allIn = !scanning && shown >= total;
 
   return (
-    <At x={0.6} y={BANK_Y} w={12.1} h={6.85 - BANK_Y} className="bank-root flex flex-col gap-[10px] font-sans">
-      <div className="flex h-[100px] shrink-0 gap-[10px]">
+    <At x={0.4} y={BANK_Y} w={12.53} h={BANK_BOTTOM - BANK_Y} className="bank-root flex flex-col gap-[10px] font-sans">
+      <div className="flex h-[112px] shrink-0 gap-[10px]">
         <FlowCard card={bv.today} />
         <FlowCard card={bv.withAi} ai />
       </div>
@@ -415,9 +416,9 @@ function FlowCard({ card, ai = false }: { card: typeof bankView.today; ai?: bool
           return (
             <span key={s.text} className="contents">
               {i > 0 && <ArrowRight size={13} className="shrink-0 text-orange" />}
-              <span className="flex min-w-0 flex-1 items-center gap-[5px] text-[12px] leading-[15px] text-ink">
-                <span className={`flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full ${ai ? "bg-orange text-white" : "bg-white text-dark-2"}`}>
-                  <Icon size={12} />
+              <span className="flex min-w-0 flex-1 items-center gap-[6px] text-[13px] leading-[16px] text-ink">
+                <span className={`flex h-[24px] w-[24px] shrink-0 items-center justify-center rounded-full ${ai ? "bg-orange text-white" : "bg-white text-dark-2"}`}>
+                  <Icon size={13} />
                 </span>
                 {s.text}
               </span>
@@ -448,13 +449,13 @@ function InsightCard({
   const who = TARGET_CUSTOMERS.find((c) => ins.customers.includes(c.id));
   const stop = (e: React.MouseEvent) => e.stopPropagation();
   return (
-    <div onClick={stop} className={`rise-in flex h-full gap-[12px] rounded-[8px] bg-white px-[12px] py-[8px] ${lit ? "ring-2 ring-orange" : ""} ${status === "dismissed" ? "opacity-60" : ""}`}>
+    <div onClick={stop} className={`rise-in flex h-full gap-[12px] rounded-[8px] bg-white px-[12px] py-[8px] ${lit ? "ring-2 ring-orange" : ""}`}>
       <div className="flex min-w-0 flex-1 flex-col justify-between">
         <div className="line-clamp-2 font-serif text-[15px] font-bold leading-[18px] text-ink">{ins.headline}</div>
-        <div className="truncate text-[13px] leading-[15px] text-muted">
+        <div className="truncate text-[13px] leading-[17px] text-muted">
           <b className="font-bold text-dark-2">Why flagged:</b> {ins.why}
         </div>
-        <div className="truncate text-[13px] leading-[15px] text-ink">
+        <div className="truncate text-[13px] leading-[17px] text-ink">
           <ArrowRight size={12} className="mr-[3px] inline text-orange" />
           <b>{ins.action}</b> · Audience <b>{n(ins.audience)}</b> consented customers
         </div>
@@ -471,18 +472,18 @@ function InsightCard({
           )}
         </div>
       </div>
-      <div className="flex w-[174px] shrink-0 flex-col justify-between">
+      <div className="flex w-[190px] shrink-0 flex-col justify-between">
         <div>
           <MiniChart c={ins.chart} />
           <div className="text-center text-[12px] leading-[15px] text-muted">{ins.chart.caption}</div>
         </div>
         {status ? (
-          <button onClick={onReset} title="Undo" className={`inline-flex items-center justify-center gap-[4px] rounded-full px-[8px] text-[12px] font-bold leading-[24px] ${status === "approved" ? "bg-pass text-white" : "bg-cream text-dark-2"}`}>
+          <button onClick={onReset} title="Undo" className={`inline-flex items-center justify-center gap-[4px] rounded-full px-[8px] text-[13px] font-bold leading-[24px] ${status === "approved" ? "bg-pass text-white" : status === "dismissed" ? "bg-[#C0392B] text-white" : "bg-cream text-dark-2"}`}>
             {status === "approved" ? <Check size={12} strokeWidth={3} /> : status === "edited" ? <Pencil size={11} /> : <X size={12} />}
             {status === "approved" ? "Sent to Compliance" : status === "edited" ? "Edited by the team" : "Dismissed"}
           </button>
         ) : (
-          <div className="flex gap-[4px] text-[12px] font-bold leading-[22px]">
+          <div className="flex gap-[5px] text-[13px] font-bold leading-[24px]">
             <button onClick={() => onAct("approved")} className="rounded-full bg-ink px-[8px] text-white hover:bg-orange">
               Approve
             </button>
@@ -501,7 +502,7 @@ function InsightCard({
 
 /** Tiny inline charts: a rising line, or bars (the highlighted ones in orange). 172 x 36. */
 function MiniChart({ c }: { c: (typeof bankView.insights)[number]["chart"] }) {
-  const W = 174;
+  const W = 190;
   const H = 42;
   const max = Math.max(...c.values);
   if (c.kind === "line") {
