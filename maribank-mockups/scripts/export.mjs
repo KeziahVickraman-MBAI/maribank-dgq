@@ -14,10 +14,28 @@
 import { spawn, spawnSync } from "node:child_process";
 import { mkdir, readFile, rm } from "node:fs/promises";
 import { chromium } from "@playwright/test";
-import ffmpegPath from "ffmpeg-static";
+import { createRequire } from "node:module";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const OUT = `${ROOT}exports`;
+
+/**
+ * ffmpeg for the MP4s. It is NOT a project dependency (its install script downloads a 45 MB
+ * binary, which broke the Vercel build). Order: system ffmpeg, an existing ffmpeg-static, or
+ * install ffmpeg-static now without saving it to package.json.
+ */
+function findFfmpeg() {
+  if (spawnSync("ffmpeg", ["-version"]).status === 0) return "ffmpeg";
+  const req = createRequire(import.meta.url);
+  try {
+    return req("ffmpeg-static");
+  } catch {}
+  console.log("  installing ffmpeg-static for the MP4 export (not saved to package.json)…");
+  const r = spawnSync("npm", ["install", "--no-save", "ffmpeg-static@5.2.0"], { cwd: ROOT, stdio: "inherit" });
+  if (r.status !== 0) throw new Error("Could not install ffmpeg-static. Install ffmpeg (brew install ffmpeg) and run again.");
+  return req("ffmpeg-static");
+}
+const ffmpegPath = findFfmpeg();
 
 /** [url, file, ms to wait for entry animations] */
 const SHOTS = [
