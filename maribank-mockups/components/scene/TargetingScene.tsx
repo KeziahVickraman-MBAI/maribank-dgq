@@ -10,6 +10,7 @@ import { bankView, TARGET_CUSTOMERS, TARGETING_DETAIL as T } from "@/data/scenar
 
 export type View = "customer" | "bank";
 const CONTENT_Y = 2.32;
+const BANK_Y = 1.96; // the bank view has a one-line title, so the toggle and content start higher
 const PHONE_SCALE = (4.26 * IN) / 620;
 const PHONE_W = (300 * PHONE_SCALE) / IN;
 const PHONE_X = (13.333 - PHONE_W) / 2;
@@ -64,7 +65,7 @@ export function TargetingScene({
   return (
     <SceneSlide num={m.num} label={m.label} title={view === "bank" ? bankView.title : m.title} page={m.page}>
       {/* the toggle */}
-      <At x={(13.333 - 6.0) / 2} y={1.76} w={6.0} h={0.42} className="flex rounded-full border border-line bg-white p-[3px] font-sans">
+      <At x={(13.333 - 6.0) / 2} y={view === "bank" ? 1.4 : 1.76} w={6.0} h={0.42} className="flex rounded-full transition-[top] duration-500 border border-line bg-white p-[3px] font-sans">
         {(["customer", "bank"] as View[]).map((v, i) => (
           <button
             key={v}
@@ -310,18 +311,18 @@ function BankView({ on, from, openCustomer }: { on: boolean; from: (typeof TARGE
   const allIn = !scanning && shown >= total;
 
   return (
-    <At x={0.6} y={CONTENT_Y} w={12.1} h={6.85 - CONTENT_Y} className="bank-root flex flex-col gap-[8px] font-sans">
-      <div className="flex h-[94px] shrink-0 gap-[8px]">
+    <At x={0.6} y={BANK_Y} w={12.1} h={6.85 - BANK_Y} className="bank-root flex flex-col gap-[10px] font-sans">
+      <div className="flex h-[100px] shrink-0 gap-[10px]">
         <FlowCard card={bv.today} />
         <FlowCard card={bv.withAi} ai />
       </div>
 
-      <div className="flex min-h-0 flex-1 gap-[8px]">
-        <div onClick={() => !allIn && reveal()} className={`flex min-w-0 flex-[62] flex-col gap-[4px] rounded-[10px] bg-cream p-[6px] ${allIn ? "" : "cursor-pointer"}`}>
-          <div className="flex h-[18px] shrink-0 items-center gap-[10px] px-[4px] text-[12px] text-dark-2">
-            <Caps className="!text-[12px] whitespace-nowrap">{bv.feed.title}</Caps>
+      <div className="flex min-h-0 flex-1 gap-[10px]">
+        <div onClick={() => !allIn && reveal()} className={`flex min-w-0 flex-[62] flex-col gap-[6px] rounded-[10px] bg-cream p-[8px] ${allIn ? "" : "cursor-pointer"}`}>
+          <div className="flex h-[22px] shrink-0 items-center gap-[10px] px-[4px] text-[13px] text-dark-2">
+            <Caps className="!text-[13px] whitespace-nowrap">{bv.feed.title}</Caps>
             {toast ? (
-              <span className="pop-in inline-flex items-center gap-[5px] rounded-full bg-ink px-[10px] font-bold leading-[18px] text-white">
+              <span className="pop-in inline-flex items-center gap-[5px] rounded-full bg-ink px-[10px] font-bold leading-[20px] text-white">
                 <Check size={12} strokeWidth={3} /> {bv.toast}
               </span>
             ) : scanning ? (
@@ -354,20 +355,20 @@ function BankView({ on, from, openCustomer }: { on: boolean; from: (typeof TARGE
           ))}
         </div>
 
-        <div className="flex min-w-0 flex-[38] flex-col gap-[6px] rounded-[10px] bg-cream p-[6px]">
-          <div className="flex h-[18px] shrink-0 items-center px-[4px]">
-            <Caps className="!text-[12px]">Team review</Caps>
+        <div className="flex min-w-0 flex-[38] flex-col gap-[6px] rounded-[10px] bg-cream p-[8px]">
+          <div className="flex h-[22px] shrink-0 items-center px-[4px]">
+            <Caps className="!text-[13px]">Team review</Caps>
           </div>
-          <div className="rounded-[8px] bg-white px-[12px] py-[8px]">
-            <div className="mb-[3px] text-[12px] font-bold text-ink">{bv.review.title}</div>
+          <div className="rounded-[8px] bg-white px-[14px] py-[8px]">
+            <div className="mb-[3px] text-[13px] font-bold text-ink">{bv.review.title}</div>
             {bv.review.items.map((t) => (
-              <div key={t} className="flex items-center gap-[7px] text-[13px] leading-[19px] text-ink">
-                <Check size={13} strokeWidth={3} className="shrink-0 text-pass" /> {t}
+              <div key={t} className="flex items-center gap-[7px] text-[14px] leading-[20px] text-ink">
+                <Check size={14} strokeWidth={3} className="shrink-0 text-pass" /> {t}
               </div>
             ))}
           </div>
-          <div className="rounded-[8px] bg-white px-[12px] py-[8px]">
-            <div className="mb-[3px] text-[12px] font-bold text-ink">This week</div>
+          <div className="rounded-[8px] bg-white px-[14px] py-[8px]">
+            <div className="mb-[3px] text-[13px] font-bold text-ink">This week</div>
             <div className="flex justify-between">
               {(
                 [
@@ -379,19 +380,19 @@ function BankView({ on, from, openCustomer }: { on: boolean; from: (typeof TARGE
                 ] as const
               ).map(([l, v]) => (
                 <div key={l} className="text-center leading-tight">
-                  <div key={`${l}${v}`} className="pop-in font-serif text-[22px] leading-[26px] text-ink">
+                  <div key={`${l}${v}`} className="pop-in font-serif text-[26px] leading-[30px] text-ink">
                     {v}
                   </div>
-                  <div className="text-[12px] text-muted">{l}</div>
+                  <div className="text-[13px] text-muted">{l}</div>
                 </div>
               ))}
             </div>
           </div>
-          <div className={`rounded-[8px] border border-dashed px-[12px] py-[7px] text-[12px] leading-[16px] text-dark-2 ${from && bv.held.customers.includes(from.id) ? "border-orange bg-peach" : "border-line bg-white/60"}`}>
-            <Ban size={12} className="mr-[5px] inline text-muted" />
+          <div className={`rounded-[8px] border border-dashed px-[14px] py-[7px] text-[13px] leading-[18px] text-dark-2 ${from && bv.held.customers.includes(from.id) ? "border-orange bg-peach" : "border-line bg-white/60"}`}>
+            <Ban size={13} className="mr-[5px] inline text-muted" />
             {bv.held.text}
           </div>
-          <div className="mt-auto flex items-center gap-[9px] rounded-[8px] bg-peach px-[12px] py-[7px] text-[12px] leading-[16px] text-ink">
+          <div className="mt-auto flex items-center gap-[9px] rounded-[8px] bg-peach px-[14px] py-[7px] text-[13px] leading-[18px] text-ink">
             <Repeat size={18} className="shrink-0 text-orange" />
             {bv.loop}
           </div>
@@ -403,20 +404,20 @@ function BankView({ on, from, openCustomer }: { on: boolean; from: (typeof TARGE
 
 function FlowCard({ card, ai = false }: { card: typeof bankView.today; ai?: boolean }) {
   return (
-    <div className={`flex min-w-0 flex-1 flex-col rounded-[10px] px-[12px] py-[6px] ${ai ? "border border-orange bg-peach" : "bg-cream"}`}>
+    <div className={`flex min-w-0 flex-1 flex-col rounded-[10px] px-[12px] py-[7px] ${ai ? "border border-orange bg-peach" : "bg-cream"}`}>
       <div className="flex items-center justify-between">
-        <Caps className="!text-[12px]">{card.label}</Caps>
+        <Caps className="!text-[13px]">{card.label}</Caps>
         <span className="text-[12px] text-muted">{bankView.assumption}</span>
       </div>
-      <div className="flex flex-1 items-center gap-[6px]">
+      <div className="flex flex-1 items-center gap-[4px]">
         {card.steps.map((s, i) => {
           const Icon = FLOW_ICONS[s.icon];
           return (
             <span key={s.text} className="contents">
               {i > 0 && <ArrowRight size={13} className="shrink-0 text-orange" />}
-              <span className="flex min-w-0 flex-1 items-center gap-[6px] text-[12px] leading-[14px] text-ink">
-                <span className={`flex h-[24px] w-[24px] shrink-0 items-center justify-center rounded-full ${ai ? "bg-orange text-white" : "bg-white text-dark-2"}`}>
-                  <Icon size={13} />
+              <span className="flex min-w-0 flex-1 items-center gap-[5px] text-[12px] leading-[15px] text-ink">
+                <span className={`flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full ${ai ? "bg-orange text-white" : "bg-white text-dark-2"}`}>
+                  <Icon size={12} />
                 </span>
                 {s.text}
               </span>
@@ -424,7 +425,7 @@ function FlowCard({ card, ai = false }: { card: typeof bankView.today; ai?: bool
           );
         })}
       </div>
-      <div className={`text-[12px] leading-[15px] ${ai ? "font-bold text-ink" : "text-dark-2"}`}>{card.footer}</div>
+      <div className={`text-[13px] leading-[16px] ${ai ? "font-bold text-ink" : "text-dark-2"}`}>{card.footer}</div>
     </div>
   );
 }
@@ -447,13 +448,13 @@ function InsightCard({
   const who = TARGET_CUSTOMERS.find((c) => ins.customers.includes(c.id));
   const stop = (e: React.MouseEvent) => e.stopPropagation();
   return (
-    <div onClick={stop} className={`rise-in flex h-full gap-[10px] rounded-[8px] bg-white px-[8px] py-[6px] ${lit ? "ring-2 ring-orange" : ""} ${status === "dismissed" ? "opacity-60" : ""}`}>
+    <div onClick={stop} className={`rise-in flex h-full gap-[12px] rounded-[8px] bg-white px-[12px] py-[8px] ${lit ? "ring-2 ring-orange" : ""} ${status === "dismissed" ? "opacity-60" : ""}`}>
       <div className="flex min-w-0 flex-1 flex-col justify-between">
-        <div className="line-clamp-2 font-serif text-[14px] font-bold leading-[17px] text-ink">{ins.headline}</div>
-        <div className="truncate text-[12px] leading-[14px] text-muted">
+        <div className="line-clamp-2 font-serif text-[15px] font-bold leading-[18px] text-ink">{ins.headline}</div>
+        <div className="truncate text-[13px] leading-[15px] text-muted">
           <b className="font-bold text-dark-2">Why flagged:</b> {ins.why}
         </div>
-        <div className="truncate text-[12px] leading-[14px] text-ink">
+        <div className="truncate text-[13px] leading-[15px] text-ink">
           <ArrowRight size={12} className="mr-[3px] inline text-orange" />
           <b>{ins.action}</b> · Audience <b>{n(ins.audience)}</b> consented customers
         </div>
@@ -470,18 +471,18 @@ function InsightCard({
           )}
         </div>
       </div>
-      <div className="flex w-[172px] shrink-0 flex-col justify-between">
+      <div className="flex w-[174px] shrink-0 flex-col justify-between">
         <div>
           <MiniChart c={ins.chart} />
-          <div className="text-center text-[12px] leading-[14px] text-muted">{ins.chart.caption}</div>
+          <div className="text-center text-[12px] leading-[15px] text-muted">{ins.chart.caption}</div>
         </div>
         {status ? (
-          <button onClick={onReset} title="Undo" className={`inline-flex items-center justify-center gap-[4px] rounded-full px-[8px] text-[12px] font-bold leading-[20px] ${status === "approved" ? "bg-pass text-white" : "bg-cream text-dark-2"}`}>
+          <button onClick={onReset} title="Undo" className={`inline-flex items-center justify-center gap-[4px] rounded-full px-[8px] text-[12px] font-bold leading-[24px] ${status === "approved" ? "bg-pass text-white" : "bg-cream text-dark-2"}`}>
             {status === "approved" ? <Check size={12} strokeWidth={3} /> : status === "edited" ? <Pencil size={11} /> : <X size={12} />}
             {status === "approved" ? "Sent to Compliance" : status === "edited" ? "Edited by the team" : "Dismissed"}
           </button>
         ) : (
-          <div className="flex gap-[4px] text-[12px] font-bold leading-[20px]">
+          <div className="flex gap-[4px] text-[12px] font-bold leading-[22px]">
             <button onClick={() => onAct("approved")} className="rounded-full bg-ink px-[8px] text-white hover:bg-orange">
               Approve
             </button>
@@ -500,8 +501,8 @@ function InsightCard({
 
 /** Tiny inline charts: a rising line, or bars (the highlighted ones in orange). 172 x 36. */
 function MiniChart({ c }: { c: (typeof bankView.insights)[number]["chart"] }) {
-  const W = 172;
-  const H = c.labels ? 34 : 34;
+  const W = 174;
+  const H = 42;
   const max = Math.max(...c.values);
   if (c.kind === "line") {
     const min = Math.min(...c.values);

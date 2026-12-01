@@ -962,7 +962,7 @@ export const bankView = {
     {
       id: "travel",
       headline: "Travel spend is up 34% among cardholders aged 25–34 ahead of the December holidays",
-      why: "Airline and hotel codes rose every week but one for 8 weeks (index 100 → 134).",
+      why: "airline and hotel codes up 7 of 8 weeks (index 100 → 134)",
       chart: { kind: "line", values: [100, 104, 103, 109, 115, 121, 128, 134], caption: "8 weeks · +34%" },
       action: "Overseas cashback prompt",
       audience: _trav.targetable,
@@ -972,7 +972,7 @@ export const bankView = {
     {
       id: "dining",
       headline: `Dining spend is concentrated on Friday to Sunday for ${_n(_dine.sg.size)} customers`,
-      why: "65% of their restaurant spend falls on Fri to Sun; an even spread would be 43%.",
+      why: "65% of restaurant spend is Fri to Sun; even would be 43%",
       chart: { kind: "bars", values: [8, 8, 9, 10, 22, 24, 19], labels: ["M", "T", "W", "T", "F", "S", "S"], hi: [4, 5, 6], caption: "% of spend by weekday" },
       action: "Partner dining cashback, Friday",
       audience: _dine.targetable,
@@ -982,7 +982,7 @@ export const bankView = {
     {
       id: "inactive",
       headline: `${_n(_idle.sg.size)} cards issued over 14 days ago have never been used`,
-      why: "The biggest uplift in our tests: +5.5 points over the holdout group.",
+      why: "biggest uplift in our tests: +5.5 points over holdout",
       chart: {
         kind: "bars",
         values: [..._buckets, _idle.sg.size - _buckets.reduce((a, b) => a + b, 0)],
