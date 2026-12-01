@@ -173,9 +173,25 @@ export function Confetti() {
   );
 }
 
-export function BirthdayScreen({ step, onClaim, run = 0, confetti = true }: { step: number; onClaim?: () => void; run?: number; confetti?: boolean }) {
-  const [view, setView] = useState<"home" | "spending">("home");
-  if (view === "spending") return <SpendingScreen onBack={() => setView("home")} />;
+export function BirthdayScreen({
+  step,
+  onClaim,
+  run = 0,
+  confetti = true,
+  view: viewProp,
+  onSpending,
+}: {
+  step: number;
+  onClaim?: () => void;
+  run?: number;
+  confetti?: boolean;
+  /** Controlled view (detail scene). Without it, "See my spending" toggles an internal view. */
+  view?: "home" | "spending";
+  onSpending?: () => void;
+}) {
+  const [viewState, setView] = useState<"home" | "spending">("home");
+  const view = viewProp ?? viewState;
+  if (view === "spending") return <SpendingScreen key={`sp-${run}`} onBack={viewProp ? undefined : () => setView("home")} />;
   return (
     <>
       {confetti && <Confetti />}
@@ -204,7 +220,7 @@ export function BirthdayScreen({ step, onClaim, run = 0, confetti = true }: { st
           <div className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-orange">{B.insightTitle}</div>
           <p className="mt-[4px] text-[13px] leading-[1.3] text-ink">{B.insight}</p>
           <button
-            onClick={stop(() => setView("spending"))}
+            onClick={stop(onSpending ?? (() => setView("spending")))}
             className="mt-[10px] inline-flex items-center gap-[6px] rounded-full border-[1.5px] border-ink px-[13px] py-[5px] text-[12px] font-bold text-ink"
           >
             {B.insightCta}
@@ -219,31 +235,34 @@ export function BirthdayScreen({ step, onClaim, run = 0, confetti = true }: { st
   );
 }
 
-function SpendingScreen({ onBack }: { onBack: () => void }) {
-  const max = Math.max(...B.spending.map((s) => s.amount));
-  const total = B.spending.reduce((a, s) => a + s.amount, 0);
+function SpendingScreen({ onBack }: { onBack?: () => void }) {
+  const max = Math.max(...B.spending.map((x) => x.amount));
+  const total = B.spending.reduce((a, x) => a + x.amount, 0);
   return (
     <div className="fade-in flex flex-col pt-[8px]">
-      <button onClick={stop(onBack)} className="inline-flex items-center gap-[2px] self-start text-[12px] font-bold text-orange">
-        <ChevronLeft size={15} strokeWidth={2.5} /> Back
-      </button>
-      <div className="mt-[6px] font-serif text-[24px] leading-tight text-ink">{B.insightTitle}</div>
-      <div className="text-[11px] text-muted">Spending by category · last 12 months</div>
-      <div className="mt-[6px] font-serif text-[26px] text-ink">S${total.toLocaleString("en-SG")}</div>
-      <div className="mt-[8px] flex flex-col gap-[8px]">
-        {B.spending.map((s) => (
-          <div key={s.name} className="rounded-[12px] bg-white px-[10px] py-[7px]">
+      {onBack && (
+        <button onClick={stop(onBack)} className="inline-flex items-center gap-[2px] self-start text-[12px] font-bold text-orange">
+          <ChevronLeft size={15} strokeWidth={2.5} /> Back
+        </button>
+      )}
+      <div className="mt-[6px] text-[11px] text-muted">1 to 7 December · Mari Credit Card</div>
+      <div className="font-serif text-[21px] leading-tight text-ink">{B.spendingTitle}</div>
+      <div className="mt-[4px] font-serif text-[28px] leading-none text-ink">S${total.toLocaleString("en-SG")}</div>
+      <div className="mt-[10px] flex flex-col gap-[7px]">
+        {B.spending.map((x) => (
+          <div key={x.name} className="rounded-[12px] bg-white px-[10px] py-[7px]">
             <div className="flex justify-between text-[12px] leading-tight">
-              <b className="text-ink">{s.name}</b>
-              <span className="text-ink">S${s.amount.toLocaleString("en-SG")}</span>
+              <b className="text-ink">{x.name}</b>
+              <span className="text-ink">S${x.amount.toLocaleString("en-SG")}</span>
             </div>
             <div className="mt-[5px] h-[6px] rounded-full bg-cream">
-              <div className={`h-full rounded-full ${s.name === "Dining" ? "bg-orange" : "bg-orange-light"}`} style={{ width: `${(s.amount / max) * 100}%` }} />
+              <div className={`h-full rounded-full ${x.name === "Dining" ? "bg-orange" : "bg-orange-light"}`} style={{ width: `${Math.max(2, (x.amount / max) * 100)}%` }} />
             </div>
           </div>
         ))}
       </div>
-      <div className="mt-[8px] text-[10px] text-muted">[Placeholder] categories and amounts</div>
+      <div className="mt-[10px] rounded-full bg-orange py-[9px] text-center text-[13px] font-bold text-white">{B.budgetCta}</div>
+      <div className="mt-[6px] text-center text-[10px] text-muted">{B.spendingNote}</div>
     </div>
   );
 }
@@ -254,12 +273,16 @@ export function TargetFeedScreen({ customer }: { customer: TargetCustomer }) {
   const Icon = ICONS[customer.prompt.icon];
   return (
     <div key={customer.id} className="fade-in flex flex-col">
-      <Greeting name={customer.name} />
-      <div className="relative mt-[12px] overflow-hidden rounded-[20px] bg-orange px-[18px] pb-[16px] pt-[16px] text-white">
+      <div data-anchor="greeting">
+        <Greeting name={customer.name} />
+      </div>
+      <div data-anchor="prompt" className="relative mt-[12px] overflow-hidden rounded-[20px] bg-orange px-[18px] pb-[16px] pt-[16px] text-white">
         <div className="absolute right-[14px] top-[14px] flex h-[46px] w-[46px] items-center justify-center rounded-full bg-white/20">
           <Icon size={22} strokeWidth={1.75} />
         </div>
-        <div className="pr-[56px] font-serif text-[26px] italic leading-[1.05]">{customer.prompt.headline}</div>
+        <div data-anchor="headline" className="pr-[56px] font-serif text-[26px] italic leading-[1.05]">
+          {customer.prompt.headline}
+        </div>
         <p className="mt-[8px] text-[13px] font-medium leading-[1.35]">{customer.prompt.body}</p>
         <div className="mt-[12px] inline-flex items-center gap-[6px] rounded-full bg-white px-[15px] py-[7px] text-[12.5px] font-bold text-ink">
           {customer.prompt.cta}
@@ -268,8 +291,10 @@ export function TargetFeedScreen({ customer }: { customer: TargetCustomer }) {
       </div>
       <div className="mt-[14px] text-[13px] font-bold text-ink">{customer.feedTitle}</div>
       <div className="mt-[8px] flex flex-col gap-[7px]">
-        {customer.feed.map((r) => (
-          <TxRow key={r.merchant} row={r} />
+        {customer.feed.map((r, i) => (
+          <div key={r.merchant} data-anchor={`feed${i + 1}`}>
+            <TxRow row={r} />
+          </div>
         ))}
       </div>
       <SkeletonRow className="mt-[7px]" />

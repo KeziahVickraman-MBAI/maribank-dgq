@@ -525,16 +525,19 @@ export const BIRTHDAY_SCENE = {
   cta: "Claim my code",
   code: "BDAY-7F3K",
   validity: "Valid for 7 days",
-  insightTitle: "Your year in spending",
-  insight: "You spent 12% less on dining than others in your age group.",
+  insightTitle: "Your year with Mari",
+  insight: "You spent 12% less on dining than others your age.",
   insightCta: "See my spending",
+  spendingTitle: "My spending this month",
+  spendingNote: "[Placeholder] categories and amounts",
+  budgetCta: "Set a budget",
   spending: [
-    { name: "Dining", amount: 3120 },
-    { name: "Groceries", amount: 2680 },
-    { name: "Transport", amount: 1410 },
-    { name: "Shopping", amount: 1890 },
-    { name: "Travel", amount: 2240 },
-    { name: "Bills", amount: 1560 },
+    { name: "Dining", amount: 268 },
+    { name: "Groceries", amount: 224 },
+    { name: "Shopping", amount: 162 },
+    { name: "Transport", amount: 118 },
+    { name: "Bills", amount: 130 },
+    { name: "Travel", amount: 46 },
   ],
   dataUsed: ["Date of birth (Singpass MyInfo)", "Marketing consent and time", "Card status", "Spending by category"],
   why: ["Engagement", "Loyalty", "Retention"],
@@ -646,3 +649,149 @@ export const BASE_SPEND = [
 
 /** One live campaign: targeted vs 10% holdout. */
 export const LIVE_CAMPAIGN = { name: "Card activation nudge", metric: "Cards activated in 30 days", targeted: 18.4, holdout: 12.9 };
+
+// ===========================================================================
+// DETAIL SCENES (approved overview stays as is). Wording for the point cards,
+// step captions and which card lights up on which step.
+// ===========================================================================
+
+export interface PointCard {
+  id: string;
+  label: string; // small caps
+  body: string;
+  chips?: string[]; // shown as small pills under the body
+  warning?: boolean; // the static "if the data is wrong" card
+}
+
+export const CROSS_SELL_DETAIL = {
+  cards: [
+    { id: "what", label: "What it is", body: "A prompt to take another product, triggered by the customer’s own behaviour." },
+    { id: "trigger", label: "Trigger", body: "Mari Credit Card purchase above S$1,500." },
+    {
+      id: "checks",
+      label: "Checks before sending",
+      body: "",
+      chips: ["Card active", "Consent Y (read at send time)", "No late payment", "Credit bureau grade within approved range", "Offer terms match the approved catalogue"],
+    },
+    { id: "value", label: "Value and owner", body: "S$1.44m a year (our assumption) · Head of Cards accountable; Credit Risk and Compliance approve the offer." },
+    { id: "wrong", label: "If the data is wrong", body: "A day-old card status means a loan offer to a blocked card; an offer-table typo shows S$50, not S$5.", warning: true },
+  ] as PointCard[],
+  /** step number → card highlighted (none on step 5) */
+  highlight: { 1: "what", 2: "trigger", 3: "checks", 4: "value" } as Record<number, string>,
+  captions: {
+    1: "Jack opens the app: balance and recent transactions.",
+    2: "A card purchase above S$1,500 arrives: Courts, S$2,400.",
+    3: "The engine checks eligibility before anything is sent.",
+    4: "One pre-approved offer slides up. Tap the phone for “See my plan”.",
+    5: "Jack taps “See my plan”; the response returns to his profile.",
+  } as Record<number, string>,
+  checking: "Checking…",
+  checksPassed: "All checks passed",
+  toast: "Response logged to profile",
+};
+
+export const CUSTOMER_EXPERIENCE_DETAIL = {
+  cards: [
+    { id: "what", label: "What it is", body: "Personal, well-timed moments in the app that make the card feel like it knows you." },
+    { id: "example", label: "Example", body: "Birthday treat: a Shopee spend code for Mari Credit Card holders." },
+    { id: "data", label: "Data used", body: "", chips: ["Date of birth (Singpass MyInfo)", "Marketing consent and time", "Card status", "Spending by category"] },
+    { id: "rule", label: "Rule", body: "We store the date of birth, not the age; the age group is derived." },
+    { id: "value", label: "Value and owner", body: "Engagement → loyalty → retention · Head of Digital Experience accountable · [Placeholder] value figure." },
+    { id: "wrong", label: "If the data is wrong", body: "A wrong date of birth sends “Happy birthday” in the wrong month; a duplicate record sends it twice.", warning: true },
+  ] as PointCard[],
+  highlight: { 1: "example", 2: "data", 3: "rule", 4: "value" } as Record<number, string>,
+  captions: {
+    1: "Jack opens the app on his birthday. Tap the phone to claim the code.",
+    2: "The code reveals: one tap, valid for 7 days.",
+    3: "An insight follows, with an action button. Tap the phone to open it.",
+    4: "“My spending this month”, with one tap to set a budget.",
+  } as Record<number, string>,
+};
+
+/** Targeting: callouts beside the phone. `target` is the part of the screen the line points at. */
+export interface Callout {
+  side: "left" | "right";
+  label: string;
+  text: string;
+  target: "headline" | "prompt" | "feed1" | "feed2" | "greeting";
+}
+
+export const TARGETING_DETAIL = {
+  toggle: ["What the customer sees", "What the bank sees"] as const,
+  linkToBank: "See this in the bank view",
+  linkToCustomer: "Back to customer view",
+  callouts: {
+    priya: [
+      { side: "left", label: "Merchant category code", text: "Airline + hotel merchant codes in the last 30 days", target: "feed1" },
+      { side: "left", label: "Overseas flag", text: "Overseas flag on 2 transactions", target: "feed2" },
+      { side: "right", label: "Segment", text: "In the “Frequent travellers” segment", target: "headline" },
+      { side: "right", label: "Consent", text: "Consent Y, read at send time", target: "prompt" },
+    ],
+    marcus: [
+      { side: "left", label: "Merchant category code", text: "Restaurant codes: 9 visits in 30 days", target: "feed1" },
+      { side: "left", label: "Transaction time", text: "Weekend pattern: 7 of 9 on Friday to Sunday", target: "feed2" },
+      { side: "right", label: "Segment", text: "In the “Dining lovers” segment", target: "headline" },
+      { side: "right", label: "Consent", text: "Consent Y, read at send time", target: "prompt" },
+    ],
+    aisha: [
+      { side: "left", label: "Savings balance and as-of time", text: "S$8,240, refreshed at 9:32am today", target: "feed1" },
+      { side: "left", label: "Derived field", text: "No change in 90 days: idle cash flag", target: "feed1" },
+      { side: "right", label: "Segment", text: "In the “Idle cash” segment", target: "headline" },
+      { side: "right", label: "Consent", text: "Consent Y, read at send time", target: "prompt" },
+    ],
+  } as Record<string, Callout[]>,
+};
+
+/** Data quality status shown in the segment drawer (from our synthetic test, slide 11 / appendix D). */
+export const CDE_STATUS: Record<string, { status: "green" | "amber"; note: string }> = {
+  "Customer ID": { status: "amber", note: "99.20% vs 100%: duplicates merged by the gate" },
+  "Consent flag and time": { status: "amber", note: "99.76% vs 100%: read from the register at send time" },
+  "Date of birth": { status: "amber", note: "99.02% vs 99.5%: mismatches with MyInfo held" },
+  "Savings balance and as-of time": { status: "amber", note: "95.73% vs 99.5%: stale balances held" },
+  "Merchant category code": { status: "green", note: "99.48% vs 97.5%" },
+  "Transaction amount and time": { status: "green", note: "99.91% vs 99.5%" },
+  "Card status": { status: "amber", note: "99.98% vs 100%: stale status held" },
+  "Offer terms": { status: "amber", note: "97.50% vs 100%: offer table moving to a controlled system" },
+  "Credit bureau grade": { status: "green", note: "[Placeholder] within service level" },
+  "Overseas flag": { status: "green", note: "[Placeholder] part of the transaction feed" },
+};
+
+/** Segment drawer content, keyed by SEGMENTS id. */
+export const SEGMENT_DETAIL: Record<string, { rule: string; samples: string[]; cdes: string[]; campaignId: string }> = {
+  travellers: {
+    rule: "Spent on airline or hotel merchant codes in the last 30 days, or has an overseas transaction, and holds an active Mari Credit Card.",
+    samples: ["C-31•••65 · Priya T.", "C-27•••08 · W. Lim", "C-40•••91 · R. Nair"],
+    cdes: ["Merchant category code", "Overseas flag", "Card status", "Consent flag and time", "Offer terms"],
+    campaignId: "CMP-TRV-2612",
+  },
+  dining: {
+    rule: "At least 6 restaurant transactions in 30 days, mostly Friday to Sunday.",
+    samples: ["C-52•••17 · Marcus O.", "C-18•••44 · J. Tan", "C-63•••02 · S. Rahman"],
+    cdes: ["Merchant category code", "Transaction amount and time", "Consent flag and time", "Offer terms"],
+    campaignId: "CMP-DIN-2612",
+  },
+  idle: {
+    rule: "Savings balance above S$5,000 with no outflow for 90 days, balance refreshed within 24 hours, no Mari Invest account.",
+    samples: ["C-22•••19 · Aisha K.", "C-47•••53 · D. Goh", "C-09•••76 · M. Lee"],
+    cdes: ["Savings balance and as-of time", "Customer ID", "Consent flag and time", "Offer terms"],
+    campaignId: "CMP-INV-2612",
+  },
+  large: {
+    rule: "A single card purchase above S$1,500 today, card active, no late payment, bureau grade within the approved range.",
+    samples: ["C-10•••27 · Jack W.", "C-35•••80 · H. Koh", "C-58•••33 · L. Chua"],
+    cdes: ["Transaction amount and time", "Card status", "Credit bureau grade", "Consent flag and time", "Offer terms"],
+    campaignId: "CMP-LOAN-2612",
+  },
+  inactive: {
+    rule: "Card issued at least 14 days ago and never activated.",
+    samples: ["C-51•••31 · Priya S.", "C-44•••12 · K. Ong", "C-29•••95 · N. Ho"],
+    cdes: ["Card status", "Customer ID", "Consent flag and time", "Offer terms"],
+    campaignId: "CMP-ACT-2612",
+  },
+  birthdays: {
+    rule: "Date of birth (from MyInfo) falls this month; active cardholder with marketing consent.",
+    samples: ["C-10•••27 · Jack W.", "C-61•••48 · E. Lim", "C-37•••26 · A. Yeo"],
+    cdes: ["Date of birth", "Customer ID", "Consent flag and time", "Card status", "Offer terms"],
+    campaignId: "CMP-BDAY-2612",
+  },
+};

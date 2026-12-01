@@ -5,33 +5,47 @@ Group G · ACCT673 Data Governance and Quality · SMU
 Concept mockups for our deck. The same toy "Next Best Action" engine runs on **clean data** and on **dirty data**. On dirty data it sends a wrong or embarrassing prompt, and a **data quality gate** holds it back.
 Everything here is synthetic, and the app is labelled "Concept mockup — not the real MariBank app".
 
-## The four component scenes (one slide each, 1280 × 720)
+## The component scenes (one slide each, 1280 × 720)
 
-Component order: **1 Cross-sell · 2 Customer experience · 3 Data-driven consumer targeting.**
+Component order: **1 Cross-sell · 2 Customer experience · 3 Data-driven consumer targeting.** `/overview` is approved; don't change it. The detail scenes start from the same phone screens.
 
-| URL | Slide | What it shows |
+| URL | Page | What it shows |
 | --- | --- | --- |
-| `/overview` | 4 · 02 Our innovation | Three phones side by side, one per component. Static. |
-| `/cross-sell` | 12 · 06 Component 1 | A purchase triggers the Instant Loan nudge (4 steps), next to the trigger → checks → decision → response flow. |
-| `/customer-experience` | 13 · 07 Component 2 | The birthday treat: confetti, code reveal, then an insight with an action button (3 steps). |
-| `/targeting` | 14 · 08 Component 3 | What the customer sees (Priya, Marcus, Aisha) next to what the bank sees (lineage, KPIs, six segment tiles, charts). |
+| `/overview` | 4 | Three phones, one per component. Static. |
+| `/cross-sell` | 5 | Point cards (left) + phone in the "Interactive demo" frame (right), 5 steps: home → Courts S$2,400 → checks → "Spread it out?" → instalment plan and "Response logged to profile". |
+| `/customer-experience` | 6 | Same layout, 4 steps: birthday confetti → code BDAY-7F3K → "Your year with Mari" insight → "My spending this month" with "Set a budget". |
+| `/targeting` | 7 | A toggle between "What the customer sees" (Priya, Marcus, Aisha, with callouts pointing at the phone) and "What the bank sees" (lineage, KPIs, six segment tiles, charts; click a tile for its drawer). |
 
-Controls on every scene:
+The page numbers and section labels ("02  Component 1: Cross-sell" …) are in `components/scene/meta.ts`.
 
-- Click, or press →, to advance the animation. After the last step, → goes to the next scene. ← goes back.
-- **R** replays the animation.
-- The scenes autoplay: cross-sell runs to the nudge by itself; on the birthday scene, the insight follows the code reveal by itself.
-- `?present=1` hides the Replay button and the scene switcher.
-- `?step=N` freezes the scene on step N.
-- On `/targeting`, clicking a customer tab highlights that customer's segment tile. Hovering a lineage chip shows its inputs. "Send for approval" turns into "Pending approval".
+Controls:
 
-All scene copy and numbers live in `data/scenarios.ts`, in the sections `CROSS_SELL_SCENE`, `BIRTHDAY_SCENE`, `TARGET_CUSTOMERS`, `LINEAGE`, `KPIS`, `SEGMENTS`, `BASE_SPEND` and `LIVE_CAMPAIGN`. Section labels, titles and page numbers are in `components/scene/meta.ts`.
+| Input | What it does |
+| --- | --- |
+| ← / → | Previous / next scene |
+| Click the phone | Next step. The animation plays by itself and waits at each tap: "See my plan", "Claim my code", "See my spending". |
+| R | Replay the current animation |
+| T | Targeting: switch customer view ↔ bank view |
+| Esc | Targeting: close the segment drawer |
+| `?present=1` | Hide the scene switcher and the Replay button |
+| `?step=N` | Freeze cross-sell or customer experience on step N |
+| `?view=bank&drawer=travellers&from=priya` | Targeting: open on a view, a drawer, and a customer's highlight |
+
+Where the wording lives (all in `data/scenarios.ts`):
+
+| Section | What it holds |
+| --- | --- |
+| `CROSS_SELL_DETAIL` and `CUSTOMER_EXPERIENCE_DETAIL` | Point cards, step captions, which card lights up on which step |
+| `CROSS_SELL_SCENE` and `BIRTHDAY_SCENE` | The phone copy |
+| `TARGET_CUSTOMERS` and `TARGETING_DETAIL.callouts` | Customer feeds and the callouts |
+| `SEGMENTS`, `SEGMENT_DETAIL` and `CDE_STATUS` | Tiles, drawer contents, green/amber data quality status |
+| `LINEAGE`, `KPIS`, `BASE_SPEND` and `LIVE_CAMPAIGN` | The rest of the bank view |
 
 ## Other routes
 
 | URL | What it is |
 | --- | --- |
-| `/` (e.g. `/#4`) | The whole deck, all 26 slides. Slide 4 shows the overview scene. On slides 12, 13 and 14, **Demo** (or D) opens the cross-sell, customer experience and targeting scenes. |
+| `/` (e.g. `/#4`) | The whole deck, all 26 slides. Slide 4 shows the overview scene. On slides 12, 13 and 14, **Demo** (or D) opens the cross-sell, customer experience and targeting scenes, in the same order as the components. |
 | `/dirty-data-demo` | The clean vs dirty data demo with the data quality gate, unchanged, kept for the data quality slides. |
 | `/phone/crosssell?scenario=loan&data=dirty&gate=on` | One phone from the dirty-data demo (used for `exports/phones/`). |
 
@@ -117,13 +131,13 @@ npm run export       # builds, starts a temporary server, saves everything, stop
 
 | File | What it is |
 | --- | --- |
-| `exports/0-overview.png`, `1-cross-sell.png`, `2-customer-experience.png`, `3-targeting.png` | Final state of each scene, 2560 × 1440 |
-| `exports/1-cross-sell-step1.png` … `step4.png` | Each animation step, for building the animation in PowerPoint |
-| `exports/2-customer-experience-step1.png` … `step3.png` | Same, for the birthday scene |
-| `exports/1-cross-sell.gif`, `2-customer-experience.gif` | The animations as GIFs (960 × 540); these play in PowerPoint on Mac and Windows |
-| `exports/1-cross-sell.webm`, `2-customer-experience.webm` | The same animations as video (1280 × 720) |
-| `exports/*.mp4` | Only made if `ffmpeg` is installed (`brew install ffmpeg`) |
-| `exports/phones/…` | Phone-only PNGs from the dirty-data demo |
+| `exports/0-overview.png` | Overview, 2560 × 1440 |
+| `exports/1-cross-sell-step1.png` … `step5.png` | Every cross-sell step, 2560 × 1440 |
+| `exports/2-customer-experience-step1.png` … `step4.png` | Every customer experience step, 2560 × 1440 |
+| `exports/3-targeting-customer-priya.png`, `-marcus.png`, `-aisha.png` | Customer view, one per customer tab |
+| `exports/3-targeting-bank.png`, `3-targeting-bank-drawer.png` | Bank view, without and with the drawer (Priya's segment) |
+| `exports/1-cross-sell.mp4`, `2-customer-experience.mp4` | The animations, H.264, 1280 × 720 (made with the project's own ffmpeg, `ffmpeg-static`) |
+| `exports/phones/…` | Phone-only PNGs from `/dirty-data-demo` |
 
 Each run clears `exports/` first. If a server is already running, use `BASE_URL=http://localhost:3000 npm run export:only`.
 

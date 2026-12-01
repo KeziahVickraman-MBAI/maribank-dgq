@@ -11,8 +11,9 @@ import { BirthdayScene } from "./BirthdayScene";
 import { TargetingScene } from "./TargetingScene";
 
 /**
- * One scene at 1280 x 720, scaled to fit. Click or → advances the animation; at its last step
- * → goes to the next scene (onNext). ← steps back, then goes to the previous scene. R replays.
+ * One scene at 1280 x 720, scaled to fit.
+ * ← / → move between scenes. R replays the animation. Clicking the phone advances one step
+ * (handled inside each scene). On /targeting, T switches the view.
  */
 export function SceneStage({
   slug,
@@ -22,6 +23,7 @@ export function SceneStage({
   onPrev,
   onGo,
   keys = true,
+  params = {},
 }: {
   slug: SceneSlug;
   present?: boolean;
@@ -30,6 +32,7 @@ export function SceneStage({
   onPrev?: () => void;
   onGo?: (s: SceneSlug) => void;
   keys?: boolean;
+  params?: Record<string, string | undefined>;
 }) {
   const meta = SCENE_META[slug];
   const steps = useSteps(meta.steps, meta.auto, frozenStep);
@@ -38,14 +41,12 @@ export function SceneStage({
     if (!keys) return;
     const onKey = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement).closest?.("input,select,textarea")) return;
-      if (["ArrowRight", "PageDown", " "].includes(e.key)) {
+      if (["ArrowRight", "PageDown"].includes(e.key)) {
         e.preventDefault();
-        if (!steps.atEnd) steps.next();
-        else onNext?.();
+        onNext?.();
       } else if (["ArrowLeft", "PageUp"].includes(e.key)) {
         e.preventDefault();
-        if (!steps.atStart) steps.prev();
-        else onPrev?.();
+        onPrev?.();
       } else if (e.key === "r" || e.key === "R") steps.replay();
     };
     window.addEventListener("keydown", onKey);
@@ -60,19 +61,19 @@ export function SceneStage({
     ) : slug === "customer-experience" ? (
       <BirthdayScene key={steps.run} steps={steps} />
     ) : (
-      <TargetingScene />
+      <TargetingScene key={steps.run} params={params} />
     );
 
   return (
     <div className="relative h-full w-full">
       <Fit>
-        <div data-scene={slug} data-step={steps.step} onClick={() => meta.steps > 1 && !steps.atEnd && steps.next()} className={meta.steps > 1 ? "cursor-pointer" : ""}>
+        <div data-scene={slug} data-step={steps.step}>
           {scene}
         </div>
       </Fit>
       {!present && (
         <>
-          {meta.steps > 1 && (
+          {slug !== "overview" && (
             <button
               onClick={steps.replay}
               title="Replay the animation (R)"

@@ -20,30 +20,31 @@ export const SCENE_META: Record<
     short: "Overview",
   },
   "cross-sell": {
-    num: "06",
+    num: "02",
     label: "Component 1: Cross-sell",
     title: "Cross-sell: the right product, triggered by what the customer just did",
-    page: 12,
-    steps: 4,
-    auto: { 1: 1300, 2: 1500 }, // home → new transaction → nudge; step 4 on tap
+    page: 5,
+    steps: 5,
+    // home → transaction → checks → nudge play by themselves; step 5 ("See my plan") waits for a tap
+    auto: { 1: 1400, 2: 1600, 3: 2600 },
     exportName: "1-cross-sell",
     short: "Cross-sell",
   },
   "customer-experience": {
-    num: "07",
+    num: "02",
     label: "Component 2: Customer experience",
-    title: "Customer experience: small, personal moments that build loyalty",
-    page: 13,
-    steps: 3,
-    auto: { 2: 1400 }, // code reveal is a tap; the insight follows by itself
+    title: "Customer experience: small personal moments that build loyalty",
+    page: 6,
+    steps: 4,
+    auto: { 2: 1500 }, // "Claim my code" and "See my spending" wait for a tap; the insight follows the code by itself
     exportName: "2-customer-experience",
     short: "Customer experience",
   },
   targeting: {
-    num: "08",
+    num: "02",
     label: "Component 3: Data-driven consumer targeting",
-    title: "Data-driven targeting: the customer sees one relevant offer; the bank sees every angle",
-    page: 14,
+    title: "Data-driven targeting: one relevant offer for the customer, every angle for the bank",
+    page: 7,
     steps: 1,
     exportName: "3-targeting",
     short: "Targeting",
