@@ -15,10 +15,14 @@ await mkdir(OUT, { recursive: true });
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 2 });
 let problems = 0;
-for (const [url, file, wait] of BANK_SHOTS) {
+for (const [url, file, wait, act] of BANK_SHOTS) {
   await page.goto(`${base}${url}`, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(wait);
+  if (act === "approve") {
+    await page.getByRole("button", { name: "Approve", exact: true }).first().click();
+    await page.waitForTimeout(700); // toast and counters are in; the toast is still showing
+  }
   // layout check on the bank view: text under 12 px, text cut off (ellipsis or clipped), anything past the slide
   const issues = await page.evaluate(() => {
     const out = [];

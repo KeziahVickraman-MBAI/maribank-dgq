@@ -1,12 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowRight, Check, Clock, Send, UserRound, X } from "lucide-react";
+import { ArrowRight, Ban, CalendarDays, Check, ClipboardCheck, Database, Lightbulb, ListChecks, Pencil, Repeat, Rocket, ScanSearch, TrendingUp, UserRound, X } from "lucide-react";
 import { At, Caps, IN, SceneSlide, pt } from "./frame";
 import { SCENE_META } from "./meta";
 import { PhoneFrame } from "@/components/phone/Phone";
-import { ICONS, TargetFeedScreen } from "@/components/phone/screens";
-import { bankOverlap, bankRow, bankView, TARGET_CUSTOMERS, TARGETING_DETAIL as T, type BankCde, type BankFeed, type BankRow } from "@/data/scenarios";
+import { TargetFeedScreen } from "@/components/phone/screens";
+import { bankView, TARGET_CUSTOMERS, TARGETING_DETAIL as T } from "@/data/scenarios";
 
 export type View = "customer" | "bank";
 const CONTENT_Y = 2.32;
@@ -18,8 +18,6 @@ const PHONE_Y = CONTENT_Y + 0.42;
 export interface TargetingParams {
   view?: string;
   who?: string;
-  seg?: string; // the selected segment on the bank view
-  drawer?: string; // old name for seg
   from?: string;
 }
 
@@ -43,10 +41,6 @@ export function TargetingScene({
   const view = viewProp ?? localView;
   const [who, setWho] = useState(TARGET_CUSTOMERS.some((c) => c.id === params.who) ? params.who! : "priya");
   const [from, setFrom] = useState<string | null>(TARGET_CUSTOMERS.find((c) => c.id === params.from)?.id ?? null);
-  // the bank view opens on the customer's segment, else the one named in the URL, else the top row by value
-  const topByValue = [...bankView.segments].sort((a, b) => b.valueM - a.valueM)[0].id;
-  const known = (id?: string) => (bankView.segments.some((s) => s.id === id) ? id : undefined);
-  const [seg, setSeg] = useState<string>(known(params.seg) ?? known(params.drawer) ?? TARGET_CUSTOMERS.find((c) => c.id === params.from)?.segment ?? topByValue);
 
   const setView = useCallback((v: View) => (onViewChange ? onViewChange(v) : setLocalView(v)), [onViewChange]);
   const toggle = useCallback(() => setView(view === "customer" ? "bank" : "customer"), [setView, view]);
@@ -54,10 +48,7 @@ export function TargetingScene({
   // arriving on the bank view pins the customer you were looking at on their segment
   const prevView = useRef(view);
   useEffect(() => {
-    if (prevView.current === "customer" && view === "bank") {
-      setFrom(who);
-      setSeg(TARGET_CUSTOMERS.find((c) => c.id === who)!.segment); // land on that customer's segment
-    }
+    if (prevView.current === "customer" && view === "bank") setFrom(who); // the bank view lights up that customer's insight
     prevView.current = view;
   }, [view, who]);
   useEffect(() => {
@@ -71,7 +62,7 @@ export function TargetingScene({
   }, [toggle, active]);
 
   return (
-    <SceneSlide num={m.num} label={m.label} title={m.title} page={m.page}>
+    <SceneSlide num={m.num} label={m.label} title={view === "bank" ? bankView.title : m.title} page={m.page}>
       {/* the toggle */}
       <At x={(13.333 - 6.0) / 2} y={1.76} w={6.0} h={0.42} className="flex rounded-full border border-line bg-white p-[3px] font-sans">
         {(["customer", "bank"] as View[]).map((v, i) => (
@@ -91,7 +82,14 @@ export function TargetingScene({
           <CustomerView who={who} setWho={setWho} />
         </Pane>
         <Pane on={view === "bank"} dir={1}>
-          <BankView seg={seg} setSeg={setSeg} from={from ? TARGET_CUSTOMERS.find((c) => c.id === from)! : null} />
+          <BankView
+            on={view === "bank" && active}
+            from={from ? TARGET_CUSTOMERS.find((c) => c.id === from)! : null}
+            openCustomer={(id) => {
+              setWho(id);
+              setView("customer");
+            }}
+          />
         </Pane>
       </div>
     </SceneSlide>
@@ -230,450 +228,308 @@ function CalloutBox({ x, y, w, h, label, text }: { x: number; y: number; w: numb
 }
 
 // --- bank view -------------------------------------------------------------------
-// A dashboard that answers four questions: is the data fresh (feeds), what should we run next (table),
-// why does the funnel leak (drill-down), and what does one customer actually get (arbitration).
-// All numbers come from `bankView` in data/scenarios.ts. Text is 12 px or larger.
+// The message: AI speeds up discovery, people still decide. Today vs with AI on top, a feed of ranked
+// insights the team reviews on the left, what people still do on the right. All copy is `bankView` in
+// data/scenarios.ts. Text is 12 px or larger.
 
 const n = (x: number) => x.toLocaleString("en-SG");
-const DOT = { green: "#2E7D5B", amber: "#E0A030", red: "#C0392B", none: "#BDB2A9" } as const;
-const WARN = "#A8660A"; // amber text that stays readable on white
-const COLS = "226px 44px 60px 54px 62px 74px 1fr";
-type SortKey = "value" | "targetable" | "uplift" | "size";
+const FLOW_ICONS = { calendar: CalendarDays, database: Database, help: Lightbulb, list: ListChecks, scan: ScanSearch, trend: TrendingUp, review: ClipboardCheck, rocket: Rocket };
+type Status = "approved" | "edited" | "dismissed";
+const SCAN_MS = 1100;
+const GAP_MS = 700;
 
-function BankView({ seg, setSeg, from }: { seg: string; setSeg: (s: string) => void; from: (typeof TARGET_CUSTOMERS)[number] | null }) {
-  const [sent, setSent] = useState<Record<string, boolean>>({});
-  const [feed, setFeed] = useState<string | null>(null);
-  const [sort, setSort] = useState<SortKey>("value");
+function BankView({ on, from, openCustomer }: { on: boolean; from: (typeof TARGET_CUSTOMERS)[number] | null; openCustomer: (id: string) => void }) {
+  const bv = bankView;
+  const total = bv.insights.length;
+  const [shown, setShown] = useState(0);
+  const [scanning, setScanning] = useState(true);
+  const [status, setStatus] = useState<Record<string, Status>>({});
+  const [toast, setToast] = useState(false);
+  const [run, setRun] = useState(0);
+  const timers = useRef<number[]>([]);
+  const live = useRef({ shown: 0, scanning: true });
+  live.current = { shown, scanning };
 
-  const rows = bankView.segments.map((s) => bankRow(s.id));
-  const key = (r: BankRow) => (sort === "value" ? r.sg.valueM : sort === "targetable" ? r.targetable : sort === "uplift" ? r.uplift : r.sg.size);
-  const ordered = [...rows].sort((a, b) => key(b) - key(a));
-  const selected = rows.find((r) => r.sg.id === seg) ?? ordered[0];
-  const feedObj = bankView.feeds.find((f) => f.id === feed) ?? null;
+  const clear = () => {
+    timers.current.forEach((t) => window.clearTimeout(t));
+    timers.current = [];
+  };
+  // the animation plays whenever the bank view comes on screen (or R is pressed)
+  useEffect(() => {
+    clear();
+    setShown(0);
+    setScanning(true);
+    setStatus({});
+    setToast(false);
+    if (!on) return;
+    timers.current.push(window.setTimeout(() => setScanning(false), SCAN_MS));
+    for (let i = 1; i <= total; i++) timers.current.push(window.setTimeout(() => setShown(i), SCAN_MS + (i - 1) * GAP_MS));
+    return clear;
+  }, [on, run, total]);
+
+  const reveal = useCallback(() => {
+    clear();
+    if (live.current.scanning) {
+      setScanning(false);
+      setShown(1);
+    } else setShown((s) => Math.min(total, s + 1));
+  }, [total]);
+
+  // click or → / Space reveals the next card; once all are in, the keys go on to the deck. R replays here.
+  useEffect(() => {
+    if (!on) return;
+    const k = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement).closest?.("input,select,textarea")) return;
+      if (e.key === "r" || e.key === "R") {
+        e.stopImmediatePropagation();
+        setRun((r) => r + 1);
+      } else if (["ArrowRight", " ", "PageDown"].includes(e.key) && (live.current.scanning || live.current.shown < total)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        reveal();
+      }
+    };
+    window.addEventListener("keydown", k, true);
+    return () => window.removeEventListener("keydown", k, true);
+  }, [on, reveal, total]);
+
+  const act = (id: string, s: Status) => {
+    setStatus((x) => ({ ...x, [id]: s }));
+    if (s === "approved") {
+      setToast(true);
+      window.setTimeout(() => setToast(false), 2800);
+    }
+  };
+  const count = (s: Status) => Object.values(status).filter((v) => v === s).length;
+  const week = {
+    approved: bv.week.approved + count("approved"),
+    edited: bv.week.edited + count("edited"),
+    dismissed: bv.week.dismissed + count("dismissed"),
+  };
+  const waiting = bv.week.found - week.approved - week.edited - week.dismissed;
+  const allIn = !scanning && shown >= total;
 
   return (
-    <At x={0.6} y={CONTENT_Y} w={12.1} h={6.85 - CONTENT_Y} className="bank-root flex flex-col gap-[6px] rounded-[10px] bg-cream p-[8px] font-sans">
-      <FeedStrip feed={feed} setFeed={setFeed} />
-      <div className="flex min-h-0 flex-1 gap-[8px]">
-        <SegmentTable
-          rows={ordered}
-          selected={selected.sg.id}
-          setSeg={setSeg}
-          feed={feedObj}
-          sort={sort}
-          setSort={setSort}
-          sent={sent}
-          onSend={(id) => setSent((x) => ({ ...x, [id]: true }))}
-          pin={from ? { seg: from.segment, name: from.name } : null}
-        />
-        <DrillDown row={selected} />
+    <At x={0.6} y={CONTENT_Y} w={12.1} h={6.85 - CONTENT_Y} className="bank-root flex flex-col gap-[8px] font-sans">
+      <div className="flex h-[94px] shrink-0 gap-[8px]">
+        <FlowCard card={bv.today} />
+        <FlowCard card={bv.withAi} ai />
       </div>
-      <Arbitration from={from} />
+
+      <div className="flex min-h-0 flex-1 gap-[8px]">
+        <div onClick={() => !allIn && reveal()} className={`flex min-w-0 flex-[62] flex-col gap-[4px] rounded-[10px] bg-cream p-[6px] ${allIn ? "" : "cursor-pointer"}`}>
+          <div className="flex h-[18px] shrink-0 items-center gap-[10px] px-[4px] text-[12px] text-dark-2">
+            <Caps className="!text-[12px] whitespace-nowrap">{bv.feed.title}</Caps>
+            {toast ? (
+              <span className="pop-in inline-flex items-center gap-[5px] rounded-full bg-ink px-[10px] font-bold leading-[18px] text-white">
+                <Check size={12} strokeWidth={3} /> {bv.toast}
+              </span>
+            ) : scanning ? (
+              <span className="shimmer rounded-full px-[10px] font-bold leading-[18px] text-orange">{bv.feed.scanning}</span>
+            ) : (
+              <span className="fade-in whitespace-nowrap">
+                {bv.feed.scanned} · <b className="text-ink">{bv.feed.found} insights found</b> · {bv.feed.shown} shown
+              </span>
+            )}
+          </div>
+          {bv.insights.map((ins, i) => (
+            <div key={ins.id} className="min-h-0 flex-1">
+              {i < shown && (
+                <InsightCard
+                  ins={ins}
+                  status={status[ins.id]}
+                  lit={!!from && ins.customers.includes(from.id)}
+                  onAct={(s) => act(ins.id, s)}
+                  onReset={() =>
+                    setStatus((x) => {
+                      const y = { ...x };
+                      delete y[ins.id];
+                      return y;
+                    })
+                  }
+                  openCustomer={openCustomer}
+                />
+              )}
+            </div>
+          ))}
+        </div>
+
+        <div className="flex min-w-0 flex-[38] flex-col gap-[6px] rounded-[10px] bg-cream p-[6px]">
+          <div className="flex h-[18px] shrink-0 items-center px-[4px]">
+            <Caps className="!text-[12px]">Team review</Caps>
+          </div>
+          <div className="rounded-[8px] bg-white px-[12px] py-[8px]">
+            <div className="mb-[3px] text-[12px] font-bold text-ink">{bv.review.title}</div>
+            {bv.review.items.map((t) => (
+              <div key={t} className="flex items-center gap-[7px] text-[13px] leading-[19px] text-ink">
+                <Check size={13} strokeWidth={3} className="shrink-0 text-pass" /> {t}
+              </div>
+            ))}
+          </div>
+          <div className="rounded-[8px] bg-white px-[12px] py-[8px]">
+            <div className="mb-[3px] text-[12px] font-bold text-ink">This week</div>
+            <div className="flex justify-between">
+              {(
+                [
+                  ["Insights found", bv.week.found],
+                  ["Approved", week.approved],
+                  ["Edited", week.edited],
+                  ["Dismissed", week.dismissed],
+                  ["Waiting", waiting],
+                ] as const
+              ).map(([l, v]) => (
+                <div key={l} className="text-center leading-tight">
+                  <div key={`${l}${v}`} className="pop-in font-serif text-[22px] leading-[26px] text-ink">
+                    {v}
+                  </div>
+                  <div className="text-[12px] text-muted">{l}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className={`rounded-[8px] border border-dashed px-[12px] py-[7px] text-[12px] leading-[16px] text-dark-2 ${from && bv.held.customers.includes(from.id) ? "border-orange bg-peach" : "border-line bg-white/60"}`}>
+            <Ban size={12} className="mr-[5px] inline text-muted" />
+            {bv.held.text}
+          </div>
+          <div className="mt-auto flex items-center gap-[9px] rounded-[8px] bg-peach px-[12px] py-[7px] text-[12px] leading-[16px] text-ink">
+            <Repeat size={18} className="shrink-0 text-orange" />
+            {bv.loop}
+          </div>
+        </div>
+      </div>
     </At>
   );
 }
 
-// 1. data feeds -------------------------------------------------------------------
-
-function Tip({ children, tip, w = 300, at = "down", align = "left" }: { children: React.ReactNode; tip: React.ReactNode; w?: number; at?: "down" | "up"; align?: "left" | "right" }) {
+function FlowCard({ card, ai = false }: { card: typeof bankView.today; ai?: boolean }) {
   return (
-    <span className="group/tip relative inline-flex">
-      {children}
-      <span
-        className="pointer-events-none absolute z-40 hidden rounded-[8px] border border-orange bg-white px-[10px] py-[8px] text-left font-normal text-ink shadow-md group-hover/tip:block"
-        style={{ width: w, [at === "down" ? "top" : "bottom"]: "calc(100% + 4px)", [align]: 0 }}
-      >
-        {tip}
-      </span>
-    </span>
-  );
-}
-
-function FeedStrip({ feed, setFeed }: { feed: string | null; setFeed: (f: string | null) => void }) {
-  return (
-    <div className="relative z-40 flex shrink-0 items-center gap-[10px] rounded-[8px] bg-white px-[10px] py-[5px]">
-      <Caps className="!text-[12px] w-[64px] shrink-0 whitespace-nowrap leading-tight">Sources</Caps>
-      <div className="grid grid-flow-col grid-cols-[auto_auto_auto] grid-rows-2 gap-x-[5px] gap-y-[3px]">
-        {bankView.feeds.map((f, i) => (
-          <Tip
-            key={f.id}
-            w={280}
-            tip={
-              <>
-                <b className="block text-[13px]">{f.label}</b>
-                <span className="block text-[12px] text-dark-2">
-                  {f.source} · {f.asOf}
+    <div className={`flex min-w-0 flex-1 flex-col rounded-[10px] px-[12px] py-[6px] ${ai ? "border border-orange bg-peach" : "bg-cream"}`}>
+      <div className="flex items-center justify-between">
+        <Caps className="!text-[12px]">{card.label}</Caps>
+        <span className="text-[12px] text-muted">{bankView.assumption}</span>
+      </div>
+      <div className="flex flex-1 items-center gap-[6px]">
+        {card.steps.map((s, i) => {
+          const Icon = FLOW_ICONS[s.icon];
+          return (
+            <span key={s.text} className="contents">
+              {i > 0 && <ArrowRight size={13} className="shrink-0 text-orange" />}
+              <span className="flex min-w-0 flex-1 items-center gap-[6px] text-[12px] leading-[14px] text-ink">
+                <span className={`flex h-[24px] w-[24px] shrink-0 items-center justify-center rounded-full ${ai ? "bg-orange text-white" : "bg-white text-dark-2"}`}>
+                  <Icon size={13} />
                 </span>
-                <span className="mt-[3px] block text-[12px] leading-snug">{f.note}</span>
-                <span className="mt-[3px] block text-[12px] text-muted">Click to highlight the segments that depend on it.</span>
-              </>
-            }
-          >
-            <button
-              onClick={() => setFeed(feed === f.id ? null : f.id)}
-              aria-pressed={feed === f.id}
-              className={`flex items-center gap-[6px] whitespace-nowrap rounded-full border px-[7px] py-[1px] text-[12px] leading-[17px] transition-colors ${feed === f.id ? "border-orange bg-peach" : "border-line bg-cream hover:border-orange"} ${i === 0 ? "" : ""}`}
-            >
-              <span className="h-[8px] w-[8px] shrink-0 rounded-full" style={{ background: DOT[f.status] }} />
-              <b className="font-bold text-ink">{f.label}</b>
-              <span style={{ color: f.status === "amber" ? WARN : undefined }} className={f.status === "amber" ? "font-bold" : "text-dark-2"}>
-                · {f.asOf}
+                {s.text}
               </span>
-            </button>
-          </Tip>
-        ))}
+            </span>
+          );
+        })}
       </div>
-      <div className="ml-auto flex shrink-0 items-center gap-[3px] whitespace-nowrap text-[12px] font-bold text-dark-2">
-        {bankView.pipeline.map((p, i) => (
-          <span key={p} className="flex items-center gap-[3px]">
-            <ArrowRight size={12} className="text-orange" />
-            <span className={`rounded-full border px-[8px] py-[1px] ${i === 0 ? "border-orange bg-peach text-ink" : "border-line bg-cream"}`}>{p}</span>
-          </span>
-        ))}
-      </div>
+      <div className={`text-[12px] leading-[15px] ${ai ? "font-bold text-ink" : "text-dark-2"}`}>{card.footer}</div>
     </div>
   );
 }
 
-// 2. segment table ----------------------------------------------------------------
-
-function CdeLine({ c, state }: { c: BankCde; state: BankRow["cdeHealth"][number]["state"] }) {
-  const mark =
-    state === "none" ? (
-      <span className="text-muted">not in our test</span>
-    ) : state === "green" ? (
-      <span className="inline-flex items-center gap-[3px] font-bold text-pass">
-        {c.score!.toFixed(2)}% <Check size={12} />
-      </span>
-    ) : (
-      <span className="inline-flex items-center gap-[3px] font-bold" style={{ color: state === "red" ? DOT.red : WARN }}>
-        {c.score!.toFixed(2)}% &lt; {c.threshold}% <X size={12} />
-      </span>
-    );
-  return (
-    <span className="flex items-center gap-[6px] text-[12px] leading-[15px]">
-      <span className="h-[8px] w-[8px] shrink-0 rounded-full" style={{ background: DOT[state] }} />
-      <b className="text-ink">{c.name}</b>
-      <span className="text-muted">{c.tier ? `Tier ${c.tier}` : "—"}</span>
-      <span className="ml-auto whitespace-nowrap">{mark}</span>
-    </span>
-  );
-}
-
-function SegmentTable({
-  rows,
-  selected,
-  setSeg,
-  feed,
-  sort,
-  setSort,
-  sent,
-  onSend,
-  pin,
+function InsightCard({
+  ins,
+  status,
+  lit,
+  onAct,
+  onReset,
+  openCustomer,
 }: {
-  rows: BankRow[];
-  selected: string;
-  setSeg: (s: string) => void;
-  feed: BankFeed | null;
-  sort: SortKey;
-  setSort: (s: SortKey) => void;
-  sent: Record<string, boolean>;
-  onSend: (id: string) => void;
-  pin: { seg: string; name: string } | null;
+  ins: (typeof bankView.insights)[number];
+  status?: Status;
+  lit: boolean;
+  onAct: (s: Status) => void;
+  onReset: () => void;
+  openCustomer: (id: string) => void;
 }) {
-  const Head = ({ k, label, sub, right = true }: { k?: SortKey; label: string; sub?: string; right?: boolean }) => (
-    <div className={`whitespace-nowrap leading-tight ${right ? "text-right" : ""}`}>
-      {k ? (
-        <button onClick={() => setSort(k)} className={`font-bold hover:text-orange ${sort === k ? "text-orange" : "text-ink"}`}>
-          {label}
-          {sort === k ? " ▾" : ""}
-        </button>
-      ) : (
-        <b className="text-ink">{label}</b>
-      )}
-      {sub && <div className="text-muted">{sub}</div>}
-    </div>
-  );
+  const who = TARGET_CUSTOMERS.find((c) => ins.customers.includes(c.id));
+  const stop = (e: React.MouseEvent) => e.stopPropagation();
   return (
-    <div className="relative z-30 flex w-[700px] shrink-0 flex-col rounded-[8px] bg-white px-[8px] pb-[2px] pt-[6px] text-[12px]">
-      <div className="grid items-end gap-x-[6px] border-b border-line pb-[3px] pl-[6px]" style={{ gridTemplateColumns: COLS }}>
-        <Head label="Segment, ranked by expected value" right={false} />
-        <Head k="size" label="Size" />
-        <span title="Targetable = consented AND passed the data quality gate"><Head k="targetable" label="Targetable" sub="after gate" /></span>
-        <span title="Conversion uplift in points vs the 10% holdout group"><Head k="uplift" label="Uplift" sub="vs holdout" /></span>
-        <span title="S$ a year. Appendix E where it has a figure, otherwise illustrative"><Head k="value" label="Est. value" sub="S$ a year" /></span>
-        <Head label="CDE health" right={false} />
-        <Head label="Status" right={false} />
-      </div>
-      {rows.map((r, i) => {
-        const sg = r.sg;
-        const Icon = ICONS[sg.icon];
-        const isSel = sg.id === selected;
-        const rec = sg.id === bankView.recommended;
-        const dep = feed ? sg.feeds.includes(feed.id) : false;
-        const tint = dep ? (feed!.status === "amber" ? "#FFEFC7" : "#E3F1E9") : isSel ? "#FFF1E8" : "transparent";
-        return (
-          <div
-            key={sg.id}
-            onClick={() => setSeg(sg.id)}
-            className="relative grid cursor-pointer items-center gap-x-[6px] border-b border-line py-[2px] pl-[6px] last:border-b-0 hover:bg-cream"
-            style={{ gridTemplateColumns: COLS, background: tint, borderLeft: rec ? "3px solid #FF6100" : "3px solid transparent", marginLeft: -3, minHeight: 38 }}
-          >
-            <Tip
-              w={310}
-              at="down"
-              tip={
-                <>
-                  <b className="block text-[13px]">{sg.name}</b>
-                  <span className="block text-[12px] leading-snug">{sg.ruleFull}</span>
-                  <span className="mt-[2px] block text-[12px] text-dark-2">
-                    Campaign: <b>{sg.campaign}</b>
-                  </span>
-                  {sg.categoryMix && (
-                    <span className="mt-[5px] block border-t border-line pt-[4px]">
-                      <span className="block text-[12px] font-bold">Spend by category in this segment</span>
-                      <span className="grid grid-cols-2 gap-x-[10px]">
-                        {sg.categoryMix.map((c) => (
-                          <span key={c.name} className="flex items-center gap-[5px] text-[12px] leading-[15px]">
-                            <span className="w-[58px] shrink-0">{c.name}</span>
-                            <span className="h-[7px] rounded-full bg-orange" style={{ width: c.pct * 1.1 }} />
-                            <span className="text-dark-2">{c.pct}%</span>
-                          </span>
-                        ))}
-                      </span>
-                      <span className="mt-[3px] block text-[12px] leading-snug" style={{ color: WARN }}>
-                        {bankView.categoryNote}
-                      </span>
-                    </span>
-                  )}
-                </>
-              }
-            >
-              <span className="flex min-w-0 items-center gap-[7px]">
-                <Icon size={16} className="shrink-0 text-orange" />
-                <span className="min-w-0">
-                  <span className="flex items-center gap-[6px] whitespace-nowrap">
-                    <b className="text-[14px] text-ink">{sg.name}</b>
-                    {rec && <span className="rounded-full bg-orange px-[7px] text-[12px] font-bold leading-[16px] text-white">Recommended next</span>}
-                    {pin?.seg === sg.id && (
-                      <span className="pop-in inline-flex items-center gap-[3px] rounded-full bg-ink px-[7px] text-[12px] font-bold leading-[16px] text-white">
-                        <UserRound size={11} /> {pin.name}
-                      </span>
-                    )}
-                  </span>
-                  <span className="block truncate text-[12px] leading-[15px] text-muted" style={{ maxWidth: 200 }}>
-                    {sg.rule}
-                  </span>
-                </span>
-              </span>
-            </Tip>
-            <span className="text-right text-[13px] text-ink">{n(sg.size)}</span>
-            <span className="text-right leading-tight">
-              <b className={`block text-[13px] ${sg.status === "held" ? "text-[#C0392B]" : "text-ink"}`}>{n(r.targetable)}</b>
-              <span className="block text-[12px] text-muted">{n(r.held)} held</span>
-            </span>
-            <span className="text-right text-[13px] font-bold text-pass">+{r.uplift.toFixed(1)}</span>
-            <span className="text-right leading-tight">
-              <b className={`block text-[13px] ${sg.status === "held" ? "text-muted" : "text-ink"}`}>S${sg.valueM.toFixed(2)}m</b>
-              <span className="block text-[12px] text-muted">{sg.valueBasis === "deck" ? "Appendix E" : "illustrative"}</span>
-            </span>
-            <Tip
-              w={286}
-              at={i >= 4 ? "up" : "down"}
-              align="right"
-              tip={
-                <>
-                  <b className="mb-[3px] block text-[12px]">CDEs used by {sg.name}</b>
-                  {r.cdeHealth.map(({ cde, state }) => (
-                    <CdeLine key={cde.id} c={cde} state={state} />
-                  ))}
-                </>
-              }
-            >
-              <span className="flex items-center gap-[3px]">
-                {r.cdeHealth.map(({ cde, state }) => (
-                  <span key={cde.id} className="h-[9px] w-[9px] rounded-full" style={{ background: DOT[state] }} />
-                ))}
-              </span>
-            </Tip>
-            <span className="leading-tight">
-              {sg.status === "live" && (
-                <b className="inline-flex items-center gap-[5px] text-[13px] text-pass">
-                  <span className="h-[8px] w-[8px] rounded-full bg-pass" /> Live
-                </b>
-              )}
-              {sg.status === "approval" && (
-                <>
-                  <b className="block text-[12px] text-ink">Awaiting approval</b>
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onSend(sg.id);
-                    }}
-                    className={`mt-[1px] inline-flex items-center gap-[4px] rounded-full px-[9px] text-[12px] font-bold leading-[17px] ${sent[sg.id] ? "bg-cream text-dark-2" : "bg-ink text-white"}`}
-                  >
-                    {sent[sg.id] ? <Clock size={11} /> : <Send size={11} />}
-                    {sent[sg.id] ? "Sent, pending" : "Send for approval"}
-                  </button>
-                </>
-              )}
-              {sg.status === "held" && (
-                <>
-                  <b className="block text-[13px] text-[#C0392B]">Held: data quality</b>
-                  <span className="block text-[12px] text-[#C0392B]">{sg.heldBy?.reason}</span>
-                </>
-              )}
-            </span>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
-// 3. drill-down -------------------------------------------------------------------
-
-function DrillDown({ row: r }: { row: BankRow }) {
-  const sg = r.sg;
-  const Icon = ICONS[sg.icon];
-  const steps = [
-    { label: "In segment", v: sg.size, drop: 0, why: "" },
-    { label: "With consent", v: r.consented, drop: sg.size - r.consented, why: "no consent" },
-    { label: "Passed gate", v: r.targetable, drop: r.held, why: "held" },
-    { label: "Not in holdout", v: r.notHoldout, drop: r.holdout, why: `holdout ${bankView.holdoutPct}%` },
-    { label: "Prompted", v: r.prompted, drop: r.deferred, why: "queued" },
-    { label: "Converted", v: r.converted, drop: r.prompted - r.converted, why: "no action" },
-  ];
-  // biggest drop before the prompt is sent (conversion is behaviour, not a loss to explain)
-  const loss = [
-    { drop: steps[1].drop, text: "without marketing consent" },
-    { drop: steps[2].drop, text: `held: ${r.holds[0]?.reason ?? "data quality"}` },
-    { drop: steps[3].drop, text: `in the ${bankView.holdoutPct}% holdout` },
-    { drop: steps[4].drop, text: "queued (better offer)" },
-  ];
-  const big = loss.reduce((a, b) => (b.drop > a.drop ? b : a));
-  const gateTop = r.holds[0];
-  const held = sg.status === "held";
-  const maxW = 84;
-  const rate = (x: number) => `${x.toFixed(1)}%`;
-
-  return (
-    <div className="flex min-w-0 flex-1 flex-col gap-[6px]">
-      <div key={sg.id} className="fade-in rounded-[8px] bg-white px-[10px] pb-[4px] pt-[5px] text-[12px]">
-        <div className="mb-[3px] flex items-center gap-[6px]">
-          <Icon size={16} className="text-orange" />
-          <b className="text-[14px] text-ink">{sg.name}</b>
-          <Caps className="!text-[12px]">funnel</Caps>
-          <span className="ml-auto text-muted">
-            of {n(bankView.base.customers)} in scope · {bankView.base.consentPct}% consented overall
-          </span>
+    <div onClick={stop} className={`rise-in flex h-full gap-[10px] rounded-[8px] bg-white px-[8px] py-[6px] ${lit ? "ring-2 ring-orange" : ""} ${status === "dismissed" ? "opacity-60" : ""}`}>
+      <div className="flex min-w-0 flex-1 flex-col justify-between">
+        <div className="line-clamp-2 font-serif text-[14px] font-bold leading-[17px] text-ink">{ins.headline}</div>
+        <div className="truncate text-[12px] leading-[14px] text-muted">
+          <b className="font-bold text-dark-2">Why flagged:</b> {ins.why}
         </div>
-        {steps.map((s, i) => (
-          <div key={s.label} className="grid items-center gap-x-[6px] leading-[17px]" style={{ gridTemplateColumns: "82px 1fr 118px" }}>
-            <span className="text-ink">{s.label}</span>
-            <span className="flex items-center gap-[5px]">
-              <span className={`h-[11px] rounded-[3px] ${i === 5 ? "bg-pass" : i === 2 ? "bg-ink" : "bg-orange"}`} style={{ width: Math.max(2, (s.v / sg.size) * maxW) }} />
-              <b className="text-ink">{n(s.v)}</b>
+        <div className="truncate text-[12px] leading-[14px] text-ink">
+          <ArrowRight size={12} className="mr-[3px] inline text-orange" />
+          <b>{ins.action}</b> · Audience <b>{n(ins.audience)}</b> consented customers
+        </div>
+        <div className="flex items-center gap-[4px] whitespace-nowrap text-[12px] leading-[16px] text-dark-2">
+          {ins.chips.map((c) => (
+            <span key={c} className="rounded-[4px] bg-cream px-[5px]">
+              {c}
             </span>
-            <span className={`truncate ${i === 2 && s.drop > 0 ? "font-bold text-[#C0392B]" : i > 0 && i < 5 && s.drop === big.drop && s.drop > 0 ? "font-bold text-orange" : "text-muted"}`}>
-              {i > 0 && (s.drop > 0 || i === 2) ? `−${n(s.drop)} ${s.why}` : ""}
-            </span>
-          </div>
-        ))}
-        <div className="mt-[2px] border-t border-line pt-[3px] leading-[16px] text-dark-2">
-          <b className="text-ink">Top drop:</b> {n(big.drop)} {big.text}
-          {gateTop && big.text.indexOf("held") !== 0 && (
-            <>
-              {" "}
-              · <b className="text-[#C0392B]">Gate:</b> {n(gateTop.count)} {gateTop.reason}
-            </>
+          ))}
+          {who && (
+            <button onClick={() => openCustomer(who.id)} title={`Open ${who.name} in the customer view`} className="ml-auto inline-flex items-center gap-[3px] rounded-full bg-ink px-[7px] font-bold text-white hover:bg-orange">
+              <UserRound size={11} /> {who.name} is in this audience
+            </button>
           )}
         </div>
       </div>
-
-      <div key={`b${sg.id}`} className="fade-in flex min-h-0 flex-1 gap-[6px]">
-        <div className="flex w-[172px] shrink-0 flex-col rounded-[8px] bg-white px-[10px] py-[5px] text-[12px]">
-          <div className="whitespace-nowrap text-[12px] font-bold uppercase tracking-[0.04em] text-orange">Targeted vs holdout</div>
-          <div className="whitespace-nowrap text-muted">{held ? "Last run, before hold" : sg.basis}</div>
-          <div className="mt-[4px] flex flex-col gap-[3px]">
-            {(
-              [
-                ["Targeted", sg.targetedRate, "bg-orange"],
-                ["Holdout", sg.holdoutRate, "bg-dark-2"],
-              ] as const
-            ).map(([l, v, c]) => (
-              <div key={l} className="flex items-center gap-[5px]">
-                <span className="w-[52px] shrink-0">{l}</span>
-                <span className={`h-[10px] rounded-[3px] ${c}`} style={{ width: (v / sg.targetedRate) * 40 }} />
-                <b>{rate(v)}</b>
-              </div>
-            ))}
-          </div>
-          <div className="mt-auto font-serif text-[17px] leading-none text-orange">+{r.uplift.toFixed(1)} pts</div>
-          <div className="text-muted">uplift, 30 days</div>
+      <div className="flex w-[172px] shrink-0 flex-col justify-between">
+        <div>
+          <MiniChart c={ins.chart} />
+          <div className="text-center text-[12px] leading-[14px] text-muted">{ins.chart.caption}</div>
         </div>
-
-        <div className="min-w-0 flex-1 rounded-[8px] bg-white px-[10px] py-[5px] text-[12px]">
-          <div className="whitespace-nowrap text-[12px] font-bold uppercase tracking-[0.04em] text-orange">Data quality: this segment</div>
-          <div className="mt-[2px] flex flex-col">
-            {r.cdeHealth.map(({ cde, state }) => (
-              <CdeLine key={cde.id} c={cde} state={state} />
-            ))}
+        {status ? (
+          <button onClick={onReset} title="Undo" className={`inline-flex items-center justify-center gap-[4px] rounded-full px-[8px] text-[12px] font-bold leading-[20px] ${status === "approved" ? "bg-pass text-white" : "bg-cream text-dark-2"}`}>
+            {status === "approved" ? <Check size={12} strokeWidth={3} /> : status === "edited" ? <Pencil size={11} /> : <X size={12} />}
+            {status === "approved" ? "Sent to Compliance" : status === "edited" ? "Edited by the team" : "Dismissed"}
+          </button>
+        ) : (
+          <div className="flex gap-[4px] text-[12px] font-bold leading-[20px]">
+            <button onClick={() => onAct("approved")} className="rounded-full bg-ink px-[8px] text-white hover:bg-orange">
+              Approve
+            </button>
+            <button onClick={() => onAct("edited")} className="rounded-full border border-line px-[8px] text-ink hover:border-orange">
+              Edit
+            </button>
+            <button onClick={() => onAct("dismissed")} className="rounded-full px-[6px] text-muted hover:text-ink">
+              Dismiss
+            </button>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );
 }
 
-// 4. overlap arbitration ----------------------------------------------------------
-
-function Arbitration({ from }: { from: (typeof TARGET_CUSTOMERS)[number] | null }) {
-  const o = bankOverlap();
-  const who = from ?? TARGET_CUSTOMERS[0];
-  const ex = bankView.arbitration[who.id];
-  const segName = (id: string) => bankView.segments.find((s) => s.id === id)?.name ?? id;
-  const bar = [
-    { label: "1", pct: bankView.overlap.one, count: o.one, c: "bg-dark-2" },
-    { label: "2", pct: bankView.overlap.two, count: o.two, c: "bg-orange-light" },
-    { label: "3+", pct: bankView.overlap.threePlus, count: o.threePlus, c: "bg-orange" },
-  ];
+/** Tiny inline charts: a rising line, or bars (the highlighted ones in orange). 172 x 36. */
+function MiniChart({ c }: { c: (typeof bankView.insights)[number]["chart"] }) {
+  const W = 172;
+  const H = c.labels ? 34 : 34;
+  const max = Math.max(...c.values);
+  if (c.kind === "line") {
+    const min = Math.min(...c.values);
+    const pts = c.values.map((v, i) => [4 + (i * (W - 8)) / (c.values.length - 1), 4 + (H - 10) * (1 - (v - min) / (max - min))] as const);
+    const d = pts.map(([x, y]) => `${x},${y.toFixed(1)}`).join(" ");
+    return (
+      <svg width={W} height={H} role="img" aria-label="Line chart">
+        <polygon points={`${pts[0][0]},${H - 2} ${d} ${pts[pts.length - 1][0]},${H - 2}`} fill="#FFE9DD" />
+        <polyline points={d} fill="none" stroke="#FF6100" strokeWidth={2} strokeLinejoin="round" />
+        <circle cx={pts[pts.length - 1][0]} cy={pts[pts.length - 1][1]} r={3.5} fill="#FF6100" stroke="#fff" strokeWidth={1.5} />
+      </svg>
+    );
+  }
+  const slot = W / c.values.length;
+  const barH = H - 14;
   return (
-    <div className="relative z-10 flex h-[70px] shrink-0 items-center gap-[16px] rounded-[8px] bg-white px-[12px] text-[12px]">
-      <div className="w-[330px] shrink-0">
-        <Caps className="!text-[12px]">One prompt a day: overlap</Caps>
-        <div className="leading-[16px] text-ink">
-          <b>{o.multiPct}%</b> of {n(o.unique)} targetable customers are in more than one segment
-        </div>
-        <div className="mt-[3px] flex h-[10px] overflow-hidden rounded-full">
-          {bar.map((b) => (
-            <span key={b.label} className={b.c} style={{ width: `${b.pct}%` }} title={`${b.label} segment${b.label === "1" ? "" : "s"}: ${n(b.count)}`} />
-          ))}
-        </div>
-        <div className="flex gap-[10px] leading-[15px] text-dark-2">
-          {bar.map((b) => (
-            <span key={b.label}>
-              <b className="text-ink">{b.label}</b> seg · {b.pct}% · {n(b.count)}
-            </span>
-          ))}
-        </div>
-      </div>
-      <div className="h-[46px] w-px shrink-0 bg-line" />
-      <div className="min-w-0 flex-1 leading-[17px] text-ink">
-        <Caps className="!text-[12px]">Worked example: the engine picks one</Caps>
-        <span key={who.id} className="fade-in block">
-          <b className={from ? "rounded-full bg-orange px-[7px] text-white" : ""}>{who.name}</b>
-          {from && <span className="pop-in ml-[4px] text-[12px] text-orange">is here</span>}
-          {": "}
-          {ex.checks.map((c, i) => (
-            <span key={c.segment} className="whitespace-nowrap">
-              {i > 0 && " · "}
-              {segName(c.segment)} {c.ok ? <Check size={12} className="inline text-pass" strokeWidth={3} /> : <X size={12} className="inline text-[#C0392B]" strokeWidth={3} />}
-            </span>
-          ))}{" "}
-          → {ex.outcome}
-        </span>
-      </div>
-    </div>
+    <svg width={W} height={H} role="img" aria-label="Bar chart">
+      {c.values.map((v, i) => {
+        const h = Math.max(2, (v / max) * barH);
+        return (
+          <g key={i}>
+            <rect x={i * slot + slot * 0.2} y={barH - h + 1} width={slot * 0.6} height={h} rx={2} fill={c.hi?.includes(i) ? "#FF6100" : "#D9CCC2"} />
+            <text x={i * slot + slot / 2} y={H - 1} textAnchor="middle" fontSize={12} fill="#6F665F" fontFamily="inherit">
+              {c.labels?.[i]}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
   );
 }

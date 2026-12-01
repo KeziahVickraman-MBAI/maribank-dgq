@@ -550,7 +550,7 @@ export interface TargetCustomer {
   id: string;
   name: string;
   persona: string;
-  segment: string; // matches a bankView.segments id
+  segment: string; // matches a bankDetail.segments id
   prompt: { headline: string; body: string; cta: string; icon: "plane" | "utensils" | "piggy" };
   feedTitle: string;
   feed: FeedRow[];
@@ -594,7 +594,7 @@ export const TARGET_CUSTOMERS: TargetCustomer[] = [
 
 // ---------------------------------------------------------------------------
 // BANK VIEW (/targeting, "What the bank sees")
-// Everything on that view is edited here. The raw inputs are in `bankView`; the funnel, targetable counts,
+// Everything on that view is edited here. The raw inputs are in `bankDetail` (the /targeting-bank-detail backup; the live bank view is `bankView` below); the funnel, targetable counts,
 // uplift and overlap are DERIVED by `bankRow()` / `bankOverlap()` below, so they always add up.
 //   targetable = size x consent % - gate holds        uplift = targeted rate - holdout rate
 //   gate holds = consented x (100 - score)% for each person-level CDE that breaches its threshold
@@ -649,7 +649,7 @@ export interface BankSegment {
   categoryMix?: { name: string; pct: number }[];
 }
 
-export const bankView = {
+export const bankDetail = {
   base: { customers: 300_000, cardholders: 90_000, inactiveCards: 27_000, consentPct: 82 },
   holdoutPct: 10,
   /** After Sources. */
@@ -859,7 +859,7 @@ export interface BankRow {
 }
 
 export function bankRow(id: string): BankRow {
-  const bv = bankView;
+  const bv = bankDetail;
   const sg = bv.segments.find((s) => s.id === id)!;
   const consented = Math.round((sg.size * sg.consentPct) / 100);
   const holds: BankRow["holds"] = [];
@@ -890,13 +890,125 @@ export function bankRow(id: string): BankRow {
 
 /** Customers in 1, 2 and 3+ segments, from the targetable total across the table. */
 export function bankOverlap() {
-  const o = bankView.overlap;
-  const memberships = bankView.segments.reduce((n, s) => n + bankRow(s.id).targetable, 0); // a customer in 2 segments counts twice
+  const o = bankDetail.overlap;
+  const memberships = bankDetail.segments.reduce((n, s) => n + bankRow(s.id).targetable, 0); // a customer in 2 segments counts twice
   const unique = Math.round(memberships / ((o.one + 2 * o.two + o.threePlusAvg * o.threePlus) / 100));
   const one = Math.round((unique * o.one) / 100);
   const two = Math.round((unique * o.two) / 100);
   return { unique, one, two, threePlus: unique - one - two, multiPct: o.two + o.threePlus, memberships };
 }
+
+// ---------------------------------------------------------------------------
+// BANK VIEW (/targeting, "What the bank sees"): AI finds the trends, the team decides.
+// All copy and numbers for that view are here. Everything is synthetic. Times, volumes and "a few ideas a
+// month" are OUR ASSUMPTIONS, not MariBank figures. Audiences come from the same segment maths as the backup
+// view (`bankRow`), so they match it: consented AND passed the data quality gate.
+// ---------------------------------------------------------------------------
+
+export interface FlowStep {
+  icon: "calendar" | "database" | "help" | "list" | "scan" | "trend" | "review" | "rocket";
+  text: string;
+}
+
+export interface BankInsight {
+  id: string;
+  headline: string; // the trend in plain English (Cambria)
+  why: string; // "Why the AI flagged this"
+  chart: { kind: "line" | "bars"; values: number[]; labels?: string[]; hi?: number[]; caption: string };
+  action: string;
+  audience: number;
+  chips: string[]; // data used
+  customers: string[]; // TARGET_CUSTOMERS ids in this audience: they get the "is in this audience" tag
+}
+
+const _n = (x: number) => x.toLocaleString("en-SG");
+const _trav = bankRow("travellers");
+const _dine = bankRow("dining");
+const _idle = bankRow("inactive");
+const _buckets = [8_200, 7_600, 6_500];
+
+export const bankView = {
+  title: "Data-driven targeting: AI finds the trends, the team decides",
+  today: {
+    label: "TODAY: MANUAL",
+    steps: [
+      { icon: "calendar", text: "Monthly brainstorm" },
+      { icon: "database", text: "Analyst pulls data by hand (SQL, spreadsheets)" },
+      { icon: "help", text: "Team guesses at trends" },
+      { icon: "list", text: "Campaign list built manually" },
+    ] as FlowStep[],
+    footer: "About 3 weeks from idea to campaign · a few ideas a month",
+  },
+  withAi: {
+    label: "WITH AI",
+    steps: [
+      { icon: "scan", text: "AI scans the warehouse daily" },
+      { icon: "trend", text: "Spots trends and sizes the audience" },
+      { icon: "review", text: "Team reviews ranked suggestions" },
+      { icon: "rocket", text: "Approved campaign goes live" },
+    ] as FlowStep[],
+    footer: "About 3 days from idea to campaign · new ideas every week · people approve every offer",
+  },
+  assumption: "Our assumptions · synthetic data",
+  feed: {
+    title: "AI insights this week",
+    scanned: "Scanned 270,990 card transactions and 300,000 profiles",
+    found: 6,
+    shown: 3,
+    scanning: "AI scanning…",
+    hint: "Click or press → for the next insight",
+  },
+  insights: [
+    {
+      id: "travel",
+      headline: "Travel spend is up 34% among cardholders aged 25–34 ahead of the December holidays",
+      why: "Airline and hotel codes rose every week but one for 8 weeks (index 100 → 134).",
+      chart: { kind: "line", values: [100, 104, 103, 109, 115, 121, 128, 134], caption: "8 weeks · +34%" },
+      action: "Overseas cashback prompt",
+      audience: _trav.targetable,
+      chips: ["merchant code", "overseas flag", "date of birth", "consent"],
+      customers: ["priya"],
+    },
+    {
+      id: "dining",
+      headline: `Dining spend is concentrated on Friday to Sunday for ${_n(_dine.sg.size)} customers`,
+      why: "65% of their restaurant spend falls on Fri to Sun; an even spread would be 43%.",
+      chart: { kind: "bars", values: [8, 8, 9, 10, 22, 24, 19], labels: ["M", "T", "W", "T", "F", "S", "S"], hi: [4, 5, 6], caption: "% of spend by weekday" },
+      action: "Partner dining cashback, Friday",
+      audience: _dine.targetable,
+      chips: ["merchant code", "transaction time", "consent"],
+      customers: ["marcus"],
+    },
+    {
+      id: "inactive",
+      headline: `${_n(_idle.sg.size)} cards issued over 14 days ago have never been used`,
+      why: "The biggest uplift in our tests: +5.5 points over the holdout group.",
+      chart: {
+        kind: "bars",
+        values: [..._buckets, _idle.sg.size - _buckets.reduce((a, b) => a + b, 0)],
+        labels: ["14-30", "31-60", "61-90", "90+"],
+        hi: [3],
+        caption: "cards by days since issue",
+      },
+      action: "Activation nudge",
+      audience: _idle.targetable,
+      chips: ["card status", "consent"],
+      customers: [],
+    },
+  ] as BankInsight[],
+  review: {
+    title: "What people still do",
+    items: ["Approve or edit every offer", "Check eligibility and consent rules", "Compliance signs off the wording", "Decide what NOT to send"],
+  },
+  /** This week so far. Waiting = found - approved - edited - dismissed, so the six always add up (the 3 shown cards are 3 of the waiting). */
+  week: { found: 6, approved: 1, edited: 1, dismissed: 1 },
+  held: {
+    text: "Not suggested: “Idle cash → Mari Invest”. Savings balance data is 23 h old, so the AI did not use it.",
+    customers: ["aisha"],
+  },
+  loop: "Every result returns as data: responses and holdout uplift feed next week’s scan",
+  toast: "Sent to Compliance for sign-off",
+};
 
 // ===========================================================================
 // DETAIL SCENES (approved overview stays as is). Wording for the point cards,

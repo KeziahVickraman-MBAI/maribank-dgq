@@ -8,7 +8,7 @@
  *   1-cross-sell-step1.png … step5.png
  *   2-customer-experience-step1.png … step4.png
  *   3-targeting-customer-priya.png, -marcus.png, -aisha.png
- *   3-targeting-bank-top-large-purchase.png, -idle-cash-held.png, -birthdays.png
+ *   3-targeting-bank-insights.png, 3-targeting-bank-approved.png
  *   1-cross-sell.mp4, 2-customer-experience.mp4                  the animations, H.264, 1280 x 720
  *   phones/…                                                      phone-only PNGs from /dirty-data-demo
  */
@@ -81,10 +81,14 @@ const log = (m) => console.log(`  ${m}`);
 try {
   // --- 1. scene PNGs, 2560 x 1440 ------------------------------------------------
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 2 });
-  for (const [url, file, wait] of SHOTS) {
+  for (const [url, file, wait, act] of SHOTS) {
     await page.goto(`${base}${url}`, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(wait);
+    if (act === "approve") {
+      await page.getByRole("button", { name: "Approve", exact: true }).first().click();
+      await page.waitForTimeout(700);
+    }
     await page.screenshot({ path: `${OUT}/${file}` });
   }
   log(`${SHOTS.length} scene PNGs saved`);
