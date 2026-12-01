@@ -550,7 +550,7 @@ export interface TargetCustomer {
   id: string;
   name: string;
   persona: string;
-  segment: string; // matches a bankDetail.segments id
+  segment: string; // matches a bankView.segments id
   prompt: { headline: string; body: string; cta: string; icon: "plane" | "utensils" | "piggy" };
   feedTitle: string;
   feed: FeedRow[];
@@ -594,7 +594,7 @@ export const TARGET_CUSTOMERS: TargetCustomer[] = [
 
 // ---------------------------------------------------------------------------
 // BANK VIEW (/targeting, "What the bank sees")
-// Everything on that view is edited here. The raw inputs are in `bankDetail` (the /targeting-bank-detail backup; the live bank view is `bankView` below); the funnel, targetable counts,
+// Everything on that view is edited here. The raw inputs are in `bankView`; the funnel, targetable counts,
 // uplift and overlap are DERIVED by `bankRow()` / `bankOverlap()` below, so they always add up.
 //   targetable = size x consent % - gate holds        uplift = targeted rate - holdout rate
 //   gate holds = consented x (100 - score)% for each person-level CDE that breaches its threshold
@@ -649,7 +649,7 @@ export interface BankSegment {
   categoryMix?: { name: string; pct: number }[];
 }
 
-export const bankDetail = {
+export const bankView = {
   base: { customers: 300_000, cardholders: 90_000, inactiveCards: 27_000, consentPct: 82 },
   holdoutPct: 10,
   /** After Sources. */
@@ -859,7 +859,7 @@ export interface BankRow {
 }
 
 export function bankRow(id: string): BankRow {
-  const bv = bankDetail;
+  const bv = bankView;
   const sg = bv.segments.find((s) => s.id === id)!;
   const consented = Math.round((sg.size * sg.consentPct) / 100);
   const holds: BankRow["holds"] = [];
@@ -890,8 +890,8 @@ export function bankRow(id: string): BankRow {
 
 /** Customers in 1, 2 and 3+ segments, from the targetable total across the table. */
 export function bankOverlap() {
-  const o = bankDetail.overlap;
-  const memberships = bankDetail.segments.reduce((n, s) => n + bankRow(s.id).targetable, 0); // a customer in 2 segments counts twice
+  const o = bankView.overlap;
+  const memberships = bankView.segments.reduce((n, s) => n + bankRow(s.id).targetable, 0); // a customer in 2 segments counts twice
   const unique = Math.round(memberships / ((o.one + 2 * o.two + o.threePlusAvg * o.threePlus) / 100));
   const one = Math.round((unique * o.one) / 100);
   const two = Math.round((unique * o.two) / 100);
