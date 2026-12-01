@@ -834,3 +834,31 @@ export const SEGMENT_DETAIL: Record<string, { rule: string; samples: string[]; c
     campaignId: "CMP-BDAY-2612",
   },
 };
+
+// --- Scene: ecosystem (01 Context) ----------------------------------------------------
+
+/** The ecosystem slide: diagram nodes and links, what ecosystem banking means, and peers across Asia. */
+export const ECOSYSTEM_SCENE = {
+  parent: "Sea Limited",
+  nodes: {
+    shopee: { name: "Shopee", role: "e-commerce" },
+    monee: { name: "Monee", role: "digital payments and credit" },
+    maribank: { name: "MariBank", role: "MAS-licensed digital bank" },
+    customer: { name: "Customer" },
+  },
+  links: {
+    shopeeToCustomer: "shops daily",
+    shopeeToBank: "customers discover the bank in the Shopee app",
+    bankToCustomer: "savings, card, Invest, Instant Loan",
+    boundary: "Separate legal entities: data shared only with consent and a data sharing agreement",
+  },
+  meaningLabel: "What ecosystem banking means",
+  meaning: [
+    { title: "Distribution", text: "Customers are already on the platform, so acquisition costs less." },
+    { title: "Data", text: "The platform sees everyday behaviour that traditional banks don’t." },
+    { title: "Embedded moments", text: "Pay, borrow and save inside the journey the customer is already on." },
+  ],
+  peersLabel: "Same model across Asia",
+  peers: ["GXS Bank · Grab + Singtel", "Trust Bank · Standard Chartered + NTUC FairPrice", "Ant Group · Alipay", "WeBank · Tencent"],
+  takeaway: "The ecosystem gives MariBank reach. Good data is what turns reach into relevance.",
+};

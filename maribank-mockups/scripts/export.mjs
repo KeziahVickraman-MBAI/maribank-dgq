@@ -3,6 +3,7 @@
  * or `BASE_URL=http://localhost:3000 npm run export:only` against a server you already run.
  *
  * exports/                                                        (all PNGs 2560 x 1440)
+ *   00-ecosystem.png
  *   0-overview.png
  *   1-cross-sell-step1.png … step5.png
  *   2-customer-experience-step1.png … step4.png
@@ -39,6 +40,7 @@ const ffmpegPath = findFfmpeg();
 
 /** [url, file, ms to wait for entry animations] */
 const SHOTS = [
+  ["/ecosystem?present=1", "00-ecosystem.png", 2900],
   ["/overview?present=1", "0-overview.png", 900],
   ...[1, 2, 3, 4, 5].map((n) => [`/cross-sell?present=1&step=${n}`, `1-cross-sell-step${n}.png`, n === 3 ? 2600 : 1200]),
   ...[1, 2, 3, 4].map((n) => [`/customer-experience?present=1&step=${n}`, `2-customer-experience-step${n}.png`, 1200]),

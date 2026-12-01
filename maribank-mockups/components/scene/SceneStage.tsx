@@ -6,6 +6,7 @@ import { Fit } from "@/components/deck/Fit";
 import { SCENE_META, SCENE_ORDER, type SceneSlug } from "./meta";
 import { useSteps } from "./useSteps";
 import { OverviewScene } from "./OverviewScene";
+import { EcosystemScene } from "./EcosystemScene";
 import { CrossSellScene } from "./CrossSellScene";
 import { BirthdayScene } from "./BirthdayScene";
 import { TargetingScene } from "./TargetingScene";
@@ -54,7 +55,9 @@ export function SceneStage({
   }, [keys, steps, onNext, onPrev]);
 
   const scene =
-    slug === "overview" ? (
+    slug === "ecosystem" ? (
+      <EcosystemScene key={steps.run} />
+    ) : slug === "overview" ? (
       <OverviewScene />
     ) : slug === "cross-sell" ? (
       <CrossSellScene key={steps.run} steps={steps} />
@@ -84,9 +87,9 @@ export function SceneStage({
           )}
           {onGo && (
             <nav className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-ink/85 px-2 py-1 font-sans text-[12px] text-white opacity-60 transition-opacity hover:opacity-100">
-              {SCENE_ORDER.map((s, i) => (
+              {SCENE_ORDER.map((s) => (
                 <button key={s} onClick={() => onGo(s)} className={`rounded-full px-2.5 py-0.5 ${s === slug ? "bg-orange font-bold" : "hover:bg-white/15"}`}>
-                  {i === 0 ? "Overview" : `${i} ${SCENE_META[s].short}`}
+                  {SCENE_META[s].short}
                 </button>
               ))}
               {meta.steps > 1 && (
