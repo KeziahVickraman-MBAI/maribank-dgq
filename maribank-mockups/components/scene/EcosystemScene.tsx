@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties, ReactNode, SVGProps } from "react";
 import { UserRound } from "lucide-react";
 import { At, Caps, SceneSlide, pt } from "./frame";
 import { SCENE_META } from "./meta";
@@ -9,8 +9,8 @@ import { ECOSYSTEM_SCENE as E } from "@/data/scenarios";
 /**
  * 01 Context: MariBank inside the Sea ecosystem. Left, the diagram (px on the 1280 x 720 slide);
  * right, what ecosystem banking means; bottom, peers across Asia and the takeaway.
- * Everything is on screen from the start; the only motion is a small dot travelling along each of the three
- * flows (Shopee → MariBank, Shopee → Customer, MariBank → Customer) to show the direction of the links.
+ * The nodes, cards and bottom strip are on screen from the start. The links draw in once, one after another,
+ * and each label pops up when its line is drawn. No loop. `run` remounts it, so R replays.
  */
 
 // diagram geometry, px
@@ -23,6 +23,16 @@ const CUST = { cx: 374, cy: 474, r: 24 };
 const ARROW_Y = 352; // Shopee → MariBank
 const BOUNDARY_Y = 398; // dashed line
 const CUST_Y = CUST.cy; // the two arrows into the customer
+const OWNERSHIP = [
+  `M ${SEA.x + SEA.w / 2} ${SEA.y + SEA.h} V ${BUS_Y}`,
+  `M ${SEA.x + SEA.w / 2} ${BUS_Y} H ${SHOPEE.x + SHOPEE.w / 2} V ${SHOPEE.y}`,
+  `M ${SEA.x + SEA.w / 2} ${BUS_Y} V ${MONEE.y}`,
+  `M ${SEA.x + SEA.w / 2} ${BUS_Y} H ${BANK.x + BANK.w / 2} V ${BANK.y}`,
+];
+
+/** When each link starts drawing (s). A line takes 0.8 s unless set; its label pops up as it finishes. */
+const T = { own: 0.2, shopeeToCust: 0.7, toBank: 1.4, bankToCust: 2.1, boundary: 2.8 };
+const LINE = 0.8;
 
 export function EcosystemScene() {
   const m = SCENE_META.ecosystem;
@@ -31,6 +41,7 @@ export function EcosystemScene() {
   const toBank = `M 190 ${shopeeB} V ${ARROW_Y} H 560 V ${bankB + 2}`;
   const shopeeToCust = `M 82 ${shopeeB} V ${CUST_Y} H ${CUST.cx - CUST.r - 4}`;
   const bankToCust = `M 668 ${bankB} V ${CUST_Y} H ${CUST.cx + CUST.r + 4}`;
+  const boundary = `M 125 ${shopeeB} V ${BOUNDARY_Y} H 630 V ${bankB}`;
   return (
     <SceneSlide num={m.num} label={m.label} title={m.title} page={m.page}>
       {/* --- links (drawn first, under the nodes) --- */}
@@ -43,65 +54,35 @@ export function EcosystemScene() {
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#2B2420" />
           </marker>
         </defs>
+        <style>{`
+          @keyframes eco-draw { from { stroke-dashoffset: 1.6; } to { stroke-dashoffset: 0; } }
+          @media (prefers-reduced-motion: reduce) { .eco-draw { animation: none !important; stroke-dashoffset: 0 !important; } }
+        `}</style>
         {/* ownership: Sea → the three companies */}
-        <g stroke="#B9ADA4" strokeWidth={1.2} fill="none">
-          <path d={`M ${SEA.x + SEA.w / 2} ${SEA.y + SEA.h} V ${BUS_Y}`} />
-          <path d={`M ${SHOPEE.x + SHOPEE.w / 2} ${BUS_Y} H ${BANK.x + BANK.w / 2}`} />
-          <path d={`M ${SHOPEE.x + SHOPEE.w / 2} ${BUS_Y} V ${SHOPEE.y}`} />
-          <path d={`M ${MONEE.x + MONEE.w / 2} ${BUS_Y} V ${MONEE.y}`} />
-          <path d={`M ${BANK.x + BANK.w / 2} ${BUS_Y} V ${BANK.y}`} />
-        </g>
+        {OWNERSHIP.map((d, i) => (
+          <Draw key={d} id={`eco-own-${i}`} d={d} at={T.own} dur={0.5} stroke="#B9ADA4" strokeWidth={1.2} />
+        ))}
+        {/* Shopee → Customer */}
+        <Draw id="eco-l1" d={shopeeToCust} at={T.shopeeToCust} stroke="#2B2420" strokeWidth={1.5} markerEnd="url(#eco-arrow-ink)" />
         {/* Shopee → MariBank: discovery */}
-        <path
-          d={toBank}
-          fill="none"
-          stroke="#FF6100"
-          strokeWidth={1.8}
-          markerEnd="url(#eco-arrow)"
-        />
+        <Draw id="eco-l2" d={toBank} at={T.toBank} stroke="#FF6100" strokeWidth={1.8} markerEnd="url(#eco-arrow)" />
+        {/* MariBank → Customer */}
+        <Draw id="eco-l3" d={bankToCust} at={T.bankToCust} stroke="#FF6100" strokeWidth={1.8} markerEnd="url(#eco-arrow)" />
         {/* the boundary between the two companies */}
-        <path
-          d={`M 125 ${shopeeB} V ${BOUNDARY_Y} H 630 V ${bankB}`}
-          fill="none"
-          stroke="#FF6100"
-          strokeWidth={1.5}
-          strokeDasharray="6 5"
-        />
-        {/* Shopee → Customer, MariBank → Customer */}
-        <path
-          d={shopeeToCust}
-          fill="none"
-          stroke="#2B2420"
-          strokeWidth={1.5}
-          markerEnd="url(#eco-arrow-ink)"
-        />
-        <path
-          d={bankToCust}
-          fill="none"
-          stroke="#FF6100"
-          strokeWidth={1.8}
-          markerEnd="url(#eco-arrow)"
-        />
-        {/* the flows: one dot travels along each link, on a loop */}
-        <style>{`@media (prefers-reduced-motion: reduce) { .eco-flow { display: none; } }`}</style>
-        <g className="eco-flow">
-          <FlowDot path={shopeeToCust} color="#2B2420" begin={0} />
-          <FlowDot path={toBank} color="#FF6100" begin={1.2} />
-          <FlowDot path={bankToCust} color="#FF6100" begin={2.4} />
-        </g>
+        <Draw id="eco-l4" d={boundary} at={T.boundary} dur={1} stroke="#FF6100" strokeWidth={1.5} strokeDasharray="6 5" />
       </svg>
 
       {/* --- link labels --- */}
-      <Label x={200} y={ARROW_Y - 22} w={348} className="text-center font-bold text-orange">
+      <Label at={T.toBank + LINE} x={200} y={ARROW_Y - 22} w={348} className="text-center font-bold text-orange">
         {E.links.shopeeToBank}
       </Label>
-      <Label x={150} y={BOUNDARY_Y + 6} w={448} className="text-center italic text-orange">
+      <Label at={T.boundary + 1} x={150} y={BOUNDARY_Y + 6} w={448} className="text-center italic text-orange">
         {E.links.boundary}
       </Label>
-      <Label x={92} y={CUST_Y - 22} w={226} className="text-center text-ink">
+      <Label at={T.shopeeToCust + LINE} x={92} y={CUST_Y - 22} w={226} className="text-center text-ink">
         {E.links.shopeeToCustomer}
       </Label>
-      <Label x={428} y={CUST_Y - 22} w={236} className="text-center font-bold text-orange">
+      <Label at={T.bankToCust + LINE} x={428} y={CUST_Y - 22} w={236} className="text-center font-bold text-orange">
         {E.links.bankToCustomer}
       </Label>
 
@@ -175,14 +156,28 @@ export function EcosystemScene() {
   );
 }
 
-/** A small dot that runs along `path` every few seconds, fading in at the start and out before the arrowhead. */
-function FlowDot({ path, color, begin }: { path: string; color: string; begin: number }) {
-  const dur = "3.6s";
+/**
+ * A line that draws itself once, from start to end, starting `at` seconds in. A mask is drawn along the path
+ * (so dashed lines and arrowheads reveal correctly); the square cap uncovers the arrowhead as the line arrives.
+ */
+function Draw({ id, d, at, dur = LINE, ...line }: { id: string; d: string; at: number; dur?: number } & SVGProps<SVGPathElement>) {
   return (
-    <circle r={4} fill={color} stroke="#fff" strokeWidth={1.5} opacity={0}>
-      <animateMotion path={path} dur={dur} begin={`${begin}s`} repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.6;1" />
-      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.06;0.52;0.6;1" dur={dur} begin={`${begin}s`} repeatCount="indefinite" />
-    </circle>
+    <>
+      <mask id={id} maskUnits="userSpaceOnUse" x={0} y={0} width={1280} height={720}>
+        <path
+          className="eco-draw"
+          d={d}
+          pathLength={1}
+          fill="none"
+          stroke="#fff"
+          strokeWidth={26}
+          strokeLinecap="square"
+          strokeDasharray="1.1 3"
+          style={{ strokeDashoffset: 1.6, animation: `eco-draw ${dur}s ease-in-out ${at}s forwards` }}
+        />
+      </mask>
+      <path d={d} fill="none" mask={`url(#${id})`} {...line} />
+    </>
   );
 }
 
@@ -197,9 +192,9 @@ function Node({ box, className, style, children }: { box: { x: number; y: number
   );
 }
 
-function Label({ x, y, w, className, children }: { x: number; y: number; w: number; className: string; children: ReactNode }) {
+function Label({ at, x, y, w, className, children }: { at: number; x: number; y: number; w: number; className: string; children: ReactNode }) {
   return (
-    <div className={`absolute font-sans leading-tight ${className}`} style={{ left: x, top: y, width: w, fontSize: pt(9.5) }}>
+    <div className={`pop-in absolute font-sans leading-tight ${className}`} style={{ left: x, top: y, width: w, fontSize: pt(9.5), animationDelay: `${at}s` }}>
       {children}
     </div>
   );
