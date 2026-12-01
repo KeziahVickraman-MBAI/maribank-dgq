@@ -44,7 +44,8 @@ Where the wording lives (all in `data/scenarios.ts`):
 
 | URL | What it is |
 | --- | --- |
-| `/` (e.g. `/#4`) | The whole deck, 29 slides: the 26 PowerPoint slides plus the three detail mockups, each right after its component slide (13 Cross-sell, 15 Targeting, 17 Customer experience). Slide 4 shows the overview scene. On slide 15, Next switches from the customer view to the bank view before moving on. |
+| `/ecosystem` | 01 Context: MariBank inside the Sea ecosystem. Also slide 3 of the deck, right after the agenda. |
+| `/` (e.g. `/#5`) | The whole deck, 30 slides: the 26 PowerPoint slides plus the ecosystem scene (3) and the three detail mockups, each right after its component slide (14 Cross-sell, 16 Targeting, 18 Customer experience). Slide 5 shows the overview scene. On slide 16, Next switches from the customer view to the bank view before moving on. |
 | `/dirty-data-demo` | The clean vs dirty data demo with the data quality gate, unchanged, kept for the data quality slides. |
 | `/phone/crosssell?scenario=loan&data=dirty&gate=on` | One phone from the dirty-data demo (used for `exports/phones/`). |
 
@@ -52,7 +53,7 @@ Where the wording lives (all in `data/scenarios.ts`):
 
 The toolbar appears when you move the pointer to the bottom edge of the window:
 
-**◀ [n] / 29 ▶** · **Reveal** · **Notes** · **Demo** (the three component slides) · **Phone PNG** (slide 4) · **Download .pptx** · **Print / PDF** · **Full screen**
+**◀ [n] / 30 ▶** · **Reveal** · **Notes** · **Demo** (the three component slides) · **Phone PNG** (slide 4) · **Download .pptx** · **Print / PDF** · **Full screen**
 
 | Key | Action |
 | --- | --- |
@@ -67,7 +68,7 @@ The toolbar appears when you move the pointer to the bottom edge of the window:
 | F | Full screen |
 
 - **Download .pptx** gives you the group's PowerPoint file itself, with speaker notes.
-- **Print / PDF** prints all 29 slides at 1280 × 720 with every block shown.
+- **Print / PDF** prints all 30 slides at 1280 × 720 with every block shown.
 - **Phone PNG** saves slide 4's phone, in its current state, as a 2× PNG.
 
 ## Updating the slides from the PowerPoint

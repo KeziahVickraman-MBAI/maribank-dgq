@@ -6,6 +6,7 @@ import type { DeckData, DeckSlide } from "./types";
 import { PptxSlide } from "./PptxSlide";
 import { blocksOf } from "./reveal";
 import { OverviewScene } from "@/components/scene/OverviewScene";
+import { EcosystemScene } from "@/components/scene/EcosystemScene";
 import { SceneStage } from "@/components/scene/SceneStage";
 import { CrossSellScene } from "@/components/scene/CrossSellScene";
 import { BirthdayScene } from "@/components/scene/BirthdayScene";
@@ -19,8 +20,9 @@ const PPTX_URL = "/Group-G-MariBank-Hyperpersonalisation.pptx";
 /** A slide in the web deck: a slide from the .pptx (`orig` = its number in PowerPoint) or a mockup scene. */
 type Entry = DeckSlide & { orig: number | null; scene?: SceneSlug };
 
-/** Each detail mockup goes right after its component slide (by PowerPoint number). */
-const SCENE_AFTER: Record<number, SceneSlug> = { 12: "cross-sell", 13: "targeting", 14: "customer-experience" };
+/** Scenes inserted into the deck, after the given PowerPoint slide: the ecosystem after the agenda,
+ * and each detail mockup right after its component slide. */
+const SCENE_AFTER: Record<number, SceneSlug> = { 2: "ecosystem", 12: "cross-sell", 13: "targeting", 14: "customer-experience" };
 
 const SLIDES: Entry[] = (() => {
   const out: Entry[] = [];
@@ -34,7 +36,7 @@ const SLIDES: Entry[] = (() => {
 })();
 
 /** Deck slides (by their PowerPoint number) that can also open a scene full screen (D key or the toolbar). */
-const DEMO_SLIDES = SCENE_AFTER;
+const DEMO_SLIDES: Record<number, SceneSlug> = { 12: "cross-sell", 13: "targeting", 14: "customer-experience" };
 const demoFor_ = (e: Entry) => (e.orig != null ? DEMO_SLIDES[e.orig] : undefined);
 const MODE_KEY = "groupg-deck-reveal";
 
@@ -343,6 +345,7 @@ function DeckScene({ slug, active, bankView, onBankView }: { slug: SceneSlug; ac
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   }, [active, steps]);
+  if (slug === "ecosystem") return <EcosystemScene key={steps.run} />;
   if (slug === "cross-sell") return <CrossSellScene key={steps.run} steps={steps} />;
   if (slug === "customer-experience") return <BirthdayScene key={steps.run} steps={steps} />;
   return <TargetingScene key={steps.run} active={active} view={bankView ? "bank" : "customer"} onViewChange={(v) => onBankView(v === "bank")} />;
