@@ -8,10 +8,10 @@ Reads the deck only (never writes to it). Positions are in inches, font sizes in
 exactly as stored in the slide XML. Handles what this deck uses: rectangles, rounded
 rectangles, ellipses, triangles, lines, text boxes, pictures, tables, one bar chart,
 layout footers and speaker notes. It also copies the .pptx to public/ for the Download button.
+RENAMES are applied to both outputs (deck.json and the downloadable copy), never to the source file.
 """
 import json
 import re
-import shutil
 import sys
 import zipfile
 import xml.etree.ElementTree as ET
@@ -32,6 +32,30 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT_JSON = ROOT / "data" / "deck.json"
 MEDIA_DIR = ROOT / "public" / "deck-media"
 PPTX_COPY = ROOT / "public" / "Group-G-MariBank-Hyperpersonalisation.pptx"
+
+# Text changes the group asked for after Draft 3: (old, new), exact matches in slide text and speaker notes.
+RENAMES = [
+    ("Wee Khee   ·   Kez<", "Wee Khee   ·   Keziah<"),  # title slide and Thank you slide (XML)
+    ("Wee Khee   ·   Kez\"", "Wee Khee   ·   Keziah\""),  # the same line in deck.json
+    ("KEZ (", "KEZIAH ("),  # speaker notes
+    ("Kez (", "Keziah ("),  # Q&A notes
+]
+
+
+def renamed(text):
+    for old, new in RENAMES:
+        text = text.replace(old, new)
+    return text
+
+
+def copy_with_renames(src, dst):
+    """Copy the .pptx, applying RENAMES to slide and notes XML. Other parts are copied byte for byte."""
+    with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst, "w") as zout:
+        for item in zin.infolist():
+            data = zin.read(item.filename)
+            if re.match(r"ppt/(slides|notesSlides)/[^/]+\.xml$", item.filename):
+                data = renamed(data.decode("utf-8")).encode("utf-8")
+            zout.writestr(item, data)
 
 
 def inch(v):
@@ -439,8 +463,8 @@ def main():
     MEDIA_DIR.mkdir(parents=True, exist_ok=True)
     for m in media:
         (MEDIA_DIR / Path(m).name).write_bytes(deck.z.read(m))
-    OUT_JSON.write_text(json.dumps({"source": src.name, "size": size, "slides": slides}, ensure_ascii=False, indent=1))
-    shutil.copyfile(src, PPTX_COPY)
+    OUT_JSON.write_text(renamed(json.dumps({"source": src.name, "size": size, "slides": slides}, ensure_ascii=False, indent=1)))
+    copy_with_renames(src, PPTX_COPY)
     print(f"Wrote {OUT_JSON.relative_to(ROOT)} ({len(slides)} slides), {len(media)} media files, and {PPTX_COPY.relative_to(ROOT)}")
 
 

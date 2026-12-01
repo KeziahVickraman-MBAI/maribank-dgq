@@ -308,7 +308,7 @@
         "indent": 0.0,
         "runs": [
          {
-          "text": "Josephine   ·   Revan   ·   Jin   ·   Wee Khee   ·   Kez",
+          "text": "Josephine   ·   Revan   ·   Jin   ·   Wee Khee   ·   Keziah",
           "sz": 15.0,
           "b": false,
           "i": false,
@@ -8813,7 +8813,7 @@
     }
    ],
    "notes": [
-    "KEZ (0:20). MariBank prices the same for everyone. A flat 1.5% cashback leaves little margin on card spend itself. The profit comes when a card user also credits salary, borrows or invests. So personalisation here is about timing and relevance. In MIT’s framework, cross-sell and the dashboard Wrap the card, and targeting Improves by cutting manual lists and wasted vouchers. We do not Sell: MariBank states it does not sell personal data. Current-state points marked A are our assumptions; we are outsiders."
+    "KEZIAH (0:20). MariBank prices the same for everyone. A flat 1.5% cashback leaves little margin on card spend itself. The profit comes when a card user also credits salary, borrows or invests. So personalisation here is about timing and relevance. In MIT’s framework, cross-sell and the dashboard Wrap the card, and targeting Improves by cutting manual lists and wasted vouchers. We do not Sell: MariBank states it does not sell personal data. Current-state points marked A are our assumptions; we are outsiders."
    ],
    "hidden": false
   },
@@ -10021,7 +10021,7 @@
     }
    ],
    "notes": [
-    "KEZ (0:25). We estimate 2.8 million dollars of benefit a year: 1.44 million from cross-sell, 1.11 million from targeting and 0.24 million from the dashboard. That is about 7% of MariBank’s income, inside the range McKinsey reports for personalisation. It costs 2.4 million to build and 1.4 million a year to run, so the three-year return is 27%. But look at the chart: if poor data removes one-fifth of the benefit, the return falls to about 1%. All figures are our own assumptions, in Appendix A."
+    "KEZIAH (0:25). We estimate 2.8 million dollars of benefit a year: 1.44 million from cross-sell, 1.11 million from targeting and 0.24 million from the dashboard. That is about 7% of MariBank’s income, inside the range McKinsey reports for personalisation. It costs 2.4 million to build and 1.4 million a year to run, so the three-year return is 27%. But look at the chart: if poor data removes one-fifth of the benefit, the return falls to about 1%. All figures are our own assumptions, in Appendix A."
    ],
    "hidden": false
   },
@@ -19332,7 +19332,7 @@
     }
    ],
    "notes": [
-    "KEZ (1:25). Component one is cross-sell. It is a prompt to take another product, triggered by behaviour. Our example: a customer makes a card purchase above 1,500 dollars and is offered an Instant Loan instalment plan. It is the biggest value, 1.44 million a year, and the Head of Cards is accountable. It uses six data elements, including one we buy, the credit bureau grade. What goes wrong? Outdated information. A batch job runs late, so the card status and balance are a day old. The customer whose card was blocked yesterday gets a loan offer today. In our test the balance was fresh only 95.7% of the time against a 99.5% threshold. The root cause is a data operational error. The second failure is the offer table kept in a spreadsheet, where 5 dollars was typed as 50, an EUC error; the bank must honour it. The tactical fix is to hold prompts that depend on stale fields. The strategic fix is at the source: an event feed with a time stamp on every field, and the offer table moved into a controlled system with maker-checker. The control is preventive: the engine refuses any field older than its service level, and never shows credit to a customer with a late payment."
+    "KEZIAH (1:25). Component one is cross-sell. It is a prompt to take another product, triggered by behaviour. Our example: a customer makes a card purchase above 1,500 dollars and is offered an Instant Loan instalment plan. It is the biggest value, 1.44 million a year, and the Head of Cards is accountable. It uses six data elements, including one we buy, the credit bureau grade. What goes wrong? Outdated information. A batch job runs late, so the card status and balance are a day old. The customer whose card was blocked yesterday gets a loan offer today. In our test the balance was fresh only 95.7% of the time against a 99.5% threshold. The root cause is a data operational error. The second failure is the offer table kept in a spreadsheet, where 5 dollars was typed as 50, an EUC error; the bank must honour it. The tactical fix is to hold prompts that depend on stale fields. The strategic fix is at the source: an event feed with a time stamp on every field, and the offer table moved into a controlled system with maker-checker. The control is preventive: the engine refuses any field older than its service level, and never shows credit to a customer with a late payment."
    ],
    "hidden": false
   },
@@ -26115,7 +26115,7 @@
         "indent": 0.0,
         "runs": [
          {
-          "text": "Josephine   ·   Revan   ·   Jin   ·   Wee Khee   ·   Kez",
+          "text": "Josephine   ·   Revan   ·   Jin   ·   Wee Khee   ·   Keziah",
           "sz": 15.0,
           "b": false,
           "i": false,
@@ -26130,7 +26130,7 @@
     }
    ],
    "notes": [
-    "ALL (5:00 Q&A). Each member answers questions on their own part: Josephine (innovation, rollout, conclusion), Kez (value, cross-sell), Revan (targeting, consent, governance), Jin (dashboard, merchant category code), Wee Khee (data foundation, CDEs, thresholds, synthetic test). Backup slides follow."
+    "ALL (5:00 Q&A). Each member answers questions on their own part: Josephine (innovation, rollout, conclusion), Keziah (value, cross-sell), Revan (targeting, consent, governance), Jin (dashboard, merchant category code), Wee Khee (data foundation, CDEs, thresholds, synthetic test). Backup slides follow."
    ],
    "hidden": false
   },

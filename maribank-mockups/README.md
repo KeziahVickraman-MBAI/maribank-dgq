@@ -45,7 +45,7 @@ Where the wording lives (all in `data/scenarios.ts`):
 
 | URL | What it is |
 | --- | --- |
-| `/` (e.g. `/#4`) | The whole deck, all 26 slides. Slide 4 shows the overview scene. On slides 12, 13 and 14, **Demo** (or D) opens the cross-sell, customer experience and targeting scenes, in the same order as the components. |
+| `/` (e.g. `/#4`) | The whole deck, 29 slides: the 26 PowerPoint slides plus the three detail mockups, each right after its component slide (13 Cross-sell, 15 Targeting, 17 Customer experience). Slide 4 shows the overview scene. On slide 15, Next switches from the customer view to the bank view before moving on. |
 | `/dirty-data-demo` | The clean vs dirty data demo with the data quality gate, unchanged, kept for the data quality slides. |
 | `/phone/crosssell?scenario=loan&data=dirty&gate=on` | One phone from the dirty-data demo (used for `exports/phones/`). |
 
@@ -53,7 +53,7 @@ Where the wording lives (all in `data/scenarios.ts`):
 
 The toolbar appears when you move the pointer to the bottom edge of the window:
 
-**◀ [n] / 26 ▶** · **Reveal** · **Notes** · **Demo** (slides 12 to 14) · **Phone PNG** (slide 4) · **Download .pptx** · **Print / PDF** · **Full screen**
+**◀ [n] / 29 ▶** · **Reveal** · **Notes** · **Demo** (the three component slides) · **Phone PNG** (slide 4) · **Download .pptx** · **Print / PDF** · **Full screen**
 
 | Key | Action |
 | --- | --- |
@@ -63,12 +63,12 @@ The toolbar appears when you move the pointer to the bottom edge of the window:
 | G | Type a slide number |
 | V | Reveal: all at once ↔ one by one |
 | N | Speaker notes (taken from the .pptx) |
-| D | Open the interactive demo on slides 12 to 14 |
+| D | Open the interactive demo full screen from a component slide |
 | P | Print or save as PDF, one slide per page |
 | F | Full screen |
 
 - **Download .pptx** gives you the group's PowerPoint file itself, with speaker notes.
-- **Print / PDF** prints all 26 slides at 1280 × 720 with every block shown.
+- **Print / PDF** prints all 29 slides at 1280 × 720 with every block shown.
 - **Phone PNG** saves slide 4's phone, in its current state, as a 2× PNG.
 
 ## Updating the slides from the PowerPoint
@@ -78,6 +78,8 @@ The web slides are generated from the .pptx, so the text, positions, colours, ta
 ```bash
 python3 scripts/pptx-to-deck.py "../Group G - MariBank Hyperpersonalisation Slides (Draft 3).pptx"
 ```
+
+The script applies `RENAMES` (currently Kez → Keziah on the title and Thank you slides and in the speaker notes) to the web deck and to the downloadable copy. It never changes the source file.
 
 This rewrites `data/deck.json` and `public/deck-media/`, and copies the .pptx to `public/` for the Download button. It only reads the deck; it never changes it.
 

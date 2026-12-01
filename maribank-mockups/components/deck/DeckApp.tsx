@@ -19,23 +19,22 @@ const PPTX_URL = "/Group-G-MariBank-Hyperpersonalisation.pptx";
 /** A slide in the web deck: a slide from the .pptx (`orig` = its number in PowerPoint) or a mockup scene. */
 type Entry = DeckSlide & { orig: number | null; scene?: SceneSlug };
 
-/** The detail mockups go right after the big picture (slide 4, the overview). */
-const SCENES_AFTER_SLIDE = 4;
-const INSERTED_SCENES: SceneSlug[] = ["cross-sell", "customer-experience", "targeting"];
+/** Each detail mockup goes right after its component slide (by PowerPoint number). */
+const SCENE_AFTER: Record<number, SceneSlug> = { 12: "cross-sell", 13: "targeting", 14: "customer-experience" };
 
 const SLIDES: Entry[] = (() => {
   const out: Entry[] = [];
   for (const s of DECK.slides) {
     out.push({ ...s, orig: s.n });
-    if (s.n === SCENES_AFTER_SLIDE)
-      for (const slug of INSERTED_SCENES)
-        out.push({ n: 0, orig: null, scene: slug, layout: "scene", bg: "#FFFFFF", title: SCENE_META[slug].title, elements: [], notes: [], hidden: false });
+    const slug = SCENE_AFTER[s.n];
+    if (slug)
+      out.push({ n: 0, orig: null, scene: slug, layout: "scene", bg: "#FFFFFF", title: SCENE_META[slug].title, elements: [], notes: [], hidden: false });
   }
   return out.map((e, i) => ({ ...e, n: i + 1 })); // n = position in the web deck (shown as the page number)
 })();
 
 /** Deck slides (by their PowerPoint number) that can also open a scene full screen (D key or the toolbar). */
-const DEMO_SLIDES: Record<number, SceneSlug> = { 12: "cross-sell", 13: "customer-experience", 14: "targeting" };
+const DEMO_SLIDES = SCENE_AFTER;
 const demoFor_ = (e: Entry) => (e.orig != null ? DEMO_SLIDES[e.orig] : undefined);
 const MODE_KEY = "groupg-deck-reveal";
 
