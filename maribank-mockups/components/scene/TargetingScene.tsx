@@ -33,7 +33,7 @@ export interface TargetingParams {
   from?: string;
 }
 
-export function TargetingScene({ params = {} }: { params?: TargetingParams }) {
+export function TargetingScene({ params = {}, active = true }: { params?: TargetingParams; active?: boolean }) {
   const m = SCENE_META.targeting;
   const [view, setView] = useState<View>(params.view === "bank" ? "bank" : "customer");
   const [who, setWho] = useState(TARGET_CUSTOMERS.some((c) => c.id === params.who) ? params.who! : "priya");
@@ -43,6 +43,7 @@ export function TargetingScene({ params = {} }: { params?: TargetingParams }) {
 
   const toggle = useCallback(() => setView((v) => (v === "customer" ? "bank" : "customer")), []);
   useEffect(() => {
+    if (!active) return;
     const k = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement).closest?.("input,select,textarea")) return;
       if (e.key === "t" || e.key === "T") toggle();
@@ -50,7 +51,7 @@ export function TargetingScene({ params = {} }: { params?: TargetingParams }) {
     };
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
-  }, [toggle]);
+  }, [toggle, active]);
 
   const goToBank = () => {
     setFrom(customer.id);

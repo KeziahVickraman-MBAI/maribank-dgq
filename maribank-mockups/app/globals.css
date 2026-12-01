@@ -49,8 +49,9 @@ html.no-cambria .font-serif { letter-spacing: 0.018em; }
 .deck-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
 .deck-scaler { position: relative; flex-shrink: 0; }
 .deck-slides { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; }
-.deck-slide { position: absolute; inset: 0; display: none; }
-.deck-slide.active { display: block; }
+/* hidden slides stay laid out (so scenes finish their entry animations and measure their callouts) but invisible */
+.deck-slide { position: absolute; inset: 0; visibility: hidden; }
+.deck-slide.active { visibility: visible; }
 .deck-el { transition: opacity 0.35s ease; }
 .deck-el[data-hidden] { opacity: 0; pointer-events: none; }
 
@@ -89,7 +90,7 @@ html.no-cambria .font-serif { letter-spacing: 0.018em; }
   .deck-root, .deck-shell, .deck-stage { position: static !important; display: block !important; overflow: visible !important; }
   .deck-scaler { width: auto !important; height: auto !important; }
   .deck-slides { position: static !important; transform: none !important; width: auto; height: auto; }
-  .deck-slide { position: relative !important; display: block !important; width: 1280px; height: 720px; break-after: page; page-break-after: always; }
+  .deck-slide { position: relative !important; display: block !important; visibility: visible !important; width: 1280px; height: 720px; break-after: page; page-break-after: always; }
   .deck-slide:last-child { break-after: auto; page-break-after: auto; }
   .deck-el[data-hidden] { opacity: 1 !important; }
   .deck-toolbar, .deck-notes, .deck-toast { display: none !important; }

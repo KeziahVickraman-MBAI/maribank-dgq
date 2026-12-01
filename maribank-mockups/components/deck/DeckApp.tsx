@@ -7,14 +7,36 @@ import { PptxSlide } from "./PptxSlide";
 import { blocksOf } from "./reveal";
 import { OverviewScene } from "@/components/scene/OverviewScene";
 import { SceneStage } from "@/components/scene/SceneStage";
+import { CrossSellScene } from "@/components/scene/CrossSellScene";
+import { BirthdayScene } from "@/components/scene/BirthdayScene";
+import { TargetingScene } from "@/components/scene/TargetingScene";
+import { useSteps } from "@/components/scene/useSteps";
 import { SCENE_META, type SceneSlug } from "@/components/scene/meta";
 
 const DECK = deckData as unknown as DeckData;
-const SLIDES = DECK.slides;
 const PPTX_URL = "/Group-G-MariBank-Hyperpersonalisation.pptx";
-/** Slides that open a component scene (D key or the toolbar). Slide 4 is the overview scene itself.
- *  Component order: 12 cross-sell, 13 customer experience, 14 targeting. */
+
+/** A slide in the web deck: a slide from the .pptx (`orig` = its number in PowerPoint) or a mockup scene. */
+type Entry = DeckSlide & { orig: number | null; scene?: SceneSlug };
+
+/** The detail mockups go right after the big picture (slide 4, the overview). */
+const SCENES_AFTER_SLIDE = 4;
+const INSERTED_SCENES: SceneSlug[] = ["cross-sell", "customer-experience", "targeting"];
+
+const SLIDES: Entry[] = (() => {
+  const out: Entry[] = [];
+  for (const s of DECK.slides) {
+    out.push({ ...s, orig: s.n });
+    if (s.n === SCENES_AFTER_SLIDE)
+      for (const slug of INSERTED_SCENES)
+        out.push({ n: 0, orig: null, scene: slug, layout: "scene", bg: "#FFFFFF", title: SCENE_META[slug].title, elements: [], notes: [], hidden: false });
+  }
+  return out.map((e, i) => ({ ...e, n: i + 1 })); // n = position in the web deck (shown as the page number)
+})();
+
+/** Deck slides (by their PowerPoint number) that can also open a scene full screen (D key or the toolbar). */
 const DEMO_SLIDES: Record<number, SceneSlug> = { 12: "cross-sell", 13: "customer-experience", 14: "targeting" };
+const demoFor_ = (e: Entry) => (e.orig != null ? DEMO_SLIDES[e.orig] : undefined);
 const MODE_KEY = "groupg-deck-reveal";
 
 export function DeckApp() {
@@ -29,7 +51,8 @@ export function DeckApp() {
   const stageRef = useRef<HTMLDivElement>(null);
   const gotoRef = useRef<HTMLInputElement>(null);
   const slide = SLIDES[cur];
-  const blocks = useMemo(() => SLIDES.map((s) => (s.n === 4 ? [] : blocksOf(s))), []);
+  const blocks = useMemo(() => SLIDES.map((s) => (s.orig === 4 || s.scene ? [] : blocksOf(s))), []);
+  const [visit, setVisit] = useState(0); // bumps on every slide change so a scene replays when you arrive
 
   const say = useCallback((m: string) => {
     setToast(m);
@@ -42,6 +65,7 @@ export function DeckApp() {
     (i: number, fromEnd = false) => {
       const n = Math.max(0, Math.min(SLIDES.length - 1, i));
       setCur(n);
+      setVisit((v) => v + 1);
       setStep(revealAll || fromEnd ? Infinity : -1);
       if (typeof window !== "undefined" && window.location.hash !== `#${n + 1}`) history.replaceState(null, "", `#${n + 1}`);
     },
@@ -138,7 +162,8 @@ export function DeckApp() {
       else if (e.key === "v" || e.key === "V") setReveal(!revealAll);
       else if (e.key === "p" || e.key === "P") doPrint();
       else if (e.key === "d" || e.key === "D") {
-        if (DEMO_SLIDES[slide.n]) setDemoFor(DEMO_SLIDES[slide.n]);
+        const d = demoFor_(slide);
+        if (d) setDemoFor(d);
       } else if (e.key === "g" || e.key === "G") {
         e.preventDefault();
         gotoRef.current?.focus();
@@ -146,7 +171,7 @@ export function DeckApp() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [cur, next, prev, show, toggleFull, setReveal, revealAll, doPrint, slide.n, demoFor]);
+  }, [cur, next, prev, show, toggleFull, setReveal, revealAll, doPrint, slide, demoFor]);
 
   // --- toolbar shows only while the pointer is near the bottom edge -------------
   useEffect(() => {
@@ -165,12 +190,13 @@ export function DeckApp() {
     };
   }, []);
 
-  const renderSlide = (s: DeckSlide, i: number) => {
+  const renderSlide = (s: Entry, i: number) => {
+    if (s.scene) return <DeckScene key={i === cur ? `live-${visit}` : "idle"} slug={s.scene} active={i === cur} />;
     const shown = i === cur ? step : Infinity;
     const hidden = new Set<number>();
     if (shown !== Infinity) blocks[i].forEach((b, k) => k > shown && b.forEach((idx) => hidden.add(idx)));
     const withReveal = hidden.size ? { ...s, elements: s.elements.map((e, idx) => (hidden.has(idx) ? { ...e, _hidden: true } : e)) } : s;
-    if (s.n === 4) return <OverviewScene />;
+    if (s.orig === 4) return <OverviewScene />;
     return <PptxSlide slide={withReveal as DeckSlide} />;
   };
 
@@ -208,8 +234,8 @@ export function DeckApp() {
         <button onClick={() => setNotes((v) => !v)} className={notes ? "on" : ""} title="Speaker notes (N)">
           Notes
         </button>
-        {DEMO_SLIDES[slide.n] && (
-          <button onClick={() => setDemoFor(DEMO_SLIDES[slide.n])} className="accent" title={`Open the ${SCENE_META[DEMO_SLIDES[slide.n]].short} scene (D)`}>
+        {demoFor_(slide) && (
+          <button onClick={() => setDemoFor(demoFor_(slide)!)} className="accent" title={`Open the ${SCENE_META[demoFor_(slide)!].short} scene (D)`}>
             ▢ Demo
           </button>
         )}
@@ -226,7 +252,11 @@ export function DeckApp() {
       </div>
 
       <aside className="deck-notes" aria-label="Speaker notes" hidden={!notes}>
-        <h6>Speaker notes · slide {slide.n}</h6>
+        <h6>
+          Speaker notes · slide {slide.n}
+          {slide.orig != null && slide.orig !== slide.n ? ` (PowerPoint slide ${slide.orig})` : ""}
+          {slide.scene ? " · mockup" : ""}
+        </h6>
         {slide.notes.length ? slide.notes.map((p, i) => <p key={i}>{p}</p>) : <p className="empty">No notes for this slide.</p>}
       </aside>
 
@@ -290,4 +320,26 @@ function SceneOverlay({ slug, onClose }: { slug: SceneSlug; onClose: () => void 
       </button>
     </div>
   );
+}
+
+/**
+ * A mockup scene as a deck slide. When it is the current slide it plays from the start (it is remounted
+ * on every arrival); otherwise it sits on its final step, which is also what Print shows.
+ * Click the phone to advance, R to replay, T to switch views on targeting.
+ */
+function DeckScene({ slug, active }: { slug: SceneSlug; active: boolean }) {
+  const meta = SCENE_META[slug];
+  const steps = useSteps(meta.steps, meta.auto, active ? undefined : meta.steps);
+  useEffect(() => {
+    if (!active) return;
+    const k = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement).closest?.("input,select,textarea")) return;
+      if (e.key === "r" || e.key === "R") steps.replay();
+    };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [active, steps]);
+  if (slug === "cross-sell") return <CrossSellScene key={steps.run} steps={steps} />;
+  if (slug === "customer-experience") return <BirthdayScene key={steps.run} steps={steps} />;
+  return <TargetingScene key={steps.run} active={active} />;
 }
