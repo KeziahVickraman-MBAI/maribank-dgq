@@ -29,6 +29,8 @@ body {
   font-family: var(--font-sans);
 }
 
+html.no-cambria .font-serif { letter-spacing: 0.018em; }
+
 @keyframes toast-in {
   from { opacity: 0; transform: translate(-50%, 8px); }
   to { opacity: 1; transform: translate(-50%, 0); }
@@ -40,3 +42,55 @@ body {
   to { transform: translateY(0); }
 }
 .sheet-in { animation: sheet-in 200ms ease-out; }
+
+/* ---------- deck shell: emulates the reference storyboard deck ---------- */
+.deck-root { position: fixed; inset: 0; background: #ece7e2; overflow: hidden; }
+.deck-shell { position: absolute; left: 0; top: 0; bottom: 0; transition: right 0.2s; }
+.deck-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.deck-scaler { position: relative; flex-shrink: 0; }
+.deck-slides { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; }
+.deck-slide { position: absolute; inset: 0; display: none; }
+.deck-slide.active { display: block; }
+.deck-el { transition: opacity 0.35s ease; }
+.deck-el[data-hidden] { opacity: 0; pointer-events: none; }
+
+.deck-toolbar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 30;
+  display: flex; gap: 4px; align-items: center; white-space: nowrap;
+  background: rgba(43, 36, 32, 0.9); color: #fff; border-radius: 999px; padding: 5px 8px;
+  font: 13px var(--font-sans); transition: opacity 0.3s;
+}
+.deck-root.is-idle .deck-toolbar:not(:focus-within) { opacity: 0; }
+.deck-toolbar button { all: unset; cursor: pointer; padding: 4px 10px; border-radius: 999px; }
+.deck-toolbar button:hover, .deck-toolbar button:focus-visible { background: rgba(255, 255, 255, 0.18); }
+.deck-toolbar button.on { background: #ffb380; color: #2b2420; font-weight: 700; }
+.deck-toolbar button.accent { background: #ff6100; font-weight: 700; }
+.deck-toolbar button:disabled { opacity: 0.5; cursor: progress; }
+.deck-toolbar .count { min-width: 52px; text-align: center; font-variant-numeric: tabular-nums; }
+.deck-toolbar .goto { all: unset; width: 2.4ch; padding: 2px 4px; border-radius: 6px; text-align: right; color: #fff; background: rgba(255, 255, 255, 0.12); cursor: text; font: inherit; }
+.deck-toolbar .goto:hover { background: rgba(255, 255, 255, 0.22); }
+.deck-toolbar .goto:focus { background: #fff; color: #2b2420; outline: 2px solid #ff6100; }
+.deck-toolbar .goto.bad { outline: 2px solid #ff6100; }
+.deck-toolbar .tot { color: rgba(255, 255, 255, 0.75); margin-left: 3px; }
+.deck-toolbar .sep { width: 1px; height: 16px; background: rgba(255, 255, 255, 0.25); margin: 0 4px; }
+
+.deck-notes { position: fixed; right: 0; top: 0; bottom: 0; width: 380px; z-index: 20; overflow: auto; background: #fff; border-left: 1px solid #e3d9d1; padding: 22px 24px; font: 14.5px/1.55 var(--font-sans); color: #5a4e46; }
+.deck-notes[hidden] { display: none; }
+.deck-notes h6 { margin: 0 0 10px; font: 700 11px var(--font-sans); letter-spacing: 0.16em; text-transform: uppercase; color: #ff6100; }
+.deck-notes p { margin: 0 0 12px; }
+.deck-notes .empty { color: #6f665f; font-style: italic; }
+
+.deck-toast { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 40; background: #2b2420; color: #fff; padding: 6px 14px; border-radius: 8px; font: 13px var(--font-sans); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.deck-toast.on { opacity: 1; }
+
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  html, body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .deck-root, .deck-shell, .deck-stage { position: static !important; display: block !important; overflow: visible !important; }
+  .deck-scaler { width: auto !important; height: auto !important; }
+  .deck-slides { position: static !important; transform: none !important; width: auto; height: auto; }
+  .deck-slide { position: relative !important; display: block !important; width: 1280px; height: 720px; break-after: page; page-break-after: always; }
+  .deck-slide:last-child { break-after: auto; page-break-after: auto; }
+  .deck-el[data-hidden] { opacity: 1 !important; }
+  .deck-toolbar, .deck-notes, .deck-toast { display: none !important; }
+}

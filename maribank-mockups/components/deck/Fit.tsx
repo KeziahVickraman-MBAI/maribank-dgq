@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { SLIDE_H, SLIDE_W } from "./primitives";
+const SLIDE_W = 1280;
+const SLIDE_H = 720;
 
 /** Scales the 1280 x 720 slide canvas to fit its parent, keeping 16:9. */
 export function Fit({ children }: { children: ReactNode }) {

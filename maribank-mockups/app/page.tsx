@@ -1,13 +1,6 @@
-import { Fit } from "@/components/slides/Fit";
-import { Slide04 } from "@/components/slides/Slide04";
+import { DeckApp } from "@/components/deck/DeckApp";
 
-/** The live demo on its own: slide 4, scaled to the window. Use this URL inside the slide's demo frame. */
+/** The full deck: slide number in the URL (#1 … #26), toolbar at the bottom. */
 export default function Home() {
-  return (
-    <main className="h-dvh w-full bg-white">
-      <Fit>
-        <Slide04 />
-      </Fit>
-    </main>
-  );
+  return <DeckApp />;
 }

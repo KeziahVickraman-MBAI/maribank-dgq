@@ -7,9 +7,43 @@ Everything here is synthetic, and the app is labelled "Concept mockup — not th
 
 | URL | What it is |
 | --- | --- |
-| `/` | Slide 4 with the live demo inside the dashed frame, scaled to the window. Use this one in the slide. |
-| `/deck/1` … `/deck/18` | Web copy of the deck. Slides 4, 12, 13 and 14 are built; the rest are placeholders for now. On 12 to 14, **Open demo** (or the `D` key) opens that component's demo. Arrow keys move between slides; `F` goes full screen. |
+| `/` (e.g. `/#4`) | **The whole deck, all 26 slides**, one slide at a time. The number after `#` is the slide. Slide 4 has the live demo inside its frame. |
+| `/demo` | Slide 4 on its own, scaled to the window. Use this to embed the live demo in PowerPoint. |
 | `/phone/crosssell?scenario=loan&data=dirty&gate=on` | The phone on its own (used for the PNG exports). `data=clean\|dirty`, `gate=on\|off`, `bg=cream` (optional). |
+
+### Presenting
+
+The toolbar appears when you move the pointer to the bottom edge of the window:
+
+**◀ [n] / 26 ▶** · **Reveal** · **Notes** · **Demo** (slides 12 to 14) · **Phone PNG** (slide 4) · **Download .pptx** · **Print / PDF** · **Full screen**
+
+| Key | Action |
+| --- | --- |
+| → / Space | Next (the next block when Reveal is "one by one") |
+| ← | Previous |
+| Home / End | First / last slide |
+| G | Type a slide number |
+| V | Reveal: all at once ↔ one by one |
+| N | Speaker notes (taken from the .pptx) |
+| D | Open the interactive demo on slides 12 to 14 |
+| P | Print or save as PDF, one slide per page |
+| F | Full screen |
+
+- **Download .pptx** gives you the group's PowerPoint file itself, with speaker notes.
+- **Print / PDF** prints all 26 slides at 1280 × 720 with every block shown.
+- **Phone PNG** saves slide 4's phone, in its current state, as a 2× PNG.
+
+## Updating the slides from the PowerPoint
+
+The web slides are generated from the .pptx, so the text, positions, colours, tables, chart, pictures and speaker notes all match it. After you edit the deck in PowerPoint:
+
+```bash
+python3 scripts/pptx-to-deck.py "../Group G - MariBank Hyperpersonalisation Slides (Draft 3).pptx"
+```
+
+This rewrites `data/deck.json` and `public/deck-media/`, and copies the .pptx to `public/` for the Download button. It only reads the deck; it never changes it.
+
+On slide 4, the deck's phone picture and its "Replace this frame…" caption are swapped for the live demo. Everything else on slide 4 comes from the deck. If the demo frame or the three cards move in the deck, update `FRAME` and `CARDS` in `components/slides/Slide04.tsx`.
 
 ## Run locally
 
@@ -28,7 +62,7 @@ npm run dev          # http://localhost:3000
 
 Or from the command line: `npx vercel` (preview) and then `npx vercel --prod`.
 
-To show it in PowerPoint, put the deployed `/` URL in the slide 4 frame with a web viewer add-in. You can also present straight from `/deck/4` in a browser.
+Present straight from the deployed `/` URL in a browser. To keep presenting from PowerPoint instead, put the deployed `/demo` URL in the slide 4 frame with a web viewer add-in.
 
 ## Edit the scenarios
 
@@ -50,7 +84,6 @@ Logic:
   Service levels are 1 hour for card status and 24 hours for balance.
 - `lib/engine.ts` holds the engine. It runs triggers, then eligibility, then sends at most **one prompt per customer per day**, then applies the gate. Duplicate records break the one-a-day rule unless the gate merges them.
 
-The slide text is in `data/deck.ts` and is copied word for word from the .pptx. Change the deck first, then copy the text across.
 
 ## Regenerate the exports for the slides
 
@@ -69,4 +102,4 @@ The first time, Playwright may ask you to run `npx playwright install chromium`.
 
 ## Fonts
 
-Cambria and Calibri are used when they are installed (any machine with Office). Otherwise the app falls back to Caladea and Carlito, free fonts with the same letter widths, so lines break in the same places as in the deck.
+Cambria and Calibri are used when the browser can find them (most Windows machines with Office). Otherwise the app uses Caladea and Carlito, free fonts with near-identical letter widths. Carlito matches Calibri exactly. Caladea runs about 4% narrower than Cambria, so when Cambria is missing the app adds a little letter-spacing to serif text, and lines break where they do in the deck.
