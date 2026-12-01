@@ -472,3 +472,177 @@ export const COMPONENTS: { id: ComponentId; n: number; name: string; owner: stri
 
 export const scenariosFor = (c: ComponentId) => SCENARIOS.filter((s) => s.component === c);
 export const getScenario = (id: string) => SCENARIOS.find((s) => s.id === id) ?? SCENARIOS[0];
+
+// ===========================================================================
+// SCENES FOR THE COMPONENT SLIDES (/overview, /cross-sell, /customer-experience, /targeting)
+// Synthetic copy and numbers. Edit freely; the scenes read everything from here.
+// Component order: 1 Cross-sell · 2 Customer experience · 3 Data-driven consumer targeting
+// ===========================================================================
+
+export interface FeedRow {
+  merchant: string;
+  category: string;
+  amount: string;
+  when: string;
+  icon: "coffee" | "car" | "cart" | "sofa" | "plane" | "hotel" | "utensils" | "piggy";
+}
+
+/** Scene 2: cross-sell nudge after a large card purchase. */
+export const CROSS_SELL_SCENE = {
+  customer: "Jack",
+  balance: { label: "Mari Savings Account", amount: "S$3,420.18" },
+  card: { label: "Mari Credit Card · spent this month", amount: "S$612.40" },
+  transactions: [
+    { merchant: "Kopi place", category: "Food and drink", amount: "S$6.80", when: "8:12am", icon: "coffee" },
+    { merchant: "Ride-hailing", category: "Transport", amount: "S$14.60", when: "Yesterday", icon: "car" },
+    { merchant: "Supermarket", category: "Groceries", amount: "S$48.30", when: "Yesterday", icon: "cart" },
+  ] as FeedRow[],
+  newTransaction: { merchant: "Courts", category: "Home appliances", amount: "S$2,400", when: "just now", icon: "sofa" } as FeedRow,
+  nudge: {
+    headline: "Spread it out?",
+    body: "Turn your S$2,400 Courts purchase into 12 monthly instalments with Instant Loan.",
+    primary: "See my plan",
+    secondary: "Not now",
+  },
+  plan: { monthly: "S$200", months: 12, total: "S$2,400", rateNote: "[Placeholder] interest rate and fees shown before you confirm", firstPayment: "[Placeholder] 7 January 2027" },
+  trigger: "Card purchase above S$1,500",
+  checks: ["Card active", "Marketing consent Y", "No late payment", "Credit bureau grade OK"],
+  decision: "Next Best Action engine picks 1 approved offer",
+  response: "Tap or dismiss is logged back to the customer profile",
+  responseLogged: "Tapped “See my plan” at 9:41am · logged to Jack’s profile",
+  otherTriggers: [
+    { trigger: "Travel spend (airline, hotel codes)", offer: "Mari Credit Card overseas promo", icon: "plane" },
+    { trigger: "Idle savings above S$10,000", offer: "Mari Invest", icon: "piggy" },
+    { trigger: "Salary credited elsewhere", offer: "Salary crediting offer", icon: "wallet" },
+  ],
+};
+
+/** Scene 3: birthday treat (customer experience). */
+export const BIRTHDAY_SCENE = {
+  customer: "Jack",
+  headline: "Happy birthday, Jack!",
+  body: "Claim your birthday code for Shopee spend with Mari Credit Card",
+  cta: "Claim my code",
+  code: "BDAY-7F3K",
+  validity: "Valid for 7 days",
+  insightTitle: "Your year in spending",
+  insight: "You spent 12% less on dining than others in your age group.",
+  insightCta: "See my spending",
+  spending: [
+    { name: "Dining", amount: 3120 },
+    { name: "Groceries", amount: 2680 },
+    { name: "Transport", amount: 1410 },
+    { name: "Shopping", amount: 1890 },
+    { name: "Travel", amount: 2240 },
+    { name: "Bills", amount: 1560 },
+  ],
+  dataUsed: ["Date of birth (Singpass MyInfo)", "Marketing consent and time", "Card status", "Spending by category"],
+  why: ["Engagement", "Loyalty", "Retention"],
+  rule: "Date of birth is the critical data element, not age. Age group is derived from it.",
+};
+
+/** Scene 4: what the customer sees vs what the bank sees. */
+export interface TargetCustomer {
+  id: string;
+  name: string;
+  persona: string;
+  segment: string; // matches a SEGMENTS id
+  prompt: { headline: string; body: string; cta: string; icon: "plane" | "utensils" | "piggy" };
+  feedTitle: string;
+  feed: FeedRow[];
+}
+
+export const TARGET_CUSTOMERS: TargetCustomer[] = [
+  {
+    id: "priya",
+    name: "Priya",
+    persona: "traveller",
+    segment: "travellers",
+    prompt: { headline: "Off to Tokyo?", body: "Use your Mari Credit Card overseas and earn cashback.", cta: "See how it works", icon: "plane" },
+    feedTitle: "Your upcoming trip",
+    feed: [
+      { merchant: "Flight booking", category: "Travel · 12 Dec", amount: "S$684", when: "", icon: "plane" },
+      { merchant: "Hotel, Tokyo", category: "Travel · 3 nights", amount: "S$912", when: "", icon: "hotel" },
+    ],
+  },
+  {
+    id: "marcus",
+    name: "Marcus",
+    persona: "foodie",
+    segment: "dining",
+    prompt: { headline: "Your weekend favourite", body: "5% back at partner restaurants this Friday.", cta: "See restaurants", icon: "utensils" },
+    feedTitle: "Recent dining",
+    feed: [
+      { merchant: "Dim sum restaurant", category: "Dining · Saturday", amount: "S$64.20", when: "", icon: "utensils" },
+      { merchant: "Hawker centre", category: "Dining · Sunday", amount: "S$12.50", when: "", icon: "utensils" },
+    ],
+  },
+  {
+    id: "aisha",
+    name: "Aisha",
+    persona: "saver",
+    segment: "idle",
+    prompt: { headline: "Put idle cash to work", body: "S$8,000 has been sitting idle for 3 months. See how Mari Invest could put it to work.", cta: "Explore Mari Invest", icon: "piggy" },
+    feedTitle: "Your accounts",
+    feed: [{ merchant: "Mari Savings Account", category: "No change in 90 days", amount: "S$8,240", when: "", icon: "piggy" }],
+  },
+];
+
+export const LINEAGE = [
+  {
+    id: "dw",
+    label: "Data warehouse",
+    inputs: [
+      "Card transactions + merchant category code",
+      "Overseas flag",
+      "Savings balance and as-of time",
+      "Date of birth (MyInfo)",
+      "Product holdings",
+      "In-app behaviour",
+      "Consent flag and time",
+    ],
+  },
+  { id: "c360", label: "Customer 360", inputs: ["One profile per customer, matched on hashed NRIC", "A copy, never a golden source", "Data quality gate before load"] },
+  { id: "seg", label: "Segments", inputs: ["Rules on the profile: spend patterns, balances, card status, birthdays", "Derived fields: age group, idle cash flag"] },
+  { id: "camp", label: "Campaigns", inputs: ["Pre-approved offers only", "Consented customers only", "10% holdout group measures uplift"] },
+];
+
+export const KPIS = [
+  { label: "Customers in scope", value: "300,000" },
+  { label: "With marketing consent", value: "82%" },
+  { label: "Cards inactive", value: "27,000" },
+  { label: "Campaigns live", value: "4" },
+];
+
+export interface Segment {
+  id: string;
+  name: string;
+  size: number;
+  consentPct: number;
+  tags: string[];
+  campaign: string;
+  upliftPts: number; // percentage points vs 10% holdout
+  icon: "plane" | "utensils" | "piggy" | "sofa" | "card" | "cake";
+}
+
+export const SEGMENTS: Segment[] = [
+  { id: "travellers", name: "Frequent travellers", size: 18_400, consentPct: 84, tags: ["Airline, hotel codes", "Overseas flag"], campaign: "Card overseas promo", upliftPts: 2.8, icon: "plane" },
+  { id: "dining", name: "Dining lovers", size: 42_600, consentPct: 81, tags: ["Restaurant codes", "Weekend pattern"], campaign: "Partner dining cashback", upliftPts: 1.9, icon: "utensils" },
+  { id: "idle", name: "Idle cash", size: 9_800, consentPct: 86, tags: ["Balance and as-of time", "90 days"], campaign: "Mari Invest", upliftPts: 1.2, icon: "piggy" },
+  { id: "large", name: "Large purchase", size: 3_100, consentPct: 83, tags: ["Card spend > S$1,500", "Bureau grade"], campaign: "Instant Loan instalments", upliftPts: 3.4, icon: "sofa" },
+  { id: "inactive", name: "Inactive cards", size: 27_000, consentPct: 79, tags: ["Card status", "14 days"], campaign: "Activation nudge", upliftPts: 5.5, icon: "card" },
+  { id: "birthdays", name: "Birthdays this month", size: 24_700, consentPct: 82, tags: ["Date of birth", "Consent"], campaign: "Birthday treat", upliftPts: 1.5, icon: "cake" },
+];
+
+/** Spend by category across the base, S$ million this month (synthetic). */
+export const BASE_SPEND = [
+  { name: "Dining", value: 18.2 },
+  { name: "Groceries", value: 14.6 },
+  { name: "Shopping", value: 12.9 },
+  { name: "Transport", value: 7.4 },
+  { name: "Travel", value: 6.8 },
+  { name: "Bills", value: 5.1 },
+];
+
+/** One live campaign: targeted vs 10% holdout. */
+export const LIVE_CAMPAIGN = { name: "Card activation nudge", metric: "Cards activated in 30 days", targeted: 18.4, holdout: 12.9 };

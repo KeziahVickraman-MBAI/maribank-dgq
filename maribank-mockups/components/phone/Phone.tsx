@@ -10,6 +10,19 @@ export const PHONE_H = 620;
 
 export function Phone({ result, scale = 1, id }: { result: EngineResult; scale?: number; id?: string }) {
   return (
+    <PhoneFrame scale={scale} id={id}>
+      {result.dashboard ? <DashboardScreen key={`${result.caption}`} result={result} /> : <HomeScreen result={result} />}
+    </PhoneFrame>
+  );
+}
+
+/**
+ * The device frame shared by every mockup: notch, status bar, cream screen, concept label.
+ * Children fill the screen's content column; absolutely positioned children (sheets, confetti,
+ * toasts) are placed relative to the whole screen.
+ */
+export function PhoneFrame({ scale = 1, id, children, padded = true }: { scale?: number; id?: string; children: React.ReactNode; padded?: boolean }) {
+  return (
     <div style={{ width: PHONE_W * scale, height: PHONE_H * scale }} className="relative shrink-0">
       <div
         id={id}
@@ -17,17 +30,10 @@ export function Phone({ result, scale = 1, id }: { result: EngineResult; scale?:
         className="absolute left-0 top-0 origin-top-left"
         style={{ width: PHONE_W, height: PHONE_H, transform: `scale(${scale})` }}
       >
-        {/* Device frame */}
         <div className="h-full w-full rounded-[46px] bg-frame p-[9px]">
           <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[38px] bg-screen">
             <StatusBar />
-            <div className="flex min-h-0 flex-1 flex-col overflow-hidden px-[18px]">
-              {result.dashboard ? (
-                <DashboardScreen key={`${result.caption}`} result={result} />
-              ) : (
-                <HomeScreen result={result} />
-              )}
-            </div>
+            <div className={`flex min-h-0 flex-1 flex-col overflow-hidden ${padded ? "px-[18px]" : ""}`}>{children}</div>
             <ConceptLabel />
           </div>
         </div>
@@ -57,7 +63,7 @@ function StatusBar() {
 
 function ConceptLabel() {
   return (
-    <div className="shrink-0 pb-[14px] pt-[4px] text-center text-[8.5px] leading-none text-muted">
+    <div className="relative z-30 shrink-0 pb-[14px] pt-[4px] text-center text-[8.5px] leading-none text-muted">
       Concept mockup — not the real MariBank app
     </div>
   );
@@ -107,7 +113,7 @@ export function PromptCard({ prompt, compact }: { prompt: Prompt; compact?: bool
 }
 
 /** Simple shape-built illustrations (no emoji, no images). The cake follows the slide 4 phone. */
-function Illustration({ kind }: { kind: Prompt["kind"] }) {
+export function Illustration({ kind }: { kind: Prompt["kind"] }) {
   if (kind === "birthday") {
     return (
       <div className="absolute right-[14px] top-[14px] h-[78px] w-[68px]" aria-hidden>

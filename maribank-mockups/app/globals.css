@@ -94,3 +94,26 @@ html.no-cambria .font-serif { letter-spacing: 0.018em; }
   .deck-el[data-hidden] { opacity: 1 !important; }
   .deck-toolbar, .deck-notes, .deck-toast { display: none !important; }
 }
+
+/* ---------- scene animations ---------- */
+@keyframes row-in { from { opacity: 0; transform: translateY(-14px); max-height: 0; } to { opacity: 1; transform: none; max-height: 80px; } }
+.row-in { animation: row-in 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes flash { 0%, 40% { background: #ffe9dd; } 100% { background: #ffffff; } }
+.flash { animation: flash 2.4s ease-out both; }
+@keyframes sheet-up { from { transform: translateY(115%); } to { transform: none; } }
+.sheet-up { animation: sheet-up 480ms cubic-bezier(0.2, 0.9, 0.25, 1) both; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.fade-in { animation: fade-in 360ms ease-out both; }
+@keyframes pop-in { from { opacity: 0; transform: scale(0.92) translateY(6px); } to { opacity: 1; transform: none; } }
+.pop-in { animation: pop-in 420ms cubic-bezier(0.2, 0.9, 0.25, 1) both; }
+@keyframes rise-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.rise-in { animation: rise-in 480ms cubic-bezier(0.2, 0.9, 0.25, 1) both; }
+@keyframes confetti-fall {
+  0% { transform: translate3d(0, -20px, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.9; }
+  85% { opacity: 0.8; }
+  100% { transform: translate3d(var(--drift, 10px), 560px, 0) rotate(var(--spin, 360deg)); opacity: 0; }
+}
+.confetti i { position: absolute; top: 0; display: block; border-radius: 1px; animation: confetti-fall var(--dur, 4s) linear var(--delay, 0s) infinite; }
+.flow-card { transition: opacity 0.4s, border-color 0.4s, background-color 0.4s; }
+@media (prefers-reduced-motion: reduce) { .row-in, .sheet-up, .fade-in, .pop-in, .rise-in, .flash, .confetti i { animation: none !important; } }

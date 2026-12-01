@@ -1,22 +1,20 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { toPng } from "html-to-image";
 import deckData from "@/data/deck.json";
 import type { DeckData, DeckSlide } from "./types";
 import { PptxSlide } from "./PptxSlide";
 import { blocksOf } from "./reveal";
-import { Slide04 } from "@/components/slides/Slide04";
-import { DemoModal } from "@/components/demo/DemoModal";
-import { useDemo } from "@/components/demo/Demo";
-import { Phone } from "@/components/phone/Phone";
-import type { ComponentId } from "@/data/scenarios";
+import { OverviewScene } from "@/components/scene/OverviewScene";
+import { SceneStage } from "@/components/scene/SceneStage";
+import { SCENE_META, type SceneSlug } from "@/components/scene/meta";
 
 const DECK = deckData as unknown as DeckData;
 const SLIDES = DECK.slides;
 const PPTX_URL = "/Group-G-MariBank-Hyperpersonalisation.pptx";
-/** Slides that open an interactive demo (D key or the toolbar). Slide 4 has it built in. */
-const DEMO_SLIDES: Record<number, ComponentId> = { 12: "crosssell", 13: "targeting", 14: "dashboard" };
+/** Slides that open a component scene (D key or the toolbar). Slide 4 is the overview scene itself.
+ *  Component order: 12 cross-sell, 13 customer experience, 14 targeting. */
+const DEMO_SLIDES: Record<number, SceneSlug> = { 12: "cross-sell", 13: "customer-experience", 14: "targeting" };
 const MODE_KEY = "groupg-deck-reveal";
 
 export function DeckApp() {
@@ -25,16 +23,13 @@ export function DeckApp() {
   const [revealAll, setRevealAll] = useState(true);
   const [notes, setNotes] = useState(false);
   const [idle, setIdle] = useState(false);
-  const [demoFor, setDemoFor] = useState<ComponentId | null>(null);
+  const [demoFor, setDemoFor] = useState<SceneSlug | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [scale, setScale] = useState(1);
-  const [exporting, setExporting] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
   const gotoRef = useRef<HTMLInputElement>(null);
-  const exportRef = useRef<HTMLDivElement>(null);
-  const demo4 = useDemo("targeting");
   const slide = SLIDES[cur];
-  const blocks = useMemo(() => SLIDES.map((s) => blocksOf(s)), []);
+  const blocks = useMemo(() => SLIDES.map((s) => (s.n === 4 ? [] : blocksOf(s))), []);
 
   const say = useCallback((m: string) => {
     setToast(m);
@@ -122,26 +117,6 @@ export function DeckApp() {
     a.remove();
     say("Downloaded the deck as a PowerPoint file");
   }, [say]);
-  const exportPhone = useCallback(async () => {
-    setExporting(true);
-    await new Promise((r) => setTimeout(r, 60));
-    const node = exportRef.current?.querySelector("[data-phone]") as HTMLElement | null;
-    if (!node) return setExporting(false);
-    try {
-      const url = await toPng(node, { pixelRatio: 2, cacheBust: true });
-      const a = document.createElement("a");
-      const state = demo4.mode === "clean" ? "clean" : demo4.gate ? "gated" : "dirty";
-      a.href = url;
-      a.download = `${demo4.component}-${demo4.scenarioId}-${state}.png`;
-      a.click();
-      say("Saved the phone as a PNG");
-    } catch {
-      say("Could not save the PNG in this browser");
-    } finally {
-      setExporting(false);
-    }
-  }, [demo4.component, demo4.gate, demo4.mode, demo4.scenarioId, say]);
-
   // --- keyboard ------------------------------------------------------------------
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -195,7 +170,7 @@ export function DeckApp() {
     const hidden = new Set<number>();
     if (shown !== Infinity) blocks[i].forEach((b, k) => k > shown && b.forEach((idx) => hidden.add(idx)));
     const withReveal = hidden.size ? { ...s, elements: s.elements.map((e, idx) => (hidden.has(idx) ? { ...e, _hidden: true } : e)) } : s;
-    if (s.n === 4) return <Slide04 demo={demo4} slide={withReveal as DeckSlide} />;
+    if (s.n === 4) return <OverviewScene />;
     return <PptxSlide slide={withReveal as DeckSlide} />;
   };
 
@@ -234,13 +209,8 @@ export function DeckApp() {
           Notes
         </button>
         {DEMO_SLIDES[slide.n] && (
-          <button onClick={() => setDemoFor(DEMO_SLIDES[slide.n])} className="accent" title="Open this component's interactive demo (D)">
+          <button onClick={() => setDemoFor(DEMO_SLIDES[slide.n])} className="accent" title={`Open the ${SCENE_META[DEMO_SLIDES[slide.n]].short} scene (D)`}>
             ▢ Demo
-          </button>
-        )}
-        {slide.n === 4 && (
-          <button onClick={exportPhone} disabled={exporting} title="Save the phone as it is now, as a 2× PNG">
-            ⤓ Phone PNG
           </button>
         )}
         <button onClick={downloadPptx} title="Download the deck as a PowerPoint file (the group's .pptx, with speaker notes)">
@@ -264,13 +234,8 @@ export function DeckApp() {
         {toast}
       </div>
 
-      {demoFor && <DemoModal component={demoFor} onClose={() => setDemoFor(null)} />}
+      {demoFor && <SceneOverlay slug={demoFor} onClose={() => setDemoFor(null)} />}
 
-      {exporting && (
-        <div ref={exportRef} style={{ position: "fixed", left: -10000, top: 0 }} aria-hidden>
-          <Phone result={demo4.result} />
-        </div>
-      )}
     </div>
   );
 }
@@ -307,5 +272,22 @@ function GotoBox({ inputRef, cur, total, onGo }: { inputRef: React.RefObject<HTM
         } else if (e.key === "Escape") (e.target as HTMLInputElement).blur();
       }}
     />
+  );
+}
+
+/** A component scene over the deck. → and ← step through its animation, R replays, Esc closes. */
+function SceneOverlay({ slug, onClose }: { slug: SceneSlug; onClose: () => void }) {
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [onClose]);
+  return (
+    <div className="fixed inset-0 z-50 bg-[#ECE7E2]">
+      <SceneStage slug={slug} />
+      <button onClick={onClose} className="absolute left-3 top-3 rounded-full bg-white/80 px-3 py-1 font-sans text-[12px] text-dark-2 hover:bg-white">
+        ✕ Back to the deck (Esc)
+      </button>
+    </div>
   );
 }

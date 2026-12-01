@@ -1,0 +1,320 @@
+"use client";
+
+/** Phone screens for the four component scenes. All copy comes from data/scenarios.ts. */
+import { useState } from "react";
+import {
+  ArrowRight,
+  Cake,
+  Car,
+  ChevronLeft,
+  Coffee,
+  Copy,
+  CreditCard,
+  Hotel,
+  PiggyBank,
+  Plane,
+  ShoppingCart,
+  Sofa,
+  Utensils,
+  Wallet,
+  type LucideIcon,
+} from "lucide-react";
+import { BIRTHDAY_SCENE as B, CROSS_SELL_SCENE as X, type FeedRow, type TargetCustomer } from "@/data/scenarios";
+import { Greeting, Illustration, SkeletonRow } from "./Phone";
+
+export const ICONS: Record<string, LucideIcon> = {
+  coffee: Coffee,
+  car: Car,
+  cart: ShoppingCart,
+  sofa: Sofa,
+  plane: Plane,
+  hotel: Hotel,
+  utensils: Utensils,
+  piggy: PiggyBank,
+  wallet: Wallet,
+  card: CreditCard,
+  cake: Cake,
+};
+
+const stop = (fn?: () => void) => (e: React.MouseEvent) => {
+  e.stopPropagation();
+  fn?.();
+};
+
+export function TxRow({ row, className = "" }: { row: FeedRow; className?: string }) {
+  const Icon = ICONS[row.icon] ?? Wallet;
+  return (
+    <div className={`flex items-center gap-[10px] rounded-[14px] bg-white px-[10px] py-[9px] ${className}`}>
+      <div className="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-full bg-peach">
+        <Icon size={15} strokeWidth={2} className="text-[#c74400]" />
+      </div>
+      <div className="min-w-0 flex-1 leading-tight">
+        <div className="truncate text-[12.5px] font-bold text-ink">{row.merchant}</div>
+        <div className="truncate text-[10.5px] text-muted">
+          {row.category}
+          {row.when ? ` · ${row.when}` : ""}
+        </div>
+      </div>
+      <div className="shrink-0 text-[12.5px] font-bold text-ink">{row.amount}</div>
+    </div>
+  );
+}
+
+// --- Scene 2: cross-sell ---------------------------------------------------------
+
+export function CrossSellScreen({ step, onPrimary, run = 0 }: { step: number; onPrimary?: () => void; run?: number }) {
+  return (
+    <>
+      <Greeting name={X.customer} />
+      <div className="mt-[10px] rounded-[18px] bg-white px-[14px] py-[12px]">
+        <div className="text-[10.5px] text-muted">{X.balance.label}</div>
+        <div className="font-serif text-[24px] leading-tight text-ink">{X.balance.amount}</div>
+        <div className="mt-[6px] flex items-center justify-between border-t border-line pt-[6px] text-[10.5px] text-muted">
+          <span>{X.card.label}</span>
+          <b className="text-ink">{X.card.amount}</b>
+        </div>
+      </div>
+      <div className="mt-[14px] text-[13px] font-bold text-ink">Recent transactions</div>
+      <div className="mt-[8px] flex flex-col gap-[7px]">
+        {step >= 2 && <TxRow key={`new-${run}`} row={X.newTransaction} className="row-in flash ring-[1.5px] ring-orange" />}
+        {X.transactions.map((t) => (
+          <TxRow key={t.merchant} row={t} />
+        ))}
+      </div>
+
+      {step >= 3 && (
+        <>
+          <div key={`dim-${run}`} className="fade-in absolute inset-0 z-10 bg-ink/35" />
+          <div key={`sheet-${run}-${step >= 4}`} className="sheet-up absolute bottom-[30px] left-[8px] right-[8px] z-20 overflow-hidden rounded-[24px]">
+            {step === 3 ? <NudgeSheet onPrimary={onPrimary} /> : <PlanSheet />}
+          </div>
+        </>
+      )}
+    </>
+  );
+}
+
+function NudgeSheet({ onPrimary }: { onPrimary?: () => void }) {
+  return (
+    <div className="relative bg-orange px-[18px] pb-[16px] pt-[10px] text-white">
+      <div className="mx-auto mb-[10px] h-[4px] w-[38px] rounded-full bg-white/45" />
+      <div className="absolute right-[16px] top-[22px] flex h-[46px] w-[46px] items-center justify-center rounded-full bg-white/20">
+        <Sofa size={22} strokeWidth={1.75} />
+      </div>
+      <div className="pr-[56px] font-serif text-[28px] italic leading-[1.05]">{X.nudge.headline}</div>
+      <p className="mt-[8px] text-[13.5px] font-medium leading-[1.35]">{X.nudge.body}</p>
+      <div className="mt-[14px] flex items-center gap-[14px]">
+        <button onClick={stop(onPrimary)} className="inline-flex items-center gap-[6px] rounded-full bg-white px-[16px] py-[8px] text-[13px] font-bold text-ink">
+          {X.nudge.primary}
+          <ArrowRight size={14} strokeWidth={2.5} />
+        </button>
+        <span className="text-[13px] font-bold text-white/85">{X.nudge.secondary}</span>
+      </div>
+    </div>
+  );
+}
+
+function PlanSheet() {
+  return (
+    <div className="bg-white px-[18px] pb-[16px] pt-[10px] text-ink">
+      <div className="mx-auto mb-[10px] h-[4px] w-[38px] rounded-full bg-line" />
+      <div className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-orange">Your instalment plan</div>
+      <div className="mt-[4px] flex items-baseline gap-[6px]">
+        <span className="font-serif text-[32px] leading-none">{X.plan.monthly}</span>
+        <span className="text-[13px] text-muted">a month</span>
+      </div>
+      <div className="mt-[4px] text-[12.5px]">
+        × {X.plan.months} months · total {X.plan.total}
+      </div>
+      <div className="mt-[8px] rounded-[10px] bg-cream px-[10px] py-[7px] text-[10.5px] leading-snug text-muted">
+        {X.plan.rateNote}
+        <br />
+        First payment: {X.plan.firstPayment}
+      </div>
+      <div className="mt-[12px] rounded-full bg-orange py-[9px] text-center text-[13px] font-bold text-white">Confirm</div>
+    </div>
+  );
+}
+
+// --- Scene 3: birthday ------------------------------------------------------------
+
+const CONFETTI = Array.from({ length: 26 }, (_, i) => ({
+  left: (i * 37) % 100,
+  delay: ((i * 0.53) % 4).toFixed(2),
+  dur: (3.8 + ((i * 0.7) % 2.2)).toFixed(2),
+  color: ["#FF6100", "#FFB380", "#FFE9DD", "#2B2420", "#FF6100"][i % 5],
+  w: i % 3 === 0 ? 4 : 6,
+  h: i % 3 === 0 ? 9 : 4,
+  drift: ((i % 5) - 2) * 9,
+  spin: 200 + (i % 4) * 90,
+}));
+
+export function Confetti() {
+  return (
+    <div className="confetti pointer-events-none absolute inset-0 z-[5] overflow-hidden" aria-hidden>
+      {CONFETTI.map((c, i) => (
+        <i
+          key={i}
+          style={
+            {
+              left: `${c.left}%`,
+              width: c.w,
+              height: c.h,
+              background: c.color,
+              "--delay": `-${c.delay}s`,
+              "--dur": `${c.dur}s`,
+              "--drift": `${c.drift}px`,
+              "--spin": `${c.spin}deg`,
+            } as React.CSSProperties
+          }
+        />
+      ))}
+    </div>
+  );
+}
+
+export function BirthdayScreen({ step, onClaim, run = 0, confetti = true }: { step: number; onClaim?: () => void; run?: number; confetti?: boolean }) {
+  const [view, setView] = useState<"home" | "spending">("home");
+  if (view === "spending") return <SpendingScreen onBack={() => setView("home")} />;
+  return (
+    <>
+      {confetti && <Confetti />}
+      <Greeting name={B.customer} />
+      <div className="relative z-[6] mt-[12px] overflow-hidden rounded-[20px] bg-orange px-[18px] pb-[16px] pt-[16px] text-white">
+        <Illustration kind="birthday" />
+        <div className="pr-[66px] font-serif text-[27px] italic leading-[1.05]">{B.headline}</div>
+        <p className="mt-[8px] text-[13px] font-medium leading-[1.35]">{B.body}</p>
+        {step === 1 ? (
+          <button onClick={stop(onClaim)} className="mt-[12px] inline-flex items-center gap-[6px] rounded-full bg-white px-[16px] py-[8px] text-[13px] font-bold text-ink">
+            {B.cta}
+            <ArrowRight size={14} strokeWidth={2.5} />
+          </button>
+        ) : (
+          <div key={`code-${run}`} className="pop-in mt-[12px]">
+            <div className="flex items-center justify-between rounded-[12px] bg-white px-[12px] py-[8px] text-ink">
+              <span className="font-mono text-[17px] font-bold tracking-[0.12em]">{B.code}</span>
+              <Copy size={15} strokeWidth={2.25} className="text-orange" />
+            </div>
+            <div className="mt-[5px] text-[11px] text-white/90">{B.validity}</div>
+          </div>
+        )}
+      </div>
+      {step >= 3 ? (
+        <div key={`ins-${run}`} className="rise-in relative z-[6] mt-[12px] rounded-[18px] border border-line bg-white px-[14px] py-[12px]">
+          <div className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-orange">{B.insightTitle}</div>
+          <p className="mt-[4px] text-[13px] leading-[1.3] text-ink">{B.insight}</p>
+          <button
+            onClick={stop(() => setView("spending"))}
+            className="mt-[10px] inline-flex items-center gap-[6px] rounded-full border-[1.5px] border-ink px-[13px] py-[5px] text-[12px] font-bold text-ink"
+          >
+            {B.insightCta}
+            <ArrowRight size={13} strokeWidth={2.5} />
+          </button>
+        </div>
+      ) : (
+        <SkeletonRow className="relative z-[6] mt-[12px]" />
+      )}
+      <SkeletonRow className="relative z-[6] mt-[10px]" />
+    </>
+  );
+}
+
+function SpendingScreen({ onBack }: { onBack: () => void }) {
+  const max = Math.max(...B.spending.map((s) => s.amount));
+  const total = B.spending.reduce((a, s) => a + s.amount, 0);
+  return (
+    <div className="fade-in flex flex-col pt-[8px]">
+      <button onClick={stop(onBack)} className="inline-flex items-center gap-[2px] self-start text-[12px] font-bold text-orange">
+        <ChevronLeft size={15} strokeWidth={2.5} /> Back
+      </button>
+      <div className="mt-[6px] font-serif text-[24px] leading-tight text-ink">{B.insightTitle}</div>
+      <div className="text-[11px] text-muted">Spending by category · last 12 months</div>
+      <div className="mt-[6px] font-serif text-[26px] text-ink">S${total.toLocaleString("en-SG")}</div>
+      <div className="mt-[8px] flex flex-col gap-[8px]">
+        {B.spending.map((s) => (
+          <div key={s.name} className="rounded-[12px] bg-white px-[10px] py-[7px]">
+            <div className="flex justify-between text-[12px] leading-tight">
+              <b className="text-ink">{s.name}</b>
+              <span className="text-ink">S${s.amount.toLocaleString("en-SG")}</span>
+            </div>
+            <div className="mt-[5px] h-[6px] rounded-full bg-cream">
+              <div className={`h-full rounded-full ${s.name === "Dining" ? "bg-orange" : "bg-orange-light"}`} style={{ width: `${(s.amount / max) * 100}%` }} />
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="mt-[8px] text-[10px] text-muted">[Placeholder] categories and amounts</div>
+    </div>
+  );
+}
+
+// --- Scene 4: targeting feed --------------------------------------------------------
+
+export function TargetFeedScreen({ customer }: { customer: TargetCustomer }) {
+  const Icon = ICONS[customer.prompt.icon];
+  return (
+    <div key={customer.id} className="fade-in flex flex-col">
+      <Greeting name={customer.name} />
+      <div className="relative mt-[12px] overflow-hidden rounded-[20px] bg-orange px-[18px] pb-[16px] pt-[16px] text-white">
+        <div className="absolute right-[14px] top-[14px] flex h-[46px] w-[46px] items-center justify-center rounded-full bg-white/20">
+          <Icon size={22} strokeWidth={1.75} />
+        </div>
+        <div className="pr-[56px] font-serif text-[26px] italic leading-[1.05]">{customer.prompt.headline}</div>
+        <p className="mt-[8px] text-[13px] font-medium leading-[1.35]">{customer.prompt.body}</p>
+        <div className="mt-[12px] inline-flex items-center gap-[6px] rounded-full bg-white px-[15px] py-[7px] text-[12.5px] font-bold text-ink">
+          {customer.prompt.cta}
+          <ArrowRight size={14} strokeWidth={2.5} />
+        </div>
+      </div>
+      <div className="mt-[14px] text-[13px] font-bold text-ink">{customer.feedTitle}</div>
+      <div className="mt-[8px] flex flex-col gap-[7px]">
+        {customer.feed.map((r) => (
+          <TxRow key={r.merchant} row={r} />
+        ))}
+      </div>
+      <SkeletonRow className="mt-[7px]" />
+      {customer.feed.length < 2 && <SkeletonRow className="mt-[7px]" />}
+    </div>
+  );
+}
+
+/** Tiny picture of the bank dashboard, for the overview slide. Shapes only. */
+export function DashboardThumb() {
+  return (
+    <div className="w-[230px] overflow-hidden rounded-[10px] border border-line bg-cream">
+      <div className="flex items-center gap-[4px] border-b border-line bg-white px-[8px] py-[5px]">
+        {[0, 1, 2].map((i) => (
+          <span key={i} className="h-[6px] w-[6px] rounded-full bg-line" />
+        ))}
+        <span className="ml-[6px] text-[8px] font-bold text-dark-2">Bank view · marketing analytics</span>
+      </div>
+      <div className="p-[8px]">
+        <div className="flex items-center gap-[3px]">
+          {["Warehouse", "Customer 360", "Segments", "Campaigns"].map((c, i) => (
+            <span key={c} className="flex items-center gap-[3px]">
+              {i > 0 && <span className="text-[7px] text-orange">→</span>}
+              <span className="rounded-full border border-line bg-white px-[4px] py-[1px] text-[6.5px] text-ink">{c}</span>
+            </span>
+          ))}
+        </div>
+        <div className="mt-[6px] grid grid-cols-4 gap-[4px]">
+          {["300k", "82%", "27k", "4"].map((v) => (
+            <div key={v} className="rounded-[4px] bg-white px-[4px] py-[3px]">
+              <div className="h-[3px] w-[70%] rounded-full bg-line" />
+              <div className="mt-[2px] font-serif text-[10px] leading-none text-ink">{v}</div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-[6px] grid grid-cols-3 gap-[4px]">
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <div key={i} className={`rounded-[4px] bg-white p-[4px] ${i === 0 ? "ring-1 ring-orange" : ""}`}>
+              <div className="h-[3px] w-[60%] rounded-full bg-ink/70" />
+              <div className="mt-[3px] h-[3px] w-[85%] rounded-full bg-line" />
+              <div className="mt-[4px] h-[5px] w-[50%] rounded-full bg-orange" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

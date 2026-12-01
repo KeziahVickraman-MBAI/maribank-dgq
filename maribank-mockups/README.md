@@ -5,11 +5,35 @@ Group G · ACCT673 Data Governance and Quality · SMU
 Concept mockups for our deck. The same toy "Next Best Action" engine runs on **clean data** and on **dirty data**. On dirty data it sends a wrong or embarrassing prompt, and a **data quality gate** holds it back.
 Everything here is synthetic, and the app is labelled "Concept mockup — not the real MariBank app".
 
+## The four component scenes (one slide each, 1280 × 720)
+
+Component order: **1 Cross-sell · 2 Customer experience · 3 Data-driven consumer targeting.**
+
+| URL | Slide | What it shows |
+| --- | --- | --- |
+| `/overview` | 4 · 02 Our innovation | Three phones side by side, one per component. Static. |
+| `/cross-sell` | 12 · 06 Component 1 | A purchase triggers the Instant Loan nudge (4 steps), next to the trigger → checks → decision → response flow. |
+| `/customer-experience` | 13 · 07 Component 2 | The birthday treat: confetti, code reveal, then an insight with an action button (3 steps). |
+| `/targeting` | 14 · 08 Component 3 | What the customer sees (Priya, Marcus, Aisha) next to what the bank sees (lineage, KPIs, six segment tiles, charts). |
+
+Controls on every scene:
+
+- Click, or press →, to advance the animation. After the last step, → goes to the next scene. ← goes back.
+- **R** replays the animation.
+- The scenes autoplay: cross-sell runs to the nudge by itself; on the birthday scene, the insight follows the code reveal by itself.
+- `?present=1` hides the Replay button and the scene switcher.
+- `?step=N` freezes the scene on step N.
+- On `/targeting`, clicking a customer tab highlights that customer's segment tile. Hovering a lineage chip shows its inputs. "Send for approval" turns into "Pending approval".
+
+All scene copy and numbers live in `data/scenarios.ts`, in the sections `CROSS_SELL_SCENE`, `BIRTHDAY_SCENE`, `TARGET_CUSTOMERS`, `LINEAGE`, `KPIS`, `SEGMENTS`, `BASE_SPEND` and `LIVE_CAMPAIGN`. Section labels, titles and page numbers are in `components/scene/meta.ts`.
+
+## Other routes
+
 | URL | What it is |
 | --- | --- |
-| `/` (e.g. `/#4`) | **The whole deck, all 26 slides**, one slide at a time. The number after `#` is the slide. Slide 4 has the live demo inside its frame. |
-| `/demo` | Slide 4 on its own, scaled to the window. Use this to embed the live demo in PowerPoint. |
-| `/phone/crosssell?scenario=loan&data=dirty&gate=on` | The phone on its own (used for the PNG exports). `data=clean\|dirty`, `gate=on\|off`, `bg=cream` (optional). |
+| `/` (e.g. `/#4`) | The whole deck, all 26 slides. Slide 4 shows the overview scene. On slides 12, 13 and 14, **Demo** (or D) opens the cross-sell, customer experience and targeting scenes. |
+| `/dirty-data-demo` | The clean vs dirty data demo with the data quality gate, unchanged, kept for the data quality slides. |
+| `/phone/crosssell?scenario=loan&data=dirty&gate=on` | One phone from the dirty-data demo (used for `exports/phones/`). |
 
 ### Presenting
 
@@ -88,17 +112,20 @@ Logic:
 ## Regenerate the exports for the slides
 
 ```bash
-npm run export       # builds, starts a temporary server, saves PNGs, stops it
+npm run export       # builds, starts a temporary server, saves everything, stops it
 ```
 
-This saves 2× PNGs of the phone only (600 × 1240 px, transparent background) to `exports/`:
+| File | What it is |
+| --- | --- |
+| `exports/0-overview.png`, `1-cross-sell.png`, `2-customer-experience.png`, `3-targeting.png` | Final state of each scene, 2560 × 1440 |
+| `exports/1-cross-sell-step1.png` … `step4.png` | Each animation step, for building the animation in PowerPoint |
+| `exports/2-customer-experience-step1.png` … `step3.png` | Same, for the birthday scene |
+| `exports/1-cross-sell.gif`, `2-customer-experience.gif` | The animations as GIFs (960 × 540); these play in PowerPoint on Mac and Windows |
+| `exports/1-cross-sell.webm`, `2-customer-experience.webm` | The same animations as video (1280 × 720) |
+| `exports/*.mp4` | Only made if `ffmpeg` is installed (`brew install ffmpeg`) |
+| `exports/phones/…` | Phone-only PNGs from the dirty-data demo |
 
-- `exports/1-crosssell-{clean,dirty,gated}.png`, `2-targeting-…`, `3-dashboard-…`: the hero scenario for each component
-- `exports/all/<component>-<scenario>-<state>.png`: every scenario
-
-`gated` means dirty data with the gate ON. For a cream background instead of transparent, run `BG=cream npm run export`. If a server is already running, use `BASE_URL=http://localhost:3000 npm run export:only`.
-
-The first time, Playwright may ask you to run `npx playwright install chromium`.
+Each run clears `exports/` first. If a server is already running, use `BASE_URL=http://localhost:3000 npm run export:only`.
 
 ## Fonts
 
