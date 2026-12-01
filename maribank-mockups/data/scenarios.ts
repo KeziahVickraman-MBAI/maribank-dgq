@@ -550,7 +550,7 @@ export interface TargetCustomer {
   id: string;
   name: string;
   persona: string;
-  segment: string; // matches a SEGMENTS id
+  segment: string; // matches a bankView.segments id
   prompt: { headline: string; body: string; cta: string; icon: "plane" | "utensils" | "piggy" };
   feedTitle: string;
   feed: FeedRow[];
@@ -592,64 +592,311 @@ export const TARGET_CUSTOMERS: TargetCustomer[] = [
   },
 ];
 
-export const LINEAGE = [
-  {
-    id: "dw",
-    label: "Data warehouse",
-    inputs: [
-      "Card transactions + merchant category code",
-      "Overseas flag",
-      "Savings balance and as-of time",
-      "Date of birth (MyInfo)",
-      "Product holdings",
-      "In-app behaviour",
-      "Consent flag and time",
-    ],
-  },
-  { id: "c360", label: "Customer 360", inputs: ["One profile per customer, matched on hashed NRIC", "A copy, never a golden source", "Data quality gate before load"] },
-  { id: "seg", label: "Segments", inputs: ["Rules on the profile: spend patterns, balances, card status, birthdays", "Derived fields: age group, idle cash flag"] },
-  { id: "camp", label: "Campaigns", inputs: ["Pre-approved offers only", "Consented customers only", "10% holdout group measures uplift"] },
-];
+// ---------------------------------------------------------------------------
+// BANK VIEW (/targeting, "What the bank sees")
+// Everything on that view is edited here. The raw inputs are in `bankView`; the funnel, targetable counts,
+// uplift and overlap are DERIVED by `bankRow()` / `bankOverlap()` below, so they always add up.
+//   targetable = size x consent % - gate holds        uplift = targeted rate - holdout rate
+//   gate holds = consented x (100 - score)% for each person-level CDE that breaches its threshold
+// Sources: base and values from slide 24 (Appendix E); CDE scores from slides 11 and 23 (synthetic test).
+// Anything not in the deck is marked "illustrative" and is ours to change.
+// ---------------------------------------------------------------------------
 
-export const KPIS = [
-  { label: "Customers in scope", value: "300,000" },
-  { label: "With marketing consent", value: "82%" },
-  { label: "Cards inactive", value: "27,000" },
-  { label: "Campaigns live", value: "4" },
-];
+export type BankFeedStatus = "green" | "amber";
+export type BankSegmentStatus = "live" | "approval" | "held";
 
-export interface Segment {
+export interface BankFeed {
   id: string;
-  name: string;
-  size: number;
-  consentPct: number;
-  tags: string[];
-  campaign: string;
-  upliftPts: number; // percentage points vs 10% holdout
-  icon: "plane" | "utensils" | "piggy" | "sofa" | "card" | "cake";
+  label: string;
+  source: string;
+  asOf: string; // shown on the chip
+  status: BankFeedStatus;
+  note: string; // tooltip
 }
 
-export const SEGMENTS: Segment[] = [
-  { id: "travellers", name: "Frequent travellers", size: 18_400, consentPct: 84, tags: ["Airline, hotel codes", "Overseas flag"], campaign: "Card overseas promo", upliftPts: 2.8, icon: "plane" },
-  { id: "dining", name: "Dining lovers", size: 42_600, consentPct: 81, tags: ["Restaurant codes", "Weekend pattern"], campaign: "Partner dining cashback", upliftPts: 1.9, icon: "utensils" },
-  { id: "idle", name: "Idle cash", size: 9_800, consentPct: 86, tags: ["Balance and as-of time", "90 days"], campaign: "Mari Invest", upliftPts: 1.2, icon: "piggy" },
-  { id: "large", name: "Large purchase", size: 3_100, consentPct: 83, tags: ["Card spend > S$1,500", "Bureau grade"], campaign: "Instant Loan instalments", upliftPts: 3.4, icon: "sofa" },
-  { id: "inactive", name: "Inactive cards", size: 27_000, consentPct: 79, tags: ["Card status", "14 days"], campaign: "Activation nudge", upliftPts: 5.5, icon: "card" },
-  { id: "birthdays", name: "Birthdays this month", size: 24_700, consentPct: 82, tags: ["Date of birth", "Consent"], campaign: "Birthday treat", upliftPts: 1.5, icon: "cake" },
-];
+export interface BankCde {
+  id: string;
+  name: string;
+  tier: 1 | 2 | 3 | null; // null = not in our synthetic test
+  threshold: number | null; // %
+  score: number | null; // % today, from the synthetic test
+  /** Person-level: records that fail are held at the gate. Offer terms is table-level, so it holds no customers. */
+  personLevel: boolean;
+  holdReason: string; // shown as "held: <reason>"
+  note: string; // tooltip
+}
 
-/** Spend by category across the base, S$ million this month (synthetic). */
-export const BASE_SPEND = [
-  { name: "Dining", value: 18.2 },
-  { name: "Groceries", value: 14.6 },
-  { name: "Shopping", value: 12.9 },
-  { name: "Transport", value: 7.4 },
-  { name: "Travel", value: 6.8 },
-  { name: "Bills", value: 5.1 },
-];
+export interface BankSegment {
+  id: string; // matches TARGET_CUSTOMERS[].segment
+  name: string;
+  icon: "plane" | "utensils" | "piggy" | "sofa" | "card" | "cake";
+  campaign: string;
+  rule: string; // one line, plain English
+  ruleFull: string; // tooltip
+  size: number;
+  consentPct: number;
+  status: BankSegmentStatus;
+  /** For status "held": the CDE and reason that hold the whole segment. */
+  heldBy?: { cde: string; reason: string };
+  feeds: string[]; // BankFeed ids this segment depends on
+  cdes: string[]; // BankCde ids it uses
+  targetedRate: number; // % converting in 30 days
+  holdoutRate: number;
+  deferPct: number; // % of prompt-eligible customers who see a higher-value offer today instead (queued)
+  valueM: number; // S$m a year
+  valueBasis: "deck" | "illustrative";
+  basis: string; // what the funnel numbers are
+  categoryMix?: { name: string; pct: number }[];
+}
 
-/** One live campaign: targeted vs 10% holdout. */
-export const LIVE_CAMPAIGN = { name: "Card activation nudge", metric: "Cards activated in 30 days", targeted: 18.4, holdout: 12.9 };
+export const bankView = {
+  base: { customers: 300_000, cardholders: 90_000, inactiveCards: 27_000, consentPct: 82 },
+  holdoutPct: 10,
+  /** After Sources. */
+  pipeline: ["Data quality gate", "Customer 360", "Segments", "Campaigns"],
+  feeds: [
+    { id: "txn", label: "Card transactions + merchant code", source: "Mastercard", asOf: "2 h ago", status: "green", note: "Mastercard clearing file, received 2 hours ago." },
+    { id: "card", label: "Card status", source: "card system", asOf: "live", status: "green", note: "Card management system, read live." },
+    { id: "savings", label: "Savings balance", source: "core banking batch", asOf: "23 h ago", status: "amber", note: "Core banking batch, 23 hours old. Past its 24 h service level in about an hour; timeliness today 95.73% vs 99.5%." },
+    { id: "dob", label: "Date of birth, NRIC", source: "Singpass MyInfo", asOf: "on onboarding", status: "green", note: "Singpass MyInfo, received once at onboarding." },
+    { id: "consent", label: "Consent register", source: "consent register", asOf: "at send time", status: "green", note: "Read from the register at send time: no copy." },
+    { id: "bureau", label: "Credit bureau grade", source: "bought", asOf: "monthly", status: "green", note: "Bought from the credit bureau, refreshed monthly." },
+  ] as BankFeed[],
+  /** Scores: slides 11 and 23. Credit bureau grade and overseas flag are not in our synthetic test. */
+  cdes: {
+    custId: { id: "custId", name: "Customer ID", tier: 1, threshold: 100, score: 99.2, personLevel: true, holdReason: "duplicate Customer ID", note: "Uniqueness. Same person would be prompted twice." },
+    consent: { id: "consent", name: "Consent flag", tier: 1, threshold: 100, score: 99.76, personLevel: true, holdReason: "consent mismatch", note: "Consistency. Read from the register at send time." },
+    dob: { id: "dob", name: "Date of birth", tier: 2, threshold: 99.5, score: 99.02, personLevel: true, holdReason: "birthday mismatch", note: "Accuracy against MyInfo." },
+    savings: { id: "savings", name: "Savings balance", tier: 2, threshold: 99.5, score: 95.73, personLevel: true, holdReason: "savings balance stale", note: "Timeliness of the as-of time." },
+    cardStatus: { id: "cardStatus", name: "Card status", tier: 1, threshold: 100, score: 99.98, personLevel: true, holdReason: "stale card status", note: "Consistency with the card system." },
+    mcc: { id: "mcc", name: "Merchant code", tier: 3, threshold: 97.5, score: 99.48, personLevel: false, holdReason: "", note: "Conformity. Passes, but 2.8% were valid codes for the wrong merchant." },
+    txn: { id: "txn", name: "Transaction amount", tier: 2, threshold: 99.5, score: 99.91, personLevel: false, holdReason: "", note: "Accuracy." },
+    offer: { id: "offer", name: "Offer terms", tier: 1, threshold: 100, score: 97.5, personLevel: false, holdReason: "", note: "Offer table accuracy: 1 of 40 rows wrong. Table-level, so no customers are held." },
+    bureau: { id: "bureau", name: "Credit bureau grade", tier: null, threshold: null, score: null, personLevel: false, holdReason: "", note: "Not in our synthetic test yet." },
+    overseas: { id: "overseas", name: "Overseas flag", tier: null, threshold: null, score: null, personLevel: false, holdReason: "", note: "Part of the transaction feed; not in our synthetic test yet." },
+  } as Record<string, BankCde>,
+  segments: [
+    {
+      id: "large",
+      name: "Large purchase",
+      icon: "sofa",
+      campaign: "Instant Loan instalments",
+      rule: "Card purchase over S$1,500 today",
+      ruleFull: "A single card purchase above S$1,500 today, card active, no late payment, bureau grade in the approved range.",
+      size: 3_100,
+      consentPct: 83,
+      status: "approval",
+      feeds: ["txn", "card", "bureau", "consent"],
+      cdes: ["custId", "txn", "cardStatus", "bureau", "consent", "offer"],
+      targetedRate: 9.6,
+      holdoutRate: 6.2,
+      deferPct: 2,
+      valueM: 1.0,
+      valueBasis: "deck",
+      basis: "Pilot forecast",
+    },
+    {
+      id: "inactive",
+      name: "Inactive cards",
+      icon: "card",
+      campaign: "Activation nudge",
+      rule: "Card 14+ days old, never used",
+      ruleFull: "Card issued at least 14 days ago and never activated. 27,000 of the 90,000 cardholders.",
+      size: 27_000,
+      consentPct: 79,
+      status: "live",
+      feeds: ["card", "consent"],
+      cdes: ["custId", "cardStatus", "consent", "offer"],
+      targetedRate: 18.4,
+      holdoutRate: 12.9,
+      deferPct: 7,
+      valueM: 0.38,
+      valueBasis: "deck",
+      basis: "Last 30 days",
+    },
+    {
+      id: "travellers",
+      name: "Frequent travellers",
+      icon: "plane",
+      campaign: "Card overseas promo",
+      rule: "Airline/hotel codes + overseas flag",
+      ruleFull: "Spent on airline or hotel merchant codes in the last 30 days, or has an overseas transaction, and holds an active Mari Credit Card.",
+      size: 18_400,
+      consentPct: 84,
+      status: "live",
+      feeds: ["txn", "card", "consent"],
+      cdes: ["custId", "mcc", "overseas", "cardStatus", "consent", "offer"],
+      targetedRate: 6.9,
+      holdoutRate: 4.1,
+      deferPct: 16,
+      valueM: 0.22,
+      valueBasis: "illustrative",
+      basis: "Last 30 days",
+      categoryMix: [
+        { name: "Travel", pct: 31 },
+        { name: "Dining", pct: 18 },
+        { name: "Shopping", pct: 17 },
+        { name: "Groceries", pct: 14 },
+        { name: "Transport", pct: 12 },
+        { name: "Bills", pct: 8 },
+      ],
+    },
+    {
+      id: "dining",
+      name: "Dining lovers",
+      icon: "utensils",
+      campaign: "Partner dining cashback",
+      rule: "6+ restaurant spends, mostly Fri–Sun",
+      ruleFull: "At least 6 restaurant transactions in 30 days, mostly Friday to Sunday.",
+      size: 42_600,
+      consentPct: 81,
+      status: "live",
+      feeds: ["txn", "consent"],
+      cdes: ["custId", "mcc", "txn", "consent", "offer"],
+      targetedRate: 8.2,
+      holdoutRate: 6.3,
+      deferPct: 55,
+      valueM: 0.14,
+      valueBasis: "illustrative",
+      basis: "Last 30 days",
+      categoryMix: [
+        { name: "Dining", pct: 46 },
+        { name: "Groceries", pct: 17 },
+        { name: "Shopping", pct: 14 },
+        { name: "Transport", pct: 11 },
+        { name: "Travel", pct: 7 },
+        { name: "Bills", pct: 5 },
+      ],
+    },
+    {
+      id: "idle",
+      name: "Idle cash",
+      icon: "piggy",
+      campaign: "Mari Invest",
+      rule: "Over S$5,000 idle for 90 days",
+      ruleFull: "Savings balance above S$5,000 with no outflow for 90 days, balance refreshed within 24 hours, no Mari Invest account.",
+      size: 9_800,
+      consentPct: 86,
+      status: "held",
+      heldBy: { cde: "savings", reason: "Savings balance stale" },
+      feeds: ["savings", "consent"],
+      cdes: ["custId", "savings", "consent", "offer"],
+      targetedRate: 3.5,
+      holdoutRate: 2.3,
+      deferPct: 0,
+      valueM: 0.08,
+      valueBasis: "deck",
+      basis: "Held. Uplift is from the last run before the hold",
+    },
+    {
+      id: "birthdays",
+      name: "Birthdays this month",
+      icon: "cake",
+      campaign: "Birthday treat",
+      rule: "Birthday this month (MyInfo)",
+      ruleFull: "Date of birth (from MyInfo) falls this month. About one customer in twelve: 300,000 / 12 = 25,000.",
+      size: 24_700,
+      consentPct: 82,
+      status: "live",
+      feeds: ["dob", "consent"],
+      cdes: ["custId", "dob", "consent", "offer"],
+      targetedRate: 11.2,
+      holdoutRate: 9.7,
+      deferPct: 42,
+      valueM: 0.05,
+      valueBasis: "illustrative",
+      basis: "Last 30 days",
+    },
+  ] as BankSegment[],
+  /** The segment tagged "Recommended next" (the top row by value that is not live or held). */
+  recommended: "large",
+  /** Share of targetable customers in 1, 2 and 3+ segments. 3+ averages `threePlusAvg` segments each. */
+  overlap: { one: 62, two: 27, threePlus: 11, threePlusAvg: 3.2 },
+  categoryNote: "Category depends on merchant code accuracy (2.8% hidden errors in our test)",
+  /** One worked example per customer on the customer view. Names are the TARGET_CUSTOMERS ids. */
+  arbitration: {
+    priya: {
+      checks: [
+        { segment: "travellers", ok: true },
+        { segment: "dining", ok: true },
+        { segment: "birthdays", ok: false },
+      ],
+      outcome: "engine shows the travel offer (highest expected value, consent Y). Dining offer queued for next week.",
+    },
+    marcus: {
+      checks: [
+        { segment: "dining", ok: true },
+        { segment: "travellers", ok: false },
+        { segment: "inactive", ok: false },
+      ],
+      outcome: "only one segment qualifies, so the dining offer is shown (consent Y). Nothing to queue.",
+    },
+    aisha: {
+      checks: [
+        { segment: "idle", ok: true },
+        { segment: "inactive", ok: false },
+        { segment: "birthdays", ok: false },
+      ],
+      outcome: "Idle cash qualifies, but the segment is held by the gate (savings balance feed at 23 h). No prompt today; it goes out when the feed refreshes.",
+    },
+  } as Record<string, { checks: { segment: string; ok: boolean }[]; outcome: string }>,
+};
+
+export interface BankRow {
+  sg: BankSegment;
+  consented: number;
+  holds: { cde: string; reason: string; count: number }[];
+  held: number;
+  targetable: number; // consented AND passed the gate
+  holdout: number;
+  notHoldout: number;
+  deferred: number;
+  prompted: number;
+  converted: number;
+  uplift: number; // points
+  /** green = passes, amber = breaches (bad records held), red = breaches and holds the whole segment, none = not tested */
+  cdeHealth: { cde: BankCde; state: "green" | "amber" | "red" | "none" }[];
+}
+
+export function bankRow(id: string): BankRow {
+  const bv = bankView;
+  const sg = bv.segments.find((s) => s.id === id)!;
+  const consented = Math.round((sg.size * sg.consentPct) / 100);
+  const holds: BankRow["holds"] = [];
+  if (sg.status === "held" && sg.heldBy) {
+    holds.push({ cde: sg.heldBy.cde, reason: sg.heldBy.reason.toLowerCase(), count: consented });
+  } else {
+    for (const c of sg.cdes.map((k) => bv.cdes[k])) {
+      if (!c.personLevel || c.score == null || c.threshold == null || c.score >= c.threshold) continue;
+      holds.push({ cde: c.id, reason: c.holdReason, count: Math.round((consented * (100 - c.score)) / 100) });
+    }
+  }
+  holds.sort((a, b) => b.count - a.count);
+  const held = holds.reduce((n, h) => n + h.count, 0);
+  const targetable = consented - held;
+  const holdout = Math.round((targetable * bv.holdoutPct) / 100);
+  const notHoldout = targetable - holdout;
+  const deferred = Math.round((notHoldout * sg.deferPct) / 100);
+  const prompted = notHoldout - deferred;
+  const converted = Math.round((prompted * sg.targetedRate) / 100);
+  const cdeHealth = sg.cdes.map((k) => {
+    const cde = bv.cdes[k];
+    const state: BankRow["cdeHealth"][number]["state"] =
+      cde.score == null || cde.threshold == null ? "none" : cde.score >= cde.threshold ? "green" : sg.heldBy?.cde === k ? "red" : "amber";
+    return { cde, state };
+  });
+  return { sg, consented, holds, held, targetable, holdout, notHoldout, deferred, prompted, converted, uplift: Math.round((sg.targetedRate - sg.holdoutRate) * 10) / 10, cdeHealth };
+}
+
+/** Customers in 1, 2 and 3+ segments, from the targetable total across the table. */
+export function bankOverlap() {
+  const o = bankView.overlap;
+  const memberships = bankView.segments.reduce((n, s) => n + bankRow(s.id).targetable, 0); // a customer in 2 segments counts twice
+  const unique = Math.round(memberships / ((o.one + 2 * o.two + o.threePlusAvg * o.threePlus) / 100));
+  const one = Math.round((unique * o.one) / 100);
+  const two = Math.round((unique * o.two) / 100);
+  return { unique, one, two, threePlus: unique - one - two, multiPct: o.two + o.threePlus, memberships };
+}
 
 // ===========================================================================
 // DETAIL SCENES (approved overview stays as is). Wording for the point cards,
@@ -779,58 +1026,4 @@ export const TARGETING_DETAIL = {
       { side: "right", label: "Consent", text: "Consent Y, read at send time", target: "prompt" },
     ],
   } as Record<string, Callout[]>,
-};
-
-/** Data quality status shown in the segment drawer (from our synthetic test, slide 11 / appendix D). */
-export const CDE_STATUS: Record<string, { status: "green" | "amber"; note: string }> = {
-  "Customer ID": { status: "amber", note: "99.20% vs 100%: duplicates merged by the gate" },
-  "Consent flag and time": { status: "amber", note: "99.76% vs 100%: read from the register at send time" },
-  "Date of birth": { status: "amber", note: "99.02% vs 99.5%: mismatches with MyInfo held" },
-  "Savings balance and as-of time": { status: "amber", note: "95.73% vs 99.5%: stale balances held" },
-  "Merchant category code": { status: "green", note: "99.48% vs 97.5%" },
-  "Transaction amount and time": { status: "green", note: "99.91% vs 99.5%" },
-  "Card status": { status: "amber", note: "99.98% vs 100%: stale status held" },
-  "Offer terms": { status: "amber", note: "97.50% vs 100%: offer table moving to a controlled system" },
-  "Credit bureau grade": { status: "green", note: "[Placeholder] within service level" },
-  "Overseas flag": { status: "green", note: "[Placeholder] part of the transaction feed" },
-};
-
-/** Segment drawer content, keyed by SEGMENTS id. */
-export const SEGMENT_DETAIL: Record<string, { rule: string; samples: string[]; cdes: string[]; campaignId: string }> = {
-  travellers: {
-    rule: "Spent on airline or hotel merchant codes in the last 30 days, or has an overseas transaction, and holds an active Mari Credit Card.",
-    samples: ["C-31•••65 · Priya T.", "C-27•••08 · W. Lim", "C-40•••91 · R. Nair"],
-    cdes: ["Merchant category code", "Overseas flag", "Card status", "Consent flag and time", "Offer terms"],
-    campaignId: "CMP-TRV-2612",
-  },
-  dining: {
-    rule: "At least 6 restaurant transactions in 30 days, mostly Friday to Sunday.",
-    samples: ["C-52•••17 · Marcus O.", "C-18•••44 · J. Tan", "C-63•••02 · S. Rahman"],
-    cdes: ["Merchant category code", "Transaction amount and time", "Consent flag and time", "Offer terms"],
-    campaignId: "CMP-DIN-2612",
-  },
-  idle: {
-    rule: "Savings balance above S$5,000 with no outflow for 90 days, balance refreshed within 24 hours, no Mari Invest account.",
-    samples: ["C-22•••19 · Aisha K.", "C-47•••53 · D. Goh", "C-09•••76 · M. Lee"],
-    cdes: ["Savings balance and as-of time", "Customer ID", "Consent flag and time", "Offer terms"],
-    campaignId: "CMP-INV-2612",
-  },
-  large: {
-    rule: "A single card purchase above S$1,500 today, card active, no late payment, bureau grade within the approved range.",
-    samples: ["C-10•••27 · Jack W.", "C-35•••80 · H. Koh", "C-58•••33 · L. Chua"],
-    cdes: ["Transaction amount and time", "Card status", "Credit bureau grade", "Consent flag and time", "Offer terms"],
-    campaignId: "CMP-LOAN-2612",
-  },
-  inactive: {
-    rule: "Card issued at least 14 days ago and never activated.",
-    samples: ["C-51•••31 · Priya S.", "C-44•••12 · K. Ong", "C-29•••95 · N. Ho"],
-    cdes: ["Card status", "Customer ID", "Consent flag and time", "Offer terms"],
-    campaignId: "CMP-ACT-2612",
-  },
-  birthdays: {
-    rule: "Date of birth (from MyInfo) falls this month; active cardholder with marketing consent.",
-    samples: ["C-10•••27 · Jack W.", "C-61•••48 · E. Lim", "C-37•••26 · A. Yeo"],
-    cdes: ["Date of birth", "Customer ID", "Consent flag and time", "Card status", "Offer terms"],
-    campaignId: "CMP-BDAY-2612",
-  },
 };

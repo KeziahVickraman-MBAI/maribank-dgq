@@ -14,7 +14,7 @@ Component order: **1 Cross-sell · 2 Customer experience · 3 Data-driven consum
 | `/overview` | 4 | Three phones, one per component. Static. |
 | `/cross-sell` | 5 | Point cards (left) + phone in the "Interactive demo" frame (right), 5 steps: home → Courts S$2,400 → checks → "Spread it out?" → instalment plan and "Response logged to profile". |
 | `/customer-experience` | 6 | Same layout, 4 steps: birthday confetti → code BDAY-7F3K → "Your year with Mari" insight → "My spending this month" with "Set a budget". |
-| `/targeting` | 7 | A toggle between "What the customer sees" (Priya, Marcus, Aisha, with callouts pointing at the phone) and "What the bank sees" (lineage, KPIs, six segment tiles, charts; click a tile for its drawer). |
+| `/targeting` | 7 | A toggle between "What the customer sees" (Priya, Marcus, Aisha, with callouts pointing at the phone) and "What the bank sees" (data feeds strip, segment table ranked by value, drill-down funnel for the selected row, one-prompt-a-day overlap panel). |
 
 The page numbers and section labels ("02  Component 1: Cross-sell" …) are in `components/scene/meta.ts`.
 
@@ -29,7 +29,7 @@ Controls:
 | Esc | Targeting: close the segment drawer |
 | `?present=1` | Hide the scene switcher and the Replay button |
 | `?step=N` | Freeze cross-sell or customer experience on step N |
-| `?view=bank&drawer=travellers&from=priya` | Targeting: open on a view, a drawer, and a customer's highlight |
+| `?view=bank&seg=travellers&from=priya` | Targeting: open on a view, a selected segment, and a customer's highlight (`drawer` still works as an alias for `seg`) |
 
 Where the wording lives (all in `data/scenarios.ts`):
 
@@ -38,8 +38,7 @@ Where the wording lives (all in `data/scenarios.ts`):
 | `CROSS_SELL_DETAIL` and `CUSTOMER_EXPERIENCE_DETAIL` | Point cards, step captions, which card lights up on which step |
 | `CROSS_SELL_SCENE` and `BIRTHDAY_SCENE` | The phone copy |
 | `TARGET_CUSTOMERS` and `TARGETING_DETAIL.callouts` | Customer feeds and the callouts |
-| `SEGMENTS`, `SEGMENT_DETAIL` and `CDE_STATUS` | Tiles, drawer contents, green/amber data quality status |
-| `LINEAGE`, `KPIS`, `BASE_SPEND` and `LIVE_CAMPAIGN` | The rest of the bank view |
+| `bankView` | Everything on the bank view: feeds, CDE scores, segments (size, consent, rates, value, status), overlap, worked examples. The funnel, targetable counts, uplift and overlap counts are derived from these inputs by `bankRow()` and `bankOverlap()`, so they always add up |
 
 ## Other routes
 
@@ -137,7 +136,7 @@ npm run export       # builds, starts a temporary server, saves everything, stop
 | `exports/1-cross-sell-step1.png` … `step5.png` | Every cross-sell step, 2560 × 1440 |
 | `exports/2-customer-experience-step1.png` … `step4.png` | Every customer experience step, 2560 × 1440 |
 | `exports/3-targeting-customer-priya.png`, `-marcus.png`, `-aisha.png` | Customer view, one per customer tab |
-| `exports/3-targeting-bank.png`, `3-targeting-bank-drawer.png` | Bank view, without and with the drawer (Priya's segment) |
+| `exports/3-targeting-bank-top-large-purchase.png`, `-idle-cash-held.png`, `-birthdays.png` | Bank view, one per selected segment. `node scripts/export-bank.mjs` re-exports only these three (with a layout check) and leaves the rest of `exports/` alone |
 | `exports/1-cross-sell.mp4`, `2-customer-experience.mp4` | The animations, H.264, 1280 × 720 (made with the project's own ffmpeg, `ffmpeg-static`) |
 | `exports/phones/…` | Phone-only PNGs from `/dirty-data-demo` |
 

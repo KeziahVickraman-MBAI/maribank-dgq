@@ -7,7 +7,7 @@
  *   1-cross-sell-step1.png … step5.png
  *   2-customer-experience-step1.png … step4.png
  *   3-targeting-customer-priya.png, -marcus.png, -aisha.png
- *   3-targeting-bank.png, 3-targeting-bank-drawer.png
+ *   3-targeting-bank-top-large-purchase.png, -idle-cash-held.png, -birthdays.png
  *   1-cross-sell.mp4, 2-customer-experience.mp4                  the animations, H.264, 1280 x 720
  *   phones/…                                                      phone-only PNGs from /dirty-data-demo
  */
@@ -15,6 +15,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { mkdir, readFile, rm } from "node:fs/promises";
 import { chromium } from "@playwright/test";
 import { createRequire } from "node:module";
+import { BANK_SHOTS } from "./bank-shots.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const OUT = `${ROOT}exports`;
@@ -43,8 +44,7 @@ const SHOTS = [
   ...[1, 2, 3, 4, 5].map((n) => [`/cross-sell?present=1&step=${n}`, `1-cross-sell-step${n}.png`, n === 3 ? 2600 : 1200]),
   ...[1, 2, 3, 4].map((n) => [`/customer-experience?present=1&step=${n}`, `2-customer-experience-step${n}.png`, 1200]),
   ...["priya", "marcus", "aisha"].map((w) => [`/targeting?present=1&view=customer&who=${w}`, `3-targeting-customer-${w}.png`, 1200]),
-  ["/targeting?present=1&view=bank", "3-targeting-bank.png", 1000],
-  ["/targeting?present=1&view=bank&drawer=travellers&from=priya", "3-targeting-bank-drawer.png", 1200],
+  ...BANK_SHOTS, // bank view: top row, Idle cash held, Birthdays (scripts/bank-shots.mjs)
 ];
 
 /** What the recordings do, as a presenter would: let the autoplay run, then tap the phone. */
