@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { At, IN, SceneSlide, pt } from "./frame";
 import { PhoneFrame } from "@/components/phone/Phone";
 import { BirthdayScreen, CrossSellScreen, DashboardThumb, TargetFeedScreen } from "@/components/phone/screens";
@@ -18,14 +18,19 @@ const CARDS = [
 ];
 
 /**
- * Clicking anywhere on the slide pops the cross-sell "Spread it out?" sheet up (click again to close it).
+ * On arrival the cross-sell phone shows the new Courts purchase, then the "Spread it out?" sheet pops up by itself.
  * `startOpen` shows it from the start: used for print, inactive deck slides and the PNG export.
  */
 export function OverviewScene({ startOpen = false }: { startOpen?: boolean }) {
   const m = SCENE_META.overview;
   const [open, setOpen] = useState(startOpen);
+  useEffect(() => {
+    if (open) return;
+    const t = setTimeout(() => setOpen(true), 1400); // after the purchase row has come in
+    return () => clearTimeout(t);
+  }, [open]);
   return (
-    <div className="cursor-pointer" onClick={() => setOpen((o) => !o)} title="Click to show the cross-sell prompt">
+    <div>
       <SceneSlide num={m.num} label={m.label} title={m.title} page={m.page}>
       {CARDS.map((c, i) => (
         <At key={c.n} x={COLS[i]} y={1.95} w={COL_W} h={0.55} className="flex items-center gap-[14px] rounded-[8px] px-[16px]" style={{ background: c.fill }}>
