@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Clock, Send, UserRound, X } from "lucide-react";
+import { ArrowRight, Clock, Send, UserRound, X } from "lucide-react";
 import { At, Caps, IN, SceneSlide, pt } from "./frame";
 import { SCENE_META } from "./meta";
 import { PhoneFrame } from "@/components/phone/Phone";
@@ -19,7 +19,7 @@ import {
   type Segment,
 } from "@/data/scenarios";
 
-type View = "customer" | "bank";
+export type View = "customer" | "bank";
 const CONTENT_Y = 2.32;
 const PHONE_SCALE = (4.26 * IN) / 620;
 const PHONE_W = (300 * PHONE_SCALE) / IN;
@@ -33,15 +33,37 @@ export interface TargetingParams {
   from?: string;
 }
 
-export function TargetingScene({ params = {}, active = true }: { params?: TargetingParams; active?: boolean }) {
+/**
+ * `view` + `onViewChange` let the deck drive the toggle (Next goes customer → bank); without them the
+ * scene keeps its own state, as on /targeting.
+ */
+export function TargetingScene({
+  params = {},
+  active = true,
+  view: viewProp,
+  onViewChange,
+}: {
+  params?: TargetingParams;
+  active?: boolean;
+  view?: View;
+  onViewChange?: (v: View) => void;
+}) {
   const m = SCENE_META.targeting;
-  const [view, setView] = useState<View>(params.view === "bank" ? "bank" : "customer");
+  const [localView, setLocalView] = useState<View>(params.view === "bank" ? "bank" : "customer");
+  const view = viewProp ?? localView;
   const [who, setWho] = useState(TARGET_CUSTOMERS.some((c) => c.id === params.who) ? params.who! : "priya");
   const [drawer, setDrawer] = useState<string | null>(params.drawer && SEGMENT_DETAIL[params.drawer] ? params.drawer : null);
   const [from, setFrom] = useState<string | null>(TARGET_CUSTOMERS.find((c) => c.id === params.from)?.id ?? null);
-  const customer = TARGET_CUSTOMERS.find((c) => c.id === who)!;
 
-  const toggle = useCallback(() => setView((v) => (v === "customer" ? "bank" : "customer")), []);
+  const setView = useCallback((v: View) => (onViewChange ? onViewChange(v) : setLocalView(v)), [onViewChange]);
+  const toggle = useCallback(() => setView(view === "customer" ? "bank" : "customer"), [setView, view]);
+
+  // arriving on the bank view pins the customer you were looking at on their segment
+  const prevView = useRef(view);
+  useEffect(() => {
+    if (prevView.current === "customer" && view === "bank") setFrom(who);
+    prevView.current = view;
+  }, [view, who]);
   useEffect(() => {
     if (!active) return;
     const k = (e: KeyboardEvent) => {
@@ -52,12 +74,6 @@ export function TargetingScene({ params = {}, active = true }: { params?: Target
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   }, [toggle, active]);
-
-  const goToBank = () => {
-    setFrom(customer.id);
-    setDrawer(customer.segment);
-    setView("bank");
-  };
 
   return (
     <SceneSlide num={m.num} label={m.label} title={m.title} page={m.page}>
@@ -77,7 +93,7 @@ export function TargetingScene({ params = {}, active = true }: { params?: Target
 
       <div className="absolute inset-0" style={{ pointerEvents: "none" }}>
         <Pane on={view === "customer"} dir={-1}>
-          <CustomerView who={who} setWho={setWho} onBank={goToBank} />
+          <CustomerView who={who} setWho={setWho} />
         </Pane>
         <Pane on={view === "bank"} dir={1}>
           <BankView
@@ -85,7 +101,6 @@ export function TargetingScene({ params = {}, active = true }: { params?: Target
             setDrawer={setDrawer}
             from={from ? TARGET_CUSTOMERS.find((c) => c.id === from)! : null}
             highlight={from ? TARGET_CUSTOMERS.find((c) => c.id === from)!.segment : null}
-            onBack={() => setView("customer")}
           />
         </Pane>
       </div>
@@ -108,7 +123,7 @@ function Pane({ on, dir, children }: { on: boolean; dir: 1 | -1; children: React
 
 // --- customer view ---------------------------------------------------------------
 
-function CustomerView({ who, setWho, onBank }: { who: string; setWho: (w: string) => void; onBank: () => void }) {
+function CustomerView({ who, setWho }: { who: string; setWho: (w: string) => void }) {
   const customer = TARGET_CUSTOMERS.find((c) => c.id === who)!;
   const callouts = T.callouts[who] ?? [];
   const rootRef = useRef<HTMLDivElement>(null);
@@ -209,9 +224,6 @@ function CustomerView({ who, setWho, onBank }: { who: string; setWho: (w: string
         <CalloutBox key={`rb${who}${i}`} x={12.7 * IN - BOX_W} y={ry[i]} w={BOX_W} h={BOX_H} label={c.label} text={c.text} />
       ))}
 
-      <button onClick={onBank} className="absolute inline-flex items-center gap-[6px] font-sans font-bold text-orange hover:underline" style={{ right: 0.63 * IN, top: 6.62 * IN, fontSize: pt(12) }}>
-        {T.linkToBank} <ArrowRight size={15} strokeWidth={2.5} />
-      </button>
     </div>
   );
 }
@@ -234,13 +246,11 @@ function BankView({
   setDrawer,
   from,
   highlight,
-  onBack,
 }: {
   drawer: string | null;
   setDrawer: (d: string | null) => void;
   from: (typeof TARGET_CUSTOMERS)[number] | null;
   highlight: string | null;
-  onBack: () => void;
 }) {
   const [sent, setSent] = useState<Record<string, boolean>>({});
   const [hover, setHover] = useState<string | null>(null);
@@ -274,9 +284,6 @@ function BankView({
         <span className="ml-[10px] text-muted" style={{ fontSize: pt(9) }}>
           Hover a step to see its inputs
         </span>
-        <button onClick={onBack} className="ml-auto inline-flex items-center gap-[5px] font-bold text-orange hover:underline" style={{ fontSize: pt(11) }}>
-          <ArrowLeft size={14} strokeWidth={2.5} /> {T.linkToCustomer}
-        </button>
       </div>
 
       {/* KPIs */}

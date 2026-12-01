@@ -52,6 +52,7 @@ export function DeckApp() {
   const gotoRef = useRef<HTMLInputElement>(null);
   const slide = SLIDES[cur];
   const blocks = useMemo(() => SLIDES.map((s) => (s.orig === 4 || s.scene ? [] : blocksOf(s))), []);
+  const [bankView, setBankView] = useState(false); // targeting slide: Next goes customer view → bank view first
   const [visit, setVisit] = useState(0); // bumps on every slide change so a scene replays when you arrive
 
   const say = useCallback((m: string) => {
@@ -66,20 +67,24 @@ export function DeckApp() {
       const n = Math.max(0, Math.min(SLIDES.length - 1, i));
       setCur(n);
       setVisit((v) => v + 1);
+      setBankView(fromEnd);
       setStep(revealAll || fromEnd ? Infinity : -1);
       if (typeof window !== "undefined" && window.location.hash !== `#${n + 1}`) history.replaceState(null, "", `#${n + 1}`);
     },
     [revealAll],
   );
   const total = blocks[cur].length;
+  const onTargeting = SLIDES[cur].scene === "targeting";
   const next = useCallback(() => {
+    if (onTargeting && !bankView) return setBankView(true);
     if (!revealAll && step < total - 1) return setStep((s) => Math.min(s, total - 1) + 1);
     if (cur < SLIDES.length - 1) show(cur + 1);
-  }, [revealAll, step, total, cur, show]);
+  }, [revealAll, step, total, cur, show, onTargeting, bankView]);
   const prev = useCallback(() => {
+    if (onTargeting && bankView) return setBankView(false);
     if (!revealAll && step >= 0 && step !== Infinity) return setStep((s) => s - 1);
     if (cur > 0) show(cur - 1, true);
-  }, [revealAll, step, cur, show]);
+  }, [revealAll, step, cur, show, onTargeting, bankView]);
 
   useEffect(() => {
     try {
@@ -191,7 +196,7 @@ export function DeckApp() {
   }, []);
 
   const renderSlide = (s: Entry, i: number) => {
-    if (s.scene) return <DeckScene key={i === cur ? `live-${visit}` : "idle"} slug={s.scene} active={i === cur} />;
+    if (s.scene) return <DeckScene key={i === cur ? `live-${visit}` : "idle"} slug={s.scene} active={i === cur} bankView={i === cur && bankView} onBankView={setBankView} />;
     const shown = i === cur ? step : Infinity;
     const hidden = new Set<number>();
     if (shown !== Infinity) blocks[i].forEach((b, k) => k > shown && b.forEach((idx) => hidden.add(idx)));
@@ -325,9 +330,9 @@ function SceneOverlay({ slug, onClose }: { slug: SceneSlug; onClose: () => void 
 /**
  * A mockup scene as a deck slide. When it is the current slide it plays from the start (it is remounted
  * on every arrival); otherwise it sits on its final step, which is also what Print shows.
- * Click the phone to advance, R to replay, T to switch views on targeting.
+ * Click the phone to advance, R to replay. On targeting, Next/Back (or T) switch customer ↔ bank view.
  */
-function DeckScene({ slug, active }: { slug: SceneSlug; active: boolean }) {
+function DeckScene({ slug, active, bankView, onBankView }: { slug: SceneSlug; active: boolean; bankView: boolean; onBankView: (b: boolean) => void }) {
   const meta = SCENE_META[slug];
   const steps = useSteps(meta.steps, meta.auto, active ? undefined : meta.steps);
   useEffect(() => {
@@ -341,5 +346,5 @@ function DeckScene({ slug, active }: { slug: SceneSlug; active: boolean }) {
   }, [active, steps]);
   if (slug === "cross-sell") return <CrossSellScene key={steps.run} steps={steps} />;
   if (slug === "customer-experience") return <BirthdayScene key={steps.run} steps={steps} />;
-  return <TargetingScene key={steps.run} active={active} />;
+  return <TargetingScene key={steps.run} active={active} view={bankView ? "bank" : "customer"} onViewChange={(v) => onBankView(v === "bank")} />;
 }

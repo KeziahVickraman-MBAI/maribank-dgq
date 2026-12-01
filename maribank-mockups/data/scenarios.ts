@@ -718,8 +718,6 @@ export interface Callout {
 
 export const TARGETING_DETAIL = {
   toggle: ["What the customer sees", "What the bank sees"] as const,
-  linkToBank: "See this in the bank view",
-  linkToCustomer: "Back to customer view",
   callouts: {
     priya: [
       { side: "left", label: "Merchant category code", text: "Airline + hotel merchant codes in the last 30 days", target: "feed1" },
