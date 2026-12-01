@@ -9,7 +9,8 @@ import { ECOSYSTEM_SCENE as E } from "@/data/scenarios";
 /**
  * 01 Context: MariBank inside the Sea ecosystem. Left, the diagram (px on the 1280 x 720 slide);
  * right, what ecosystem banking means; bottom, peers across Asia and the takeaway.
- * Static: no entry animation on this slide.
+ * Everything is on screen from the start; the only motion is a small dot travelling along each of the three
+ * flows (Shopee → MariBank, Shopee → Customer, MariBank → Customer) to show the direction of the links.
  */
 
 // diagram geometry, px
@@ -27,6 +28,9 @@ export function EcosystemScene() {
   const m = SCENE_META.ecosystem;
   const shopeeB = SHOPEE.y + SHOPEE.h;
   const bankB = BANK.y + BANK.h;
+  const toBank = `M 190 ${shopeeB} V ${ARROW_Y} H 560 V ${bankB + 2}`;
+  const shopeeToCust = `M 82 ${shopeeB} V ${CUST_Y} H ${CUST.cx - CUST.r - 4}`;
+  const bankToCust = `M 668 ${bankB} V ${CUST_Y} H ${CUST.cx + CUST.r + 4}`;
   return (
     <SceneSlide num={m.num} label={m.label} title={m.title} page={m.page}>
       {/* --- links (drawn first, under the nodes) --- */}
@@ -49,7 +53,7 @@ export function EcosystemScene() {
         </g>
         {/* Shopee → MariBank: discovery */}
         <path
-          d={`M 190 ${shopeeB} V ${ARROW_Y} H 560 V ${bankB + 2}`}
+          d={toBank}
           fill="none"
           stroke="#FF6100"
           strokeWidth={1.8}
@@ -65,19 +69,26 @@ export function EcosystemScene() {
         />
         {/* Shopee → Customer, MariBank → Customer */}
         <path
-          d={`M 82 ${shopeeB} V ${CUST_Y} H ${CUST.cx - CUST.r - 4}`}
+          d={shopeeToCust}
           fill="none"
           stroke="#2B2420"
           strokeWidth={1.5}
           markerEnd="url(#eco-arrow-ink)"
         />
         <path
-          d={`M 668 ${bankB} V ${CUST_Y} H ${CUST.cx + CUST.r + 4}`}
+          d={bankToCust}
           fill="none"
           stroke="#FF6100"
           strokeWidth={1.8}
           markerEnd="url(#eco-arrow)"
         />
+        {/* the flows: one dot travels along each link, on a loop */}
+        <style>{`@media (prefers-reduced-motion: reduce) { .eco-flow { display: none; } }`}</style>
+        <g className="eco-flow">
+          <FlowDot path={shopeeToCust} color="#2B2420" begin={0} />
+          <FlowDot path={toBank} color="#FF6100" begin={1.2} />
+          <FlowDot path={bankToCust} color="#FF6100" begin={2.4} />
+        </g>
       </svg>
 
       {/* --- link labels --- */}
@@ -161,6 +172,17 @@ export function EcosystemScene() {
         </span>
       </At>
     </SceneSlide>
+  );
+}
+
+/** A small dot that runs along `path` every few seconds, fading in at the start and out before the arrowhead. */
+function FlowDot({ path, color, begin }: { path: string; color: string; begin: number }) {
+  const dur = "3.6s";
+  return (
+    <circle r={4} fill={color} stroke="#fff" strokeWidth={1.5} opacity={0}>
+      <animateMotion path={path} dur={dur} begin={`${begin}s`} repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.6;1" />
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.06;0.52;0.6;1" dur={dur} begin={`${begin}s`} repeatCount="indefinite" />
+    </circle>
   );
 }
 
