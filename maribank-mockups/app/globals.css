@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/* Design tokens taken from the deck (Group G, Draft 3). */
+@theme {
+  --color-ink: #2b2420;
+  --color-orange: #ff6100;
+  --color-peach: #ffe9dd;
+  --color-cream: #f7f4f1;
+  --color-line: #e3d9d1;
+  --color-muted: #6f665f;
+  --color-dark-2: #5a4e46;
+  --color-orange-light: #ffb380;
+  --color-pass: #2e7d5b;
+  /* Phone-only tones sampled from the slide 4 phone image */
+  --color-screen: #fff8f5;
+  --color-frame: #2a211c;
+  --color-skeleton: #ead9cd;
+
+  /* Cambria / Calibri first (installed with Office); Caladea / Carlito are
+     metric-compatible open fonts so layout matches on machines without Office. */
+  --font-serif: Cambria, var(--font-caladea), Georgia, serif;
+  --font-sans: Calibri, var(--font-carlito), "Segoe UI", sans-serif;
+}
+
+html,
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 8px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.toast-in { animation: toast-in 180ms ease-out; }
+
+@keyframes sheet-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.sheet-in { animation: sheet-in 200ms ease-out; }
