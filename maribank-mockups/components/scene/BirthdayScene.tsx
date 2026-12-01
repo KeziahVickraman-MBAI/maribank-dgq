@@ -145,7 +145,8 @@ export function BirthdayScene({ steps }: { steps: Steps }) {
               zIndex: 4,
               animationDelay: `${delay(c)}ms`,
               transition: "top 300ms ease-out, border-color 200ms",
-              visibility: tops[c.id] == null ? "hidden" : "visible",
+              // "inherit", not "visible": a visible child would show through the deck's hidden slides
+              visibility: tops[c.id] == null ? "hidden" : "inherit",
             }}
           >
             <div className="flex items-center gap-[4px]">
