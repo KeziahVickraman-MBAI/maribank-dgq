@@ -42,7 +42,7 @@ const ffmpegPath = findFfmpeg();
 /** [url, file, ms to wait for entry animations] */
 const SHOTS = [
   ["/ecosystem?present=1", "00-ecosystem.png", 2900],
-  ["/overview?present=1", "0-overview.png", 900],
+  ["/overview?present=1&step=1", "0-overview.png", 900], // step= shows the cross-sell sheet open
   ...[1, 2, 3, 4, 5].map((n) => [`/cross-sell?present=1&step=${n}`, `1-cross-sell-step${n}.png`, n === 3 ? 2600 : 1200]),
   ...[1, 2, 3, 4].map((n) => [`/customer-experience?present=1&step=${n}`, `2-customer-experience-step${n}.png`, 1200]),
   ...["priya", "marcus", "aisha"].map((w) => [`/targeting?present=1&view=customer&who=${w}`, `3-targeting-customer-${w}.png`, 1200]),

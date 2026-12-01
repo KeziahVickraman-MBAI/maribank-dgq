@@ -58,7 +58,7 @@ export function SceneStage({
     slug === "ecosystem" ? (
       <EcosystemScene key={steps.run} />
     ) : slug === "overview" ? (
-      <OverviewScene />
+      <OverviewScene key={steps.run} startOpen={frozenStep != null} />
     ) : slug === "cross-sell" ? (
       <CrossSellScene key={steps.run} steps={steps} />
     ) : slug === "customer-experience" ? (

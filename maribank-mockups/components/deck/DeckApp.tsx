@@ -202,7 +202,7 @@ export function DeckApp() {
     const hidden = new Set<number>();
     if (shown !== Infinity) blocks[i].forEach((b, k) => k > shown && b.forEach((idx) => hidden.add(idx)));
     const withReveal = hidden.size ? { ...s, elements: s.elements.map((e, idx) => (hidden.has(idx) ? { ...e, _hidden: true } : e)) } : s;
-    if (s.orig === 4) return <OverviewScene />;
+    if (s.orig === 4) return <OverviewScene key={i === cur ? `live-${visit}` : "idle"} startOpen={i !== cur} />;
     return <PptxSlide slide={withReveal as DeckSlide} />;
   };
 

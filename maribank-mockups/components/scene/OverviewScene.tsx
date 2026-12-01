@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { At, IN, SceneSlide, pt } from "./frame";
 import { PhoneFrame } from "@/components/phone/Phone";
 import { BirthdayScreen, CrossSellScreen, DashboardThumb, TargetFeedScreen } from "@/components/phone/screens";
@@ -16,10 +17,16 @@ const CARDS = [
   { n: 3, name: "Data-driven consumer targeting", fill: "#2B2420", num: "#FFFFFF", text: "#FFFFFF", desc: "Who gets which campaign, against a holdout.", example: "Example: travel offer; the bank’s segment view" },
 ];
 
-export function OverviewScene() {
+/**
+ * Clicking anywhere on the slide pops the cross-sell "Spread it out?" sheet up (click again to close it).
+ * `startOpen` shows it from the start: used for print, inactive deck slides and the PNG export.
+ */
+export function OverviewScene({ startOpen = false }: { startOpen?: boolean }) {
   const m = SCENE_META.overview;
+  const [open, setOpen] = useState(startOpen);
   return (
-    <SceneSlide num={m.num} label={m.label} title={m.title} page={m.page}>
+    <div className="cursor-pointer" onClick={() => setOpen((o) => !o)} title="Click to show the cross-sell prompt">
+      <SceneSlide num={m.num} label={m.label} title={m.title} page={m.page}>
       {CARDS.map((c, i) => (
         <At key={c.n} x={COLS[i]} y={1.95} w={COL_W} h={0.55} className="flex items-center gap-[14px] rounded-[8px] px-[16px]" style={{ background: c.fill }}>
           <span className="font-serif leading-none" style={{ fontSize: pt(26), color: c.num }}>
@@ -34,7 +41,7 @@ export function OverviewScene() {
       {/* 1 Cross-sell: the nudge after a large purchase */}
       <At x={COLS[0] + (COL_W - 300 * PHONE_SCALE / IN) / 2} y={2.62}>
         <PhoneFrame scale={PHONE_SCALE}>
-          <CrossSellScreen step={3} />
+          <CrossSellScreen step={open ? 3 : 2} />
         </PhoneFrame>
       </At>
       {/* 2 Customer experience: birthday treat */}
@@ -70,6 +77,7 @@ export function OverviewScene() {
           <b>One engine, one data foundation.</b> At most one pre-approved prompt a day; every response returns as data.
         </span>
       </At>
-    </SceneSlide>
+      </SceneSlide>
+    </div>
   );
 }
