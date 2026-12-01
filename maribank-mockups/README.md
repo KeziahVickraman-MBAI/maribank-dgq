@@ -72,6 +72,14 @@ The toolbar appears when you move the pointer to the bottom edge of the window:
 - **Print / PDF** prints all 30 slides at 1280 × 720 with every block shown.
 - **Phone PNG** saves slide 4's phone, in its current state, as a 2× PNG.
 
+## Screens that are not 16:9
+
+On a screen with a different shape (a 16:10 MacBook, say), the deck fills the spare space with bands that continue each slide's edge colours, so the slide looks full screen. The colours are sampled from the rendered slides into `data/deck-edges.json`. After changing a slide's background or edge content, rebuild and re-sample:
+
+```bash
+npm run build && node scripts/edge-colours.mjs
+```
+
 ## Updating the slides from the PowerPoint
 
 The web slides are generated from the .pptx, so the text, positions, colours, tables, chart, pictures and speaker notes all match it. After you edit the deck in PowerPoint:

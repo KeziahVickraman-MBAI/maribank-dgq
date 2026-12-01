@@ -6,6 +6,7 @@ import type { DeckData, DeckSlide } from "./types";
 import { PptxSlide } from "./PptxSlide";
 import { blocksOf } from "./reveal";
 import { OverviewScene } from "@/components/scene/OverviewScene";
+import EDGES from "@/data/deck-edges.json";
 import { EcosystemScene } from "@/components/scene/EcosystemScene";
 import { SceneStage } from "@/components/scene/SceneStage";
 import { CrossSellScene } from "@/components/scene/CrossSellScene";
@@ -40,6 +41,20 @@ const DEMO_SLIDES: Record<number, SceneSlug> = { 12: "cross-sell", 13: "targetin
 const demoFor_ = (e: Entry) => (e.orig != null ? DEMO_SLIDES[e.orig] : undefined);
 const MODE_KEY = "groupg-deck-reveal";
 
+/**
+ * Bands around the slide when the screen is not 16:9: each band continues the colours along that edge of the
+ * slide (sampled by scripts/edge-colours.mjs into data/deck-edges.json), so the slide seems to fill the screen.
+ */
+type Edge = string | string[];
+const edgeKey = (e: Entry) => (e.scene ? `s:${e.scene}` : `p${e.orig}`);
+const edgesOf = (e: Entry) => (EDGES as Record<string, { top: Edge; bottom: Edge; left: Edge; right: Edge }>)[edgeKey(e)];
+const paint = (edge: Edge | undefined, dir: "to right" | "to bottom") => {
+  if (!edge) return "#FFFFFF";
+  if (typeof edge === "string") return edge;
+  const n = edge.length;
+  return `linear-gradient(${dir}, ${edge.map((c, i) => `${c} ${(((i + 0.5) / n) * 100).toFixed(2)}%`).join(", ")})`;
+};
+
 export function DeckApp() {
   const [cur, setCur] = useState(0); // 0-based
   const [step, setStep] = useState<number>(Infinity); // blocks shown on the current slide, -1 = header only
@@ -49,6 +64,7 @@ export function DeckApp() {
   const [demoFor, setDemoFor] = useState<SceneSlug | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [scale, setScale] = useState(1);
+  const [stage, setStage] = useState({ w: 1280, h: 720 });
   const stageRef = useRef<HTMLDivElement>(null);
   const gotoRef = useRef<HTMLInputElement>(null);
   const slide = SLIDES[cur];
@@ -122,6 +138,7 @@ export function DeckApp() {
     const ro = new ResizeObserver(() => {
       const r = el.getBoundingClientRect();
       setScale(Math.min(r.width / 1280, r.height / 720));
+      setStage({ w: r.width, h: r.height });
     });
     ro.observe(el);
     return () => ro.disconnect();
@@ -210,10 +227,11 @@ export function DeckApp() {
     <div className={`deck-root ${idle && !notes ? "is-idle" : ""}`}>
       <div className="deck-shell" style={{ right: notes ? 380 : 0 }}>
         <div ref={stageRef} className="deck-stage">
+          <Bands edges={edgesOf(slide)} stage={stage} scale={scale} />
           <div className="deck-scaler" style={{ width: 1280 * scale, height: 720 * scale }}>
             <div className="deck-slides" style={{ transform: `scale(${scale})` }}>
               {SLIDES.map((s, i) => (
-                <section key={s.n} className={`deck-slide ${i === cur ? "active" : ""}`} aria-hidden={i !== cur} data-title={s.title}>
+                <section key={s.n} className={`deck-slide ${i === cur ? "active" : ""}`} aria-hidden={i !== cur} data-title={s.title} data-edge={edgeKey(s)}>
                   {renderSlide(s, i)}
                 </section>
               ))}
@@ -325,6 +343,24 @@ function SceneOverlay({ slug, onClose }: { slug: SceneSlug; onClose: () => void 
         ✕ Back to the deck (Esc)
       </button>
     </div>
+  );
+}
+
+/** The four bands around the slide (only the ones with room show: top/bottom on a taller screen, sides on a wider one). */
+function Bands({ edges, stage, scale }: { edges?: { top: Edge; bottom: Edge; left: Edge; right: Edge }; stage: { w: number; h: number }; scale: number }) {
+  const w = 1280 * scale;
+  const h = 720 * scale;
+  const x = (stage.w - w) / 2;
+  const y = (stage.h - h) / 2;
+  const band = (style: React.CSSProperties, bg: string) => <div className="deck-band" aria-hidden style={{ position: "absolute", zIndex: 1, background: bg, ...style }} />;
+  // each band reaches 2 px over the slide edge, hiding any hairline where an image meets the edge
+  return (
+    <>
+      {y > 0.5 && band({ left: x, width: w, top: 0, height: y + 2 }, paint(edges?.top, "to right"))}
+      {y > 0.5 && band({ left: x, width: w, bottom: 0, height: y + 2 }, paint(edges?.bottom, "to right"))}
+      {x > 0.5 && band({ top: y, height: h, left: 0, width: x + 2 }, paint(edges?.left, "to bottom"))}
+      {x > 0.5 && band({ top: y, height: h, right: 0, width: x + 2 }, paint(edges?.right, "to bottom"))}
+    </>
   );
 }
 

@@ -93,7 +93,7 @@ html.no-cambria .font-serif { letter-spacing: 0.018em; }
   .deck-slide { position: relative !important; display: block !important; visibility: visible !important; width: 1280px; height: 720px; break-after: page; page-break-after: always; }
   .deck-slide:last-child { break-after: auto; page-break-after: auto; }
   .deck-el[data-hidden] { opacity: 1 !important; }
-  .deck-toolbar, .deck-notes, .deck-toast { display: none !important; }
+  .deck-toolbar, .deck-notes, .deck-toast, .deck-band { display: none !important; }
 }
 
 /* ---------- scene animations ---------- */
