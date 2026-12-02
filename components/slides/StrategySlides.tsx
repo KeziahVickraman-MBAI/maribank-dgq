@@ -495,7 +495,6 @@ export const WORKINGS = {
   opex: {
     title: "Operating costs: S$75,000 a year, shared by both methods",
     items: ["AI model inference and token usage", "Data storage and processing", "Quality monitoring and remediation", "System and model maintenance", "Governance, security and oversight"],
-    note: "Recurring cost areas (report, Appendix C2); the report gives the total, not a split by area.",
   },
   compare: [
     ["", "Incremental Revenue", "Reduced Cost"],
@@ -504,9 +503,8 @@ export const WORKINGS = {
     ["Net annual benefit", "S$213,000", "S$70,800"],
   ],
   notes: [
-    "Hypothetical figures, not MariBank’s performance: 100,000 addressable customers per product, an illustrative subset of 200,000 active customers.",
-    "*Mari Invest: a hypothetical 0.3% net fee margin on average balances of S$3,000 rising to S$4,000, so costs are already netted off.",
-    "The shared S$75,000 is applied to each method for comparison only, so the results are not additive. The one-off S$220,000 investment is shown separately; data quality losses are not added.",
+    "Hypothetical figures, not MariBank’s performance.",
+    "*Mari Invest: costs are netted off in a 0.3% net fee margin.",
   ],
 };
 
@@ -549,7 +547,7 @@ export function WorkingsBody() {
       {sub(rx, 362, "Comparison of the two methods")}
       <Table head={K.compare[0]} rows={K.compare.slice(1, -1)} total={K.compare[K.compare.length - 1]} widths={[0.4, 0.3, 0.3]} x={rx} y={386} w={rw} />
 
-      <div style={abs(left, 470, { width: lw, height: 104, borderRadius: 12, background: SOFT, border: "1px solid #FFE0CF", boxSizing: "border-box", padding: "10px 14px" })}>
+      <div style={abs(left, 470, { width: lw, height: 86, borderRadius: 12, background: SOFT, border: "1px solid #FFE0CF", boxSizing: "border-box", padding: "10px 14px" })}>
         <div style={{ ...caps, fontSize: 11.5 }}>{K.opex.title}</div>
         <div style={{ marginTop: 7, display: "flex", flexWrap: "wrap", gap: 6 }}>
           {K.opex.items.map((t) => (
@@ -558,14 +556,12 @@ export function WorkingsBody() {
             </span>
           ))}
         </div>
-        <div style={{ marginTop: 6, fontSize: 11, color: MUTED }}>{K.opex.note}</div>
       </div>
 
-      <div style={abs(left, 588, { width: W, display: "flex", flexDirection: "column", gap: 2, fontSize: 11.5, lineHeight: 1.4, color: MUTED })}>
+      <div style={abs(left, 576, { width: W, display: "flex", flexDirection: "column", gap: 2, fontSize: 11.5, lineHeight: 1.4, color: MUTED })}>
         {K.notes.map((n) => (
           <div key={n}>{n}</div>
         ))}
-        <div>Source: group report, Appendix D (Income Approach: illustrative financial workings).</div>
       </div>
     </div>
   );
