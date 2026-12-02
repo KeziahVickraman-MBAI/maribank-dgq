@@ -38,9 +38,12 @@ export function componentCopy(src: number): DeckSlide {
     els[i] = { ...el, text: { ...el.text!, paras } };
   };
   const proto = (i: number, k = 0) => shape(i).text!.paras[Math.min(k, shape(i).text!.paras.length - 1)];
-  const single = (i: number, text: string) => withParas(i, [{ ...proto(i), runs: [{ ...proto(i).runs[0], text }] }]);
+  /** Text with **bold** spans becomes runs; the paragraph's first run supplies the style. */
+  const rich = (base: DeckPara["runs"][number], text: string) =>
+    text.split("**").map((t, k) => ({ ...base, text: t, b: k % 2 === 1 ? true : base.b })).filter((r) => r.text);
+  const single = (i: number, text: string) => withParas(i, [{ ...proto(i), runs: rich(proto(i).runs[0], text) }]);
 
-  withParas(SLOTS.data, c.dataUsed.map((t) => ({ ...proto(SLOTS.data), runs: [{ ...proto(SLOTS.data).runs[0], text: t }] })));
+  withParas(SLOTS.data, c.dataUsed.map((t) => ({ ...proto(SLOTS.data), runs: rich(proto(SLOTS.data).runs[0], t) })));
   single(SLOTS.wrong, c.wrong);
   single(SLOTS.root, c.root);
   withParas(
@@ -48,10 +51,10 @@ export function componentCopy(src: number): DeckSlide {
     c.fix.map((t, k) => {
       const pr = proto(SLOTS.fix, k);
       const at = t.indexOf(": ");
-      return { ...pr, runs: [{ ...pr.runs[0], text: t.slice(0, at + 2) }, { ...pr.runs[1], text: t.slice(at + 2) }] };
+      return { ...pr, runs: [{ ...pr.runs[0], text: t.slice(0, at + 2) }, ...rich(pr.runs[1], t.slice(at + 2))] };
     }),
   );
-  withParas(SLOTS.control, c.control.map((t) => ({ ...proto(SLOTS.control), runs: [{ ...proto(SLOTS.control).runs[0], text: t }] })));
+  withParas(SLOTS.control, c.control.map((t) => ({ ...proto(SLOTS.control), runs: rich(proto(SLOTS.control).runs[0], t) })));
   if (c.bar) single(SLOTS.bar, c.bar);
   const title = TITLE_FOR[src];
   if (title) single(SLOTS.title, title);
