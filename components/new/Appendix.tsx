@@ -394,6 +394,15 @@ export function AppRefData(p: NewProps) {
 }
 
 /* ---------------------------------- R · rules that bound the Shopee design ---------------------------------- */
+// Plain-language glosses added for the slide (not wording from the report).
+const SHOPEE_TAGS = ["Consent", "AI governance", "Fairness", "Security"];
+const SHOPEE_MEANS = [
+  "No prompt goes out unless the customer has said yes; calls and SMS also check the Do Not Call list.",
+  "The engine counts as a registered AI system, so it needs owners, tests and human oversight.",
+  "We must be able to show the model is fair and explain why a customer got a prompt.",
+  "Customer data is locked down and kept apart from Shopee’s systems.",
+];
+
 export function AppShopee(p: NewProps) {
   const lw = 740;
   return (
@@ -403,12 +412,20 @@ export function AppShopee(p: NewProps) {
         <div style={head}>What it requires of this architecture</div>
       </div>
       {SHOPEE_RULES.map((r, i) => (
-        <div key={r.rule} className="font-sans" style={{ ...abs(X0, 154 + i * 84, lw, 80), ...grid("270px 1fr"), background: i % 2 ? T.white : "#FBF9F7", borderLeft: `4px solid ${T.sand}`, boxSizing: "border-box" }}>
-          <div style={{ ...cell, fontWeight: 700, fontSize: 13 }}>{r.rule}</div>
-          <div style={{ ...cell, fontSize: 13 }}>{r.requires}</div>
+        <div key={r.rule} className="font-sans" style={{ ...abs(X0, 154 + i * 98, lw, 92), ...grid("230px 1fr"), background: i % 2 ? T.white : "#FBF9F7", borderLeft: `4px solid ${T.orange}`, boxSizing: "border-box" }}>
+          <div style={{ ...cell, flexDirection: "column", alignItems: "flex-start", justifyContent: "center", gap: 6 }}>
+            <span style={{ background: T.orange, color: T.white, borderRadius: 999, padding: "2px 10px", fontSize: 12, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase" }}>{SHOPEE_TAGS[i]}</span>
+            <span style={{ fontWeight: 700, fontSize: 13, lineHeight: 1.3 }}>{r.rule}</span>
+          </div>
+          <div style={{ ...cell, flexDirection: "column", alignItems: "flex-start", justifyContent: "center", gap: 6 }}>
+            <span style={{ fontSize: 13, lineHeight: 1.35 }}>{r.requires}</span>
+            <span style={{ background: T.peach, color: T.deep, borderRadius: 6, padding: "4px 10px", fontSize: 13, lineHeight: 1.3 }}>
+              <b>What it means: </b>{SHOPEE_MEANS[i]}
+            </span>
+          </div>
         </div>
       ))}
-      <div className="font-sans" style={{ ...abs(X0, 154 + 4 * 84 + 6, lw), fontSize: 13, lineHeight: 1.35 }}>The AI guidelines build on FEAT and treat AI as amplifying existing conduct, operational and reputational risks. That is why both gates sit inside the architecture rather than in a policy document.</div>
+      <div className="font-sans" style={{ ...abs(X0, 154 + 4 * 98 + 4, lw), fontSize: 13, lineHeight: 1.35 }}>The AI guidelines build on FEAT and treat AI as amplifying existing conduct, operational and reputational risks. That is why both gates sit inside the architecture rather than in a policy document.</div>
       <Card dashed tone="cream" style={{ ...abs(X0 + lw + 24, 126, CW - lw - 24, 460), padding: "16px 20px" }}>
         <Label>Shopee data: a conditional proposal</Label>
         <div className="font-sans" style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.3, marginTop: 8, color: T.deep }}>{SHOPEE_LINE}</div>
@@ -421,6 +438,9 @@ export function AppShopee(p: NewProps) {
               {it}
             </div>
           ))}
+        </div>
+        <div className="font-sans" style={{ marginTop: 16, background: T.green.bg, border: `1px solid ${T.green.edge}`, borderRadius: 8, padding: "10px 14px", fontSize: 13, lineHeight: 1.4, color: T.green.text }}>
+          <b>In plain words:</b> all six must be in place before any Shopee data flows. Until then the engine runs on MariBank data alone.
         </div>
       </Card>
     </Frame>
