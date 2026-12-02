@@ -82,25 +82,25 @@ const NODE: Record<LNode["kind"], CSSProperties> = {
   cde: { background: "#EDE7E1", border: `1px solid ${T.line}` },
   ref: { background: T.white, border: `1.5px dotted ${T.muted}` },
 };
-export function AppLineage(p: NewProps) {
-  const [tab, setTab] = useState(0);
-  const L = LINEAGE[tab];
+/** One lineage figure per slide (A1, A2, A3) so each can be printed and read on its own. */
+function LineageSlide({ p, index }: { p: NewProps; index: number }) {
+  const L = LINEAGE[index];
   return (
     <Frame p={p}>
       <div style={{ ...abs(X0, 122, CW, 30), display: "flex", gap: 8, alignItems: "center" }}>
         {LINEAGE.map((l, i) => (
-          <button key={l.key} type="button" onClick={() => setTab(i)} className="font-sans" style={{ fontSize: 13, fontWeight: 700, padding: "4px 14px", borderRadius: 999, cursor: "pointer", border: `1.5px solid ${i === tab ? T.orange : T.line}`, background: i === tab ? T.orange : T.white, color: i === tab ? T.white : T.ink }}>
+          <span key={l.key} className="font-sans" style={{ fontSize: 13, fontWeight: 700, padding: "4px 14px", borderRadius: 999, border: `1.5px solid ${i === index ? T.orange : T.line}`, background: i === index ? T.orange : T.white, color: i === index ? T.white : T.muted }}>
             {l.key} · {l.tab}
-          </button>
+          </span>
         ))}
         <span className="font-sans" style={{ marginLeft: "auto", fontSize: 12, color: T.muted }}>Read bottom-up: golden source → computed check (ƒ) → data element used</span>
       </div>
-      <div className="font-sans" style={{ ...abs(X0, 160, CW), fontSize: 14, fontWeight: 700 }}>{L.title}</div>
-      <div key={L.key} className="fade-in" style={{ ...abs(X0, 188, CW), display: "flex", flexDirection: "column", gap: 16 }}>
+      <div className="font-sans" style={{ ...abs(X0, 164, CW), fontSize: 15, fontWeight: 700 }}>{L.title}</div>
+      <div style={{ ...abs(X0, 192, CW), display: "flex", flexDirection: "column", gap: 14 }}>
         {L.rows.map((row, ri) => (
           <div key={ri} style={{ display: "flex", justifyContent: "center", gap: 10, position: "relative" }}>
             {row.map((n) => (
-              <div key={n.name} className="font-sans" style={{ ...NODE[n.kind], borderRadius: 8, padding: "6px 10px", width: Math.min(300, (CW - (row.length - 1) * 10) / row.length), boxSizing: "border-box" }}>
+              <div key={n.name} className="font-sans" style={{ ...NODE[n.kind], borderRadius: 8, padding: "6px 10px", width: Math.min(440, (CW - (row.length - 1) * 10) / row.length), boxSizing: "border-box" }}>
                 <div style={{ fontSize: 13, fontWeight: 700, lineHeight: 1.15 }}>{n.kind === "calc" ? <span style={{ color: T.muted, fontStyle: "italic", marginRight: 4 }}>ƒ</span> : null}{n.name}</div>
                 {n.sub ? <div style={{ fontSize: 12, lineHeight: 1.25, color: T.muted, marginTop: 1 }}>{n.sub}</div> : null}
                 {n.crit ? (
@@ -112,11 +112,11 @@ export function AppLineage(p: NewProps) {
                 ) : null}
               </div>
             ))}
-            {ri > 0 && <span className="font-sans" style={{ position: "absolute", left: "50%", top: -15, transform: "translateX(-50%)", fontSize: 12, color: T.muted, lineHeight: "14px" }}>▲</span>}
+            {ri > 0 && <span className="font-sans" style={{ position: "absolute", left: "50%", top: -13, transform: "translateX(-50%)", fontSize: 12, color: T.muted, lineHeight: "14px" }}>▲</span>}
           </div>
         ))}
       </div>
-      <div className="font-sans" style={{ ...abs(X0, 600, CW, 60), fontSize: 12, lineHeight: 1.35 }}>
+      <div className="font-sans" style={{ ...abs(X0, 628, CW, 56), fontSize: 12, lineHeight: 1.35 }}>
         <div style={{ display: "flex", gap: 16, flexWrap: "wrap", color: T.muted }}>
           <span><span style={{ display: "inline-block", width: 14, height: 10, background: "#EDE7E1", border: `1px solid ${T.line}`, verticalAlign: "middle", marginRight: 5 }} />CDE at golden source</span>
           <span><span style={{ display: "inline-block", width: 14, height: 10, border: `1.5px dashed ${T.muted}`, verticalAlign: "middle", marginRight: 5 }} />ƒ computed field</span>
@@ -129,6 +129,9 @@ export function AppLineage(p: NewProps) {
     </Frame>
   );
 }
+export const AppLineage = (p: NewProps) => <LineageSlide p={p} index={0} />;
+export const AppLineageA2 = (p: NewProps) => <LineageSlide p={p} index={1} />;
+export const AppLineageA3 = (p: NewProps) => <LineageSlide p={p} index={2} />;
 
 /* ---------------------------------- M · architecture ---------------------------------- */
 export function AppArchitecture(p: NewProps) {

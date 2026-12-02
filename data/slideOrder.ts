@@ -82,6 +82,8 @@ export const ORDER: OrderEntry[] = [
   { id: "new-app-register", status: "new", kind: "new", after: 26, appendix: true, replaces: ["p22"] },
   { id: "new-app-scoring", status: "new", kind: "new", after: 26, appendix: true },
   { id: "new-app-lineage", status: "new", kind: "new", after: 26, appendix: true },
+  { id: "new-app-lineage-a2", status: "new", kind: "new", after: 26, appendix: true },
+  { id: "new-app-lineage-a3", status: "new", kind: "new", after: 26, appendix: true },
   { id: "new-app-architecture", status: "new", kind: "new", after: 26, appendix: true }, // the five-layer view, moved off new-09
   { id: "new-app-rules", status: "new", kind: "new", after: 26, appendix: true, replaces: ["p23"] },
   { id: "new-app-costs", status: "new", kind: "new", after: 26, appendix: true },
