@@ -323,8 +323,7 @@ export function IntroSlide({
         {/* the primary objective and its three levers */}
         <div style={abs(0, 0, { width: "100%", height: OBJ.top, background: C.orange, boxSizing: "border-box", padding: "0 20px", display: "flex", alignItems: "center", justifyContent: "space-between" })}>
           <div>
-            <div style={{ ...caps, fontSize: 11, color: C.ink }}>{c.primaryLabel}</div>
-            <div className="font-serif" style={{ fontSize: 23, lineHeight: 1.1, color: C.ink }}>
+            <div className="font-serif" style={{ fontSize: 25, lineHeight: 1.1, color: C.ink }}>
               {c.primaryName}
             </div>
           </div>
