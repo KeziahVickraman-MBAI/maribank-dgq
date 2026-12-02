@@ -88,6 +88,7 @@ export const ORDER: OrderEntry[] = [
   { id: "new-app-rules", status: "new", kind: "new", after: 26, appendix: true, replaces: ["p23"] },
   { id: "new-app-costs", status: "new", kind: "new", after: 26, appendix: true },
   { id: "new-app-remediation", status: "new", kind: "new", after: 26, appendix: true, replaces: ["p21"] },
+  { id: "new-app-remediation-amber", status: "new", kind: "new", after: 26, appendix: true },
   { id: "new-app-refdata", status: "new", kind: "new", after: 26, appendix: true },
   { id: "new-app-shopee", status: "new", kind: "new", after: 26, appendix: true, replaces: ["p26"] },
 ];

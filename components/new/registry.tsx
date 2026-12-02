@@ -1,4 +1,4 @@
-import { AppArchitecture, AppCosts, AppLineage, AppLineageA2, AppLineageA3, AppRefData, AppRegister, AppRemediation, AppRules, AppScoring, AppShopee } from "./Appendix";
+import { AppArchitecture, AppCosts, AppLineage, AppLineageA2, AppLineageA3, AppRefData, AppRegister, AppRemediation, AppRemediationAmber, AppRules, AppScoring, AppShopee } from "./Appendix";
 import { DataSources, WhichData } from "./Foundation";
 import { HowDataFlows } from "./Flow";
 import { HowWeTest, WhatTestShowed } from "./Quality";
@@ -21,6 +21,7 @@ export const NEW_COMPONENTS: Record<string, (p: NewProps) => ReactElement> = {
   "new-app-rules": AppRules,
   "new-app-costs": AppCosts,
   "new-app-remediation": AppRemediation,
+  "new-app-remediation-amber": AppRemediationAmber,
   "new-app-refdata": AppRefData,
   "new-app-shopee": AppShopee,
 };

@@ -305,17 +305,16 @@ export function AppCosts(p: NewProps) {
 }
 
 /* ---------------------------------- P · remediation plan ---------------------------------- */
-export function AppRemediation(p: NewProps) {
-  const [tab, setTab] = useState<"red" | "amber">("red");
+function RemediationSlide({ p, tab }: { p: NewProps; tab: "red" | "amber" }) {
   const redCols = "28px 118px 214px 128px 1fr 118px 168px";
   const ambCols = "176px 290px 300px 1fr 150px 84px";
   return (
     <Frame p={p}>
       <div style={{ ...abs(X0, 122, CW, 30), display: "flex", gap: 8 }}>
         {(["red", "amber"] as const).map((t) => (
-          <button key={t} type="button" onClick={() => setTab(t)} className="font-sans" style={{ fontSize: 13, fontWeight: 700, padding: "4px 14px", borderRadius: 999, cursor: "pointer", border: `1.5px solid ${tab === t ? STATUS(t).edge : T.line}`, background: tab === t ? STATUS(t).bg : T.white, color: tab === t ? STATUS(t).text : T.ink }}>
+          <span key={t} className="font-sans" style={{ fontSize: 13, fontWeight: 700, padding: "4px 14px", borderRadius: 999, border: `1.5px solid ${tab === t ? STATUS(t).edge : T.line}`, background: tab === t ? STATUS(t).bg : T.white, color: tab === t ? STATUS(t).text : T.muted }}>
             {t === "red" ? "Six red rules, five issues" : "Six amber rules"}
-          </button>
+          </span>
         ))}
         <span className="font-sans" style={{ marginLeft: "auto", alignSelf: "center", fontSize: 12, color: T.muted }}>A root cause stays a hypothesis until the investigation confirms it. Dates are targets.</span>
       </div>
@@ -363,35 +362,41 @@ export function AppRemediation(p: NewProps) {
 }
 const STATUS = (t: "red" | "amber") => (t === "red" ? T.red : T.amber);
 
+export const AppRemediation = (p: NewProps) => <RemediationSlide p={p} tab="red" />;
+export const AppRemediationAmber = (p: NewProps) => <RemediationSlide p={p} tab="amber" />;
+
 /* ---------------------------------- Q · reference data and triggers ---------------------------------- */
 export function AppRefData(p: NewProps) {
   const cols = "206px 326px 252px 1fr";
   return (
     <Frame p={p}>
       <div className="font-sans" style={{ ...abs(X0, 124, CW, 24), ...grid(cols) }}>
-        {["Critical reference data", "Measurable check and frequency", "Pass criterion", "If it fails"].map((h) => (
-          <div key={h} style={head}>{h}</div>
+        {["Critical reference data", "Measurable check and frequency", "Pass criterion", "If it fails"].map((h, k) => (
+          <div key={h} style={{ ...head, color: k === 2 ? T.green.text : k === 3 ? T.red.text : head.color }}>{h}</div>
         ))}
       </div>
       {REF_DATA.map((r, i) => (
-        <div key={r.id} className="font-sans" style={{ ...abs(X0, 150 + i * 74, CW, 70), ...grid(cols), background: i % 2 ? T.white : "#FBF9F7", borderLeft: `4px solid ${T.sand}`, boxSizing: "border-box" }}>
+        <div key={r.id} className="font-sans" style={{ ...abs(X0, 150 + i * 74, CW, 70), ...grid(cols), background: i % 2 ? T.white : "#FBF9F7", borderLeft: `4px solid ${T.orange}`, boxSizing: "border-box" }}>
           <div style={{ ...cell, flexDirection: "column", alignItems: "flex-start", justifyContent: "center" }}>
-            <span style={{ display: "flex", gap: 6, alignItems: "center" }}><Chip tone="ref">{r.id}</Chip><b style={{ fontSize: 13 }}>{r.item}</b></span>
+            <span style={{ display: "flex", gap: 6, alignItems: "center" }}>
+              <span style={{ background: T.orange, color: T.white, borderRadius: 999, padding: "1px 9px", fontSize: 12, fontWeight: 700 }}>{r.id}</span>
+              <b style={{ fontSize: 13 }}>{r.item}</b>
+            </span>
             <span style={{ fontSize: 12, color: T.muted }}>{r.owner}</span>
           </div>
           <div style={cell}>{r.check}</div>
-          <div style={cell}>{r.pass}</div>
-          <div style={cell}>{r.fails}</div>
+          <div style={{ ...cell, background: T.green.bg, color: T.green.text, fontWeight: 600, margin: "6px 6px 6px 0", borderRadius: 6, padding: "0 10px" }}>{r.pass}</div>
+          <div style={{ ...cell, background: T.red.bg, color: T.red.text, margin: "6px 6px 6px 0", borderRadius: 6, padding: "0 10px" }}>{r.fails}</div>
         </div>
       ))}
-      <Label style={abs(X0, 456)}>A Tier 2 defect gets Tier 1 handling at once if…</Label>
+      <div className="font-sans" style={{ ...abs(X0, 456), fontSize: 13, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: T.red.text }}>A Tier 2 defect gets Tier 1 handling at once if…</div>
       {TRIGGERS.map((t, i) => (
-        <Card key={i} tone="peach" style={{ ...abs(X0 + i * ((CW - 4 * 10) / 5 + 10), 478, (CW - 4 * 10) / 5, 116), padding: "9px 12px" }}>
-          <span className="font-serif" style={{ fontSize: 24, color: T.orange, lineHeight: 1 }}>{i + 1}</span>
-          <div className="font-sans" style={{ fontSize: 12.5, lineHeight: 1.3, marginTop: 3 }}>{t}</div>
-        </Card>
+        <div key={i} style={{ ...abs(X0 + i * ((CW - 4 * 10) / 5 + 10), 480, (CW - 4 * 10) / 5, 112), padding: "10px 12px", background: T.peach, borderTop: `4px solid ${T.orange}`, borderRadius: 8, boxSizing: "border-box" }}>
+          <span className="font-serif" style={{ display: "inline-flex", width: 28, height: 28, borderRadius: 999, background: T.orange, color: T.white, fontSize: 17, alignItems: "center", justifyContent: "center", lineHeight: 1 }}>{i + 1}</span>
+          <div className="font-sans" style={{ fontSize: 12.5, lineHeight: 1.3, marginTop: 6 }}>{t}</div>
+        </div>
       ))}
-      <div className="font-sans" style={{ ...abs(X0, 604, CW), fontSize: 13, fontWeight: 600 }}>{TIER1_HANDLING}</div>
+      <div className="font-sans" style={{ ...abs(X0, 604, CW, 40), background: T.ink, color: T.white, borderRadius: 8, padding: "0 16px", display: "flex", alignItems: "center", fontSize: 13, fontWeight: 600 }}>{TIER1_HANDLING}</div>
     </Frame>
   );
 }
