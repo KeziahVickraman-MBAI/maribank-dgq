@@ -45,8 +45,8 @@ Where the wording lives (all in `data/scenarios.ts`):
 
 | URL | What it is |
 | --- | --- |
-| `/ecosystem` | 01 Context: MariBank inside the Sea ecosystem. Also slide 3 of the deck, right after the agenda. |
-| `/` (e.g. `/#5`) | The whole deck, 30 slides: the 26 PowerPoint slides plus the ecosystem scene (3) and the three detail mockups, each right after its component slide (14 Cross-sell, 16 Targeting, 18 Customer experience). Slide 5 shows the overview scene. On slide 16, Next switches from the customer view to the bank view before moving on. |
+| `/ecosystem` | Appendix H: MariBank inside the Sea ecosystem (Sea Limited with Shopee, Garena, Monee and MariBank). Also slide 30, the last slide of the deck. |
+| `/` (e.g. `/#5`) | The whole deck, 30 slides: the 26 PowerPoint slides plus the three detail mockups, each right after its component slide (13 Cross-sell, 15 Targeting, 17 Customer experience), and the ecosystem scene as appendix H (30). Slide 4 shows the overview scene. On slide 15, Next switches from the customer view to the bank view before moving on. |
 | `/dirty-data-demo` | The clean vs dirty data demo with the data quality gate, unchanged, kept for the data quality slides. |
 | `/phone/crosssell?scenario=loan&data=dirty&gate=on` | One phone from the dirty-data demo (used for `exports/phones/`). |
 
@@ -91,6 +91,8 @@ python3 scripts/pptx-to-deck.py "Group G - MariBank Hyperpersonalisation Slides 
 The script applies `RENAMES` (currently Kez → Keziah on the title and Thank you slides and in the speaker notes) to the web deck and to the downloadable copy. It never changes the source file.
 
 This rewrites `data/deck.json` and `public/deck-media/`, and copies the .pptx to `public/` for the Download button. It only reads the deck; it never changes it.
+
+Slides 1 (title), 2 (agenda), 3 (introduction to MariBank), 21 (thank you) and 22 (appendix) use the layout of the group's PDF deck, drawn in `components/slides/Covers.tsx` and `components/slides/IntroSlide.tsx`. Their words still come from the .pptx, so the script updates them too, except the slide 3 wording that is not in the .pptx (the title, the Sea Group panel, the scope line and the proposed innovation), which is in `INTRO` at the top of `IntroSlide.tsx`. Slide 3 leaves out the financials on the .pptx slide. The agenda and appendix work out the web-deck slide numbers themselves, and clicking a row jumps to that slide. Scenes placed in the appendix (the ecosystem, H) are added to the appendix list from `components/scene/meta.ts`.
 
 On slide 4, the deck's phone picture and its "Replace this frame…" caption are swapped for the live demo. Everything else on slide 4 comes from the deck. If the demo frame or the three cards move in the deck, update `FRAME` and `CARDS` in `components/slides/Slide04.tsx`.
 
@@ -154,4 +156,10 @@ Each run clears `exports/` first. If a server is already running, use `BASE_URL=
 
 ## Fonts
 
-Cambria and Calibri are used when the browser can find them (most Windows machines with Office). Otherwise the app uses Caladea and Carlito, free fonts with near-identical letter widths. Carlito matches Calibri exactly. Caladea runs about 4% narrower than Cambria, so when Cambria is missing the app adds a little letter-spacing to serif text, and lines break where they do in the deck.
+The deck uses the fonts of the group's PDF: **Fraunces** for headings and **Figtree** for everything else, both from Google Fonts (loaded in `app/layout.tsx`). Fraunces is set without its "wonky" alternate letters. Both fonts run wider than the Cambria and Calibri the .pptx was laid out in, so slides drawn from the .pptx scale their text (`FONT_SCALE` in `components/deck/PptxSlide.tsx`) and lines break where they do in the deck.
+
+If `npm run dev` logs "Failed to download `Fraunces` from Google Fonts" with a certificate error, a proxy or antivirus is inspecting HTTPS. Start the server with Windows' certificates instead:
+
+```powershell
+$env:NODE_OPTIONS = "--use-system-ca"; npm run dev
+```

@@ -13,4 +13,4 @@ Thank you to everyone who has contributed to this project!
 
 <!-- Add your name below, one per line -->
 
-- _(placeholder — names to be added)_
+- Jin Ong

@@ -16,11 +16,13 @@
   --color-frame: #2a211c;
   --color-skeleton: #ead9cd;
 
-  /* Cambria / Calibri first (installed with Office); Caladea / Carlito are
-     metric-compatible open fonts so layout matches on machines without Office. */
-  --font-serif: Cambria, var(--font-caladea), Georgia, serif;
-  --font-sans: Calibri, var(--font-carlito), "Segoe UI", sans-serif;
+  /* Fraunces (headings) and Figtree (body), the fonts of the group's PDF deck. */
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-figtree), "Segoe UI", sans-serif;
 }
+
+/* As in the PDF: Fraunces with its optical size following the text size, and without the "wonky" alternate letters. */
+.font-serif { font-variation-settings: "WONK" 0; }
 
 html,
 body {
@@ -28,8 +30,6 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
-
-html.no-cambria .font-serif { letter-spacing: 0.018em; }
 
 @keyframes toast-in {
   from { opacity: 0; transform: translate(-50%, 8px); }
