@@ -350,9 +350,9 @@ export function IntroSlide({
               style={{
                 flex: 1,
                 display: "flex",
-                alignItems: "center",
+                alignItems: "flex-start", // top-aligned: numbers and first lines sit on one line across the row
                 gap: 10,
-                padding: "0 16px",
+                padding: "12px 16px 0",
                 borderLeft: i ? "1px solid #FFD9C4" : undefined,
               }}
             >

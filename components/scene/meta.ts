@@ -4,7 +4,7 @@
  * experience), then the ecosystem (A) and the business model (B) as the first two appendix slides. The business
  * model has no standalone route, so it is not in SCENE_ORDER.
  */
-export type SceneSlug = "ecosystem" | "business-model" | "overview" | "cross-sell" | "customer-experience" | "targeting";
+export type SceneSlug = "ecosystem" | "business-model" | "valuation" | "overview" | "cross-sell" | "customer-experience" | "targeting";
 
 export const SCENE_ORDER: SceneSlug[] = ["ecosystem", "overview", "cross-sell", "customer-experience", "targeting"];
 
@@ -42,6 +42,16 @@ export const SCENE_META: Record<
     exportName: "00-business-model",
     short: "Business model",
     appendix: "MariBank Singapore’s business model",
+  },
+  valuation: {
+    num: "D",
+    label: "Appendix: financial value",
+    title: "Income Approach: the valuation workings behind S$213,000 a year",
+    page: 0,
+    steps: 1,
+    exportName: "00-valuation",
+    short: "Valuation workings",
+    appendix: "Valuation workings",
   },
   overview: {
     num: "02",

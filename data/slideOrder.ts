@@ -72,6 +72,7 @@ export const ORDER: OrderEntry[] = [
   { id: "s-ecosystem", status: "old", kind: "scene", slug: "ecosystem", after: 19 }, // A
   { id: "s-business-model", status: "old", kind: "scene", slug: "business-model", after: 19 }, // B
   { id: "p5", status: "old", kind: "pptx", n: 5, appendix: true }, // C: data journey, moved out of the presentation flow
+  { id: "s-valuation", status: "old", kind: "scene", slug: "valuation", after: 19 }, // D: valuation workings, linked from the valuation slide
   { id: "p20", status: "old", kind: "pptx", n: 20 }, // pitfalls and root causes
   { id: "p21", status: "old", kind: "pptx", n: 21 }, // controls and remediation
   { id: "p22", status: "old", kind: "pptx", n: 22 }, // CDE register (ten elements)

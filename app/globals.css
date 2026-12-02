@@ -53,6 +53,21 @@ body {
 .deck-slide { position: absolute; inset: 0; visibility: hidden; }
 .deck-slide.active { visibility: visible; }
 .deck-el { transition: opacity 0.35s ease; }
+/* Full screen: the title slide's cream backdrop carries on past the slide (TitleFill in DeckApp), so where the photo
+   meets that extra space it fades into it instead of ending in a hard line. Only those edges fade: top and bottom on a
+   screen taller than 16:9, the right side on a wider one; an edge that meets the real screen edge stays as it is. */
+@media (max-aspect-ratio: 16/9) {
+  :root:fullscreen .title-photo {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+  }
+}
+@media (min-aspect-ratio: 1281/720) {
+  :root:fullscreen .title-photo {
+    -webkit-mask-image: linear-gradient(to left, transparent 0, #000 7%);
+    mask-image: linear-gradient(to left, transparent 0, #000 7%);
+  }
+}
 .deck-el[data-hidden] { opacity: 0; pointer-events: none; }
 
 .deck-toolbar {

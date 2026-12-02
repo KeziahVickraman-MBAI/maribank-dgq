@@ -10,6 +10,7 @@ import { OverviewScene } from "@/components/scene/OverviewScene";
 import EDGES from "@/data/deck-edges.json";
 import { EcosystemScene } from "@/components/scene/EcosystemScene";
 import { BusinessModelScene } from "@/components/scene/BusinessModelScene";
+import { ValuationScene } from "@/components/scene/ValuationScene";
 import { SceneStage } from "@/components/scene/SceneStage";
 import { CrossSellScene } from "@/components/scene/CrossSellScene";
 import { BirthdayScene } from "@/components/scene/BirthdayScene";
@@ -83,8 +84,8 @@ const NOTES: Record<number, string[]> = {
     "We monetise the data in two ways, using MIT’s framework. We Improve our business processes and decisions: cross-selling brings higher conversion and contribution per customer with less manual campaign work, and segment targeting means better-informed decisions, less marketing wastage and more productive teams. And we Wrap our products in a personalised dashboard and experience: spending insights, birthday greetings and personalised rewards. We do not Sell data.",
   ],
   7: [
-    "KEZIAH (0:25). We value the data with the Income Approach, because it captures the benefit of actually using the data. The Market Approach lacks comparable deals, and the Cost Approach misses the data’s commercial potential.",
-    "The Incremental Revenue method gives 288,000 dollars of benefit a year, mostly from the Mari Credit Card. After 75,000 dollars of extra operating cost, that is about 213,000 dollars net. The Reduced Cost method gives about 71,000 dollars. We prefer Incremental Revenue because growth is the main objective. All figures are hypothetical; the workings are in Appendix D of our report.",
+    "KEZIAH (0:25). There are three ways to value data. The Market Approach does not fit: there are few comparable deals in proprietary banking and ecosystem data. The Cost Approach does not fit either: replacement cost misses the data’s commercial potential. The Income Approach does, because it captures the benefit of actually using the data.",
+    "It has two methods. Incremental Revenue gives 288,000 dollars a year, mostly from the Mari Credit Card; after 75,000 dollars of operating cost, about 213,000 net. Reduced Cost gives about 71,000. We prefer Incremental Revenue because revenue growth is the main way hyperpersonalisation supports MariBank’s profitability. These figures cover only this project’s use cases: as the bank takes hyperpersonalisation to more products and journeys, the benefit grows, so the room to scale is high. The full workings are in Appendix D.",
   ],
 };
 
@@ -218,14 +219,23 @@ const edgeKey = (e: Entry) => e.edge ?? (e.scene ? `s:${e.scene}` : e.newId ? `n
 type Edges = { top: Edge; bottom: Edge; left: Edge; right: Edge };
 const WHITE = { top: "#FFFFFF", bottom: "#FFFFFF", left: "#FFFFFF", right: "#FFFFFF" };
 const EDGE_OVERRIDES: Record<string, Edges> = { p1: WHITE, p18: WHITE, p19: WHITE };
+const edgesOf = (e: Entry) => EDGE_OVERRIDES[edgeKey(e)] ?? (EDGES as Record<string, Edges>)[edgeKey(e)];
 /**
- * In full screen the title slide fills the whole screen instead: orange under the text, then the photo's cream
- * backdrop from where the photo's curve meets the top and bottom edges (61.7% across).
+ * In full screen the title slide fills the whole screen with its own design: orange, and the photo's cream
+ * backdrop, whose left edge is a circle (measured from public/deck-media/image-1-1.png: centre (1405, 360),
+ * radius 705, in slide px). The circle is drawn beyond the slide so the curve carries on past its edges.
  */
-const TITLE_SPLIT = "linear-gradient(to right, #FF6100 0 61.7%, #FFF8F5 61.7% 100%)";
-const FULLSCREEN_EDGES: Record<string, Edges> = { p1: { top: TITLE_SPLIT, bottom: TITLE_SPLIT, left: "#FF6100", right: "#FFF8F5" } };
-const edgesOf = (e: Entry, full = false) =>
-  (full ? FULLSCREEN_EDGES[edgeKey(e)] : undefined) ?? EDGE_OVERRIDES[edgeKey(e)] ?? (EDGES as Record<string, Edges>)[edgeKey(e)];
+const TITLE_CURVE = { cx: 1405, cy: 360, r: 705 };
+function TitleFill({ stage, scale }: { stage: { w: number; h: number }; scale: number }) {
+  const x0 = (stage.w - 1280 * scale) / 2;
+  const y0 = (stage.h - 720 * scale) / 2;
+  const r = TITLE_CURVE.r * scale;
+  return (
+    <div className="deck-band" aria-hidden style={{ position: "absolute", inset: 0, zIndex: 0, overflow: "hidden", background: "#FF6100" }}>
+      <div style={{ position: "absolute", left: x0 + TITLE_CURVE.cx * scale - r, top: y0 + TITLE_CURVE.cy * scale - r, width: 2 * r, height: 2 * r, borderRadius: "50%", background: "#FFF8F5" }} />
+    </div>
+  );
+}
 /**
  * An edge's colours reduced to the backgrounds it starts and ends on (the slide colour, a photo's plain
  * backdrop). Where the edge runs through a photo or a drawing, the band would repeat it as streaks; those
@@ -489,8 +499,18 @@ export function DeckApp() {
   }, [slide, inner, runN, visit]);
 
   // scenes draw their own page number: keep it in step with where this show mode puts them
+  // scenes in the appendix also take their letter from their place among the appendix slides
   useMemo(() => {
-    for (const e of SLIDES) if (e.scene) SCENE_META[e.scene].page = e.n;
+    SLIDES.forEach((e, i) => {
+      if (!e.scene) return;
+      SCENE_META[e.scene].page = e.n;
+      if (SCENE_META[e.scene].appendix) SCENE_META[e.scene].num = appendixLetterAt(SLIDES, i);
+    });
+  }, [SLIDES]);
+  // the valuation slide's "Full workings" button goes to the valuation workings in the appendix
+  const workings = useMemo(() => {
+    const e = SLIDES.find((x) => x.scene === "valuation");
+    return e ? { n: e.n, letter: appendixLetterAt(SLIDES, SLIDES.indexOf(e)) } : undefined;
   }, [SLIDES]);
   const nav: CoverNav = { webRange, go: (n: number) => show(n - 1) };
   const introLinks = useMemo(() => introLinksIn(SLIDES), [SLIDES]);
@@ -509,7 +529,7 @@ export function DeckApp() {
       return <Slide key={i === cur ? `live-${visit}-${runN}` : "idle"} n={s.n} num={s.appendix ? appendixLetterAt(SLIDES, i) : meta.num} label={meta.label} title={meta.title} step={i === cur ? inner : (s.steps ?? 0)} run={runN} active={i === cur} setStep={setInner} />;
     }
     if (s.orig === COVER.strategy) return <StrategySlide slide={s} />;
-    if (s.orig === COVER.value) return <ValueSlide slide={s} />;
+    if (s.orig === COVER.value) return <ValueSlide slide={s} workings={workings} go={nav.go} />;
     if (s.orig === COVER.title) return <TitleSlide slide={s} />;
     if (s.orig === COVER.agenda) return <AgendaSlide slide={s} appendix={DECK.slides[COVER.appendix - 1]} nav={nav} />;
     if (s.orig === COVER.intro) return <IntroSlide slide={s} next={nextOfIn(SLIDES, i)} go={nav.go} factLinks={introLinks} />;
@@ -522,7 +542,7 @@ export function DeckApp() {
     <div className={`deck-root ${idle && !notes ? "is-idle" : ""}`}>
       <div className="deck-shell" style={{ right: notes ? 380 : 0 }}>
         <div ref={stageRef} className="deck-stage">
-          <Bands edges={edgesOf(slide, full)} stage={stage} scale={scale} />
+          {full && slide.orig === COVER.title ? <TitleFill stage={stage} scale={scale} /> : <Bands edges={edgesOf(slide)} stage={stage} scale={scale} />}
           <div className="deck-scaler" style={{ width: 1280 * scale, height: 720 * scale }}>
             <div className="deck-slides" style={{ transform: `scale(${scale})` }}>
               {SLIDES.map((s, i) => (
@@ -711,6 +731,7 @@ function DeckScene({ slug, active, bankView, onBankView }: { slug: SceneSlug; ac
   }, [active, steps]);
   if (slug === "ecosystem") return <EcosystemScene key={steps.run} />;
   if (slug === "business-model") return <BusinessModelScene />;
+  if (slug === "valuation") return <ValuationScene />;
   if (slug === "cross-sell") return <CrossSellScene key={steps.run} steps={steps} />;
   if (slug === "customer-experience") return <BirthdayScene key={steps.run} steps={steps} />;
   return <TargetingScene key={steps.run} active={active} view={bankView ? "bank" : "customer"} onViewChange={(v) => onBankView(v === "bank")} />;

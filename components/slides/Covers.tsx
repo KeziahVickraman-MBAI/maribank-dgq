@@ -109,9 +109,11 @@ export function TitleSlide({ slide }: { slide: DeckSlide }) {
   const label = textOf(bySize(slide, 12));
   return (
     <Frame bg={C.orange}>
+      {/* the photo's cream backdrop: a circle (centre 1405, 360; radius 705), drawn behind the photo so its edges can fade into it in full screen */}
+      <div aria-hidden style={abs(1405 - 705, 360 - 705, { width: 1410, height: 1410, borderRadius: "50%", background: "#FFF8F5" })} />
       {pic && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={pic.src} alt={pic.alt || ""} draggable={false} style={abs(pic.x * IN, 0, { width: pic.w * IN, height: 720 })} />
+        <img className="title-photo" src={pic.src} alt={pic.alt || ""} draggable={false} style={abs(pic.x * IN, 0, { width: pic.w * IN, height: 720 })} />
       )}
       <div className="font-sans text-white" style={abs(64, 34, { fontSize: 13, fontWeight: 600, opacity: 0.9, letterSpacing: "0.02em" })}>
         {eyebrow}
