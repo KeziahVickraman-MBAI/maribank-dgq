@@ -171,7 +171,7 @@ export const COMPONENT_COPY = {
     dataUsed: ["Account status", "Transaction amount", "Savings end-of-day balance", "Income and verified date", "Consent and effective time", "Flag and rule version", "Credit bureau grade (bought)"],
     wrong: "**1,200 credit-offer customers have no income on file.** The savings snapshot ran late **once in 30 runs**, and an offer showed **S$50 instead of S$5**.",
     root: "Root cause (hypothesis): savings-only onboarding does not ask for income; one batch overrun; EUC (offer table in a spreadsheet)",
-    fix: ["Tactical: **Leave missing-income customers out of credit offers.** Fall back on the previous savings snapshot, and pause invest prompts once it is more than 24 hours old.", "Strategic: **Ask for MyInfo income before a card invite.** Add an alert for batch overruns, and move the offer table out of the spreadsheet into a controlled system."],
+    fix: ["Tactical: **Leave missing-income customers out of credit offers.** Use the previous savings snapshot; pause invest prompts if it is over 24 hours old.", "Strategic: **Ask for MyInfo income before a card invite.** Alert on batch overruns; move the offer table into a controlled system."],
     control: ["**Tier 1, blocked at once.** Income present: **red** (97.60%). Income under 12 months old: **amber** (96.40%). No posting after account closure: **amber** (99.70%).", "**Tier 2.** Savings snapshot ready by 06:00: **amber** (96.67%)."],
   },
   targeting: {
