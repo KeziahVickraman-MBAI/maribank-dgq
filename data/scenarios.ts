@@ -1034,7 +1034,7 @@ export const CROSS_SELL_DETAIL = {
       body: "",
       chips: ["Card active", "Consent Y (read at send time)", "No late payment", "Credit bureau grade within approved range", "Offer terms match the approved catalogue"],
     },
-    { id: "value", label: "Value and owner", body: "S$1.44m a year (our assumption) · Head of Cards accountable; Credit Risk and Compliance approve the offer." },
+    { id: "value", label: "Value and owner", body: "Improve: revenue and cost reduction · Head of Cards accountable; Credit Risk and Compliance approve the offer." },
     { id: "wrong", label: "If the data is wrong", body: "A day-old card status means a loan offer to a blocked card; an offer-table typo shows S$50, not S$5.", warning: true },
   ] as PointCard[],
   /** step number → card highlighted (none on step 5) */

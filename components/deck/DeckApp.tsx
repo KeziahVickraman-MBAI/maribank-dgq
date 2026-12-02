@@ -17,12 +17,13 @@ import { useSteps } from "@/components/scene/useSteps";
 import { SCENE_META, type SceneSlug } from "@/components/scene/meta";
 import { AgendaSlide, AppendixSlide, ThankYouSlide, TitleSlide, type AppendixRow, type CoverNav } from "@/components/slides/Covers";
 import { IntroSlide } from "@/components/slides/IntroSlide";
+import { StrategySlide, ValueSlide } from "@/components/slides/StrategySlides";
 
 const DECK = deckData as unknown as DeckData;
 const PPTX_URL = "/Group-G-MariBank-Hyperpersonalisation.pptx";
 
 /** A slide in the web deck: a slide from the .pptx (`orig` = its number in PowerPoint) or a mockup scene. */
-type Entry = DeckSlide & { orig: number | null; scene?: SceneSlug; after?: number };
+type Entry = DeckSlide & { orig: number | null; scene?: SceneSlug; after?: number; moved?: boolean };
 
 /** Scenes inserted into the deck, after the given PowerPoint slide: each detail mockup right after its
  * component slide, and the ecosystem (A) and business model (B) as the first two appendix slides, right after
@@ -34,10 +35,41 @@ const SCENE_AFTER: Record<number, SceneSlug[]> = {
   14: ["customer-experience"],
   [APPENDIX_DIVIDER]: ["ecosystem", "business-model"],
 };
-/** The .pptx letters its appendix slides A to G; the scenes in front of them push each letter on (A → C …). */
-const APPENDIX_SHIFT = SCENE_AFTER[APPENDIX_DIVIDER].length;
-const shiftLetter = (s: DeckSlide): DeckSlide => {
-  if (s.n <= APPENDIX_DIVIDER || !APPENDIX_SHIFT) return s;
+/** PowerPoint slides left out of the web deck: 24, "Financial assumptions behind the S$2.8m a year" (old figures with no basis). */
+const DROPPED = new Set([24]);
+
+/**
+ * PowerPoint slides moved out of the presentation flow into the appendix, placed after the appendix scenes:
+ * 5, "The climb starts at base camp" (our data journey). `name` and `topic` are its row on the appendix slide.
+ */
+const MOVED_TO_APPENDIX: { n: number; label: string; name: string; topic: string }[] = [
+  { n: 5, label: "Appendix: data journey", name: "Our data journey", topic: "Data foundations before the AI" },
+];
+const MOVED = new Set(MOVED_TO_APPENDIX.map((m) => m.n));
+const MOVED_LETTER = (i: number) => String.fromCharCode(65 + SCENE_AFTER[APPENDIX_DIVIDER].length + i);
+/** A moved slide's section header ("02  Our data journey") becomes its appendix letter and label. */
+const toAppendix = (s: DeckSlide, i: number): DeckSlide => ({
+  ...s,
+  elements: s.elements.map((el) => {
+    if (el.t !== "shape" || !el.text || Math.abs(el.y - 0.32) > 0.02) return el;
+    const [p0, ...paras] = el.text.paras;
+    const [r0, r1, ...runs] = p0?.runs ?? [];
+    if (r0?.sz !== 18 || r1?.sz !== 12) return el;
+    return { ...el, text: { ...el.text, paras: [{ ...p0, runs: [{ ...r0, text: `${MOVED_LETTER(i)}  ` }, { ...r1, text: MOVED_TO_APPENDIX[i].label }, ...runs] }, ...paras] } };
+  }),
+});
+
+/**
+ * The .pptx letters its appendix slides A to G. On the web the scenes and moved slides come first and dropped
+ * slides are gone, so each kept appendix slide is re-lettered by its place: A and B (scenes), C (moved), then D …
+ */
+const APPENDIX_SHIFT = SCENE_AFTER[APPENDIX_DIVIDER].length + MOVED_TO_APPENDIX.length;
+const APPENDIX_LETTER = new Map(
+  DECK.slides.filter((s) => s.n > APPENDIX_DIVIDER && !DROPPED.has(s.n)).map((s, i) => [s.n, String.fromCharCode(65 + APPENDIX_SHIFT + i)]),
+);
+const reletter = (s: DeckSlide): DeckSlide => {
+  const letter = APPENDIX_LETTER.get(s.n);
+  if (!letter) return s;
   return {
     ...s,
     elements: s.elements.map((el) => {
@@ -46,31 +78,79 @@ const shiftLetter = (s: DeckSlide): DeckSlide => {
       const [r0, ...runs] = p0?.runs ?? [];
       const m = r0?.sz === 18 ? r0.text?.match(/^([A-Z])(\s*)$/) : null;
       if (!m) return el;
-      const letter = String.fromCharCode(m[1].charCodeAt(0) + APPENDIX_SHIFT);
       return { ...el, text: { ...el.text, paras: [{ ...p0, runs: [{ ...r0, text: letter + m[2] }, ...runs] }, ...paras] } };
     }),
   };
 };
 
+/**
+ * The value box on the three component slides showed a figure ("S$1.44m", "a year · Wrap") with no basis. It now
+ * shows the lever and financial value from the report's data monetisation table (page 02).
+ */
+const VALUE_BOX: Record<number, [string, string]> = {
+  12: ["Improve", "Revenue and cost reduction"],
+  13: ["Improve", "Revenue and cost reduction"],
+  14: ["Wrap", "Social capital"], // "and indirect revenue" does not fit the box
+};
+const revalue = (s: DeckSlide): DeckSlide => {
+  const v = VALUE_BOX[s.n];
+  if (!v) return s;
+  return {
+    ...s,
+    elements: s.elements.map((el) => {
+      if (el.t !== "shape" || !el.text) return el;
+      const [p0] = el.text.paras;
+      const r0 = p0?.runs[0];
+      const text = r0?.text ?? "";
+      if (/^S\$[\d.]+m$/.test(text)) return { ...el, text: { ...el.text, paras: [{ ...p0, runs: [{ ...r0, text: v[0] }] }] } };
+      if (/^a year\b/.test(text)) return { ...el, text: { ...el.text, paras: [{ ...p0, runs: [{ ...r0, text: v[1] }] }] } };
+      return el;
+    }),
+  };
+};
+
+/** Speaker notes for slides rebuilt on the web (the .pptx notes describe the old content). */
+const NOTES: Record<number, string[]> = {
+  6: [
+    "KEZIAH (0:25). Data flows in from the left: MariBank’s own customer data and aggregated Shopee insights. It feeds a trusted data foundation and a data culture embedded across the firm. AI-driven hyperpersonalisation is the tool that puts that data to work, and the result is higher profitability.",
+    "We monetise the data in two ways, using MIT’s framework. We Improve our business processes and decisions: cross-selling brings higher conversion and contribution per customer with less manual campaign work, and segment targeting means better-informed decisions, less marketing wastage and more productive teams. And we Wrap our products in a personalised dashboard and experience: spending insights, birthday greetings and personalised rewards. We do not Sell data.",
+  ],
+  7: [
+    "KEZIAH (0:25). We value the data with the Income Approach, because it captures the benefit of actually using the data. The Market Approach lacks comparable deals, and the Cost Approach misses the data’s commercial potential.",
+    "The Incremental Revenue method gives 288,000 dollars of benefit a year, mostly from the Mari Credit Card. After 75,000 dollars of extra operating cost, that is about 213,000 dollars net. The Reduced Cost method gives about 71,000 dollars. We prefer Incremental Revenue because growth is the main objective. All figures are hypothetical; the workings are in Appendix D of our report.",
+  ],
+};
+
 const SLIDES: Entry[] = (() => {
   const out: Entry[] = [];
   for (const s of DECK.slides) {
-    out.push({ ...shiftLetter(s), orig: s.n });
+    if (DROPPED.has(s.n) || MOVED.has(s.n)) continue;
+    out.push({ ...revalue(reletter(s)), notes: NOTES[s.n] ?? s.notes, orig: s.n });
     for (const slug of SCENE_AFTER[s.n] ?? [])
       out.push({ n: 0, orig: null, scene: slug, after: s.n, layout: "scene", bg: "#FFFFFF", title: SCENE_META[slug].title, elements: [], notes: [], hidden: false });
+    if (s.n === APPENDIX_DIVIDER)
+      MOVED_TO_APPENDIX.forEach((m, i) => {
+        const moved = DECK.slides.find((d) => d.n === m.n);
+        if (moved) out.push({ ...toAppendix(moved, i), orig: moved.n, moved: true });
+      });
   }
   return out.map((e, i) => ({ ...e, n: i + 1 })); // n = position in the web deck (shown as the page number)
 })();
 
+// Scenes show their own page number: keep it in step with where the deck puts them.
+for (const e of SLIDES) if (e.scene) SCENE_META[e.scene].page = e.n;
+
 /** PowerPoint slides drawn in the layout of the group's PDF deck (components/slides/Covers.tsx) instead of from the .pptx shapes. */
-const COVER = { title: 1, agenda: 2, intro: 3, thanks: 18, appendix: 19 } as const;
+const COVER = { title: 1, agenda: 2, intro: 3, strategy: 6, value: 7, thanks: 18, appendix: 19 } as const;
 const COVER_SLIDES = new Set<number>(Object.values(COVER));
 
 /** Web-deck numbers for PowerPoint slides a..b. A scene belongs to the section of the slide it follows. */
 const webRange = (a: number, b: number): [number, number] => {
   const inRange = (k: number) => k >= a && k <= b;
-  const ns = SLIDES.filter((e) => (e.orig != null ? inRange(e.orig) : e.after != null && inRange(e.after))).map((e) => e.n);
-  return ns.length ? [Math.min(...ns), Math.max(...ns)] : [a, b];
+  // a slide moved to the appendix counts as part of the appendix, not of its old section
+  const sectionOf = (e: Entry) => (e.moved ? APPENDIX_DIVIDER : (e.orig ?? e.after ?? NaN));
+  const ns = SLIDES.filter((e) => inRange(sectionOf(e))).map((e) => e.n);
+  return ns.length ? [Math.min(...ns), Math.max(...ns)] : [NaN, NaN]; // not in the web deck (dropped)
 };
 
 /** The slide after web slide i (0-based): its number and its section label, e.g. "02 Our innovation". */
@@ -91,10 +171,13 @@ const INTRO_LINKS = (["ecosystem", "business-model"] as const).map((slug) => {
 });
 
 /** Scenes placed in the appendix, as extra rows on the appendix slide. */
-const APPENDIX_SCENES: AppendixRow[] = SLIDES.filter((e) => e.scene && SCENE_META[e.scene].appendix).map((e) => {
-  const m = SCENE_META[e.scene!];
-  return { letter: m.num, name: m.appendix!, topic: m.label.replace(/^Appendix:\s*(.)/, (_, c: string) => c.toUpperCase()), web: e.n };
-});
+const APPENDIX_SCENES: AppendixRow[] = [
+  ...SLIDES.filter((e) => e.scene && SCENE_META[e.scene].appendix).map((e) => {
+    const m = SCENE_META[e.scene!];
+    return { letter: m.num, name: m.appendix!, topic: m.label.replace(/^Appendix:\s*(.)/, (_, c: string) => c.toUpperCase()), web: e.n };
+  }),
+  ...MOVED_TO_APPENDIX.map((m, i) => ({ letter: MOVED_LETTER(i), name: m.name, topic: m.topic, web: SLIDES.find((e) => e.moved && e.orig === m.n)?.n ?? NaN })),
+];
 
 /** Deck slides (by their PowerPoint number) that can also open a scene full screen (D key or the toolbar). */
 const DEMO_SLIDES: Record<number, SceneSlug> = { 12: "cross-sell", 13: "targeting", 14: "customer-experience" };
@@ -111,9 +194,17 @@ const edgeKey = (e: Entry) => (e.scene ? `s:${e.scene}` : `p${e.orig}`);
  * Bands set by hand: the orange cover slides (title, thank you, appendix) sit on white, like the white content
  * slides, so the slide's own edge stays visible instead of the orange running off the screen.
  */
+type Edges = { top: Edge; bottom: Edge; left: Edge; right: Edge };
 const WHITE = { top: "#FFFFFF", bottom: "#FFFFFF", left: "#FFFFFF", right: "#FFFFFF" };
-const EDGE_OVERRIDES: Record<string, { top: Edge; bottom: Edge; left: Edge; right: Edge }> = { p1: WHITE, p18: WHITE, p19: WHITE };
-const edgesOf = (e: Entry) => EDGE_OVERRIDES[edgeKey(e)] ?? (EDGES as Record<string, { top: Edge; bottom: Edge; left: Edge; right: Edge }>)[edgeKey(e)];
+const EDGE_OVERRIDES: Record<string, Edges> = { p1: WHITE, p18: WHITE, p19: WHITE };
+/**
+ * In full screen the title slide fills the whole screen instead: orange under the text, then the photo's cream
+ * backdrop from where the photo's curve meets the top and bottom edges (61.7% across).
+ */
+const TITLE_SPLIT = "linear-gradient(to right, #FF6100 0 61.7%, #FFF8F5 61.7% 100%)";
+const FULLSCREEN_EDGES: Record<string, Edges> = { p1: { top: TITLE_SPLIT, bottom: TITLE_SPLIT, left: "#FF6100", right: "#FFF8F5" } };
+const edgesOf = (e: Entry, full = false) =>
+  (full ? FULLSCREEN_EDGES[edgeKey(e)] : undefined) ?? EDGE_OVERRIDES[edgeKey(e)] ?? (EDGES as Record<string, Edges>)[edgeKey(e)];
 /**
  * An edge's colours reduced to the backgrounds it starts and ends on (the slide colour, a photo's plain
  * backdrop). Where the edge runs through a photo or a drawing, the band would repeat it as streaks; those
@@ -245,6 +336,15 @@ export function DeckApp() {
     return () => ro.disconnect();
   }, []);
 
+  // --- full screen (the title slide's bands change with it) -----------------------
+  const [full, setFull] = useState(false);
+  useEffect(() => {
+    const on = () => setFull(!!document.fullscreenElement);
+    on();
+    document.addEventListener("fullscreenchange", on);
+    return () => document.removeEventListener("fullscreenchange", on);
+  }, []);
+
   // --- actions -----------------------------------------------------------------
   const toggleFull = useCallback(() => {
     try {
@@ -324,6 +424,8 @@ export function DeckApp() {
     if (s.orig === 4) return <OverviewScene key={i === cur ? `live-${visit}` : "idle"} startOpen={i !== cur} />;
     if (s.orig === COVER.title) return <TitleSlide slide={s} />;
     if (s.orig === COVER.agenda) return <AgendaSlide slide={s} appendix={DECK.slides[COVER.appendix - 1]} nav={nav} />;
+    if (s.orig === COVER.strategy) return <StrategySlide slide={s} />;
+    if (s.orig === COVER.value) return <ValueSlide slide={s} />;
     if (s.orig === COVER.intro) return <IntroSlide slide={s} next={nextOf(i)} go={nav.go} factLinks={INTRO_LINKS} />;
     if (s.orig === COVER.thanks) return <ThankYouSlide slide={s} />;
     if (s.orig === COVER.appendix) return <AppendixSlide slide={s} deck={DECK.slides} nav={nav} extra={APPENDIX_SCENES} />;
@@ -334,7 +436,7 @@ export function DeckApp() {
     <div className={`deck-root ${idle && !notes ? "is-idle" : ""}`}>
       <div className="deck-shell" style={{ right: notes ? 380 : 0 }}>
         <div ref={stageRef} className="deck-stage">
-          <Bands edges={edgesOf(slide)} stage={stage} scale={scale} />
+          <Bands edges={edgesOf(slide, full)} stage={stage} scale={scale} />
           <div className="deck-scaler" style={{ width: 1280 * scale, height: 720 * scale }}>
             <div className="deck-slides" style={{ transform: `scale(${scale})` }}>
               {SLIDES.map((s, i) => (

@@ -7,11 +7,11 @@ Everything here is synthetic, and the app is labelled "Concept mockup — not th
 
 ## The component scenes (one slide each, 1280 × 720)
 
-Component order: **1 Cross-sell · 2 Customer experience · 3 Data-driven consumer targeting.** `/overview` is approved; don't change it. The detail scenes start from the same phone screens.
+Component order on the overview (slide 4): **1 Cross-sell · 2 Data-driven consumer targeting · 3 Customer experience.** `/overview` is approved; don't change it. The detail scenes start from the same phone screens.
 
 | URL | Page | What it shows |
 | --- | --- | --- |
-| `/overview` | 4 | Three phones, one per component. Static. |
+| `/overview` | 4 | Three phones, one per component; the bank's analytics view beside targeting and the customer's personal insights beside customer experience. Static. |
 | `/cross-sell` | 5 | Point cards (left) + phone in the "Interactive demo" frame (right), 5 steps: home → Courts S$2,400 → checks → "Spread it out?" → instalment plan and "Response logged to profile". |
 | `/customer-experience` | 6 | Same layout, 4 steps: birthday confetti → code BDAY-7F3K → "Your year with Mari" insight → "My spending this month" with "Set a budget". |
 | `/targeting` | 7 | A toggle between "What the customer sees" (Priya, Marcus, Aisha, with callouts pointing at the phone) and "What the bank sees" (data feeds strip, segment table ranked by value, drill-down funnel for the selected row, one-prompt-a-day overlap panel). |
@@ -45,8 +45,8 @@ Where the wording lives (all in `data/scenarios.ts`):
 
 | URL | What it is |
 | --- | --- |
-| `/ecosystem` | Appendix A: MariBank as an ecosystem bank (Sea Limited with Shopee, Garena, Monee and MariBank). Also slide 23 of the deck. |
-| `/` (e.g. `/#5`) | The whole deck, 31 slides: the 26 PowerPoint slides plus the three detail mockups, each right after its component slide (13 Cross-sell, 15 Targeting, 17 Customer experience), and, as the first two appendix slides, the ecosystem scene (A, 23) and MariBank Singapore's business model (B, 24, `components/scene/BusinessModelScene.tsx`, wording in `BUSINESS_MODEL_SCENE`). The .pptx appendix slides follow as C–I (25–31): the web deck moves their letters on by two. The two icons at the top right of slide 3 open slides 23 and 24. Slide 4 shows the overview scene. On slide 15, Next switches from the customer view to the bank view before moving on. |
+| `/ecosystem` | Appendix A: MariBank as an ecosystem bank (Sea Limited with Shopee, Garena, Monee and MariBank). Also slide 22 of the deck. |
+| `/` (e.g. `/#5`) | The whole deck, 30 slides: 25 of the 26 PowerPoint slides (24, "Financial assumptions behind the S$2.8m a year", is left out: its figures had no basis) plus the three detail mockups, each right after its component slide (12 Cross-sell, 14 Targeting, 16 Customer experience), and, as the first appendix slides, the ecosystem scene (A, 22), MariBank Singapore's business model (B, 23, `components/scene/BusinessModelScene.tsx`, wording in `BUSINESS_MODEL_SCENE`) and PowerPoint slide 5, "The climb starts at base camp" (C, 24), moved out of the presentation flow (`MOVED_TO_APPENDIX` in `components/deck/DeckApp.tsx`). The .pptx appendix slides follow as D–I (25–30): the web deck re-letters them in order. The two icons at the top right of slide 3 open slides 22 and 23. Slide 4 shows the overview scene. On slide 14, Next switches from the customer view to the bank view before moving on. |
 | `/dirty-data-demo` | The clean vs dirty data demo with the data quality gate, unchanged, kept for the data quality slides. |
 | `/phone/crosssell?scenario=loan&data=dirty&gate=on` | One phone from the dirty-data demo (used for `exports/phones/`). |
 
@@ -54,7 +54,7 @@ Where the wording lives (all in `data/scenarios.ts`):
 
 The toolbar appears when you move the pointer to the bottom edge of the window:
 
-**◀ [n] / 31 ▶** · **Reveal** · **Notes** · **Demo** (the three component slides) · **Phone PNG** (slide 4) · **Download .pptx** · **Print / PDF** · **Full screen**
+**◀ [n] / 30 ▶** · **Reveal** · **Notes** · **Demo** (the three component slides) · **Phone PNG** (slide 4) · **Download .pptx** · **Print / PDF** · **Full screen**
 
 | Key | Action |
 | --- | --- |
@@ -69,7 +69,7 @@ The toolbar appears when you move the pointer to the bottom edge of the window:
 | F | Full screen |
 
 - **Download .pptx** gives you the group's PowerPoint file itself, with speaker notes.
-- **Print / PDF** prints all 31 slides at 1280 × 720 with every block shown.
+- **Print / PDF** prints all 30 slides at 1280 × 720 with every block shown.
 - **Phone PNG** saves slide 4's phone, in its current state, as a 2× PNG.
 
 ## Screens that are not 16:9
@@ -80,7 +80,7 @@ On a screen with a different shape (a 16:10 MacBook, say), the deck fills the sp
 npm run build && node scripts/edge-colours.mjs
 ```
 
-The bands keep only the flat colours an edge starts and ends on, so a photo or drawing that runs off the edge is not smeared into streaks. The orange cover slides (title, thank you, appendix) sit on white bands instead, set in `EDGE_OVERRIDES` (`components/deck/DeckApp.tsx`), so their edges stay visible.
+The bands keep only the flat colours an edge starts and ends on, so a photo or drawing that runs off the edge is not smeared into streaks. The orange cover slides (title, thank you, appendix) sit on white bands instead, set in `EDGE_OVERRIDES` (`components/deck/DeckApp.tsx`), so their edges stay visible. In full screen the title slide fills the screen with its own orange and cream instead (`FULLSCREEN_EDGES`).
 
 ## Updating the slides from the PowerPoint
 
@@ -94,7 +94,9 @@ The script applies `RENAMES` (currently Kez → Keziah on the title and Thank yo
 
 This rewrites `data/deck.json` and `public/deck-media/`, and copies the .pptx to `public/` for the Download button. It only reads the deck; it never changes it.
 
-Slides 1 (title), 2 (agenda), 3 (introduction to MariBank), 21 (thank you) and 22 (appendix) use the layout of the group's PDF deck, drawn in `components/slides/Covers.tsx` and `components/slides/IntroSlide.tsx`. Their words still come from the .pptx, so the script updates them too, except the slide 3 wording that is not in the .pptx (the title, the Sea Group panel, the scope line and the proposed innovation), which is in `INTRO` at the top of `IntroSlide.tsx`. Slide 3 leaves out the financials on the .pptx slide. The agenda and appendix work out the web-deck slide numbers themselves, and clicking a row jumps to that slide. Scenes placed in the appendix (the ecosystem and the business model, A and B) are added to the appendix list from `components/scene/meta.ts`, and the list is lettered in slide order.
+Slides 5 and 6 (data strategy; valuing the data) are rebuilt from the group report (page 02, Appendices C and D) in `components/slides/StrategySlides.tsx`, with the wording and figures in `STRATEGY` and `VALUE` there. They keep the .pptx header and footer and have new speaker notes (`NOTES` in `components/deck/DeckApp.tsx`). The value boxes on slides 11, 13 and 15 show the report's lever and financial value instead of the old figures (`VALUE_BOX` in the same file).
+
+Slides 1 (title), 2 (agenda), 3 (introduction to MariBank), 20 (thank you) and 21 (appendix) use the layout of the group's PDF deck, drawn in `components/slides/Covers.tsx` and `components/slides/IntroSlide.tsx`. Their words still come from the .pptx, so the script updates them too, except the slide 3 wording that is not in the .pptx (the title, the Sea Group panel, the scope line and the proposed innovation), which is in `INTRO` at the top of `IntroSlide.tsx`. Slide 3 leaves out the financials on the .pptx slide. The agenda and appendix work out the web-deck slide numbers themselves, and clicking a row jumps to that slide. Scenes placed in the appendix (the ecosystem and the business model, A and B) are added to the appendix list from `components/scene/meta.ts`, and the list is lettered in slide order.
 
 On slide 4, the deck's phone picture and its "Replace this frame…" caption are swapped for the live demo. Everything else on slide 4 comes from the deck. If the demo frame or the three cards move in the deck, update `FRAME` and `CARDS` in `components/slides/Slide04.tsx`.
 

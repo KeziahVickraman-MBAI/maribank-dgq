@@ -13,8 +13,13 @@ import {
   Hotel,
   PiggyBank,
   Plane,
+  Coins,
+  Receipt,
+  ShoppingBag,
   ShoppingCart,
   Sofa,
+  Sparkles,
+  Trophy,
   Utensils,
   Wallet,
   type LucideIcon,
@@ -344,6 +349,118 @@ export function DashboardThumb() {
               <div className="mt-[4px] h-[5px] w-[50%] rounded-full bg-orange" />
             </div>
           ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The customer's personal insights dashboard, as a small card beside the phone on the overview slide
+ * (the counterpart of DashboardThumb, the bank's view). A donut of this month's spending that draws itself,
+ * category icons, a "Dining saver" trophy and a points coin; the card floats gently. Figures from BIRTHDAY_SCENE,
+ * the same as the customer experience demo. Motion stops when printed or when the viewer prefers reduced motion.
+ */
+const INSIGHT_CATS: { name: string; icon: LucideIcon; color: string }[] = [
+  { name: "Dining", icon: Utensils, color: "#FF6100" },
+  { name: "Groceries", icon: ShoppingCart, color: "#FF9A52" },
+  { name: "Shopping", icon: ShoppingBag, color: "#FFC48F" },
+  { name: "Other", icon: Receipt, color: "#E9DCD2" },
+];
+
+export function InsightsThumb() {
+  const total = B.spending.reduce((a, c) => a + c.amount, 0);
+  const amount = (n: string) => B.spending.find((c) => c.name === n)?.amount ?? 0;
+  const named = INSIGHT_CATS.slice(0, 3).reduce((a, c) => a + amount(c.name), 0);
+  const slices = INSIGHT_CATS.map((c) => ({ ...c, v: c.name === "Other" ? total - named : amount(c.name) }));
+  const r = 22;
+  const C = 2 * Math.PI * r;
+  let acc = 0;
+  return (
+    <div className="ins-float w-[230px] overflow-hidden rounded-[12px] border border-line bg-cream shadow-[0_10px_22px_rgba(255,97,0,0.14)]">
+      <style>{`
+        @keyframes ins-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        @keyframes ins-draw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+        @keyframes ins-bob { 0%, 100% { transform: rotate(-6deg) scale(1); } 50% { transform: rotate(6deg) scale(1.08); } }
+        @keyframes ins-pop { 0% { transform: scale(0); opacity: 0; } 70% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1); } }
+        @keyframes ins-twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.7); } 50% { opacity: 1; transform: scale(1); } }
+        .ins-float { animation: ins-float 3.2s ease-in-out infinite; }
+        .ins-seg { animation: ins-draw 0.9s cubic-bezier(0.3, 0.8, 0.3, 1) both; }
+        .ins-bob { animation: ins-bob 2.4s ease-in-out infinite; transform-origin: 50% 70%; }
+        .ins-pop { animation: ins-pop 0.5s 1.2s cubic-bezier(0.2, 0.9, 0.3, 1.4) both; }
+        .ins-twinkle { animation: ins-twinkle 1.6s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) { .ins-float, .ins-seg, .ins-bob, .ins-pop, .ins-twinkle { animation: none !important; } }
+        @media print { .ins-float, .ins-seg, .ins-bob, .ins-pop, .ins-twinkle { animation: none !important; } }
+      `}</style>
+      <div className="flex items-center gap-[4px] border-b border-line bg-white px-[8px] py-[5px]">
+        {[0, 1, 2].map((i) => (
+          <span key={i} className="h-[6px] w-[6px] rounded-full bg-line" />
+        ))}
+        <span className="ml-[6px] text-[8px] font-bold text-dark-2">{B.customer} · personal insights</span>
+        <Sparkles size={9} strokeWidth={2.5} className="ins-twinkle ml-auto text-orange" />
+      </div>
+      <div className="p-[8px]">
+        <div className="text-[6.5px] font-bold uppercase tracking-[0.08em] text-muted">{B.spendingTitle}</div>
+        <div className="mt-[3px] flex items-center gap-[8px]">
+          {/* the donut */}
+          <div className="relative h-[60px] w-[60px] shrink-0">
+            <svg width={60} height={60} viewBox="0 0 60 60" className="-rotate-90">
+              <circle cx={30} cy={30} r={r} fill="none" stroke="#F3ECE6" strokeWidth={9} />
+              {slices.map((sl, i) => {
+                const len = (sl.v / total) * C;
+                const seg = (
+                  <circle
+                    key={sl.name}
+                    className="ins-seg"
+                    cx={30}
+                    cy={30}
+                    r={r}
+                    fill="none"
+                    stroke={sl.color}
+                    strokeWidth={9}
+                    strokeDasharray={`${Math.max(len - 1.2, 0)} ${C}`}
+                    strokeDashoffset={0}
+                    transform={`rotate(${(acc / total) * 360} 30 30)`}
+                    style={{ ["--len" as string]: `${len}`, animationDelay: `${0.15 + i * 0.25}s` }}
+                  />
+                );
+                acc += sl.v;
+                return seg;
+              })}
+            </svg>
+            <div className="absolute inset-0 flex flex-col items-center justify-center">
+              <span className="font-serif text-[11px] leading-none text-ink">S${total}</span>
+              <span className="text-[5.5px] text-muted">this month</span>
+            </div>
+          </div>
+          {/* the legend */}
+          <div className="flex-1 space-y-[3px]">
+            {slices.map(({ name, icon: Icon, color, v }) => (
+              <div key={name} className="flex items-center gap-[4px]">
+                <span className="flex h-[12px] w-[12px] items-center justify-center rounded-full" style={{ background: color }}>
+                  <Icon size={7} strokeWidth={2.5} color={name === "Other" ? "#6F665F" : "#FFFFFF"} />
+                </span>
+                <span className="flex-1 text-[6.5px] text-ink">{name}</span>
+                <span className="text-[6.5px] font-bold text-dark-2">S${v}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        {/* the fun bit: an insight as a badge, and points */}
+        <div className="mt-[6px] flex items-center gap-[6px] rounded-[8px] bg-white px-[6px] py-[5px] ring-1 ring-orange">
+          <span className="ins-bob flex h-[20px] w-[20px] shrink-0 items-center justify-center rounded-full bg-[#FFC53A]">
+            <Trophy size={11} strokeWidth={2.5} color="#2B2420" />
+          </span>
+          <span className="text-[6.5px] leading-snug text-ink">
+            <b className="text-orange">Dining saver!</b> {B.insight}
+          </span>
+        </div>
+        <div className="mt-[5px] flex items-center justify-between">
+          <span className="ins-pop flex items-center gap-[3px] rounded-full bg-[#FFF1D6] px-[6px] py-[2px] text-[6.5px] font-bold text-[#B7791F]">
+            <Coins size={8} strokeWidth={2.5} />
+            +120 Mari points
+          </span>
+          <span className="rounded-full bg-orange px-[6px] py-[2px] text-[6.5px] font-bold text-white">{B.budgetCta}</span>
         </div>
       </div>
     </div>

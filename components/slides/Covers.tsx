@@ -369,6 +369,7 @@ export function AppendixSlide({ slide, deck, nav, extra = [] }: { slide: DeckSli
       const label = topic ? topic[0].toUpperCase() + topic.slice(1) : "";
       return { letter: textOf(letter), name, topic: label.toLowerCase() === name.toLowerCase() ? "" : label, web };
     })
+    .filter((r) => Number.isFinite(r.web)) // rows for slides left out of the web deck go
     .concat(extra)
     // in slide order, lettered A, B, C … (scenes placed in the appendix sit among the .pptx slides)
     .sort((a, b) => (Number.isFinite(a.web) ? a.web : 1e9) - (Number.isFinite(b.web) ? b.web : 1e9))
