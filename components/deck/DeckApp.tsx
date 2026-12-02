@@ -56,9 +56,9 @@ const APPENDIX_DIVIDER = 19;
  * shows the lever and financial value from the report's data monetisation table (page 02).
  */
 const VALUE_BOX: Record<number, [string, string]> = {
-  12: ["Improve", "Revenue and cost reduction"],
-  13: ["Improve", "Revenue and cost reduction"],
-  14: ["Wrap", "Social capital"], // "and indirect revenue" does not fit the box
+  12: ["Improve", "Cost reduction and increased revenue"],
+  13: ["Improve", "Cost reduction and increased revenue"],
+  14: ["Wrap", "Social capital and indirect revenue"],
 };
 const revalue = (s: DeckSlide): DeckSlide => {
   const v = VALUE_BOX[s.n];
@@ -70,8 +70,9 @@ const revalue = (s: DeckSlide): DeckSlide => {
       const [p0] = el.text.paras;
       const r0 = p0?.runs[0];
       const text = r0?.text ?? "";
-      if (/^S\$[\d.]+m$/.test(text)) return { ...el, text: { ...el.text, paras: [{ ...p0, runs: [{ ...r0, text: v[0] }] }] } };
-      if (/^a year\b/.test(text)) return { ...el, text: { ...el.text, paras: [{ ...p0, runs: [{ ...r0, text: v[1] }] }] } };
+      // the lever word is a little smaller than the old figure, so the financial value below gets room for two lines
+      if (/^S\$[\d.]+m$/.test(text)) return { ...el, y: el.y - 0.04, h: 0.5, text: { ...el.text, paras: [{ ...p0, runs: [{ ...r0, sz: 25, text: v[0] }] }] } };
+      if (/^a year\b/.test(text)) return { ...el, y: el.y - 0.16, h: 0.42, text: { ...el.text, anchor: "t", paras: [{ ...p0, lnSpc: 0.95, runs: [{ ...r0, text: v[1] }] }] } };
       return el;
     }),
   };
@@ -81,7 +82,7 @@ const revalue = (s: DeckSlide): DeckSlide => {
 const NOTES: Record<number, string[]> = {
   6: [
     "KEZIAH (0:25). Data flows in from the left: MariBank’s own customer data and aggregated Shopee insights. It feeds a trusted data foundation and a data culture embedded across the firm. AI-driven hyperpersonalisation is the tool that puts that data to work, and the result is higher profitability.",
-    "We monetise the data in two ways, using MIT’s framework. We Improve our business processes and decisions: cross-selling brings higher conversion and contribution per customer with less manual campaign work, and segment targeting means better-informed decisions, less marketing wastage and more productive teams. And we Wrap our products in a personalised dashboard and experience: spending insights, birthday greetings and personalised rewards. We do not Sell data.",
+    "We monetise the data in two ways, using MIT’s framework. We Improve our business processes and decisions: cross-selling brings higher conversion and contribution per customer with less manual campaign work, and segment targeting means better-informed decisions, less marketing wastage and more productive teams. And we Wrap our products in a personalised dashboard and experience: spending insights, birthday greetings and personalised rewards. We are not pursuing Sell at this moment.",
   ],
   7: [
     "KEZIAH (0:25). There are three ways to value data. The Market Approach does not fit: there are few comparable deals in proprietary banking and ecosystem data. The Cost Approach does not fit either: replacement cost misses the data’s commercial potential. The Income Approach does, because it captures the benefit of actually using the data.",

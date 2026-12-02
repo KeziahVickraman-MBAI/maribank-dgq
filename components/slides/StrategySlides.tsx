@@ -59,7 +59,7 @@ export const STRATEGY = {
         text: "Better-informed decisions, less marketing wastage and greater workforce productivity: more time spent running the business",
       },
     ],
-    value: "Revenue and cost reduction",
+    value: "Cost reduction and increased revenue",
   },
   wrap: {
     name: "Wrap",
@@ -222,10 +222,10 @@ export function StrategySlide({ slide }: { slide: DeckSlide }) {
 
         {/* --- data monetisation: the two levers we use --- */}
         <div style={abs(X, levTop - 26, caps)}>{S.monetisation}</div>
-        <div style={abs(X + W - 200, levTop - 30, { width: 200, display: "flex", justifyContent: "flex-end" })}>
+        <div style={abs(X + W - 300, levTop - 30, { width: 300, display: "flex", justifyContent: "flex-end" })}>
           <span style={{ display: "flex", alignItems: "center", gap: 6, borderRadius: 999, border: `1px solid ${LINE}`, padding: "3px 11px", fontSize: 12, color: MUTED }}>
             <Ban size={12} strokeWidth={2.25} />
-            <b style={{ color: INK }}>Sell</b> not pursued
+            <b style={{ color: INK }}>Sell</b> not pursued at this moment
           </span>
         </div>
         <Lever x={X} y={levTop} w={improveW} h={levH} lever={S.improve} tone="orange" />
