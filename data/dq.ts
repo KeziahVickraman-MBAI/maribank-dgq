@@ -168,27 +168,27 @@ export const COMPONENT_COPY = {
   crossSell: {
     // TODO: "Credit bureau grade (bought)" has no equivalent CDE in the teammate's work; kept from the old slide.
     // TODO: "Wrong offer terms: S$50 shown, not S$5" (and the offer-table EUC root cause and fix) has no equivalent in her work; kept from the old slide.
-    dataUsed: ["C12 Account status", "C16 Transaction amount", "C19 Savings end-of-day balance", "C04–C05 Income, verified date", "C07, C10 Consent, effective time", "C13–C14 Flag and rule version", "Credit bureau grade (bought)"],
-    wrong: "Income missing for 1,200 credit-offer customers (R8, 97.60%). Savings snapshot late once in 30 runs (R21, 96.67%). Wrong offer terms: S$50 shown, not S$5.",
+    dataUsed: ["Account status", "Transaction amount", "Savings end-of-day balance", "Income and verified date", "Consent and effective time", "Flag and rule version", "Credit bureau grade (bought)"],
+    wrong: "1,200 credit-offer customers have no income on file. The savings snapshot was late once in 30 runs. Wrong offer terms: S$50 shown, not S$5.",
     root: "Root cause (hypothesis): savings-only onboarding does not ask for income; one batch overrun; EUC (offer table in a spreadsheet)",
     fix: ["Tactical: exclude missing-income customers from credit offers; use the previous snapshot, pause invest prompts if over 24 hours old.", "Strategic: ask for MyInfo income before a card invite; batch-overrun alert; offer table in a controlled system."],
-    control: ["Tier 1, blocked at once: R8 income present 99.5% / 98%, Nov 97.60% (red); R9 income under 12 months 98% / 95%, Nov 96.40% (amber); R14 no posting after closure 99.9% / 99.5%, Nov 99.70% (amber)", "Tier 2: R21 snapshot by 06:00 100% / 93.3%, Nov 96.67% (amber)"],
+    control: ["Tier 1, blocked at once: income present is red (97.60%); income under 12 months old is amber (96.40%); no posting after closure is amber (99.70%)", "Tier 2: savings snapshot by 06:00 is amber (96.67%)"],
   },
   targeting: {
-    dataUsed: ["C01 Customer ID", "C02 NRIC/FIN token", "C03 Date of birth", "C07 Consent permission value", "C10 Consent effective time", "C12 Account status", "C23 Prompt dispatch timestamp", "C20 Response event ID"],
-    wrong: "7 prompts reached 5 customers after they opted out; 18 opt-outs took over 24 hours to take effect (R11, R33). Duplicate response events overstated ROI: 72.8% reported against 58.4% (R26).",
+    dataUsed: ["Customer ID", "NRIC/FIN token", "Date of birth", "Consent permission value", "Consent effective time", "Account status", "Prompt dispatch time", "Response event ID"],
+    wrong: "7 prompts reached 5 customers after they opted out; 18 opt-outs took over 24 hours to take effect. Duplicate response events overstated ROI: 72.8% reported against 58.4%.",
     root: "Root cause (hypothesis): unsubscribes reach the consent platform in a nightly batch; the app resends events after a timeout.",
     fix: ["Tactical: write each withdrawal to a shared suppression list at once; add a send-time check; de-duplicate events and restate ROI.", "Strategic: real-time consent API at Gate 2; idempotent event delivery."],
-    control: ["Tier 1, blocked at once: R11 consent copy within 24 h, R33 no prompt after opt-out, R12 copies match, all 100% / 100%; Nov 99.40%, >99.99%, 99.98% (red)", "R1 one ID per NRIC/FIN token 99.99% / 99.9%, Nov 99.93% (amber)", "Tier 2: R26 event ID stored once 99.9% / 99%, Nov 98.70% (red)"],
+    control: ["Tier 1, blocked at once: consent copied within 24 h (99.40%), no prompt after opt-out (>99.99%) and consent copies match (99.98%) are all red", "One ID per NRIC/FIN token is amber (99.93%)", "Tier 2: response event ID stored once is red (98.70%)"],
     bar: "7 prompts reached 5 customers after they opted out, because no send-time check was in place.",
   },
   experience: {
     // TODO: "Not marketing: no consent needed to show own data" has no equivalent in the teammate's work; kept from the old slide.
-    dataUsed: ["C01 Customer ID", "C16–C17 Transaction amount and currency", "C18 Merchant category code", "RD01 MCC-to-category map", "C19 Savings end-of-day balance", "C03 Date of birth (birthday treat)", "Not marketing: no consent needed to show own data"],
-    wrong: "97.10% of transactions map to a category (R19), so 34,661 fall out of “spend by category”. Date of birth conformity is 99.80% (R7, 400 records), which holds back the birthday treat.",
+    dataUsed: ["Customer ID", "Transaction amount and currency", "Merchant category code", "MCC-to-category map", "Savings end-of-day balance", "Date of birth (birthday treat)", "Not marketing: no consent needed to show own data"],
+    wrong: "Only 97.10% of transactions map to a category, so 34,661 fall out of “spend by category”. 400 dates of birth are invalid (99.80% valid), which holds back the birthday treat.",
     root: "Root cause (hypothesis): new MCCs from a card-scheme update were not added to the category map (RD01).",
     fix: ["Tactical: show unmapped spend as “Uncategorised”, never a guess; map the missing codes; confirm the full date of birth.", "Strategic: map updates under change control for each scheme release, with a daily unmapped-code alert."],
-    control: ["Tier 2: R19 every valid MCC maps 99.5% / 98%, Nov 97.10% (red); R18 valid ISO 18245 code 99.5% / 98%, Nov 99.60% (green)", "Tier 1: R7 date of birth valid 99.9% / 99.5%, Nov 99.80% (amber)", "RD01 steward checks 200 mapped codes monthly"],
+    control: ["Tier 2: every valid MCC maps to a category is red (97.10%); valid ISO 18245 code is green (99.60%)", "Tier 1: date of birth valid is amber (99.80%)", "The category map owner checks 200 mapped codes monthly"],
     // TODO: a wrong mapping still passes R19, so each mapping also needs a correctness check (v16 Table B5).
     bar: "A wrong MCC mapping still passes the coverage rule, so the category map also gets a correctness check.",
   },

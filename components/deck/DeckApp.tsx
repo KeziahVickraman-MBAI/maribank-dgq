@@ -461,7 +461,7 @@ export function DeckApp() {
                   }
                 >
                   {renderSlide(s, i)}
-                  {s.isNew && !present && (
+                  {s.isNew && s.id !== "new-04" && !present && (
                     <span className="new-pill" aria-label="New slide">
                       New
                     </span>

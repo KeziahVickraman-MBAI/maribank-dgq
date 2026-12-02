@@ -29,7 +29,7 @@ export const ORDER: OrderEntry[] = [
   { id: "p3", status: "old", kind: "pptx", n: 3 }, // 01 introduction
 
   // ---- 02 our innovation -----------------------------------------------------------------------------------
-  { id: "p4", status: "old", kind: "pptx", n: 4 }, // overview ("…the same ten data elements")
+  // CUT: { id: "p4", status: "old", kind: "pptx", n: 4 }, // overview ("…the same ten data elements"), replaced by new-04
   { id: "new-04", status: "new", kind: "new", after: 4, replaces: ["p4"] }, // overview, "…the same ten CDE groups"
   { id: "p5", status: "old", kind: "pptx", n: 5 }, // data journey
 
@@ -39,7 +39,7 @@ export const ORDER: OrderEntry[] = [
 
   // ---- 04 the shared data foundation -----------------------------------------------------------------------
   { id: "p8", status: "old", kind: "pptx", n: 8 }, // six groups of data, ten critical elements
-  { id: "new-08b", status: "new", kind: "new", after: 8, replaces: ["p8"] }, // data sources: six domains
+  // CUT: { id: "new-08b", status: "new", kind: "new", after: 8, replaces: ["p8"] }, // data sources: six domains
   { id: "new-08", status: "new", kind: "new", after: 8, replaces: ["p8"] }, // which data matters: 24 CDEs in ten groups
   { id: "p9", status: "old", kind: "pptx", n: 9 }, // data flow, four stages
   { id: "new-09", status: "new", kind: "new", after: 9, replaces: ["p9"] }, // how the data flows: seven stages, two gates
