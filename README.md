@@ -54,7 +54,7 @@ Where the wording lives (all in `data/scenarios.ts`):
 
 The toolbar appears when you move the pointer to the bottom edge of the window:
 
-**◀ [n] / 31 ▶** · **Reveal** · **Notes** · **Demo** (the three component slides) · **Phone PNG** (slide 4) · **Download .pptx** · **Print / PDF** · **Full screen**
+**◀ [n] / 31 ▶** · **Show: all · old only · new only** · **Reveal** · **Notes** · **Demo** (the three component slides) · **Phone PNG** (slide 4) · **Download .pptx** · **Print / PDF** · **Full screen**
 
 | Key | Action |
 | --- | --- |
@@ -71,6 +71,17 @@ The toolbar appears when you move the pointer to the bottom edge of the window:
 - **Download .pptx** gives you the group's PowerPoint file itself, with speaker notes.
 - **Print / PDF** prints all 31 slides at 1280 × 720 with every block shown.
 - **Phone PNG** saves slide 4's phone, in its current state, as a 2× PNG.
+
+## NEW slides from the CDE and data quality update
+
+18 slides were added next to the old ones so the two versions can be compared. Nothing old was edited, removed or reordered. Every new slide has an id starting `new-` and a small **NEW** pill in the top-right corner.
+
+- **Order:** one file, `data/slideOrder.ts`, one line per slide, old slides commented as such. To cut a slide, delete its line. `replaces` says which old slide a new one could stand in for.
+- **Show toggle:** in the toolbar, **Show: all · old only · new only**. "Old only" is exactly the deck as it was before the update. The choice is remembered, or set it with `?show=old|new|all`.
+- **`?present=1`:** hides the NEW pills and the Show toggle (the deck is `all` unless you add `?show=…`).
+- **Content:** `data/foundation.ts` (domains, the ten CDE groups, the seven-stage flow, appendix tables), `data/dq.ts` (the 33 rules, thresholds, November results, the dashboard, costs, remediation, the three component copies), `data/config.ts` (the test population, `POPULATION`), `data/newSlideMeta.ts` (titles, step settings, speaker notes). The slides themselves are in `components/new/`.
+- **Steps:** on the walkthrough slide, → or a click moves on a step, ← goes back, **R** replays. The "How we test" slide plays by itself.
+- **TODO after cutting:** renumber. The agenda ranges and the appendix divider follow the order, but the page numbers printed on the mockup scenes are set in `components/scene/meta.ts`.
 
 ## Screens that are not 16:9
 

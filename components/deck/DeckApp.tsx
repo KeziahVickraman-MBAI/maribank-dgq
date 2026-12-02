@@ -17,25 +17,37 @@ import { useSteps } from "@/components/scene/useSteps";
 import { SCENE_META, type SceneSlug } from "@/components/scene/meta";
 import { AgendaSlide, AppendixSlide, ThankYouSlide, TitleSlide, type AppendixRow, type CoverNav } from "@/components/slides/Covers";
 import { IntroSlide } from "@/components/slides/IntroSlide";
+import { ORDER, type OrderEntry } from "@/data/slideOrder";
+import { NEW_META } from "@/data/newSlideMeta";
+import { NEW_COMPONENTS } from "@/components/new/registry";
+import { componentCopy } from "@/components/new/copies";
 
 const DECK = deckData as unknown as DeckData;
 const PPTX_URL = "/Group-G-MariBank-Hyperpersonalisation.pptx";
 
-/** A slide in the web deck: a slide from the .pptx (`orig` = its number in PowerPoint) or a mockup scene. */
-type Entry = DeckSlide & { orig: number | null; scene?: SceneSlug; after?: number };
-
-/** Scenes inserted into the deck, after the given PowerPoint slide: each detail mockup right after its
- * component slide, and the ecosystem (A) and business model (B) as the first two appendix slides, right after
- * the appendix divider (PowerPoint slide 19). */
-const APPENDIX_DIVIDER = 19;
-const SCENE_AFTER: Record<number, SceneSlug[]> = {
-  12: ["cross-sell"],
-  13: ["targeting"],
-  14: ["customer-experience"],
-  [APPENDIX_DIVIDER]: ["ecosystem", "business-model"],
+/**
+ * A slide in the web deck: a slide from the .pptx (`orig` = its number in PowerPoint), a mockup scene, or a NEW slide
+ * (CDE and data quality update, `isNew`). The order and the old/new status of every slide live in data/slideOrder.ts.
+ */
+type Entry = DeckSlide & {
+  id: string;
+  isNew: boolean;
+  orig: number | null;
+  scene?: SceneSlug;
+  after?: number;
+  /** id of a NEW slide drawn by a component in components/new (data/newSlideMeta.ts has its title, notes and steps). */
+  newId?: string;
+  steps?: number;
+  auto?: Record<number, number>;
+  appendix?: boolean;
+  /** Which slide's edge colours to continue in the bands around the slide. */
+  edge?: string;
 };
-/** The .pptx letters its appendix slides A to G; the scenes in front of them push each letter on (A → C …). */
-const APPENDIX_SHIFT = SCENE_AFTER[APPENDIX_DIVIDER].length;
+type Mode = "all" | "old" | "new";
+
+/** The appendix divider is PowerPoint slide 19; the scenes in front of the other appendix slides push each letter on (A → C …). */
+const APPENDIX_DIVIDER = 19;
+const APPENDIX_SHIFT = ORDER.filter((o) => o.kind === "scene" && o.after === APPENDIX_DIVIDER).length;
 const shiftLetter = (s: DeckSlide): DeckSlide => {
   if (s.n <= APPENDIX_DIVIDER || !APPENDIX_SHIFT) return s;
   return {
@@ -52,49 +64,83 @@ const shiftLetter = (s: DeckSlide): DeckSlide => {
   };
 };
 
-const SLIDES: Entry[] = (() => {
-  const out: Entry[] = [];
-  for (const s of DECK.slides) {
-    out.push({ ...shiftLetter(s), orig: s.n });
-    for (const slug of SCENE_AFTER[s.n] ?? [])
-      out.push({ n: 0, orig: null, scene: slug, after: s.n, layout: "scene", bg: "#FFFFFF", title: SCENE_META[slug].title, elements: [], notes: [], hidden: false });
+function entryOf(o: OrderEntry): Entry {
+  if (o.kind === "pptx") {
+    const s = DECK.slides.find((x) => x.n === o.n);
+    if (!s) throw new Error(`slideOrder: no PowerPoint slide ${o.n}`);
+    return { ...shiftLetter(s), id: o.id, isNew: false, orig: o.n };
   }
-  return out.map((e, i) => ({ ...e, n: i + 1 })); // n = position in the web deck (shown as the page number)
-})();
+  if (o.kind === "scene") return { n: 0, id: o.id, isNew: false, orig: null, scene: o.slug, after: o.after, layout: "scene", bg: "#FFFFFF", title: SCENE_META[o.slug].title, elements: [], notes: [], hidden: false };
+  const meta = NEW_META[o.id];
+  if (!meta) throw new Error(`slideOrder: no NEW_META for ${o.id}`);
+  if (o.kind === "clone") return { ...componentCopy(o.src), id: o.id, isNew: true, orig: null, after: o.after, notes: meta.notes, edge: `p${o.src}` };
+  return { n: 0, id: o.id, isNew: true, orig: null, after: o.after, newId: o.id, layout: "new", bg: "#FFFFFF", title: meta.title, elements: [], notes: meta.notes, hidden: false, steps: meta.steps, auto: meta.auto, appendix: o.appendix };
+}
+
+/** The slides for a show mode ("old only" is exactly the deck as it was before the update). n = position in the web deck (shown as the page number). */
+const buildSlides = (mode: Mode): Entry[] =>
+  ORDER.filter((o) => mode === "all" || (mode === "old") === (o.status === "old")).map((o, i) => ({ ...entryOf(o), n: i + 1 }));
+
+/** The id to land on when the show mode changes: the same slide if it is still there, else the next slide in the order that is. */
+function nearestIndex(slides: Entry[], id: string): number {
+  const at = ORDER.findIndex((o) => o.id === id);
+  for (let k = at; k < ORDER.length; k++) {
+    const i = slides.findIndex((s) => s.id === ORDER[k].id);
+    if (i >= 0) return i;
+  }
+  for (let k = at - 1; k >= 0; k--) {
+    const i = slides.findIndex((s) => s.id === ORDER[k].id);
+    if (i >= 0) return i;
+  }
+  return 0;
+}
+const MODE_PREF_KEY = "groupg-deck-show";
 
 /** PowerPoint slides drawn in the layout of the group's PDF deck (components/slides/Covers.tsx) instead of from the .pptx shapes. */
 const COVER = { title: 1, agenda: 2, intro: 3, thanks: 18, appendix: 19 } as const;
 const COVER_SLIDES = new Set<number>(Object.values(COVER));
 
-/** Web-deck numbers for PowerPoint slides a..b. A scene belongs to the section of the slide it follows. */
-const webRange = (a: number, b: number): [number, number] => {
+/** Web-deck numbers for PowerPoint slides a..b. A scene or NEW slide belongs to the section of the slide it follows. */
+const webRangeIn = (slides: Entry[], a: number, b: number): [number, number] => {
   const inRange = (k: number) => k >= a && k <= b;
-  const ns = SLIDES.filter((e) => (e.orig != null ? inRange(e.orig) : e.after != null && inRange(e.after))).map((e) => e.n);
+  const ns = slides.filter((e) => (e.orig != null ? inRange(e.orig) : e.after != null && inRange(e.after))).map((e) => e.n);
   return ns.length ? [Math.min(...ns), Math.max(...ns)] : [a, b];
 };
 
 /** The slide after web slide i (0-based): its number and its section label, e.g. "02 Our innovation". */
-const nextOf = (i: number) => {
-  const e = SLIDES[i + 1];
+const nextOfIn = (slides: Entry[], i: number) => {
+  const e = slides[i + 1];
   if (!e) return undefined;
   if (e.scene) return { n: e.n, label: `${SCENE_META[e.scene].num} ${SCENE_META[e.scene].label}` };
+  if (e.newId) return { n: e.n, label: `${NEW_META[e.newId].num} ${NEW_META[e.newId].label}`.trim() };
   const head = e.elements.find((el) => el.t === "shape" && el.text && el.y < 0.7 && el.text.paras[0]?.runs.some((r) => r.sz === 18));
   const text = head && head.t === "shape" && head.text ? head.text.paras.map((p) => p.runs.map((r) => r.text ?? "").join("")).join(" ") : "";
   return { n: e.n, label: text.replace(/\s+/g, " ").trim() || e.title };
 };
 
-/** Slide 3's two fact icons open appendix slides: the ecosystem bank (H) and the business model (I). */
-const sceneSlide = (slug: SceneSlug) => SLIDES.find((e) => e.scene === slug);
-const INTRO_LINKS = (["ecosystem", "business-model"] as const).map((slug) => {
-  const e = sceneSlide(slug);
-  return e ? { n: e.n, label: `${SCENE_META[slug].num} ${SCENE_META[slug].appendix ?? SCENE_META[slug].short}` } : undefined;
-});
+/** Slide 3's two fact icons open appendix slides: the ecosystem bank and the business model. */
+const introLinksIn = (slides: Entry[]) =>
+  (["ecosystem", "business-model"] as const).map((slug) => {
+    const e = slides.find((x) => x.scene === slug);
+    return e ? { n: e.n, label: `${SCENE_META[slug].num} ${SCENE_META[slug].appendix ?? SCENE_META[slug].short}` } : undefined;
+  });
 
-/** Scenes placed in the appendix, as extra rows on the appendix slide. */
-const APPENDIX_SCENES: AppendixRow[] = SLIDES.filter((e) => e.scene && SCENE_META[e.scene].appendix).map((e) => {
-  const m = SCENE_META[e.scene!];
-  return { letter: m.num, name: m.appendix!, topic: m.label.replace(/^Appendix:\s*(.)/, (_, c: string) => c.toUpperCase()), web: e.n };
-});
+const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+/** Scenes and NEW slides placed in the appendix, as extra rows on the appendix divider. */
+const appendixRowsIn = (slides: Entry[]): AppendixRow[] =>
+  slides
+    .filter((e) => (e.scene && SCENE_META[e.scene].appendix) || (e.newId && e.appendix))
+    .map((e) => {
+      if (e.scene) {
+        const m = SCENE_META[e.scene];
+        return { letter: m.num, name: m.appendix!, topic: m.label.replace(/^Appendix:\s*(.)/, (_, c: string) => c.toUpperCase()), web: e.n };
+      }
+      return { letter: "", name: capital(NEW_META[e.newId!].label.replace(/^Appendix:\s*/, "")), topic: "", web: e.n, isNew: true };
+    });
+
+/** Letter of the appendix slide at index i: its position among the appendix slides (scenes A, B; the .pptx's C to I; NEW ones after). */
+const appendixLetterAt = (slides: Entry[], i: number) =>
+  String.fromCharCode(65 + slides.slice(0, i).filter((e) => (e.scene && SCENE_META[e.scene].appendix) || (e.orig != null && e.orig > APPENDIX_DIVIDER) || (e.newId && e.appendix)).length);
 
 /** Deck slides (by their PowerPoint number) that can also open a scene full screen (D key or the toolbar). */
 const DEMO_SLIDES: Record<number, SceneSlug> = { 12: "cross-sell", 13: "targeting", 14: "customer-experience" };
@@ -106,7 +152,7 @@ const MODE_KEY = "groupg-deck-reveal";
  * slide (sampled by scripts/edge-colours.mjs into data/deck-edges.json), so the slide seems to fill the screen.
  */
 type Edge = string | string[];
-const edgeKey = (e: Entry) => (e.scene ? `s:${e.scene}` : `p${e.orig}`);
+const edgeKey = (e: Entry) => e.edge ?? (e.scene ? `s:${e.scene}` : e.newId ? `n:${e.id}` : `p${e.orig}`);
 /**
  * Bands set by hand: the orange cover slides (title, thank you, appendix) sit on white, like the white content
  * slides, so the slide's own edge stays visible instead of the orange running off the screen.
@@ -158,6 +204,14 @@ const paint = (edge: Edge | undefined, dir: "to right" | "to bottom") => {
 
 export function DeckApp() {
   const [cur, setCur] = useState(0); // 0-based
+  const [mode, setMode] = useState<Mode>("all"); // which slides are shown: all, the old ones only, or the NEW ones only
+  const [present, setPresent] = useState(false); // ?present=1: no NEW pills, no show-mode toggle
+  const [inner, setInner] = useState(0); // step inside a NEW slide with steps (data/newSlideMeta.ts)
+  const [runN, setRunN] = useState(0); // bumps on R so a NEW slide's animation restarts
+  const SLIDES = useMemo(() => buildSlides(mode), [mode]);
+  const slidesRef = useRef(SLIDES);
+  slidesRef.current = SLIDES;
+  const webRange = useCallback((a: number, b: number) => webRangeIn(SLIDES, a, b), [SLIDES]);
   const [step, setStep] = useState<number>(Infinity); // blocks shown on the current slide, -1 = header only
   const [revealAll, setRevealAll] = useState(true);
   const [notes, setNotes] = useState(false);
@@ -168,8 +222,8 @@ export function DeckApp() {
   const [stage, setStage] = useState({ w: 1280, h: 720 });
   const stageRef = useRef<HTMLDivElement>(null);
   const gotoRef = useRef<HTMLInputElement>(null);
-  const slide = SLIDES[cur];
-  const blocks = useMemo(() => SLIDES.map((s) => (s.orig === 4 || s.scene || (s.orig != null && COVER_SLIDES.has(s.orig)) ? [] : blocksOf(s))), []);
+  const slide = SLIDES[Math.min(cur, SLIDES.length - 1)];
+  const blocks = useMemo(() => SLIDES.map((s) => (s.orig === 4 || s.scene || s.newId || (s.orig != null && COVER_SLIDES.has(s.orig)) ? [] : blocksOf(s))), [SLIDES]);
   const [bankView, setBankView] = useState(false); // targeting slide: Next goes customer view → bank view first
   const [visit, setVisit] = useState(0); // bumps on every slide change so a scene replays when you arrive
 
@@ -186,39 +240,72 @@ export function DeckApp() {
       setCur(n);
       setVisit((v) => v + 1);
       setBankView(fromEnd);
+      setInner(fromEnd ? (SLIDES[n].steps ?? 0) : 0);
       setStep(revealAll || fromEnd ? Infinity : -1);
       if (typeof window !== "undefined" && window.location.hash !== `#${n + 1}`) history.replaceState(null, "", `#${n + 1}`);
     },
-    [revealAll],
+    [revealAll, SLIDES],
   );
-  const total = blocks[cur].length;
+  const total = blocks[cur]?.length ?? 0;
+  const innerMax = slide.steps ?? 0;
   const onTargeting = SLIDES[cur].scene === "targeting";
   const next = useCallback(() => {
+    if (innerMax && inner < innerMax) return setInner(inner + 1);
     if (onTargeting && !bankView) return setBankView(true);
     if (!revealAll && step < total - 1) return setStep((s) => Math.min(s, total - 1) + 1);
     if (cur < SLIDES.length - 1) show(cur + 1);
-  }, [revealAll, step, total, cur, show, onTargeting, bankView]);
+  }, [revealAll, step, total, cur, show, onTargeting, bankView, inner, innerMax, SLIDES.length]);
   const prev = useCallback(() => {
+    if (innerMax && inner > 0) return setInner(inner - 1);
     if (onTargeting && bankView) return setBankView(false);
     if (!revealAll && step >= 0 && step !== Infinity) return setStep((s) => s - 1);
     if (cur > 0) show(cur - 1, true);
-  }, [revealAll, step, cur, show, onTargeting, bankView]);
+  }, [revealAll, step, cur, show, onTargeting, bankView, inner, innerMax]);
 
   useEffect(() => {
     try {
       setRevealAll(localStorage.getItem(MODE_KEY) !== "one");
     } catch {}
+    // ?present=1 hides the NEW pills and the show toggle; ?show=old|new|all picks the slides (else the last choice; "all" in present mode)
+    try {
+      const q = new URLSearchParams(window.location.search);
+      const pres = q.get("present") === "1";
+      setPresent(pres);
+      const pick = q.get("show") ?? (pres ? null : localStorage.getItem(MODE_PREF_KEY));
+      if (pick === "old" || pick === "new" || pick === "all") {
+        setMode(pick);
+        slidesRef.current = buildSlides(pick);
+      }
+    } catch {}
     const fromHash = () => {
       const n = parseInt(window.location.hash.slice(1), 10);
-      if (n >= 1 && n <= SLIDES.length) {
+      if (n >= 1 && n <= slidesRef.current.length) {
         setCur(n - 1);
         setStep(Infinity);
+        setInner(0);
       }
     };
     fromHash();
     window.addEventListener("hashchange", fromHash);
     return () => window.removeEventListener("hashchange", fromHash);
   }, []);
+
+  const changeMode = useCallback(
+    (m: Mode) => {
+      if (m === mode) return;
+      const idx = nearestIndex(buildSlides(m), slidesRef.current[Math.min(cur, slidesRef.current.length - 1)].id);
+      setMode(m);
+      setCur(idx);
+      setInner(0);
+      setVisit((v) => v + 1);
+      try {
+        localStorage.setItem(MODE_PREF_KEY, m);
+      } catch {}
+      history.replaceState(null, "", `#${idx + 1}`);
+      say(m === "all" ? "Showing every slide, old and NEW" : m === "old" ? "Showing the old slides only" : "Showing the NEW slides only");
+    },
+    [mode, cur, say],
+  );
 
   const setReveal = useCallback(
     (all: boolean) => {
@@ -254,8 +341,9 @@ export function DeckApp() {
   }, []);
   const doPrint = useCallback(() => {
     setStep(Infinity);
+    setInner(slide.steps ?? 0);
     setTimeout(() => window.print(), 50);
-  }, []);
+  }, [slide]);
   const downloadPptx = useCallback(() => {
     const a = document.createElement("a");
     a.href = PPTX_URL;
@@ -281,7 +369,10 @@ export function DeckApp() {
         else prev();
       } else if (e.key === "Home") show(0);
       else if (e.key === "End") show(SLIDES.length - 1);
-      else if (e.key === "n" || e.key === "N") setNotes((v) => !v);
+      else if ((e.key === "r" || e.key === "R") && slide.steps) {
+        setInner(0);
+        setRunN((r) => r + 1);
+      } else if (e.key === "n" || e.key === "N") setNotes((v) => !v);
       else if ((e.key === "f" || e.key === "F") && document.fullscreenEnabled) toggleFull();
       else if (e.key === "v" || e.key === "V") setReveal(!revealAll);
       else if (e.key === "p" || e.key === "P") doPrint();
@@ -295,7 +386,7 @@ export function DeckApp() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [cur, next, prev, show, toggleFull, setReveal, revealAll, doPrint, slide, demoFor]);
+  }, [cur, next, prev, show, toggleFull, setReveal, revealAll, doPrint, slide, demoFor, SLIDES.length]);
 
   // --- toolbar shows only while the pointer is near the bottom edge -------------
   useEffect(() => {
@@ -314,7 +405,17 @@ export function DeckApp() {
     };
   }, []);
 
+  // a NEW slide with steps that moves on by itself (data/newSlideMeta.ts `auto`): after reaching step n, to n + 1 after ms
+  useEffect(() => {
+    const a = slide.auto;
+    if (!a || !slide.steps || a[inner] == null || inner >= slide.steps) return;
+    const t = window.setTimeout(() => setInner((v) => (v === inner ? v + 1 : v)), a[inner]);
+    return () => window.clearTimeout(t);
+  }, [slide, inner, runN, visit]);
+
   const nav: CoverNav = { webRange, go: (n: number) => show(n - 1) };
+  const introLinks = useMemo(() => introLinksIn(SLIDES), [SLIDES]);
+  const appendixRows = useMemo(() => appendixRowsIn(SLIDES), [SLIDES]);
   const renderSlide = (s: Entry, i: number) => {
     if (s.scene) return <DeckScene key={i === cur ? `live-${visit}` : "idle"} slug={s.scene} active={i === cur} bankView={i === cur && bankView} onBankView={setBankView} />;
     const shown = i === cur ? step : Infinity;
@@ -322,11 +423,17 @@ export function DeckApp() {
     if (shown !== Infinity) blocks[i].forEach((b, k) => k > shown && b.forEach((idx) => hidden.add(idx)));
     const withReveal = hidden.size ? { ...s, elements: s.elements.map((e, idx) => (hidden.has(idx) ? { ...e, _hidden: true } : e)) } : s;
     if (s.orig === 4) return <OverviewScene key={i === cur ? `live-${visit}` : "idle"} startOpen={i !== cur} />;
+    if (s.id === "new-04") return <OverviewScene key={i === cur ? `live-${visit}` : "idle"} startOpen={i !== cur} title={NEW_META["new-04"].title} page={s.n} />;
+    if (s.newId && NEW_COMPONENTS[s.newId]) {
+      const Slide = NEW_COMPONENTS[s.newId];
+      const meta = NEW_META[s.newId];
+      return <Slide key={i === cur ? `live-${visit}-${runN}` : "idle"} n={s.n} num={s.appendix ? appendixLetterAt(SLIDES, i) : meta.num} label={meta.label} title={meta.title} step={i === cur ? inner : (s.steps ?? 0)} run={runN} active={i === cur} setStep={setInner} />;
+    }
     if (s.orig === COVER.title) return <TitleSlide slide={s} />;
     if (s.orig === COVER.agenda) return <AgendaSlide slide={s} appendix={DECK.slides[COVER.appendix - 1]} nav={nav} />;
-    if (s.orig === COVER.intro) return <IntroSlide slide={s} next={nextOf(i)} go={nav.go} factLinks={INTRO_LINKS} />;
+    if (s.orig === COVER.intro) return <IntroSlide slide={s} next={nextOfIn(SLIDES, i)} go={nav.go} factLinks={introLinks} />;
     if (s.orig === COVER.thanks) return <ThankYouSlide slide={s} />;
-    if (s.orig === COVER.appendix) return <AppendixSlide slide={s} deck={DECK.slides} nav={nav} extra={APPENDIX_SCENES} />;
+    if (s.orig === COVER.appendix) return <AppendixSlide slide={s} deck={DECK.slides} nav={nav} extra={appendixRows} />;
     return <PptxSlide slide={withReveal as DeckSlide} />;
   };
 
@@ -338,8 +445,27 @@ export function DeckApp() {
           <div className="deck-scaler" style={{ width: 1280 * scale, height: 720 * scale }}>
             <div className="deck-slides" style={{ transform: `scale(${scale})` }}>
               {SLIDES.map((s, i) => (
-                <section key={s.n} className={`deck-slide ${i === cur ? "active" : ""}`} aria-hidden={i !== cur} data-title={s.title} data-edge={edgeKey(s)}>
+                <section
+                  key={s.id}
+                  className={`deck-slide ${i === cur ? "active" : ""}`}
+                  aria-hidden={i !== cur}
+                  data-title={s.title}
+                  data-edge={edgeKey(s)}
+                  data-id={s.id}
+                  onClick={
+                    i === cur && s.steps
+                      ? (e) => {
+                          if (!(e.target as HTMLElement).closest("button,a,select,input,[data-scroll]")) next();
+                        }
+                      : undefined
+                  }
+                >
                   {renderSlide(s, i)}
+                  {s.isNew && !present && (
+                    <span className="new-pill" aria-label="New slide">
+                      New
+                    </span>
+                  )}
                 </section>
               ))}
             </div>
@@ -359,6 +485,19 @@ export function DeckApp() {
           ▶
         </button>
         <span className="sep" />
+        {!present && (
+          <>
+            <span className="show-group" role="group" aria-label="Show slides">
+              <span className="lbl">Show:</span>
+              {(["all", "old", "new"] as const).map((m) => (
+                <button key={m} onClick={() => changeMode(m)} className={mode === m ? "on" : ""} title={m === "all" ? "Every slide, old and NEW" : m === "old" ? "The deck as it was before the CDE and data quality update" : "Only the NEW slides"}>
+                  {m === "all" ? "all" : m === "old" ? "old only" : "new only"}
+                </button>
+              ))}
+            </span>
+            <span className="sep" />
+          </>
+        )}
         <button onClick={() => setReveal(!revealAll)} className={revealAll ? "" : "on"} title="Step through each block, or show every block at once (V)">
           {revealAll ? "Reveal: all at once" : "Reveal: one by one"}
         </button>
@@ -387,6 +526,7 @@ export function DeckApp() {
           Speaker notes · slide {slide.n}
           {slide.orig != null && slide.orig !== slide.n ? ` (PowerPoint slide ${slide.orig})` : ""}
           {slide.scene ? " · mockup" : ""}
+          {slide.isNew ? " · NEW" : ""}
         </h6>
         {slide.notes.length ? slide.notes.map((p, i) => <p key={i}>{p}</p>) : <p className="empty">No notes for this slide.</p>}
       </aside>
