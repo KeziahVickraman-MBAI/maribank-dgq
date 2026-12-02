@@ -3,6 +3,7 @@
  * Section label at (0.6", 0.32"), title at (0.6", 0.72"), footer and page number at y 7.05".
  */
 import type { CSSProperties, ReactNode } from "react";
+import { DeckFooter } from "@/components/deck/DeckFooter";
 
 export const IN = 96;
 export const pt = (n: number) => (n * 4) / 3;
@@ -20,12 +21,7 @@ export function SceneSlide({ num, label, title, page, children }: { num: string;
         {title}
       </div>
       {children}
-      <div className="absolute flex items-center whitespace-pre font-sans text-muted" style={{ left: 0.6 * IN, top: 7.05 * IN, height: 0.3 * IN, fontSize: pt(10) }}>
-        {"Banking on good data  ·  Group G  ·  ACCT673"}
-      </div>
-      <div className="absolute flex items-center justify-end font-sans text-muted" style={{ left: 12.2 * IN, top: 7.05 * IN, width: 0.6 * IN, height: 0.3 * IN, fontSize: pt(10) }}>
-        {page}
-      </div>
+      <DeckFooter page={page} />
     </div>
   );
 }

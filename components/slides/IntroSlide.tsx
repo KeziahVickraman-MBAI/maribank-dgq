@@ -4,7 +4,7 @@
  * Right: what MariBank is, its objectives (read from data/deck.json) and our scope.
  */
 import type { CSSProperties } from "react";
-import { ArrowRight, CreditCard, Database, Gamepad2, Link2, ShoppingBag, Smartphone, Smile } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronsDown, CreditCard, Database, Gamepad2, Link2, ShoppingBag, Smartphone, Smile } from "lucide-react";
 import type { DeckShape, DeckSlide } from "@/components/deck/types";
 import { C, Footer, Frame, abs, bySize, run0, shapes, textOf } from "./Covers";
 
@@ -13,7 +13,7 @@ const INTRO = {
   title: "MariBank’s business model and objectives are a natural fit for data-driven personalisation",
   facts: [
     { icon: "link", text: "Digital bank under Sea Group, with ecosystem ties to Shopee, Garena and Monee." },
-    { icon: "smile", text: "Focused on simple, accessible and rewarding financial services." },
+    { icon: "smile", text: "Focused on simple, accessible and rewarding financial services products." },
   ],
   group: "Sea Group",
   companies: ["Shopee", "Garena", "Monee"],
@@ -27,8 +27,13 @@ const INTRO = {
   ],
   digitalNote: "Every account, card and payment runs through the app, so each touchpoint is data. The ecosystem adds even more.",
   /** Sub-objectives reworded on this slide (by number); the rest come from the .pptx. */
-  subs: { 2: "Product uptake (e.g. deposits, cards, instant loans)" } as Record<number, string>,
-  scope: "Singapore consumer banking",
+  subs: {
+    2: "Product uptake (e.g. deposits, cards, instant loans)",
+    3: "Engagement, loyalty and retention of existing-to-bank customers",
+  } as Record<number, string>,
+  /** Phrases set in bold in the sub-objectives. */
+  subBold: ["customer acquisition", "Product uptake", "Engagement, loyalty and retention", "Cross-selling"],
+  scope: "Singapore, Consumer Banking",
   proposed: { label: "Proposed innovation", text: "Hyperpersonalisation to help the bank improve on some of its key objectives." },
 };
 
@@ -67,10 +72,28 @@ function introContent(slide: DeckSlide) {
   };
 }
 
+/** The text with each of the phrases (matched ignoring case) in bold. */
+function emphasise(text: string, phrases: string[]) {
+  const esc = phrases.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const re = new RegExp(`(${esc.join("|")})`, "gi");
+  return text.split(re).map((part, i) =>
+    phrases.some((p) => p.toLowerCase() === part.toLowerCase()) ? (
+      <b key={i} style={{ fontWeight: 700 }}>
+        {part}
+      </b>
+    ) : (
+      part
+    ),
+  );
+}
+
 // ---------- the slide -----------------------------------------------------------
 const L = { x: 64, w: 336 };
 const R = { x: 424, w: 792 };
 const CHIP = 70;
+/** The objectives block: the label's top, the block's height, its orange top (the primary objective) and the strip
+ * under it; the sub-objectives fill the rest. */
+const OBJ = { y: 312, h: 190, top: 66, band: 24 };
 const caps: CSSProperties = { fontSize: 11.5, fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase" };
 const center: CSSProperties = { display: "flex", alignItems: "center", justifyContent: "center" };
 
@@ -99,22 +122,26 @@ function HyperMark() {
   );
 }
 
-const Label = ({ text, top }: { text: string; top: number }) => (
-  <div className="font-sans" style={abs(R.x, top, { fontSize: 14, fontWeight: 600, color: C.deep })}>
-    {text}
-  </div>
-);
-
 /** The slide after this one, for the button under the concluding sentence. */
 export interface NextSlide {
   n: number;
   label: string;
 }
 
-export function IntroSlide({ slide, next, go }: { slide: DeckSlide; next?: NextSlide; go?: (n: number) => void }) {
+export function IntroSlide({
+  slide,
+  next,
+  go,
+  factLinks,
+}: {
+  slide: DeckSlide;
+  next?: NextSlide;
+  go?: (n: number) => void;
+  /** Where each fact icon leads: the appendix slides on the ecosystem bank and the business model. */
+  factLinks?: (NextSlide | undefined)[];
+}) {
   const c = introContent(slide);
   const footer = textOf(shapes(slide).find((e) => e.y > 6.95 && textOf(e).length > 3));
-  const subW = (R.w - 3 * 12) / 4;
   const factW = (R.w - 16) / 2;
   return (
     <Frame bg={C.cream}>
@@ -226,9 +253,32 @@ export function IntroSlide({ slide, next, go }: { slide: DeckSlide; next?: NextS
             color: C.ink,
           })}
         >
-          <span style={{ ...center, flexShrink: 0, width: 34, height: 34, borderRadius: 999, background: f.icon === "link" ? C.orange : "#FFC53A" }}>
+          {/* each icon opens its appendix slide (the ecosystem bank, the business model) */}
+          <button
+            type="button"
+            onClick={() => factLinks?.[i] && go?.(factLinks[i]!.n)}
+            title={factLinks?.[i] ? `See appendix ${factLinks[i]!.label} (slide ${factLinks[i]!.n})` : undefined}
+            aria-label={factLinks?.[i] ? `Open appendix ${factLinks[i]!.label}` : undefined}
+            style={{
+              all: "unset",
+              position: "relative",
+              ...center,
+              flexShrink: 0,
+              width: 34,
+              height: 34,
+              borderRadius: 999,
+              background: f.icon === "link" ? C.orange : "#FFC53A",
+              cursor: factLinks?.[i] && go ? "pointer" : "default",
+              boxShadow: "0 3px 8px rgba(42,33,28,0.15)",
+            }}
+          >
             {f.icon === "link" ? <Link2 size={17} strokeWidth={2.25} color="#FFFFFF" /> : <Smile size={19} strokeWidth={2.25} color={C.ink} />}
-          </span>
+            {factLinks?.[i] && (
+              <span style={{ ...center, position: "absolute", right: -4, bottom: -4, width: 15, height: 15, borderRadius: 999, background: "#FFFFFF", boxShadow: "0 1px 3px rgba(42,33,28,0.25)" }}>
+                <ArrowUpRight size={10} strokeWidth={2.75} color={C.ink} />
+              </span>
+            )}
+          </button>
           {f.text}
         </div>
       ))}
@@ -250,73 +300,77 @@ export function IntroSlide({ slide, next, go }: { slide: DeckSlide; next?: NextS
           gap: 8,
         })}
       >
-        <span style={{ ...caps, fontSize: 12.5, color: C.deep, marginRight: 4 }}>Scope</span>
-        <span style={{ fontSize: 13.5, whiteSpace: "nowrap" }}>{INTRO.scope}</span>
+        <span style={{ ...caps, fontSize: 12, letterSpacing: "0.1em", color: C.deep, marginRight: 2, whiteSpace: "nowrap" }}>Project scope</span>
+        <span style={{ fontSize: 13, whiteSpace: "nowrap" }}>{INTRO.scope}</span>
         <span style={{ flex: 1 }} />
         {c.products.map((p) => (
-          <span key={p} style={{ background: C.peach, borderRadius: 999, padding: "5px 12px", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap" }}>
+          <span key={p} style={{ background: C.peach, borderRadius: 999, padding: "5px 10px", fontSize: 12.5, fontWeight: 600, whiteSpace: "nowrap" }}>
             {p}
           </span>
         ))}
       </div>
 
-      {/* right: objectives */}
-      <Label text="Business objectives" top={314} />
-      <div style={abs(R.x, 337, { width: R.w, height: 1, background: C.ink })} />
+      {/* right: objectives as one block: the primary objective on top, its four sub-objectives as the columns beneath */}
+      <div className="font-sans" style={abs(R.x, OBJ.y, { fontSize: 14, fontWeight: 600, color: C.deep })}>
+        Business objectives
+      </div>
       <div
-        style={abs(R.x, 346, {
+        className="font-sans"
+        style={abs(R.x, OBJ.y + 22, {
           width: R.w,
-          height: 64,
-          borderRadius: 12,
-          background: C.orange,
+          height: OBJ.h,
+          borderRadius: 14,
+          overflow: "hidden",
+          border: "1px solid #FFD2B8",
           boxSizing: "border-box",
-          padding: "0 20px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
+          background: "#FFF8F3",
+          boxShadow: "0 8px 20px rgba(255,97,0,0.08)",
         })}
       >
-        <div>
-          <div className="font-sans" style={{ ...caps, fontSize: 12, color: C.ink }}>
-            {c.primaryLabel}
+        {/* the primary objective and its three levers */}
+        <div style={abs(0, 0, { width: "100%", height: OBJ.top, background: C.orange, boxSizing: "border-box", padding: "0 20px", display: "flex", alignItems: "center", justifyContent: "space-between" })}>
+          <div>
+            <div style={{ ...caps, fontSize: 11, color: C.ink }}>{c.primaryLabel}</div>
+            <div className="font-serif" style={{ fontSize: 23, lineHeight: 1.1, color: C.ink }}>
+              {c.primaryName}
+            </div>
           </div>
-          <div className="font-serif" style={{ fontSize: 24, lineHeight: 1.1, color: C.ink }}>
-            {c.primaryName}
+          <div style={{ display: "flex", gap: 8 }}>
+            {c.levers.map((l) => (
+              <span key={l} style={{ background: "#FFFFFF", color: C.ink, borderRadius: 999, padding: "6px 14px", fontSize: 13.5, fontWeight: 600 }}>
+                {l}
+              </span>
+            ))}
           </div>
         </div>
-        <div style={{ display: "flex", gap: 10 }}>
-          {c.levers.map((l) => (
-            <span key={l} className="font-sans" style={{ background: "#FFFFFF", color: C.ink, borderRadius: 999, padding: "7px 16px", fontSize: 14, fontWeight: 600 }}>
-              {l}
-            </span>
+        {/* the hinge between the two */}
+        <div style={abs(0, OBJ.top, { ...center, width: "100%", height: OBJ.band, background: C.peach, gap: 8, color: C.deep })}>
+          <ChevronsDown size={13} strokeWidth={2.5} />
+          <span style={{ ...caps, fontSize: 10.5 }}>Supported by {c.subs.length === 4 ? "four" : c.subs.length} sub-objectives</span>
+          <ChevronsDown size={13} strokeWidth={2.5} />
+        </div>
+        {/* the four sub-objectives */}
+        <div style={abs(0, OBJ.top + OBJ.band, { width: "100%", height: OBJ.h - OBJ.top - OBJ.band - 2, display: "flex" })}>
+          {c.subs.map((t, i) => (
+            <div
+              key={t}
+              style={{
+                flex: 1,
+                display: "flex",
+                alignItems: "center",
+                gap: 10,
+                padding: "0 16px",
+                borderLeft: i ? "1px solid #FFD9C4" : undefined,
+              }}
+            >
+              <span className="font-serif" style={{ fontSize: 26, fontWeight: 300, lineHeight: 1, color: C.orange }}>
+                {i + 1}
+              </span>
+              <span style={{ fontSize: 13.5, lineHeight: 1.38, color: C.ink }}>{emphasise(t, INTRO.subBold)}</span>
+            </div>
           ))}
         </div>
       </div>
-
-      <Label text={`Supported by ${c.subs.length === 4 ? "four" : c.subs.length} sub-objectives`} top={420} />
-      {c.subs.map((t, i) => (
-        <div
-          key={t}
-          style={abs(R.x + i * (subW + 12), 442, {
-            width: subW,
-            height: 78,
-            borderRadius: 12,
-            background: "#FFFFFF",
-            border: `1px solid ${C.taupe}`,
-            boxSizing: "border-box",
-            padding: "10px 14px",
-            display: "flex",
-            gap: 12,
-          })}
-        >
-          <span className="font-serif" style={{ fontSize: 26, fontWeight: 300, lineHeight: 1, color: C.orange }}>
-            {i + 1}
-          </span>
-          <span className="font-sans" style={{ fontSize: 13.5, lineHeight: 1.4, color: C.ink }}>
-            {t}
-          </span>
-        </div>
-      ))}
 
       {/* the concluding sentence: what we propose, and a button on to the next slide */}
       <div

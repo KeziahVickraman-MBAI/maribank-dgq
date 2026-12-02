@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties, ReactNode, SVGProps } from "react";
-import { UserRound } from "lucide-react";
+import { ArrowRight, UserRound } from "lucide-react";
 import { At, Caps, SceneSlide, pt } from "./frame";
 import { SCENE_META } from "./meta";
 import { ECOSYSTEM_SCENE as E } from "@/data/scenarios";
@@ -100,6 +100,13 @@ export function EcosystemScene() {
         <b style={{ fontSize: pt(12.5) }}>{E.nodes.garena.name}</b>
         <span style={{ fontSize: pt(10) }}>{E.nodes.garena.role}</span>
       </Node>
+      {/* Garena: a data partner for later (see "Data focus") */}
+      <span
+        className="absolute rounded-full border-[1.5px] border-orange bg-white px-[7px] py-[1px] font-sans font-bold uppercase tracking-[0.08em] text-orange"
+        style={{ left: GARENA.x + GARENA.w - 40, top: GARENA.y - 10, fontSize: pt(7.5) }}
+      >
+        Next
+      </span>
       <Node box={MONEE} className="bg-peach text-ink">
         <b style={{ fontSize: pt(12.5) }}>{E.nodes.monee.name}</b>
         <span style={{ fontSize: pt(10) }}>{E.nodes.monee.role}</span>
@@ -124,22 +131,48 @@ export function EcosystemScene() {
       <At x={7.45} y={1.86} w={5.25}>
         <Caps>{E.meaningLabel}</Caps>
       </At>
-      <At x={7.45} y={2.2} w={5.25} h={3.27} className="flex flex-col gap-[9px]">
+      <At x={7.45} y={2.2} w={5.25} h={2.36} className="flex flex-col gap-[8px]">
         {E.meaning.map((c, i) => (
-          <div key={c.title} className="flex flex-1 items-center gap-[16px] rounded-[8px] bg-cream px-[18px]">
-            <span className="w-[24px] shrink-0 font-serif leading-[1.15] text-orange" style={{ fontSize: pt(28) }}>
+          <div key={c.title} className="flex flex-1 items-center gap-[14px] rounded-[8px] bg-cream px-[16px]">
+            <span className="w-[22px] shrink-0 font-serif leading-[1.15] text-orange" style={{ fontSize: pt(24) }}>
               {i + 1}
             </span>
             <div className="font-sans">
-              <div className="font-bold text-ink" style={{ fontSize: pt(13.5) }}>
+              <div className="font-bold text-ink" style={{ fontSize: pt(12) }}>
                 {c.title}
               </div>
-              <div className="mt-[2px] text-pretty leading-snug text-ink" style={{ fontSize: pt(12) }}>
+              <div className="text-pretty leading-snug text-ink" style={{ fontSize: pt(10.5) }}>
                 {c.text}
               </div>
             </div>
           </div>
         ))}
+      </At>
+
+      {/* --- right: data focus, now Shopee, next the wider ecosystem --- */}
+      <At x={7.45} y={4.66} w={5.25} h={0.84} className="flex items-stretch gap-[8px] rounded-[10px] border-[1.5px] border-orange bg-white p-[8px] font-sans">
+        <div className="flex flex-1 items-center gap-[10px] rounded-[7px] bg-orange px-[10px] text-white">
+          <span className="font-bold uppercase tracking-[0.1em]" style={{ fontSize: pt(8.5) }}>
+            Now
+          </span>
+          <span className="leading-snug" style={{ fontSize: pt(9.5) }}>
+            {E.focus.now}
+          </span>
+        </div>
+        <ArrowRight size={16} strokeWidth={2.25} className="shrink-0 self-center text-orange" />
+        <div className="flex flex-1 items-center gap-[10px] rounded-[7px] border border-dashed border-orange bg-peach px-[10px] text-ink">
+          <span className="font-bold uppercase tracking-[0.1em] text-orange" style={{ fontSize: pt(8.5) }}>
+            Next
+          </span>
+          <span className="leading-snug" style={{ fontSize: pt(9.5) }}>
+            {E.focus.next}
+          </span>
+        </div>
+      </At>
+      <At x={7.45} y={4.66 - 0.13} w={1.1}>
+        <span className="bg-white px-[6px] font-sans font-bold uppercase tracking-[0.12em] text-orange" style={{ fontSize: pt(8) }}>
+          {E.focusLabel}
+        </span>
       </At>
 
       {/* --- bottom: peers, then the takeaway --- */}
@@ -154,7 +187,7 @@ export function EcosystemScene() {
         </div>
       </At>
       <At x={0.6} y={6.22} w={12.1} h={0.6} className="flex items-center rounded-[8px] bg-orange px-[19px]">
-        <span className="font-serif italic text-white" style={{ fontSize: pt(16) }}>
+        <span className="font-serif italic text-white" style={{ fontSize: pt(13) }}>
           {E.takeaway}
         </span>
       </At>

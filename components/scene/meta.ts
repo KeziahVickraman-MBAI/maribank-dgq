@@ -1,9 +1,10 @@
 /**
  * The scenes. SCENE_ORDER is the order of the standalone routes (← / →). Section and page numbers follow
  * the web deck: each mockup right after its component slide (06 Cross-sell, 07 Targeting, 08 Customer
- * experience), and the ecosystem as appendix H, the last slide.
+ * experience), then the ecosystem (A) and the business model (B) as the first two appendix slides. The business
+ * model has no standalone route, so it is not in SCENE_ORDER.
  */
-export type SceneSlug = "ecosystem" | "overview" | "cross-sell" | "customer-experience" | "targeting";
+export type SceneSlug = "ecosystem" | "business-model" | "overview" | "cross-sell" | "customer-experience" | "targeting";
 
 export const SCENE_ORDER: SceneSlug[] = ["ecosystem", "overview", "cross-sell", "customer-experience", "targeting"];
 
@@ -23,14 +24,24 @@ export const SCENE_META: Record<
   }
 > = {
   ecosystem: {
-    num: "H",
+    num: "A",
     label: "Appendix: ecosystem banking",
-    title: "MariBank is a bank inside an ecosystem: Shopee brings the customers, the bank must earn the data",
-    page: 30,
-    appendix: "MariBank inside the Sea ecosystem",
+    title: "MariBank is an ecosystem bank, and monetising data is the main benefit",
+    page: 23,
+    appendix: "MariBank as an ecosystem bank",
     steps: 1,
     exportName: "00-ecosystem",
     short: "Ecosystem",
+  },
+  "business-model": {
+    num: "B",
+    label: "Appendix: business model",
+    title: "MariBank Singapore’s business model",
+    page: 24,
+    steps: 1,
+    exportName: "00-business-model",
+    short: "Business model",
+    appendix: "MariBank Singapore’s business model",
   },
   overview: {
     num: "02",

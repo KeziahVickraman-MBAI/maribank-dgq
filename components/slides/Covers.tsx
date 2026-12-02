@@ -6,6 +6,7 @@
  */
 import type { CSSProperties, ReactNode } from "react";
 import type { DeckElement, DeckShape, DeckSlide } from "@/components/deck/types";
+import { DeckFooter } from "@/components/deck/DeckFooter";
 
 const IN = 96;
 export const C = {
@@ -85,20 +86,9 @@ function Names({ list, top, label }: { list: string[]; top: number; label?: stri
   );
 }
 
-export function Footer({ text, n, left = 64 }: { text?: string; n: number; left?: number }) {
-  return (
-    <>
-      <div style={abs(left, 658, { width: 1216 - left, height: 1, background: C.rule })} />
-      {text && (
-        <div className="font-sans" style={abs(left, 676, { fontSize: 12, color: C.muted })}>
-          {text}
-        </div>
-      )}
-      <div className="font-sans" style={abs(1116, 674, { width: 100, textAlign: "right", fontSize: 14, fontWeight: 700, color: C.ink })}>
-        {n}
-      </div>
-    </>
-  );
+/** The deck's shared footer (components/deck/DeckFooter.tsx); `text` null shows the page number only. */
+export function Footer({ text, n }: { text?: string | null; n: number }) {
+  return <DeckFooter page={n} text={text || null} />;
 }
 
 const Eyebrow = ({ children, style }: { children: ReactNode; style?: CSSProperties }) => (
@@ -379,7 +369,10 @@ export function AppendixSlide({ slide, deck, nav, extra = [] }: { slide: DeckSli
       const label = topic ? topic[0].toUpperCase() + topic.slice(1) : "";
       return { letter: textOf(letter), name, topic: label.toLowerCase() === name.toLowerCase() ? "" : label, web };
     })
-    .concat(extra);
+    .concat(extra)
+    // in slide order, lettered A, B, C … (scenes placed in the appendix sit among the .pptx slides)
+    .sort((a, b) => (Number.isFinite(a.web) ? a.web : 1e9) - (Number.isFinite(b.web) ? b.web : 1e9))
+    .map((r, i) => ({ ...r, letter: String.fromCharCode(65 + i) }));
   const top = 124;
   const rowH = Math.min(92, (640 - top) / Math.max(rows.length, 1));
   return (
@@ -401,7 +394,7 @@ export function AppendixSlide({ slide, deck, nav, extra = [] }: { slide: DeckSli
           type="button"
           onClick={() => Number.isFinite(r.web) && nav.go?.(r.web)}
           title={Number.isFinite(r.web) ? `Go to slide ${r.web}` : undefined}
-          style={{ all: "unset", position: "absolute", left: 640, top: top + i * rowH, width: 576, height: rowH, borderBottom: i < rows.length - 1 ? `1px solid ${C.rule}` : undefined, cursor: nav.go ? "pointer" : "default" }}
+          style={{ all: "unset", position: "absolute", left: 640, top: top + i * rowH, width: 576, height: rowH, borderBottom: `1px solid ${C.rule}`, cursor: nav.go ? "pointer" : "default" }}
         >
           <span className="font-serif" style={abs(0, rowH / 2 - 22, { fontSize: 36, lineHeight: 1, fontWeight: 300, color: C.orange })}>
             {r.letter}
@@ -421,7 +414,7 @@ export function AppendixSlide({ slide, deck, nav, extra = [] }: { slide: DeckSli
           )}
         </button>
       ))}
-      <Footer n={slide.n} left={640} />
+      <Footer n={slide.n} />
     </Frame>
   );
 }

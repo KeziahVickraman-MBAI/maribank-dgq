@@ -45,8 +45,8 @@ Where the wording lives (all in `data/scenarios.ts`):
 
 | URL | What it is |
 | --- | --- |
-| `/ecosystem` | Appendix H: MariBank inside the Sea ecosystem (Sea Limited with Shopee, Garena, Monee and MariBank). Also slide 30, the last slide of the deck. |
-| `/` (e.g. `/#5`) | The whole deck, 30 slides: the 26 PowerPoint slides plus the three detail mockups, each right after its component slide (13 Cross-sell, 15 Targeting, 17 Customer experience), and the ecosystem scene as appendix H (30). Slide 4 shows the overview scene. On slide 15, Next switches from the customer view to the bank view before moving on. |
+| `/ecosystem` | Appendix A: MariBank as an ecosystem bank (Sea Limited with Shopee, Garena, Monee and MariBank). Also slide 23 of the deck. |
+| `/` (e.g. `/#5`) | The whole deck, 31 slides: the 26 PowerPoint slides plus the three detail mockups, each right after its component slide (13 Cross-sell, 15 Targeting, 17 Customer experience), and, as the first two appendix slides, the ecosystem scene (A, 23) and MariBank Singapore's business model (B, 24, `components/scene/BusinessModelScene.tsx`, wording in `BUSINESS_MODEL_SCENE`). The .pptx appendix slides follow as C–I (25–31): the web deck moves their letters on by two. The two icons at the top right of slide 3 open slides 23 and 24. Slide 4 shows the overview scene. On slide 15, Next switches from the customer view to the bank view before moving on. |
 | `/dirty-data-demo` | The clean vs dirty data demo with the data quality gate, unchanged, kept for the data quality slides. |
 | `/phone/crosssell?scenario=loan&data=dirty&gate=on` | One phone from the dirty-data demo (used for `exports/phones/`). |
 
@@ -54,7 +54,7 @@ Where the wording lives (all in `data/scenarios.ts`):
 
 The toolbar appears when you move the pointer to the bottom edge of the window:
 
-**◀ [n] / 30 ▶** · **Reveal** · **Notes** · **Demo** (the three component slides) · **Phone PNG** (slide 4) · **Download .pptx** · **Print / PDF** · **Full screen**
+**◀ [n] / 31 ▶** · **Reveal** · **Notes** · **Demo** (the three component slides) · **Phone PNG** (slide 4) · **Download .pptx** · **Print / PDF** · **Full screen**
 
 | Key | Action |
 | --- | --- |
@@ -69,7 +69,7 @@ The toolbar appears when you move the pointer to the bottom edge of the window:
 | F | Full screen |
 
 - **Download .pptx** gives you the group's PowerPoint file itself, with speaker notes.
-- **Print / PDF** prints all 30 slides at 1280 × 720 with every block shown.
+- **Print / PDF** prints all 31 slides at 1280 × 720 with every block shown.
 - **Phone PNG** saves slide 4's phone, in its current state, as a 2× PNG.
 
 ## Screens that are not 16:9
@@ -94,7 +94,7 @@ The script applies `RENAMES` (currently Kez → Keziah on the title and Thank yo
 
 This rewrites `data/deck.json` and `public/deck-media/`, and copies the .pptx to `public/` for the Download button. It only reads the deck; it never changes it.
 
-Slides 1 (title), 2 (agenda), 3 (introduction to MariBank), 21 (thank you) and 22 (appendix) use the layout of the group's PDF deck, drawn in `components/slides/Covers.tsx` and `components/slides/IntroSlide.tsx`. Their words still come from the .pptx, so the script updates them too, except the slide 3 wording that is not in the .pptx (the title, the Sea Group panel, the scope line and the proposed innovation), which is in `INTRO` at the top of `IntroSlide.tsx`. Slide 3 leaves out the financials on the .pptx slide. The agenda and appendix work out the web-deck slide numbers themselves, and clicking a row jumps to that slide. Scenes placed in the appendix (the ecosystem, H) are added to the appendix list from `components/scene/meta.ts`.
+Slides 1 (title), 2 (agenda), 3 (introduction to MariBank), 21 (thank you) and 22 (appendix) use the layout of the group's PDF deck, drawn in `components/slides/Covers.tsx` and `components/slides/IntroSlide.tsx`. Their words still come from the .pptx, so the script updates them too, except the slide 3 wording that is not in the .pptx (the title, the Sea Group panel, the scope line and the proposed innovation), which is in `INTRO` at the top of `IntroSlide.tsx`. Slide 3 leaves out the financials on the .pptx slide. The agenda and appendix work out the web-deck slide numbers themselves, and clicking a row jumps to that slide. Scenes placed in the appendix (the ecosystem and the business model, A and B) are added to the appendix list from `components/scene/meta.ts`, and the list is lettered in slide order.
 
 On slide 4, the deck's phone picture and its "Replace this frame…" caption are swapped for the live demo. Everything else on slide 4 comes from the deck. If the demo frame or the three cards move in the deck, update `FRAME` and `CARDS` in `components/slides/Slide04.tsx`.
 

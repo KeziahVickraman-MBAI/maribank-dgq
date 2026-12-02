@@ -1164,7 +1164,56 @@ export const ECOSYSTEM_SCENE = {
     { title: "Data", text: "The platform sees everyday behaviour that traditional banks don’t." },
     { title: "Embedded moments", text: "Pay, borrow and save inside the journey the customer is already on." },
   ],
+  focusLabel: "Data focus",
+  focus: {
+    now: "Tap Shopee data, with customer consent",
+    next: "Add partners such as Garena to widen reach",
+  },
   peersLabel: "Same model across Asia",
   peers: ["GXS Bank · Grab + Singtel", "Trust Bank · Standard Chartered + NTUC FairPrice", "Ant Group · Alipay", "WeBank · Tencent"],
-  takeaway: "The ecosystem gives MariBank reach. Good data is what turns reach into relevance.",
+  takeaway: "The ecosystem gives MariBank reach and an avenue for data collection. Good data fundamentals enable banking innovation for MariBank.",
+};
+
+/**
+ * Appendix I: MariBank Singapore's business model. Product facts from maribank.sg product pages, read 2 Dec 2026;
+ * rates are the lowest published or promotional rates on those pages.
+ */
+export const BUSINESS_MODEL_SCENE = {
+  originationLabel: "How customers come to MariBank",
+  origination: [
+    { icon: "megaphone", label: "Marketing" },
+    { icon: "chat", label: "Word of mouth" },
+    { icon: "shop", label: "Ecosystem acquisition", note: "e.g. through Shopee" },
+  ],
+  consumer: {
+    name: "Consumer banking",
+    who: "Individuals: Singaporeans, PRs and foreigners with a valid pass",
+    badge: "Our project scope",
+    products: [
+      { icon: "piggy", name: "Mari Savings Account", tag: "Deposits", fact: "Interest paid daily; no fall-below fees" },
+      {
+        icon: "card",
+        name: "Mari Credit / Debit Card",
+        tag: "Cards",
+        fact: "Cashback: 1.5% credit, 0.5% debit",
+        highlight: { label: "FCY spend · credit card", text: "No FX fees + 1.5% cashback*" },
+      },
+      { icon: "coins", name: "Mari Instant Loan", tag: "Lending", fact: "Borrow from S$100, from 1.28% p.a. (EIR 1.92%)" },
+      { icon: "invest", name: "Mari Invest", tag: "Investments", fact: "Start from S$1, no transaction fees" },
+    ],
+  },
+  business: {
+    name: "Business banking",
+    who: "SMEs, and corporates on a light scale",
+    badge: "Outside our scope",
+    products: [
+      { icon: "briefcase", name: "Mari Business Account", tag: "Deposits", fact: "No monthly account or maintenance fees" },
+      { icon: "bank", name: "SME lending (Mari Business Loans)", tag: "Lending", fact: "Credit line up to S$200k; term loan up to S$500k" },
+      { icon: "globe", name: "Overseas remittance", tag: "Payments", fact: "S$0 transfer fee to 59+ destinations (promotion)" },
+      { icon: "building", name: "Corporate banking", tag: "Light", fact: "Offered on a small scale alongside SME banking", light: true },
+    ],
+  },
+  digital: "Fully digital: no branches and no ATMs. Customers open accounts and bank in the MariBank app, with Singpass.",
+  source:
+    "Source: maribank.sg (Dec 2026); lowest published or promotional rates. *Mari Credit Card FCY spend: 1.5% cashback on up to S$1,500 a month, promotion until 31 Dec 2027.",
 };

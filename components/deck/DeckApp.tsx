@@ -8,6 +8,7 @@ import { blocksOf } from "./reveal";
 import { OverviewScene } from "@/components/scene/OverviewScene";
 import EDGES from "@/data/deck-edges.json";
 import { EcosystemScene } from "@/components/scene/EcosystemScene";
+import { BusinessModelScene } from "@/components/scene/BusinessModelScene";
 import { SceneStage } from "@/components/scene/SceneStage";
 import { CrossSellScene } from "@/components/scene/CrossSellScene";
 import { BirthdayScene } from "@/components/scene/BirthdayScene";
@@ -24,15 +25,38 @@ const PPTX_URL = "/Group-G-MariBank-Hyperpersonalisation.pptx";
 type Entry = DeckSlide & { orig: number | null; scene?: SceneSlug; after?: number };
 
 /** Scenes inserted into the deck, after the given PowerPoint slide: each detail mockup right after its
- * component slide, and the ecosystem at the end of the appendix (H). */
-const SCENE_AFTER: Record<number, SceneSlug> = { 12: "cross-sell", 13: "targeting", 14: "customer-experience", 26: "ecosystem" };
+ * component slide, and the ecosystem (A) and business model (B) as the first two appendix slides, right after
+ * the appendix divider (PowerPoint slide 19). */
+const APPENDIX_DIVIDER = 19;
+const SCENE_AFTER: Record<number, SceneSlug[]> = {
+  12: ["cross-sell"],
+  13: ["targeting"],
+  14: ["customer-experience"],
+  [APPENDIX_DIVIDER]: ["ecosystem", "business-model"],
+};
+/** The .pptx letters its appendix slides A to G; the scenes in front of them push each letter on (A → C …). */
+const APPENDIX_SHIFT = SCENE_AFTER[APPENDIX_DIVIDER].length;
+const shiftLetter = (s: DeckSlide): DeckSlide => {
+  if (s.n <= APPENDIX_DIVIDER || !APPENDIX_SHIFT) return s;
+  return {
+    ...s,
+    elements: s.elements.map((el) => {
+      if (el.t !== "shape" || !el.text || el.y > 0.7) return el;
+      const [p0, ...paras] = el.text.paras;
+      const [r0, ...runs] = p0?.runs ?? [];
+      const m = r0?.sz === 18 ? r0.text?.match(/^([A-Z])(\s*)$/) : null;
+      if (!m) return el;
+      const letter = String.fromCharCode(m[1].charCodeAt(0) + APPENDIX_SHIFT);
+      return { ...el, text: { ...el.text, paras: [{ ...p0, runs: [{ ...r0, text: letter + m[2] }, ...runs] }, ...paras] } };
+    }),
+  };
+};
 
 const SLIDES: Entry[] = (() => {
   const out: Entry[] = [];
   for (const s of DECK.slides) {
-    out.push({ ...s, orig: s.n });
-    const slug = SCENE_AFTER[s.n];
-    if (slug)
+    out.push({ ...shiftLetter(s), orig: s.n });
+    for (const slug of SCENE_AFTER[s.n] ?? [])
       out.push({ n: 0, orig: null, scene: slug, after: s.n, layout: "scene", bg: "#FFFFFF", title: SCENE_META[slug].title, elements: [], notes: [], hidden: false });
   }
   return out.map((e, i) => ({ ...e, n: i + 1 })); // n = position in the web deck (shown as the page number)
@@ -58,6 +82,13 @@ const nextOf = (i: number) => {
   const text = head && head.t === "shape" && head.text ? head.text.paras.map((p) => p.runs.map((r) => r.text ?? "").join("")).join(" ") : "";
   return { n: e.n, label: text.replace(/\s+/g, " ").trim() || e.title };
 };
+
+/** Slide 3's two fact icons open appendix slides: the ecosystem bank (H) and the business model (I). */
+const sceneSlide = (slug: SceneSlug) => SLIDES.find((e) => e.scene === slug);
+const INTRO_LINKS = (["ecosystem", "business-model"] as const).map((slug) => {
+  const e = sceneSlide(slug);
+  return e ? { n: e.n, label: `${SCENE_META[slug].num} ${SCENE_META[slug].appendix ?? SCENE_META[slug].short}` } : undefined;
+});
 
 /** Scenes placed in the appendix, as extra rows on the appendix slide. */
 const APPENDIX_SCENES: AppendixRow[] = SLIDES.filter((e) => e.scene && SCENE_META[e.scene].appendix).map((e) => {
@@ -293,7 +324,7 @@ export function DeckApp() {
     if (s.orig === 4) return <OverviewScene key={i === cur ? `live-${visit}` : "idle"} startOpen={i !== cur} />;
     if (s.orig === COVER.title) return <TitleSlide slide={s} />;
     if (s.orig === COVER.agenda) return <AgendaSlide slide={s} appendix={DECK.slides[COVER.appendix - 1]} nav={nav} />;
-    if (s.orig === COVER.intro) return <IntroSlide slide={s} next={nextOf(i)} go={nav.go} />;
+    if (s.orig === COVER.intro) return <IntroSlide slide={s} next={nextOf(i)} go={nav.go} factLinks={INTRO_LINKS} />;
     if (s.orig === COVER.thanks) return <ThankYouSlide slide={s} />;
     if (s.orig === COVER.appendix) return <AppendixSlide slide={s} deck={DECK.slides} nav={nav} extra={APPENDIX_SCENES} />;
     return <PptxSlide slide={withReveal as DeckSlide} />;
@@ -458,6 +489,7 @@ function DeckScene({ slug, active, bankView, onBankView }: { slug: SceneSlug; ac
     return () => window.removeEventListener("keydown", k);
   }, [active, steps]);
   if (slug === "ecosystem") return <EcosystemScene key={steps.run} />;
+  if (slug === "business-model") return <BusinessModelScene />;
   if (slug === "cross-sell") return <CrossSellScene key={steps.run} steps={steps} />;
   if (slug === "customer-experience") return <BirthdayScene key={steps.run} steps={steps} />;
   return <TargetingScene key={steps.run} active={active} view={bankView ? "bank" : "customer"} onViewChange={(v) => onBankView(v === "bank")} />;
