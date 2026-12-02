@@ -49,7 +49,7 @@ export const NEW_META: Record<string, NewMeta> = {
   },
   "new-09": {
     ...S04,
-    title: "One prompt, seven stages, two gates: following Daniel’s card offer from source to screen",
+    title: "How a customer record travels from source to screen, and where bad data is stopped",
     steps: 7,
     notes: [
       "Figure 1 in the report: seven stages, each naming its CDEs and the rules that test them. Gate 1 (data quality checks) sits at stage 3 and Gate 2 (consent and eligibility) at stage 5. Customer ID matching, stage 2, comes before Gate 1.",
