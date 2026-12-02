@@ -7,7 +7,7 @@ import { SCENE_META } from "./meta";
 import { ECOSYSTEM_SCENE as E } from "@/data/scenarios";
 
 /**
- * 01 Context: MariBank inside the Sea ecosystem. Left, the diagram (px on the 1280 x 720 slide);
+ * Appendix H: MariBank inside the Sea ecosystem. Left, the diagram (px on the 1280 x 720 slide);
  * right, what ecosystem banking means; bottom, peers across Asia and the takeaway.
  * The nodes, cards and bottom strip are on screen from the start. The links draw in once, one after another,
  * and each label pops up when its line is drawn. No loop. `run` remounts it, so R replays.
@@ -16,8 +16,9 @@ import { ECOSYSTEM_SCENE as E } from "@/data/scenarios";
 // diagram geometry, px
 const SEA = { x: 289, y: 176, w: 170, h: 38 };
 const BUS_Y = 231;
-const SHOPEE = { x: 58, y: 248, w: 170, h: 62 };
-const MONEE = { x: 289, y: 248, w: 170, h: 62 };
+const SHOPEE = { x: 58, y: 248, w: 145, h: 62 };
+const GARENA = { x: 217, y: 248, w: 130, h: 62 };
+const MONEE = { x: 361, y: 248, w: 130, h: 62 };
 const BANK = { x: 505, y: 242, w: 186, h: 74 };
 const CUST = { cx: 374, cy: 474, r: 24 };
 const ARROW_Y = 352; // Shopee → MariBank
@@ -26,7 +27,8 @@ const CUST_Y = CUST.cy; // the two arrows into the customer
 const OWNERSHIP = [
   `M ${SEA.x + SEA.w / 2} ${SEA.y + SEA.h} V ${BUS_Y}`,
   `M ${SEA.x + SEA.w / 2} ${BUS_Y} H ${SHOPEE.x + SHOPEE.w / 2} V ${SHOPEE.y}`,
-  `M ${SEA.x + SEA.w / 2} ${BUS_Y} V ${MONEE.y}`,
+  `M ${SEA.x + SEA.w / 2} ${BUS_Y} H ${GARENA.x + GARENA.w / 2} V ${GARENA.y}`,
+  `M ${SEA.x + SEA.w / 2} ${BUS_Y} H ${MONEE.x + MONEE.w / 2} V ${MONEE.y}`,
   `M ${SEA.x + SEA.w / 2} ${BUS_Y} H ${BANK.x + BANK.w / 2} V ${BANK.y}`,
 ];
 
@@ -58,7 +60,7 @@ export function EcosystemScene() {
           @keyframes eco-draw { from { stroke-dashoffset: 1.6; } to { stroke-dashoffset: 0; } }
           @media (prefers-reduced-motion: reduce) { .eco-draw { animation: none !important; stroke-dashoffset: 0 !important; } }
         `}</style>
-        {/* ownership: Sea → the three companies */}
+        {/* ownership: Sea → its four companies */}
         {OWNERSHIP.map((d, i) => (
           <Draw key={d} id={`eco-own-${i}`} d={d} at={T.own} dur={0.5} stroke="#B9ADA4" strokeWidth={1.2} />
         ))}
@@ -93,6 +95,10 @@ export function EcosystemScene() {
       <Node box={SHOPEE} className="bg-peach text-ink">
         <b style={{ fontSize: pt(12.5) }}>{E.nodes.shopee.name}</b>
         <span style={{ fontSize: pt(10) }}>{E.nodes.shopee.role}</span>
+      </Node>
+      <Node box={GARENA} className="bg-peach text-ink">
+        <b style={{ fontSize: pt(12.5) }}>{E.nodes.garena.name}</b>
+        <span style={{ fontSize: pt(10) }}>{E.nodes.garena.role}</span>
       </Node>
       <Node box={MONEE} className="bg-peach text-ink">
         <b style={{ fontSize: pt(12.5) }}>{E.nodes.monee.name}</b>

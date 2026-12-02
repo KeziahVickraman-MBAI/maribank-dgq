@@ -1147,6 +1147,7 @@ export const ECOSYSTEM_SCENE = {
   parent: "Sea Limited",
   nodes: {
     shopee: { name: "Shopee", role: "e-commerce" },
+    garena: { name: "Garena", role: "digital entertainment" },
     monee: { name: "Monee", role: "digital payments and credit" },
     maribank: { name: "MariBank", role: "MAS-licensed digital bank" },
     customer: { name: "Customer" },

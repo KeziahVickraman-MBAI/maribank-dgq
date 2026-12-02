@@ -39,7 +39,7 @@ export function At({ x, y, w, h, children, className = "", style }: { x: number;
   );
 }
 
-/** Small caps label: Calibri bold, uppercase, orange, wide spacing (deck: 11 pt, spc 100). */
+/** Small caps label: sans bold, uppercase, orange, wide spacing (deck: 11 pt, spc 100). */
 export function Caps({ children, className = "", color = "text-orange" }: { children: ReactNode; className?: string; color?: string }) {
   return (
     <div className={`font-sans font-bold uppercase ${color} ${className}`} style={{ fontSize: pt(11), letterSpacing: pt(1) }}>

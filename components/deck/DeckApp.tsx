@@ -14,16 +14,18 @@ import { BirthdayScene } from "@/components/scene/BirthdayScene";
 import { TargetingScene } from "@/components/scene/TargetingScene";
 import { useSteps } from "@/components/scene/useSteps";
 import { SCENE_META, type SceneSlug } from "@/components/scene/meta";
+import { AgendaSlide, AppendixSlide, ThankYouSlide, TitleSlide, type AppendixRow, type CoverNav } from "@/components/slides/Covers";
+import { IntroSlide } from "@/components/slides/IntroSlide";
 
 const DECK = deckData as unknown as DeckData;
 const PPTX_URL = "/Group-G-MariBank-Hyperpersonalisation.pptx";
 
 /** A slide in the web deck: a slide from the .pptx (`orig` = its number in PowerPoint) or a mockup scene. */
-type Entry = DeckSlide & { orig: number | null; scene?: SceneSlug };
+type Entry = DeckSlide & { orig: number | null; scene?: SceneSlug; after?: number };
 
-/** Scenes inserted into the deck, after the given PowerPoint slide: the ecosystem after the agenda,
- * and each detail mockup right after its component slide. */
-const SCENE_AFTER: Record<number, SceneSlug> = { 2: "ecosystem", 12: "cross-sell", 13: "targeting", 14: "customer-experience" };
+/** Scenes inserted into the deck, after the given PowerPoint slide: each detail mockup right after its
+ * component slide, and the ecosystem at the end of the appendix (H). */
+const SCENE_AFTER: Record<number, SceneSlug> = { 12: "cross-sell", 13: "targeting", 14: "customer-experience", 26: "ecosystem" };
 
 const SLIDES: Entry[] = (() => {
   const out: Entry[] = [];
@@ -31,10 +33,37 @@ const SLIDES: Entry[] = (() => {
     out.push({ ...s, orig: s.n });
     const slug = SCENE_AFTER[s.n];
     if (slug)
-      out.push({ n: 0, orig: null, scene: slug, layout: "scene", bg: "#FFFFFF", title: SCENE_META[slug].title, elements: [], notes: [], hidden: false });
+      out.push({ n: 0, orig: null, scene: slug, after: s.n, layout: "scene", bg: "#FFFFFF", title: SCENE_META[slug].title, elements: [], notes: [], hidden: false });
   }
   return out.map((e, i) => ({ ...e, n: i + 1 })); // n = position in the web deck (shown as the page number)
 })();
+
+/** PowerPoint slides drawn in the layout of the group's PDF deck (components/slides/Covers.tsx) instead of from the .pptx shapes. */
+const COVER = { title: 1, agenda: 2, intro: 3, thanks: 18, appendix: 19 } as const;
+const COVER_SLIDES = new Set<number>(Object.values(COVER));
+
+/** Web-deck numbers for PowerPoint slides a..b. A scene belongs to the section of the slide it follows. */
+const webRange = (a: number, b: number): [number, number] => {
+  const inRange = (k: number) => k >= a && k <= b;
+  const ns = SLIDES.filter((e) => (e.orig != null ? inRange(e.orig) : e.after != null && inRange(e.after))).map((e) => e.n);
+  return ns.length ? [Math.min(...ns), Math.max(...ns)] : [a, b];
+};
+
+/** The slide after web slide i (0-based): its number and its section label, e.g. "02 Our innovation". */
+const nextOf = (i: number) => {
+  const e = SLIDES[i + 1];
+  if (!e) return undefined;
+  if (e.scene) return { n: e.n, label: `${SCENE_META[e.scene].num} ${SCENE_META[e.scene].label}` };
+  const head = e.elements.find((el) => el.t === "shape" && el.text && el.y < 0.7 && el.text.paras[0]?.runs.some((r) => r.sz === 18));
+  const text = head && head.t === "shape" && head.text ? head.text.paras.map((p) => p.runs.map((r) => r.text ?? "").join("")).join(" ") : "";
+  return { n: e.n, label: text.replace(/\s+/g, " ").trim() || e.title };
+};
+
+/** Scenes placed in the appendix, as extra rows on the appendix slide. */
+const APPENDIX_SCENES: AppendixRow[] = SLIDES.filter((e) => e.scene && SCENE_META[e.scene].appendix).map((e) => {
+  const m = SCENE_META[e.scene!];
+  return { letter: m.num, name: m.appendix!, topic: m.label.replace(/^Appendix:\s*(.)/, (_, c: string) => c.toUpperCase()), web: e.n };
+});
 
 /** Deck slides (by their PowerPoint number) that can also open a scene full screen (D key or the toolbar). */
 const DEMO_SLIDES: Record<number, SceneSlug> = { 12: "cross-sell", 13: "targeting", 14: "customer-experience" };
@@ -68,7 +97,7 @@ export function DeckApp() {
   const stageRef = useRef<HTMLDivElement>(null);
   const gotoRef = useRef<HTMLInputElement>(null);
   const slide = SLIDES[cur];
-  const blocks = useMemo(() => SLIDES.map((s) => (s.orig === 4 || s.scene ? [] : blocksOf(s))), []);
+  const blocks = useMemo(() => SLIDES.map((s) => (s.orig === 4 || s.scene || (s.orig != null && COVER_SLIDES.has(s.orig)) ? [] : blocksOf(s))), []);
   const [bankView, setBankView] = useState(false); // targeting slide: Next goes customer view → bank view first
   const [visit, setVisit] = useState(0); // bumps on every slide change so a scene replays when you arrive
 
@@ -213,6 +242,7 @@ export function DeckApp() {
     };
   }, []);
 
+  const nav: CoverNav = { webRange, go: (n: number) => show(n - 1) };
   const renderSlide = (s: Entry, i: number) => {
     if (s.scene) return <DeckScene key={i === cur ? `live-${visit}` : "idle"} slug={s.scene} active={i === cur} bankView={i === cur && bankView} onBankView={setBankView} />;
     const shown = i === cur ? step : Infinity;
@@ -220,6 +250,11 @@ export function DeckApp() {
     if (shown !== Infinity) blocks[i].forEach((b, k) => k > shown && b.forEach((idx) => hidden.add(idx)));
     const withReveal = hidden.size ? { ...s, elements: s.elements.map((e, idx) => (hidden.has(idx) ? { ...e, _hidden: true } : e)) } : s;
     if (s.orig === 4) return <OverviewScene key={i === cur ? `live-${visit}` : "idle"} startOpen={i !== cur} />;
+    if (s.orig === COVER.title) return <TitleSlide slide={s} />;
+    if (s.orig === COVER.agenda) return <AgendaSlide slide={s} appendix={DECK.slides[COVER.appendix - 1]} nav={nav} />;
+    if (s.orig === COVER.intro) return <IntroSlide slide={s} next={nextOf(i)} go={nav.go} />;
+    if (s.orig === COVER.thanks) return <ThankYouSlide slide={s} />;
+    if (s.orig === COVER.appendix) return <AppendixSlide slide={s} deck={DECK.slides} nav={nav} extra={APPENDIX_SCENES} />;
     return <PptxSlide slide={withReveal as DeckSlide} />;
   };
 

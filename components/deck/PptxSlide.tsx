@@ -9,6 +9,13 @@ const IN = 96;
 const PT = 4 / 3;
 const px = (inches: number) => inches * IN;
 
+/**
+ * The deck was laid out in Cambria / Calibri; the web deck uses Fraunces / Figtree (the fonts of the group's PDF).
+ * Both run wider, so each is drawn at the size that gives the same line length, and lines break where the deck's do.
+ */
+export const FONT_SCALE = { serif: 0.945, sans: 0.91 } as const;
+const fontPx = (pt: number, font?: "serif" | "sans") => pt * PT * FONT_SCALE[font === "serif" ? "serif" : "sans"];
+
 function rgba(hex: string | null | undefined, alpha = 1) {
   if (!hex) return "transparent";
   if (alpha >= 1) return hex;
@@ -125,7 +132,7 @@ export function TextBody({ text, n, inset = 0 }: { text: DeckText; n: number; in
 
 function Para({ p, n }: { p: DeckPara; n: number }) {
   const first = p.runs.find((r) => !r.br && (r.text || r.field));
-  const size = (first?.sz ?? 12) * PT;
+  const size = fontPx(first?.sz ?? 12, first?.font);
   const style: CSSProperties = {
     textAlign: p.algn === "ctr" ? "center" : p.algn === "r" ? "right" : p.algn === "just" ? "justify" : "left",
     paddingLeft: px(p.marL),
@@ -155,8 +162,8 @@ function Para({ p, n }: { p: DeckPara; n: number }) {
             key={i}
             className={r.font === "serif" ? "font-serif" : "font-sans"}
             style={{
-              fontSize: r.sz * PT,
-              fontWeight: r.b ? 700 : 400,
+              fontSize: fontPx(r.sz, r.font),
+              fontWeight: r.b ? 600 : 400,
               fontStyle: r.i ? "italic" : "normal",
               textDecoration: r.u ? "underline" : undefined,
               color: r.color,
@@ -231,7 +238,7 @@ function Chart({ el }: { el: DeckChart }) {
   const barW = slot / (1 + el.gap / 100);
   return (
     <svg className="absolute font-sans" style={{ left: px(el.x), top: px(el.y) }} width={W} height={H}>
-      <text x={W / 2} y={28} textAnchor="middle" fontSize={12 * PT} fill="#2B2420">
+      <text x={W / 2} y={28} textAnchor="middle" fontSize={fontPx(12)} fill="#2B2420">
         {el.title}
       </text>
       {el.vals.map((v, i) => {
@@ -241,7 +248,7 @@ function Chart({ el }: { el: DeckChart }) {
         return (
           <g key={i}>
             <rect x={cx - barW / 2} y={Math.min(y0, yv)} width={barW} height={Math.max(1, Math.abs(yv - y0))} fill={el.colors[i] ?? "#FF6100"} />
-            <text x={cx} y={v >= 0 ? yv - 8 : yv + 8 + 13 * PT * 0.8} textAnchor="middle" fontSize={13 * PT} fill="#2B2420">
+            <text x={cx} y={v >= 0 ? yv - 8 : yv + 8 + fontPx(13) * 0.8} textAnchor="middle" fontSize={fontPx(13)} fill="#2B2420">
               {`${Math.round(v)}${el.suffix}`}
             </text>
           </g>
@@ -254,7 +261,7 @@ function Chart({ el }: { el: DeckChart }) {
       <line x1={right} x2={right} y1={y(0)} y2={y(0) + 5} stroke="#888888" strokeWidth={1.33} />
       {el.cats.map((c, i) => (
         <foreignObject key={i} x={left + slot * i} y={bottom + 12} width={slot} height={50}>
-          <div style={{ fontSize: 11 * PT, color: "#2B2420", textAlign: "center", lineHeight: 1.2 }}>{c}</div>
+          <div style={{ fontSize: fontPx(11), color: "#2B2420", textAlign: "center", lineHeight: 1.2 }}>{c}</div>
         </foreignObject>
       ))}
     </svg>
