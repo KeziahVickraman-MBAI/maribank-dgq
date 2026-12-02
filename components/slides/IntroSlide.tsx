@@ -6,6 +6,7 @@
 import type { CSSProperties } from "react";
 import { ArrowRight, ArrowUpRight, ChevronsDown, CreditCard, Database, Gamepad2, Link2, ShoppingBag, Smartphone, Smile } from "lucide-react";
 import type { DeckShape, DeckSlide } from "@/components/deck/types";
+import { SectionHeader } from "@/components/deck/SectionHeader";
 import { C, Footer, Frame, abs, bySize, run0, shapes, textOf } from "./Covers";
 
 /** Wording that is on this slide only (not in the .pptx). */
@@ -145,15 +146,7 @@ export function IntroSlide({
   const factW = (R.w - 16) / 2;
   return (
     <Frame bg={C.cream}>
-      {/* header */}
-      <div style={abs(64, 30, { display: "flex", alignItems: "baseline", gap: 12 })}>
-        <span className="font-serif" style={{ fontSize: 28, fontWeight: 300, color: C.orange, lineHeight: 1 }}>
-          {c.num}
-        </span>
-        <span className="font-sans" style={{ fontSize: 14, fontWeight: 600, color: C.deep }}>
-          {c.label}
-        </span>
-      </div>
+      <SectionHeader num={c.num} label={c.label} />
       <div className="font-serif" style={abs(62, 70, { width: 1100, fontSize: 38, lineHeight: 1.15, color: C.ink })}>
         {INTRO.title}
       </div>

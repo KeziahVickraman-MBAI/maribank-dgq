@@ -4,6 +4,7 @@
  */
 import type { CSSProperties, ReactNode } from "react";
 import { DeckFooter } from "@/components/deck/DeckFooter";
+import { SectionHeader } from "@/components/deck/SectionHeader";
 
 export const IN = 96;
 export const pt = (n: number) => (n * 4) / 3;
@@ -11,12 +12,7 @@ export const pt = (n: number) => (n * 4) / 3;
 export function SceneSlide({ num, label, title, page, children }: { num: string; label: string; title: string; page: number; children: ReactNode }) {
   return (
     <div className="relative overflow-hidden bg-white text-ink" style={{ width: 1280, height: 720, lineHeight: 1.2 }}>
-      <div className="absolute" style={{ left: 0.6 * IN, top: 0.32 * IN, width: 9 * IN, height: 0.36 * IN }}>
-        <span className="whitespace-pre font-serif text-orange" style={{ fontSize: pt(18) }}>{`${num}  `}</span>
-        <span className="font-sans font-bold text-orange" style={{ fontSize: pt(12) }}>
-          {label}
-        </span>
-      </div>
+      <SectionHeader num={num} label={label} />
       <div className="absolute font-serif text-ink" style={{ left: 0.6 * IN, top: 0.72 * IN, width: 12.1 * IN, fontSize: pt(28), lineHeight: 1.17 }}>
         {title}
       </div>

@@ -7,6 +7,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { DeckElement, DeckShape, DeckSlide } from "@/components/deck/types";
 import { DeckFooter } from "@/components/deck/DeckFooter";
+import { SectionHeader } from "@/components/deck/SectionHeader";
 
 const IN = 96;
 export const C = {
@@ -246,7 +247,6 @@ function AgendaIllustration() {
 }
 
 export function AgendaSlide({ slide, appendix, nav }: { slide: DeckSlide; appendix?: DeckSlide; nav: CoverNav }) {
-  const eyebrow = textOf(bySize(slide, 18)) || "Agenda";
   const title = textOf(bySize(slide, 28));
   const words = title.split(" ");
   const plain = words.slice(0, -2).join(" ");
@@ -257,7 +257,7 @@ export function AgendaSlide({ slide, appendix, nav }: { slide: DeckSlide; append
   const rowH = Math.min(97, 470 / perCol);
   return (
     <Frame bg={C.cream}>
-      <Eyebrow style={abs(64, 46)}>{eyebrow}</Eyebrow>
+      <SectionHeader label="Agenda" />
       <div className="font-serif" style={abs(62, 72, { fontSize: 38, lineHeight: 1.15, color: C.ink })}>
         {plain} <span style={{ fontStyle: "italic" }}>{italic}</span>
       </div>

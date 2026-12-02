@@ -3,6 +3,7 @@
  * 1 inch = 96 px, 1 pt = 4/3 px, so the 13.333" x 7.5" slide is 1280 x 720.
  */
 import type { CSSProperties, ReactNode } from "react";
+import { SectionHeader } from "./SectionHeader";
 import type { DeckChart, DeckElement, DeckPara, DeckSlide, DeckTable, DeckText } from "./types";
 
 const IN = 96;
@@ -36,7 +37,17 @@ export function PptxSlide({ slide, children }: { slide: DeckSlide; children?: Re
   );
 }
 
+/** The section header at (0.6", 0.32"): an 18 pt serif number or letter then a 12 pt sans label, both orange. */
+function headerOf(el: DeckElement): { num: string; label: string } | null {
+  if (el.t !== "shape" || !el.text || Math.abs(el.x - 0.6) > 0.01 || Math.abs(el.y - 0.32) > 0.01) return null;
+  const runs = el.text.paras.flatMap((p) => p.runs);
+  if (runs.length !== 2 || runs[0].sz !== 18 || runs[1].sz !== 12 || !runs[1].text?.trim()) return null;
+  return { num: (runs[0].text ?? "").trim(), label: runs[1].text.trim() };
+}
+
 export function Element({ el, n }: { el: DeckElement; n: number }) {
+  const header = headerOf(el);
+  if (header) return <SectionHeader num={header.num} label={header.label} />;
   const box: CSSProperties = { position: "absolute", left: px(el.x), top: px(el.y), width: px(el.w), height: px(el.h) };
   if (el.t === "pic") {
     const radius = el.geom === "ellipse" ? "50%" : el.geom === "roundRect" ? px((el.adj ?? 0.16667) * Math.min(el.w, el.h)) : 0;
