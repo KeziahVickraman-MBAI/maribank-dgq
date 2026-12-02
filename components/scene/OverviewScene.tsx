@@ -21,7 +21,7 @@ const CARDS = [
  * On arrival the cross-sell phone shows the new Courts purchase, then the "Spread it out?" sheet pops up by itself.
  * `startOpen` shows it from the start: used for print, inactive deck slides and the PNG export.
  */
-export function OverviewScene({ startOpen = false }: { startOpen?: boolean }) {
+export function OverviewScene({ startOpen = false, title, page }: { startOpen?: boolean; title?: string; page?: number }) {
   const m = SCENE_META.overview;
   const [open, setOpen] = useState(startOpen);
   useEffect(() => {
@@ -31,7 +31,7 @@ export function OverviewScene({ startOpen = false }: { startOpen?: boolean }) {
   }, [open]);
   return (
     <div>
-      <SceneSlide num={m.num} label={m.label} title={m.title} page={m.page}>
+      <SceneSlide num={m.num} label={m.label} title={title ?? m.title} page={page ?? m.page}>
       {CARDS.map((c, i) => (
         <At key={c.n} x={COLS[i]} y={1.95} w={COL_W} h={0.55} className="flex items-center gap-[14px] rounded-[8px] px-[16px]" style={{ background: c.fill }}>
           <span className="font-serif leading-none" style={{ fontSize: pt(26), color: c.num }}>
