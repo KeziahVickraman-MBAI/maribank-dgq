@@ -1,5 +1,6 @@
 "use client";
 
+import { crossSellSpacing, rolloutSpacing } from "@/data/layoutTweaks";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import deckData from "@/data/deck.json";
 import type { DeckData, DeckSlide } from "./types";
@@ -68,12 +69,13 @@ function entryOf(o: OrderEntry): Entry {
   if (o.kind === "pptx") {
     const s = DECK.slides.find((x) => x.n === o.n);
     if (!s) throw new Error(`slideOrder: no PowerPoint slide ${o.n}`);
-    return { ...shiftLetter(s), id: o.id, isNew: false, orig: o.n };
+    const fixed = o.n === 16 ? rolloutSpacing(s) : o.n === 12 ? crossSellSpacing(s) : s;
+    return { ...shiftLetter(fixed), id: o.id, isNew: false, orig: o.n };
   }
   if (o.kind === "scene") return { n: 0, id: o.id, isNew: false, orig: null, scene: o.slug, after: o.after, layout: "scene", bg: "#FFFFFF", title: SCENE_META[o.slug].title, elements: [], notes: [], hidden: false };
   const meta = NEW_META[o.id];
   if (!meta) throw new Error(`slideOrder: no NEW_META for ${o.id}`);
-  if (o.kind === "clone") return { ...componentCopy(o.src), id: o.id, isNew: true, orig: null, after: o.after, notes: meta.notes, edge: `p${o.src}` };
+  if (o.kind === "clone") return { ...(o.src === 12 ? crossSellSpacing(componentCopy(o.src)) : componentCopy(o.src)), id: o.id, isNew: true, orig: null, after: o.after, notes: meta.notes, edge: `p${o.src}` };
   return { n: 0, id: o.id, isNew: true, orig: null, after: o.after, newId: o.id, layout: "new", bg: "#FFFFFF", title: meta.title, elements: [], notes: meta.notes, hidden: false, steps: meta.steps, auto: meta.auto, appendix: o.appendix };
 }
 
