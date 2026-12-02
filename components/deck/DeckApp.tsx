@@ -221,18 +221,26 @@ const WHITE = { top: "#FFFFFF", bottom: "#FFFFFF", left: "#FFFFFF", right: "#FFF
 const EDGE_OVERRIDES: Record<string, Edges> = { p1: WHITE, p18: WHITE, p19: WHITE };
 const edgesOf = (e: Entry) => EDGE_OVERRIDES[edgeKey(e)] ?? (EDGES as Record<string, Edges>)[edgeKey(e)];
 /**
- * In full screen the title slide fills the whole screen with its own design: orange, and the photo's cream
- * backdrop, whose left edge is a circle (measured from public/deck-media/image-1-1.png: centre (1405, 360),
- * radius 705, in slide px). The circle is drawn beyond the slide so the curve carries on past its edges.
+ * In full screen the title slide fills the whole screen: orange, with the photo (person, card and its cream curved
+ * backdrop) drawn at the full height of the screen instead of the slide, so nothing is cut short or faded. It stays
+ * anchored where it sits on the slide (on a screen taller than 16:9 a little of its right edge runs off screen), or,
+ * on a wider screen, moves to the right edge. At exactly 16:9 it is where it is on the slide. The slide's own
+ * photo and background are hidden in full screen (globals.css), and its text is drawn on top.
  */
-const TITLE_CURVE = { cx: 1405, cy: 360, r: 705 };
+const TITLE_PIC = DECK.slides[0].elements.find((e) => e.t === "pic") as Extract<DeckData["slides"][number]["elements"][number], { t: "pic" }> | undefined;
+const TITLE_PIC_PX = { w: 938, h: 1080 }; // public/deck-media/image-1-1.png
 function TitleFill({ stage, scale }: { stage: { w: number; h: number }; scale: number }) {
+  if (!TITLE_PIC) return null;
   const x0 = (stage.w - 1280 * scale) / 2;
-  const y0 = (stage.h - 720 * scale) / 2;
-  const r = TITLE_CURVE.r * scale;
+  const h = stage.h;
+  const w = (h * TITLE_PIC_PX.w) / TITLE_PIC_PX.h;
+  const onSlide = x0 + TITLE_PIC.x * 96 * scale; // where the photo starts on the slide
+  const left = Math.max(onSlide, stage.w - w);
   return (
     <div className="deck-band" aria-hidden style={{ position: "absolute", inset: 0, zIndex: 0, overflow: "hidden", background: "#FF6100" }}>
-      <div style={{ position: "absolute", left: x0 + TITLE_CURVE.cx * scale - r, top: y0 + TITLE_CURVE.cy * scale - r, width: 2 * r, height: 2 * r, borderRadius: "50%", background: "#FFF8F5" }} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={TITLE_PIC.src} alt="" draggable={false} style={{ position: "absolute", left, top: 0, width: w, height: h }} />
+      {left + w < stage.w && <div style={{ position: "absolute", left: left + w - 1, top: 0, right: 0, height: h, background: "#FFF8F5" }} />}
     </div>
   );
 }

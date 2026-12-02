@@ -69,7 +69,7 @@ The toolbar appears when you move the pointer to the bottom edge of the window:
 | F | Full screen |
 
 - **Download .pptx** gives you the group's PowerPoint file itself, with speaker notes.
-- **Print / PDF** prints all 31 slides at 1280 × 720 with every block shown.
+- **Print / PDF** prints all 31 slides at 1280 × 720 with every block shown. In print the phone mockups are sized with `zoom` (Chrome's PDF output can clip a scaled phone) and the scrolling "All 33 rules" list shrinks to fit its box, so every page prints whole (print rules at the end of `app/globals.css`).
 - **Phone PNG** saves slide 4's phone, in its current state, as a 2× PNG.
 
 ## NEW slides from the CDE and data quality update
@@ -92,7 +92,7 @@ On a screen with a different shape (a 16:10 MacBook, say), the deck fills the sp
 npm run build && node scripts/edge-colours.mjs
 ```
 
-The bands keep only the flat colours an edge starts and ends on, so a photo or drawing that runs off the edge is not smeared into streaks. The orange cover slides (title, thank you, appendix) sit on white bands instead, set in `EDGE_OVERRIDES` (`components/deck/DeckApp.tsx`), so their edges stay visible. In full screen the title slide fills the screen with its own design instead: orange, and the photo's cream backdrop drawn as the full circle its curved edge belongs to (`TitleFill`), with the photo's edges fading into it.
+The bands keep only the flat colours an edge starts and ends on, so a photo or drawing that runs off the edge is not smeared into streaks. The orange cover slides (title, thank you, appendix) sit on white bands instead, set in `EDGE_OVERRIDES` (`components/deck/DeckApp.tsx`), so their edges stay visible. In full screen the title slide fills the screen with its own design instead: orange, with the photo (person, card and cream curve) drawn at full screen height (`TitleFill`), so nothing is cut short or faded.
 
 ## Updating the slides from the PowerPoint
 

@@ -28,7 +28,7 @@ export function PhoneFrame({ scale = 1, id, children, padded = true }: { scale?:
         id={id}
         data-phone
         className="absolute left-0 top-0 origin-top-left"
-        style={{ width: PHONE_W, height: PHONE_H, transform: `scale(${scale})` }}
+        style={{ width: PHONE_W, height: PHONE_H, transform: `scale(${scale})`, ["--phone-scale" as string]: scale }}
       >
         <div className="h-full w-full rounded-[46px] bg-frame p-[9px]">
           <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[38px] bg-screen">

@@ -49,9 +49,9 @@ const names = (s: DeckSlide) =>
 const range = (a: number, b: number) => (a === b ? String(a).padStart(2, "0") : `${String(a).padStart(2, "0")}–${String(b).padStart(2, "0")}`);
 
 // ---------- shared pieces -----------------------------------------------------
-export function Frame({ bg, children }: { bg: string; children: ReactNode }) {
+export function Frame({ bg, children, className = "" }: { bg: string; children: ReactNode; className?: string }) {
   return (
-    <div className="relative overflow-hidden" style={{ width: 1280, height: 720, background: bg, lineHeight: 1.2 }}>
+    <div className={`relative overflow-hidden ${className}`} style={{ width: 1280, height: 720, background: bg, lineHeight: 1.2 }}>
       {children}
     </div>
   );
@@ -108,9 +108,9 @@ export function TitleSlide({ slide }: { slide: DeckSlide }) {
   const desc = textOf(shapes(slide).find((e) => run0(e)?.sz === 15 && !textOf(e).includes("·")));
   const label = textOf(bySize(slide, 12));
   return (
-    <Frame bg={C.orange}>
+    <Frame bg={C.orange} className="title-frame">
       {/* the photo's cream backdrop: a circle (centre 1405, 360; radius 705), drawn behind the photo so its edges can fade into it in full screen */}
-      <div aria-hidden style={abs(1405 - 705, 360 - 705, { width: 1410, height: 1410, borderRadius: "50%", background: "#FFF8F5" })} />
+      <div aria-hidden className="title-photo" style={abs(1405 - 705, 360 - 705, { width: 1410, height: 1410, borderRadius: "50%", background: "#FFF8F5" })} />
       {pic && (
         // eslint-disable-next-line @next/next/no-img-element
         <img className="title-photo" src={pic.src} alt={pic.alt || ""} draggable={false} style={abs(pic.x * IN, 0, { width: pic.w * IN, height: 720 })} />
