@@ -6,21 +6,26 @@ import {
   ArrowRight,
   Cake,
   Car,
+  CardSim,
   ChevronLeft,
   Coffee,
   Copy,
   CreditCard,
   Hotel,
+  Luggage,
+  Mars,
   PiggyBank,
   Plane,
   Coins,
   Receipt,
   ShoppingBag,
   ShoppingCart,
+  Snowflake,
   Sofa,
   Sparkles,
   Trophy,
   Utensils,
+  Venus,
   Wallet,
   type LucideIcon,
 } from "lucide-react";
@@ -314,41 +319,108 @@ export function TargetFeedScreen({ customer }: { customer: TargetCustomer }) {
   );
 }
 
-/** Tiny picture of the bank dashboard, for the overview slide. Shapes only. */
+/**
+ * The bank's view beside the targeting phone on the overview slide: the "Frequent travellers" segment, built from
+ * MariBank data and aggregated Shopee purchase signals. Who to target (age group, gender), the signals that flag
+ * a trip, and the offer it triggers. Illustrative figures.
+ */
+const SEG = {
+  name: "Frequent travellers",
+  size: "27k",
+  ages: [
+    { label: "18–24", v: 14 },
+    { label: "25–34", v: 41, top: true },
+    { label: "35–44", v: 28 },
+    { label: "45+", v: 17 },
+  ],
+  gender: { f: 54, m: 46 },
+  signals: [
+    { icon: CardSim, label: "Travel SIM cards" },
+    { icon: Luggage, label: "Luggage" },
+    { icon: Snowflake, label: "Winter gloves" },
+  ],
+  offer: "Mari Credit Card FCY promo",
+};
+
 export function DashboardThumb() {
+  const max = Math.max(...SEG.ages.map((a) => a.v));
   return (
     <div className="w-[230px] overflow-hidden rounded-[10px] border border-line bg-cream">
       <div className="flex items-center gap-[4px] border-b border-line bg-white px-[8px] py-[5px]">
         {[0, 1, 2].map((i) => (
           <span key={i} className="h-[6px] w-[6px] rounded-full bg-line" />
         ))}
-        <span className="ml-[6px] text-[8px] font-bold text-dark-2">Bank view · marketing analytics</span>
+        <span className="ml-[6px] text-[8px] font-bold text-dark-2">Bank view · segment targeting</span>
       </div>
       <div className="p-[8px]">
-        <div className="flex items-center gap-[3px]">
-          {["Warehouse", "Customer 360", "Segments", "Campaigns"].map((c, i) => (
-            <span key={c} className="flex items-center gap-[3px]">
-              {i > 0 && <span className="text-[7px] text-orange">→</span>}
-              <span className="rounded-full border border-line bg-white px-[4px] py-[1px] text-[6.5px] text-ink">{c}</span>
-            </span>
-          ))}
+        {/* the segment */}
+        <div className="flex items-center justify-between">
+          <span className="flex items-center gap-[4px] rounded-full bg-orange px-[6px] py-[2px] text-[7px] font-bold text-white">
+            <Plane size={8} strokeWidth={2.5} />
+            {SEG.name}
+          </span>
+          <span className="text-[6.5px] text-muted">
+            <b className="font-serif text-[11px] font-normal text-ink">{SEG.size}</b> customers
+          </span>
         </div>
-        <div className="mt-[6px] grid grid-cols-4 gap-[4px]">
-          {["300k", "82%", "27k", "4"].map((v) => (
-            <div key={v} className="rounded-[4px] bg-white px-[4px] py-[3px]">
-              <div className="h-[3px] w-[70%] rounded-full bg-line" />
-              <div className="mt-[2px] font-serif text-[10px] leading-none text-ink">{v}</div>
+
+        <div className="mt-[6px] flex gap-[8px]">
+          {/* age groups: who to target */}
+          <div className="flex-1">
+            <div className="text-[5.5px] font-bold uppercase tracking-[0.08em] text-muted">Age group</div>
+            <div className="mt-[3px] flex h-[34px] items-end gap-[3px]">
+              {SEG.ages.map((a) => (
+                <div key={a.label} className="flex flex-1 flex-col items-center gap-[1px]">
+                  <span className={`text-[5.5px] font-bold ${a.top ? "text-orange" : "text-muted"}`}>{a.v}%</span>
+                  <span className="w-full rounded-t-[2px]" style={{ height: (a.v / max) * 22, background: a.top ? "#FF6100" : "#FFC7A3" }} />
+                </div>
+              ))}
             </div>
-          ))}
+            <div className="flex gap-[3px]">
+              {SEG.ages.map((a) => (
+                <span key={a.label} className={`flex-1 text-center text-[5.5px] ${a.top ? "font-bold text-ink" : "text-muted"}`}>
+                  {a.label}
+                </span>
+              ))}
+            </div>
+          </div>
+          {/* gender split */}
+          <div className="w-[62px]">
+            <div className="text-[5.5px] font-bold uppercase tracking-[0.08em] text-muted">Gender</div>
+            <div className="mt-[6px] flex h-[7px] overflow-hidden rounded-full">
+              <span style={{ width: `${SEG.gender.f}%`, background: "#FF6100" }} />
+              <span style={{ width: `${SEG.gender.m}%`, background: "#FFC7A3" }} />
+            </div>
+            <div className="mt-[3px] flex justify-between text-[5.5px] text-ink">
+              <span className="flex items-center gap-[1px]">
+                <Venus size={6} strokeWidth={2.5} className="text-orange" />F {SEG.gender.f}%
+              </span>
+              <span className="flex items-center gap-[1px]">
+                <Mars size={6} strokeWidth={2.5} className="text-orange" />M {SEG.gender.m}%
+              </span>
+            </div>
+          </div>
         </div>
-        <div className="mt-[6px] grid grid-cols-3 gap-[4px]">
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <div key={i} className={`rounded-[4px] bg-white p-[4px] ${i === 0 ? "ring-1 ring-orange" : ""}`}>
-              <div className="h-[3px] w-[60%] rounded-full bg-ink/70" />
-              <div className="mt-[3px] h-[3px] w-[85%] rounded-full bg-line" />
-              <div className="mt-[4px] h-[5px] w-[50%] rounded-full bg-orange" />
-            </div>
-          ))}
+
+        {/* Shopee purchase signals that flag a trip */}
+        <div className="mt-[6px] rounded-[5px] bg-white px-[5px] py-[4px]">
+          <div className="text-[5.5px] font-bold uppercase tracking-[0.08em] text-muted">Shopee signals, last 30 days</div>
+          <div className="mt-[3px] flex flex-wrap gap-[3px]">
+            {SEG.signals.map(({ icon: Icon, label }) => (
+              <span key={label} className="flex items-center gap-[2px] rounded-full bg-peach px-[4px] py-[1px] text-[6px] text-ink">
+                <Icon size={7} strokeWidth={2.25} className="text-orange" />
+                {label}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* what the segment gets */}
+        <div className="mt-[5px] flex items-center justify-between rounded-[5px] px-[5px] py-[3px] ring-1 ring-orange">
+          <span className="text-[6px] text-ink">
+            Offer: <b className="text-orange">{SEG.offer}</b>
+          </span>
+          <ArrowRight size={8} strokeWidth={2.5} className="text-orange" />
         </div>
       </div>
     </div>

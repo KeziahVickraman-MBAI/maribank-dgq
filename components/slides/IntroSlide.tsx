@@ -94,7 +94,7 @@ const R = { x: 424, w: 792 };
 const CHIP = 70;
 /** The objectives block: the label's top, the block's height, its orange top (the primary objective) and the strip
  * under it; the sub-objectives fill the rest. */
-const OBJ = { y: 312, h: 190, top: 66, band: 24 };
+const OBJ = { y: 324, h: 196, top: 68, band: 26 };
 const caps: CSSProperties = { fontSize: 11.5, fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase" };
 const center: CSSProperties = { display: "flex", alignItems: "center", justifyContent: "center" };
 
@@ -152,7 +152,7 @@ export function IntroSlide({
       </div>
 
       {/* left: the app */}
-      <div style={abs(L.x, 186, { width: L.w, height: 150, borderRadius: 16, overflow: "hidden" })}>
+      <div style={abs(L.x, 184, { width: L.w, height: 158, borderRadius: 16, overflow: "hidden" })}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/slides/intro-phone.jpg" alt="The MariBank app on a phone" draggable={false} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 38%" }} />
         <div style={abs(12, 106, { background: "#FFFFFF", borderRadius: 10, padding: "5px 10px", boxShadow: "0 2px 8px rgba(42,33,28,0.15)" })}>
@@ -162,14 +162,14 @@ export function IntroSlide({
       </div>
 
       {/* left: Sea Group, and a bank with no branches */}
-      <div className="font-sans" style={abs(L.x, 348, { width: L.w, height: 280, background: "#FFFFFF", border: `1px solid ${C.rule}`, borderRadius: 16, boxSizing: "border-box" })}>
-        <div style={abs(16, 14, { ...caps, color: C.deep })}>Part of {INTRO.group}</div>
-        <svg style={abs(16, 36)} width={304} height={78} aria-hidden>
+      <div className="font-sans" style={abs(L.x, 356, { width: L.w, height: 296, background: "#FFFFFF", border: `1px solid ${C.rule}`, borderRadius: 16, boxSizing: "border-box" })}>
+        <div style={abs(16, 16, { ...caps, color: C.deep })}>Part of {INTRO.group}</div>
+        <svg style={abs(16, 40)} width={304} height={78} aria-hidden>
           {[0, 1, 2, 3].map((i) => (
             <path key={i} d={`M 152 24 V 35 H ${i * (CHIP + 8) + CHIP / 2} V 46`} fill="none" stroke="#C9BCB2" strokeWidth={1.2} />
           ))}
         </svg>
-        <div style={abs(16 + 152 - 60, 36, { ...center, width: 120, height: 24, borderRadius: 999, background: C.ink, color: "#FFFFFF", fontSize: 12, fontWeight: 700 })}>
+        <div style={abs(16 + 152 - 60, 40, { ...center, width: 120, height: 24, borderRadius: 999, background: C.ink, color: "#FFFFFF", fontSize: 12, fontWeight: 700 })}>
           {INTRO.group}
         </div>
         {[...INTRO.companies, "MariBank"].map((name, i) => {
@@ -177,7 +177,7 @@ export function IntroSlide({
           return (
             <div
               key={name}
-              style={abs(16 + i * (CHIP + 8), 82, {
+              style={abs(16 + i * (CHIP + 8), 86, {
                 ...center,
                 width: CHIP,
                 height: 30,
@@ -193,10 +193,10 @@ export function IntroSlide({
             </div>
           );
         })}
-        <div style={abs(16, 124, { width: 304, fontSize: 12.5, lineHeight: 1.4, color: C.ink })}>{INTRO.ties}</div>
-        <div style={abs(16, 150, { width: 304, height: 1, background: C.rule })} />
-        <div style={abs(16, 162, { ...caps, color: C.deep })}>{INTRO.digital}</div>
-        <div style={abs(16, 184, { width: 304, display: "flex", alignItems: "flex-start", justifyContent: "space-between" })}>
+        <div style={abs(16, 132, { width: 304, fontSize: 12.5, lineHeight: 1.4, color: C.ink })}>{INTRO.ties}</div>
+        <div style={abs(16, 162, { width: 304, height: 1, background: C.rule })} />
+        <div style={abs(16, 178, { ...caps, color: C.deep })}>{INTRO.digital}</div>
+        <div style={abs(16, 198, { width: 304, display: "flex", alignItems: "flex-start", justifyContent: "space-between" })}>
           {INTRO.touchpoints.map(({ icon: Icon, label, eco }) => (
             <div key={label} style={{ width: 48, display: "flex", flexDirection: "column", alignItems: "center", gap: 3 }}>
               <span
@@ -223,7 +223,7 @@ export function IntroSlide({
             <span style={{ fontSize: 10.5, fontWeight: 700, color: C.ink }}>Data</span>
           </div>
         </div>
-        <div style={abs(16, 238, { width: 304, fontSize: 11.5, lineHeight: 1.35, color: C.muted })}>{INTRO.digitalNote}</div>
+        <div style={abs(16, 256, { width: 304, fontSize: 11.5, lineHeight: 1.35, color: C.muted })}>{INTRO.digitalNote}</div>
       </div>
 
       {/* right: what MariBank is */}
@@ -231,9 +231,9 @@ export function IntroSlide({
         <div
           key={f.text}
           className="font-sans"
-          style={abs(R.x + i * (factW + 16), 186, {
+          style={abs(R.x + i * (factW + 16), 184, {
             width: factW,
-            height: 56,
+            height: 60,
             borderRadius: 14,
             background: C.peach,
             boxSizing: "border-box",
@@ -279,9 +279,9 @@ export function IntroSlide({
       {/* right: scope on its own bar; the four products look the same */}
       <div
         className="font-sans"
-        style={abs(R.x, 254, {
+        style={abs(R.x, 260, {
           width: R.w,
-          height: 46,
+          height: 48,
           borderRadius: 12,
           background: "#FFFFFF",
           border: `1px solid ${C.taupe}`,
@@ -367,7 +367,7 @@ export function IntroSlide({
 
       {/* the concluding sentence: what we propose, and a button on to the next slide */}
       <div
-        style={abs(R.x, 534, {
+        style={abs(R.x, 558, {
           width: R.w,
           height: 94,
           borderRadius: 16,
