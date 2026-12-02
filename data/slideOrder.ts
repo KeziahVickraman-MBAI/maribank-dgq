@@ -51,13 +51,13 @@ export const ORDER: OrderEntry[] = [
   { id: "new-11", status: "new", kind: "new", after: 11, replaces: ["p11"] }, // what the test showed: dashboard
 
   // ---- 06 to 08 the three components (summary slide, CDE-aligned copy, then the demo) -----------------------------
-  { id: "p12", status: "old", kind: "pptx", n: 12 }, // cross-sell
+  // CUT: { id: "p12", status: "old", kind: "pptx", n: 12 }, // cross-sell
   { id: "new-12", status: "new", kind: "clone", src: 12, after: 12, replaces: ["p12"] },
   { id: "s-cross-sell", status: "old", kind: "scene", slug: "cross-sell", after: 12 }, // demo, unchanged
-  { id: "p13", status: "old", kind: "pptx", n: 13 }, // targeting
+  // CUT: { id: "p13", status: "old", kind: "pptx", n: 13 }, // targeting
   { id: "new-13", status: "new", kind: "clone", src: 13, after: 13, replaces: ["p13"] },
   { id: "s-targeting", status: "old", kind: "scene", slug: "targeting", after: 13 }, // demo, unchanged
-  { id: "p14", status: "old", kind: "pptx", n: 14 }, // customer experience
+  // CUT: { id: "p14", status: "old", kind: "pptx", n: 14 }, // customer experience
   { id: "new-14", status: "new", kind: "clone", src: 14, after: 14, replaces: ["p14"] },
   { id: "s-customer-experience", status: "old", kind: "scene", slug: "customer-experience", after: 14 }, // demo, unchanged
 
