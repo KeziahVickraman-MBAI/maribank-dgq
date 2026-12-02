@@ -347,6 +347,8 @@ export interface AppendixRow {
   name: string;
   topic: string;
   web: number;
+  /** A row for a NEW slide (shown with a NEW tag; see data/slideOrder.ts). */
+  isNew?: boolean;
 }
 
 export function AppendixSlide({ slide, deck, nav, extra = [] }: { slide: DeckSlide; deck: DeckSlide[]; nav: CoverNav; extra?: AppendixRow[] }) {
@@ -375,6 +377,8 @@ export function AppendixSlide({ slide, deck, nav, extra = [] }: { slide: DeckSli
     .map((r, i) => ({ ...r, letter: String.fromCharCode(65 + i) }));
   const top = 124;
   const rowH = Math.min(92, (640 - top) / Math.max(rows.length, 1));
+  // with both old and NEW slides listed there are too many rows for two lines each: one compact line per row
+  const compact = rows.length > 12;
   return (
     <Frame bg={C.cream}>
       <div style={abs(0, 0, { width: 576, height: 720, background: C.orange })} />
@@ -396,19 +400,22 @@ export function AppendixSlide({ slide, deck, nav, extra = [] }: { slide: DeckSli
           title={Number.isFinite(r.web) ? `Go to slide ${r.web}` : undefined}
           style={{ all: "unset", position: "absolute", left: 640, top: top + i * rowH, width: 576, height: rowH, borderBottom: `1px solid ${C.rule}`, cursor: nav.go ? "pointer" : "default" }}
         >
-          <span className="font-serif" style={abs(0, rowH / 2 - 22, { fontSize: 36, lineHeight: 1, fontWeight: 300, color: C.orange })}>
+          <span className="font-serif" style={compact ? abs(0, rowH / 2 - 13, { fontSize: 24, lineHeight: 1, fontWeight: 300, color: C.orange }) : abs(0, rowH / 2 - 22, { fontSize: 36, lineHeight: 1, fontWeight: 300, color: C.orange })}>
             {r.letter}
           </span>
-          <span className="font-serif" style={abs(80, rowH / 2 - (r.topic ? 22 : 12), { fontSize: 21, lineHeight: 1.1, color: C.ink, whiteSpace: "nowrap" })}>
+          <span className="font-serif" style={compact ? abs(48, rowH / 2 - 10, { fontSize: 16, lineHeight: 1.1, color: C.ink, whiteSpace: "nowrap" }) : abs(80, rowH / 2 - (r.topic ? 22 : 12), { fontSize: 21, lineHeight: 1.1, color: C.ink, whiteSpace: "nowrap" })}>
             {r.name}
           </span>
-          {r.topic && (
+          {r.isNew && (
+            <span className="font-sans" style={abs(compact ? 400 : 470, rowH / 2 - 8, { fontSize: 12, fontWeight: 700, letterSpacing: "0.14em", color: C.orange, border: `1.5px solid ${C.orange}`, borderRadius: 999, padding: "2px 8px 1px", lineHeight: 1 })}>NEW</span>
+          )}
+          {r.topic && !compact && (
             <span className="font-sans" style={abs(80, rowH / 2 + 4, { fontSize: 13.5, fontWeight: 600, color: C.deep, whiteSpace: "nowrap" })}>
               {r.topic}
             </span>
           )}
           {Number.isFinite(r.web) && (
-            <span className="font-sans" style={abs(456, rowH / 2 - 11, { width: 120, textAlign: "right", fontSize: 16, fontWeight: 700, color: C.ink })}>
+            <span className="font-sans" style={abs(456, rowH / 2 - (compact ? 9 : 11), { width: 120, textAlign: "right", fontSize: compact ? 14 : 16, fontWeight: 700, color: C.ink })}>
               Slide {r.web}
             </span>
           )}

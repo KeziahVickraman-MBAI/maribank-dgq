@@ -132,3 +132,14 @@ body {
 /* customer experience: a DATA USED chip and its callouts pulse together */
 @keyframes pulse-hot { 0% { box-shadow: 0 0 0 0 rgba(255, 97, 0, 0.45); } 100% { box-shadow: 0 0 0 7px rgba(255, 97, 0, 0); } }
 .pulse-hot { animation: pulse-hot 900ms ease-out infinite; }
+
+/* ---------- NEW slides (CDE and data quality update) ---------- */
+@keyframes fade-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.fade-in { animation: fade-in 0.35s ease both; }
+.new-pill {
+  position: absolute; right: 28px; top: 24px; z-index: 40; pointer-events: none;
+  font: 700 12px/1 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase;
+  color: #ff6100; border: 1.5px solid #ff6100; border-radius: 999px; padding: 4px 11px 3px; background: #fff;
+}
+.deck-toolbar .show-group { display: inline-flex; align-items: center; gap: 2px; }
+.deck-toolbar .show-group .lbl { color: rgba(255, 255, 255, 0.75); padding: 0 4px 0 6px; }
