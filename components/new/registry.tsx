@@ -1,0 +1,27 @@
+import { AppArchitecture, AppCosts, AppLineage, AppLineageA2, AppLineageA3, AppRefData, AppRegister, AppRemediation, AppRemediationAmber, AppRules, AppScoring, AppShopee } from "./Appendix";
+import { DataSources, WhichData } from "./Foundation";
+import { HowDataFlows } from "./Flow";
+import { HowWeTest, WhatTestShowed } from "./Quality";
+import type { NewProps } from "./ui";
+import type { ReactElement } from "react";
+
+/** NEW slide id (data/slideOrder.ts) -> its component. new-04 (overview copy) and new-12..14 (component copies) are drawn by DeckApp. */
+export const NEW_COMPONENTS: Record<string, (p: NewProps) => ReactElement> = {
+  "new-08b": DataSources,
+  "new-08": WhichData,
+  "new-09": HowDataFlows,
+  "new-10": HowWeTest,
+  "new-11": WhatTestShowed,
+  "new-app-register": AppRegister,
+  "new-app-scoring": AppScoring,
+  "new-app-lineage": AppLineage,
+  "new-app-lineage-a2": AppLineageA2,
+  "new-app-lineage-a3": AppLineageA3,
+  "new-app-architecture": AppArchitecture,
+  "new-app-rules": AppRules,
+  "new-app-costs": AppCosts,
+  "new-app-remediation": AppRemediation,
+  "new-app-remediation-amber": AppRemediationAmber,
+  "new-app-refdata": AppRefData,
+  "new-app-shopee": AppShopee,
+};

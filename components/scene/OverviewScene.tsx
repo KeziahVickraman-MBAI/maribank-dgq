@@ -32,7 +32,7 @@ const CARDS = [
  * On arrival the cross-sell phone shows the new Courts purchase, then the "Spread it out?" sheet pops up by itself.
  * `startOpen` shows it from the start: used for print, inactive deck slides and the PNG export.
  */
-export function OverviewScene({ startOpen = false }: { startOpen?: boolean }) {
+export function OverviewScene({ startOpen = false, title, page }: { startOpen?: boolean; title?: string; page?: number }) {
   const m = SCENE_META.overview;
   const [open, setOpen] = useState(startOpen);
   useEffect(() => {
@@ -42,7 +42,7 @@ export function OverviewScene({ startOpen = false }: { startOpen?: boolean }) {
   }, [open]);
   return (
     <div>
-      <SceneSlide num={m.num} label={m.label} title={m.title} page={m.page}>
+      <SceneSlide num={m.num} label={m.label} title={title ?? m.title} page={page ?? m.page}>
       {/* one block: "Data + AI" across the top, the three use cases it powers joined underneath */}
       <At x={0.6} y={Y.band} w={12.1} h={BAND.strip + BAND.cells} className="overflow-hidden rounded-[14px] border border-[#FFD9C4] font-sans shadow-[0_8px_20px_rgba(255,97,0,0.10)]">
         <div className="flex items-center justify-center gap-[10px] bg-[#FFF1E8] text-[#C74400]" style={{ height: BAND.strip * IN }}>
