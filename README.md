@@ -85,7 +85,7 @@ npm run build && node scripts/edge-colours.mjs
 The web slides are generated from the .pptx, so the text, positions, colours, tables, chart, pictures and speaker notes all match it. After you edit the deck in PowerPoint:
 
 ```bash
-python3 scripts/pptx-to-deck.py "../Group G - MariBank Hyperpersonalisation Slides (Draft 3).pptx"
+python3 scripts/pptx-to-deck.py "Group G - MariBank Hyperpersonalisation Slides (Draft 3).pptx"
 ```
 
 The script applies `RENAMES` (currently Kez → Keziah on the title and Thank you slides and in the speaker notes) to the web deck and to the downloadable copy. It never changes the source file.
@@ -106,7 +106,7 @@ npm run dev          # http://localhost:3000
 ## Deploy to Vercel
 
 1. Push this folder to a GitHub repo (it can be the folder itself or a subfolder of a repo).
-2. On vercel.com: **Add New → Project → Import** the repo. If the app is in a subfolder, set **Root Directory** to `maribank-mockups`.
+2. On vercel.com: **Add New → Project → Import** the repo. Leave **Root Directory** as the repo root (`./`).
 3. Framework preset: **Next.js**. Leave the build settings at their defaults and click **Deploy**.
 
 Or from the command line: `npx vercel` (preview) and then `npx vercel --prod`.

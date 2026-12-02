@@ -2,7 +2,7 @@
 """
 Convert the group's .pptx into data the web deck renders: data/deck.json + public/deck-media/*.
 
-    python3 scripts/pptx-to-deck.py "../Group G - MariBank Hyperpersonalisation Slides (Draft 3).pptx"
+    python3 scripts/pptx-to-deck.py "Group G - MariBank Hyperpersonalisation Slides (Draft 3).pptx"
 
 Reads the deck only (never writes to it). Positions are in inches, font sizes in points,
 exactly as stored in the slide XML. Handles what this deck uses: rectangles, rounded
