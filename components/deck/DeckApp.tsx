@@ -76,12 +76,53 @@ const MODE_KEY = "groupg-deck-reveal";
  */
 type Edge = string | string[];
 const edgeKey = (e: Entry) => (e.scene ? `s:${e.scene}` : `p${e.orig}`);
-const edgesOf = (e: Entry) => (EDGES as Record<string, { top: Edge; bottom: Edge; left: Edge; right: Edge }>)[edgeKey(e)];
+/**
+ * Bands set by hand: the orange cover slides (title, thank you, appendix) sit on white, like the white content
+ * slides, so the slide's own edge stays visible instead of the orange running off the screen.
+ */
+const WHITE = { top: "#FFFFFF", bottom: "#FFFFFF", left: "#FFFFFF", right: "#FFFFFF" };
+const EDGE_OVERRIDES: Record<string, { top: Edge; bottom: Edge; left: Edge; right: Edge }> = { p1: WHITE, p18: WHITE, p19: WHITE };
+const edgesOf = (e: Entry) => EDGE_OVERRIDES[edgeKey(e)] ?? (EDGES as Record<string, { top: Edge; bottom: Edge; left: Edge; right: Edge }>)[edgeKey(e)];
+/**
+ * An edge's colours reduced to the backgrounds it starts and ends on (the slide colour, a photo's plain
+ * backdrop). Where the edge runs through a photo or a drawing, the band would repeat it as streaks; those
+ * stops take the nearest background colour instead.
+ */
+const rgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+const near = (a: string, b: string) => {
+  const [p, q] = [rgb(a), rgb(b)];
+  return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) < 28;
+};
+function flatten(edge: string[]): string[] {
+  const n = edge.length;
+  const flats: string[] = [];
+  for (const c of [edge[0], edge[1], edge[n - 2], edge[n - 1]]) if (!flats.some((f) => near(f, c))) flats.push(c);
+  const snapped = edge.map((c) => flats.find((f) => near(c, f)) ?? null);
+  return snapped.map((c, i) => {
+    if (c) return c;
+    for (let d = 1; d < n; d++) {
+      const l = snapped[i - d];
+      const r = snapped[i + d];
+      if (l || r) return (l ?? r)!;
+    }
+    return flats[0];
+  });
+}
 const paint = (edge: Edge | undefined, dir: "to right" | "to bottom") => {
   if (!edge) return "#FFFFFF";
   if (typeof edge === "string") return edge;
-  const n = edge.length;
-  return `linear-gradient(${dir}, ${edge.map((c, i) => `${c} ${(((i + 0.5) / n) * 100).toFixed(2)}%`).join(", ")})`;
+  const flat = flatten(edge);
+  if (flat.every((c) => c === flat[0])) return flat[0];
+  // one hard-edged block per run of the same colour
+  const n = flat.length;
+  const stops: string[] = [];
+  for (let i = 0; i < n; ) {
+    let j = i;
+    while (j < n && flat[j] === flat[i]) j++;
+    stops.push(`${flat[i]} ${((i / n) * 100).toFixed(2)}% ${((j / n) * 100).toFixed(2)}%`);
+    i = j;
+  }
+  return `linear-gradient(${dir}, ${stops.join(", ")})`;
 };
 
 export function DeckApp() {

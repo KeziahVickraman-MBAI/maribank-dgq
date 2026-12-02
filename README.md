@@ -80,6 +80,8 @@ On a screen with a different shape (a 16:10 MacBook, say), the deck fills the sp
 npm run build && node scripts/edge-colours.mjs
 ```
 
+The bands keep only the flat colours an edge starts and ends on, so a photo or drawing that runs off the edge is not smeared into streaks. The orange cover slides (title, thank you, appendix) sit on white bands instead, set in `EDGE_OVERRIDES` (`components/deck/DeckApp.tsx`), so their edges stay visible.
+
 ## Updating the slides from the PowerPoint
 
 The web slides are generated from the .pptx, so the text, positions, colours, tables, chart, pictures and speaker notes all match it. After you edit the deck in PowerPoint:
