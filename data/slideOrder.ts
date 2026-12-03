@@ -20,7 +20,7 @@ export type OrderEntry =
   | { id: string; status: "old"; kind: "pptx"; n: number; appendix?: boolean }
   | { id: string; status: "old"; kind: "scene"; slug: SceneSlug; after: number }
   | { id: string; status: "new"; kind: "new"; after: number; replaces?: string[]; appendix?: boolean }
-  | { id: string; status: "new"; kind: "clone"; src: number; after: number; replaces: string[] };
+  | { id: string; status: "new"; kind: "clone"; src: number; after: number; replaces: string[]; appendix?: boolean };
 
 export const ORDER: OrderEntry[] = [
   // ---- opening -------------------------------------------------------------------------------------------
@@ -50,15 +50,12 @@ export const ORDER: OrderEntry[] = [
   { id: "p11", status: "old", kind: "pptx", n: 11 }, // "very good" was not good enough
   { id: "new-11", status: "new", kind: "new", after: 11, replaces: ["p11"] }, // what the test showed: dashboard
 
-  // ---- 06 to 08 the three components (summary slide, CDE-aligned copy, then the demo) -----------------------------
+  // ---- 06 to 08 the three components: the summary slides (CDE-aligned copies new-12 to new-14) now sit at the end of the appendix; the demos stay here ----
   // CUT: { id: "p12", status: "old", kind: "pptx", n: 12 }, // cross-sell
-  { id: "new-12", status: "new", kind: "clone", src: 12, after: 12, replaces: ["p12"] },
   { id: "s-cross-sell", status: "old", kind: "scene", slug: "cross-sell", after: 12 }, // demo, unchanged
   // CUT: { id: "p13", status: "old", kind: "pptx", n: 13 }, // targeting
-  { id: "new-13", status: "new", kind: "clone", src: 13, after: 13, replaces: ["p13"] },
   { id: "s-targeting", status: "old", kind: "scene", slug: "targeting", after: 13 }, // demo, unchanged
   // CUT: { id: "p14", status: "old", kind: "pptx", n: 14 }, // customer experience
-  { id: "new-14", status: "new", kind: "clone", src: 14, after: 14, replaces: ["p14"] },
   { id: "s-customer-experience", status: "old", kind: "scene", slug: "customer-experience", after: 14 }, // demo, unchanged
 
   // ---- 09 to 10 governance, rollout, conclusion ------------------------------------------------------------
@@ -93,4 +90,8 @@ export const ORDER: OrderEntry[] = [
   { id: "new-app-remediation-amber", status: "new", kind: "new", after: 26, appendix: true },
   { id: "new-app-refdata", status: "new", kind: "new", after: 26, appendix: true },
   { id: "new-app-shopee", status: "new", kind: "new", after: 26, appendix: true, replaces: ["p26"] },
+  // the three component summary slides (cross-sell, targeting, customer experience), moved here from sections 06 to 08
+  { id: "new-12", status: "new", kind: "clone", src: 12, after: 26, appendix: true, replaces: ["p12"] },
+  { id: "new-13", status: "new", kind: "clone", src: 13, after: 26, appendix: true, replaces: ["p13"] },
+  { id: "new-14", status: "new", kind: "clone", src: 14, after: 26, appendix: true, replaces: ["p14"] },
 ];
