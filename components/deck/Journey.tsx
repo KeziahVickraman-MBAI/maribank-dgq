@@ -14,12 +14,12 @@ const DEEP = "#C74400";
 /** The slim journey tracker across the top of a step slide: nine numbered dots with short labels. */
 export function Tracker({ current, go }: { current: number; go: (id: string) => void }) {
   return (
-    <nav aria-label="Journey" style={{ position: "absolute", left: 57.6, width: 1164.8 - 70, top: 3, height: 20, display: "flex", alignItems: "center", zIndex: 30 }}>
+    <nav aria-label="Journey" style={{ position: "absolute", left: 57.6, width: 1164.8, top: 3, height: 20, display: "grid", gridTemplateColumns: "repeat(9, 1fr)", alignItems: "center", zIndex: 30 }}>
       {STEPS.map((s, i) => {
         const done = s.n <= 2 || s.n < current;
         const now = s.n === current;
         return (
-          <div key={s.n} style={{ display: "flex", alignItems: "center", flex: i < STEPS.length - 1 ? 1 : "none", minWidth: 0 }}>
+          <div key={s.n} style={{ display: "flex", alignItems: "center", minWidth: 0 }}>
             <button
               type="button"
               onClick={() => go(STEP_FIRST[s.n])}
@@ -35,7 +35,7 @@ export function Tracker({ current, go }: { current: number; go: (id: string) => 
               </span>
               <span style={{ fontSize: 12, lineHeight: 1, fontWeight: now ? 700 : 500, color: now ? DEEP : done ? INK : "#6F665F" }}>{s.label}</span>
             </button>
-            {i < STEPS.length - 1 && <span aria-hidden style={{ flex: 1, height: 1.5, margin: "0 6px", background: s.n < current ? INK : "#E3D9D1", minWidth: 6 }} />}
+            {i < STEPS.length - 1 && <span aria-hidden style={{ width: 14, flexShrink: 0, height: 1.5, margin: "0 8px", background: s.n < current ? INK : "#E3D9D1" }} />}
           </div>
         );
       })}
