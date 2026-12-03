@@ -19,8 +19,8 @@ function Tag({ children, style }: { children: string; style?: React.CSSPropertie
     </span>
   );
 }
-const foot = (text: string) => (
-  <div className={sans} style={{ ...abs(X0, 651, 700), fontSize: 12, fontStyle: "italic", color: T.muted, lineHeight: 1.3 }}>
+const foot = (text: string, width = 700) => (
+  <div className={sans} style={{ ...abs(X0, 651, width), fontSize: 12, fontStyle: "italic", color: T.muted, lineHeight: 1.3 }}>
     {text}
   </div>
 );
@@ -236,7 +236,7 @@ export function Culture(p: NewProps) {
         <div className="font-serif" style={{ fontSize: 28, lineHeight: 1.12, marginTop: 8 }}>{lst.block}</div>
         <div className={sans} style={{ fontSize: 15, lineHeight: 1.35, marginTop: 14 }}>{lst.action}</div>
       </div>
-      {foot("Proposed. The nine building blocks of data culture are from Lecture 4; the actions are ours.")}
+      {foot("Proposed. The nine building blocks are from Lecture 4; the actions are ours. Not included here: “Enabled by” (frameworks, policies, procedures; policies are Step 5) and the outcome tiles.", CW)}
     </Frame>
   );
 }
