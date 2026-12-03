@@ -116,11 +116,11 @@ const withHeader = (s: DeckSlide, letter: string, label?: string): DeckSlide => 
 
 /** Section numbers after the three component sections (06 to 08) moved to the appendix: governance 09 → 06, implementation 10 → 07. */
 const SECTION_NUM: Record<number, string> = {};
-/** Edits to kept PowerPoint slides in the story deck: slide 7's body, and the rollout and conclusion slides (header "Rollout" / "Conclusion", no number). */
+/** Edits to kept PowerPoint slides in the story deck: slide 7's body, and the rollout and conclusion slides (header "09 Implementation and Conclusion"). */
 const KEPT_EDITS: Record<number, (s: DeckSlide) => DeckSlide> = {
   8: slide7Body,
-  16: (s) => relabel(rolloutText(s), "Rollout"),
-  17: (s) => relabel(conclusionText(s), "Conclusion"),
+  16: (s) => relabel(rolloutText(s), "Implementation and Conclusion", "09"),
+  17: (s) => relabel(conclusionText(s), "Implementation and Conclusion", "09"),
 };
 
 function entryOf(o: OrderEntry): Entry {
@@ -240,7 +240,7 @@ const edgeKey = (e: Entry) => e.edge ?? (e.scene ? `s:${e.scene}` : e.newId ? `n
  */
 type Edges = { top: Edge; bottom: Edge; left: Edge; right: Edge };
 const WHITE = { top: "#FFFFFF", bottom: "#FFFFFF", left: "#FFFFFF", right: "#FFFFFF" };
-const EDGE_OVERRIDES: Record<string, Edges> = { p1: WHITE, p18: WHITE, p19: WHITE };
+const EDGE_OVERRIDES: Record<string, Edges> = { p1: WHITE, p18: WHITE, p19: WHITE, "n:new-daniel": WHITE };
 const edgesOf = (e: Entry) => EDGE_OVERRIDES[edgeKey(e)] ?? (EDGES as Record<string, Edges>)[edgeKey(e)];
 /**
  * In full screen the title slide fills the whole screen: orange, with the photo (person, card and its cream curved
@@ -395,6 +395,7 @@ export function DeckApp() {
     },
     [show],
   );
+  const numOf = useCallback((id: string) => SLIDES.find((x) => x.id === id)?.n ?? 0, [SLIDES]);
   const goBack = useCallback(
     (id: string) => {
       const t = cameFrom.current?.to === id ? cameFrom.current.from : FIRST_SOURCE[id];
@@ -607,16 +608,13 @@ export function DeckApp() {
     return [
       row("p3", "p3", "Introduction to MariBank", "Value proposition, objectives and scope"),
       row("new-04", "new-04", "Our innovation", "Three components and our data journey"),
-      row("p6", "p7", "Step 1 · Strategy and value", "Current to target state, and what it is worth"),
-      row("p8", "p8", "Step 2 · Map the data universe", "24 CDEs, and how each is obtained"),
-      row("new-have-gap", "new-have-gap", "Step 3 · Have vs gap", "What we have, and what we don’t"),
-      row("new-08", "new-09", "Step 4 · Define the data", "CDEs, glossary, lifecycle, lineage"),
-      row("new-policies", "new-policies", "Step 5 · Policies", "Four to amend, two new"),
-      row("new-culture", "new-culture", "Step 6 · Data culture", "Nine building blocks, one action each"),
-      row("new-stakeholders", "new-stakeholders", "Step 7 · Stakeholders", "Owners, defence lines, regulators"),
-      row("new-classify", "new-11", "Step 8 · Data quality", "Classify, test, read the results"),
-      row("new-remediate", "new-remediate", "Step 9 · Remediate and prevent", "Fix at the source, then prevent"),
-      row("p16", "p17", "Rollout and conclusion", "Four phases, measures, recommendation"),
+      row("p6", "p7", "Data strategy and financial value", "Current to target state, and what it is worth"),
+      row("p8", "new-09", "The shared data foundation", "What we hold, which data matters, how it flows"),
+      row("new-policies", "new-culture", "Data policies and culture", "Six policy changes, nine culture actions"),
+      row("new-stakeholders", "new-stakeholders", "Governance and responsibilities", "Owners, lines of defence, regulators"),
+      row("new-classify", "new-11", "Data quality assessment", "Classify, test and read the results"),
+      row("new-remediate", "new-remediate", "Remediation and prevention", "Fix at the source, then prevent"),
+      row("p16", "p17", "Implementation and conclusion", "Rollout, how we answer the question, recommendation"),
     ].filter((r) => Number.isFinite(r.from));
   }, [SLIDES]);
   const introLinks = useMemo(() => introLinksIn(SLIDES), [SLIDES]);
@@ -650,7 +648,7 @@ export function DeckApp() {
         <div ref={stageRef} className="deck-stage">
           {full && slide.orig === COVER.title ? <TitleFill stage={stage} scale={scale} /> : full && slide.orig === COVER.thanks ? <ThanksFill stage={stage} scale={scale} /> : full && slide.orig === COVER.appendix ? <AppendixFill stage={stage} scale={scale} /> : <Bands edges={edgesOf(slide)} stage={stage} scale={scale} />}
           <div className="deck-scaler" style={{ width: 1280 * scale, height: 720 * scale }}>
-            <DeckNav.Provider value={{ goId }}>
+            <DeckNav.Provider value={{ goId, numOf }}>
             <div className="deck-slides" style={{ transform: `scale(${scale})` }}>
               {SLIDES.map((s, i) => (
                 <section

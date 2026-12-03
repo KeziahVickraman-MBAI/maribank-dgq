@@ -53,6 +53,7 @@ export const RETITLE: Record<number, string> = {
   9: "Governed Data Flow from Golden Sources to AI and Customer Delivery",
   10: "Aligning Data Quality to Risk",
   11: "Data Quality Dashboard–When “Very Good” is not Enough",
+  16: "Foundations first, pilot next, scale last",
 };
 
 export function retitle(slide: DeckSlide): DeckSlide {
@@ -136,8 +137,8 @@ export const rolloutText = (s: DeckSlide) => patchText(s, [["Every Tier 1 rule a
 /** Conclusion: the 24 CDEs in ten groups. */
 export const conclusionText = (s: DeckSlide) => patchText(s, [["ten CDEs", "24 critical data elements in ten groups"], ["ten elements", "24 critical data elements in ten groups"]]);
 
-/** The section header without a number, for the rollout and conclusion slides ("Rollout", "Conclusion"). */
-export function relabel(slide: DeckSlide, label: string): DeckSlide {
+/** The section header with a new number and label, e.g. "09  Implementation and Conclusion". */
+export function relabel(slide: DeckSlide, label: string, num = ""): DeckSlide {
   return {
     ...slide,
     elements: slide.elements.map((el) => {
@@ -145,7 +146,7 @@ export function relabel(slide: DeckSlide, label: string): DeckSlide {
       const [p0, ...paras] = el.text.paras;
       const [r0, r1, ...runs] = p0?.runs ?? [];
       if (r0?.sz !== 18 || !r1) return el;
-      return { ...el, text: { ...el.text, paras: [{ ...p0, runs: [{ ...r0, text: "" }, { ...r1, text: label }, ...runs] }, ...paras] } } as DeckElement;
+      return { ...el, text: { ...el.text, paras: [{ ...p0, runs: [{ ...r0, text: num ? `${num}  ` : "" }, { ...r1, text: label }, ...runs] }, ...paras] } } as DeckElement;
     }),
   };
 }

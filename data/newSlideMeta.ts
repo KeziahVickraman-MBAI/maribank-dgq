@@ -36,9 +36,9 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-08": {
-    num: "",
-    label: "Step 4 · Define: which data matters",
-    title: "24 CDEs were categorised into 10 groups based on 8 selection criteria",
+    num: "04",
+    label: "The Shared Data Foundation",
+    title: "Of about 40 fields, 24 critical data elements need protecting first",
     notes: [
       "We worked backwards from the output, as in the Lecture 4 “fine revenue” example. About 40 fields were broken into atomic fields, each with one definition and one golden source, and scored against the eight criteria. 22 met at least three criteria including 1, 2 or 5. Two more enter by owner override: C10 consent effective time (one late opt-out is a PDPA breach whatever the volume) and C14 rule version (without it no offer decision can be reproduced for MAS or for a complaint). That gives 24 CDEs in ten groups: 15 Tier 1 and 9 Tier 2, each signed off by its owner.",
       "Judgements that shaped the list: (1) criterion 1 is read broadly to include compliance inputs such as consent before a message or income before a credit offer; under the strict reading C05, C08 and C09 would enter by override instead, so the list does not change. (2) The single event timestamp is split: C23 prompt dispatch is Tier 1 (frequency cap, opt-out evidence, start of the attribution window) and C24 response receipt is Tier 2. (3) Four reference items are registered as critical reference data: the MCC map (RD01), FX rates (RD02), cashback rates (RD03) and eligibility parameters (RD04). (4) C13 eligibility flag is computed but registered, because the rules engine is its system of record.",
@@ -48,9 +48,9 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-09": {
-    num: "",
-    label: "Step 4 · Define: data flow and lineage",
-    title: "Customer Record Journey Illustration",
+    num: "04",
+    label: "The Shared Data Foundation",
+    title: "Every record passes two gates before it reaches a customer",
     steps: 7,
     notes: [
       "Figure 1 in the report: seven stages, each naming its CDEs and the rules that test them. Gate 1 (data quality checks) sits at stage 3 and Gate 2 (consent and eligibility) at stage 5. Customer ID matching, stage 2, comes before Gate 1.",
@@ -62,9 +62,9 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-10": {
-    num: "",
-    label: "Step 8 · How we test",
-    title: "Data Quality Rules Design",
+    num: "07",
+    label: "Data Quality Assessment",
+    title: "A dry run of 33 checks looks “very good”, yet six fail",
     steps: 2,
     auto: { 0: 700, 1: 2600 },
     notes: [
@@ -75,9 +75,9 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-11": {
-    num: "",
-    label: "Step 8 · What the test showed",
-    title: "Data Rules Flag “Customer Consent” for Immediate Attention",
+    num: "07",
+    label: "Data Quality Assessment",
+    title: "Consent comes first: it fails least but harms most",
     notes: [
       "An illustrative November 2026 run of 33 rules returns 6 red, 6 amber and 21 green. The dashboard shows each CDE group against each dimension, with the worst rule first in each cell. Click a cell to see the rules in it.",
       "Gaps are ranked by exposure, not failure count. Consent comes first even though R11 and R33 have the fewest failures of the red rules: nothing contained them in November, and each late prompt is a potential PDPA breach. 7 prompts reached 5 customers after they opted out; 18 opt-outs took more than 24 hours to take effect. Then duplicate response events (R26), which overstate campaign ROI at 72.8% against 58.4% corrected. Then revenue: unmapped MCCs (R19, about S$20,400 a year) and missing income (R8, about S$4,100 a year), both contained by fail-closed exclusion.",
@@ -90,19 +90,19 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-13": { num: "", label: "Appendix: targeting summary", title: "Targeting decides who is contacted, so identity and consent carry the strictest rules", notes: ["Copy of the targeting summary slide, using the teammate’s CDEs and November results. Layout, S$ value (S$1.11m a year), example and accountable owner are unchanged.", "What goes wrong: R11 consent copy not updated within 24 h (99.40%, 18 withdrawals), R33 prompts after withdrawal (7 prompts to 5 customers), R12 feature-store consent against the consent platform (99.98%, 640 combinations blocked), R1 one Customer ID per NRIC/FIN token (99.93%, 140) and R26 duplicate response events (98.70%, ROI 72.8% reported against 58.4% corrected).", "The title is adapted from “identity and consent must be 100% right”: in the report’s thresholds consent rules allow no failures (100% / 100%), while identity uniqueness (R1) is green at 99.99%.", "The old slide’s “about 700 customers a week on 300,000” and “17 of 1,629 birthday prompts” have no equivalent in the teammate’s work and are replaced by her figures."] },
   "new-14": { num: "", label: "Appendix: customer experience summary", title: "The dashboard earns the least, but it shows our data errors to the customer", notes: ["Copy of the customer experience summary slide, using the teammate’s CDEs and November results. Layout, S$ value (S$0.24m a year), example and accountable owner are unchanged.", "What goes wrong: R19 MCC coverage (97.10%, 34,661 transactions without a category) for spending by category, and R7 date of birth conformity (99.80%, 400 records) for the birthday treat. Note the old slide describes the dashboard only; the birthday treat appears on the targeting slide and in the customer-experience demo.", "TODO: “Not marketing: no consent needed to show own data” has no equivalent in the teammate’s work and is kept from the old slide. The old “6.8% of merchant codes” and “2.8% hidden errors” figures are replaced by R18 and R19; a wrong mapping still passes R19, so the MCC map (RD01) also has a monthly sample check of 200 codes (v16 Table B5)."] },
   "new-have-gap": {
-    num: "",
-    label: "Step 3 · Have vs gap",
-    title: "Most of the data is already in the bank; the gaps are in quality, timing and one outside source",
+    num: "04",
+    label: "The Shared Data Foundation",
+    title: "MariBank already holds most of the data, but five gaps would break the first campaign",
     notes: [
-      "Step 3 of the story: compare what MariBank already has with what it doesn’t. Five source systems are ready (CIF, card platform, core banking ledger, app event stream, campaign platform). Five more are in the bank but need work, and each is exposed by one data quality rule: R8 income missing for savings-only customers, R11 consent withdrawals reaching the engine late (the nightly batch), R19 new MCCs missing from the category map, R26 duplicate response events, R21 the savings snapshot sometimes late. Click a rule chip to see it in the rules appendix.",
+      "Compare what MariBank already has with what it doesn’t. Five source systems are ready (CIF, card platform, core banking ledger, app event stream, campaign platform). Five more are in the bank but need work, and each is exposed by one data quality rule: R8 income missing for savings-only customers, R11 consent withdrawals reaching the engine late (the nightly batch), R19 new MCCs missing from the category map, R26 duplicate response events, R21 the savings snapshot sometimes late. Click a rule chip to see it in the rules appendix.",
       "Not in the bank: Shopee purchase categories (conditional on consent, an intra-group data sharing agreement and an impact assessment), credit bureau data (bought), and the Customer 360 / feature store with the send-time consent check, which we propose to build.",
       "Our assumption: MariBank does not publish its data stack, so the systems named here are proposed system roles (v16 footnote 1). Results are from our synthetic November 2026 sample.",
     ],
   },
   "new-glossary": {
-    num: "",
-    label: "Step 4 · Define: glossary, dictionary and lifecycle",
-    title: "Every CDE gets one meaning, one definition and a managed lifecycle",
+    num: "04",
+    label: "The Shared Data Foundation",
+    title: "Each of the 24 needs one meaning, one definition and one owner before it is used",
     notes: [
       "One CDE, C07 the marketing consent permission value, shown three ways. The glossary entry says what it means in plain English, who owns it and why it is critical. The data dictionary entry says how it is stored: type, format, permitted values, golden source, refresh and the rules that test it (R10, R12, R33). The field name is our proposal.",
       "Lifecycle (Proposed): captured in the app or the channel, stored on the consent platform (the golden source), copied to the feature store within 24 hours and checked again at send time, used at Gate 2 before every prompt, shared with Shopee only under the data sharing agreement, then retained and deleted as the PDPA and our retention rule require.",
@@ -110,47 +110,64 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-policies": {
-    num: "",
-    label: "Step 5 · Policies",
-    title: "Four existing policies need amending, and two new ones are needed",
+    num: "05",
+    label: "Data Policies and Culture",
+    title: "Six policy changes make these controls binding, not optional",
     notes: [
       "Everything on this slide is proposed. Four existing policies are amended (Data Management, Data Sharing, Consent and Marketing (PDPA) procedures, Information Lifecycle / Retention) and two are new (Data Quality, AI and Model Risk).",
       "Each clause is mapped to one component of a data management policy from Lecture 5: purpose and governance; applicable laws and regulations; key definitions (glossary); data governance; data culture; data architecture; information lifecycle management.",
     ],
   },
   "new-culture": {
-    num: "",
-    label: "Step 6 · Data culture",
-    title: "The data only stays good if people treat it as their job",
+    num: "05",
+    label: "Data Policies and Culture",
+    title: "The controls only hold if people own them: nine culture actions",
     notes: [
       "The nine building blocks of data culture are from Lecture 4. Each has one MariBank action, all proposed. Communications and decision making are our suggestions; so are long term sustainability and data-enabled processes.",
     ],
   },
   "new-stakeholders": {
-    num: "",
-    label: "Step 7 · Stakeholders",
-    title: "Every CDE has a named owner, and people stay in the loop",
+    num: "06",
+    label: "Data Governance and Stakeholder Responsibilities",
+    title: "Seven named owners, three lines of defence, and people approve every offer",
     notes: [
       "Reworked from the old governance slide. Owners come from the CDE register: Consumer Banking, KYC Operations, Credit Risk, Marketing (with DPO oversight), the NBA product owner, Cards and Deposits. Together they own all 24 CDEs.",
       "Kept from the old slide: three lines of defence, human in the loop, and centralised now, federated later. Added: Shopee as a data provider, and MAS and PDPC as external stakeholders. The full RACI matrix is in the appendix.",
     ],
   },
   "new-classify": {
-    num: "",
-    label: "Step 8 · Classify by data type",
-    title: "We classified each CDE by data type, which decides the rules it needs",
+    num: "07",
+    label: "Data Quality Assessment",
+    title: "Each CDE’s data type decides which quality checks it needs",
     notes: [
-      "Step 2 of our rules method (Lecture 7): classify each CDE by data type. Every CDE is placed using the Data type column of the register: 2 external reference, 7 internal reference, 4 unique identifiers, 5 dates, 4 amounts and 2 others (the two indicators, C07 and C13) = 24.",
+      "The second part of our rules method (Lecture 7): classify each CDE by data type. Every CDE is placed using the Data type column of the register: 2 external reference, 7 internal reference, 4 unique identifiers, 5 dates, 4 amounts and 2 others (the two indicators, C07 and C13) = 24.",
       "Each type decides the rule types it needs. Profiling findings shaped the rules: placeholders in income, default dates and the 0000 merchant code, duplicate event IDs, and bad currency formats. Counts are from the synthetic November 2026 sample.",
     ],
   },
   "new-remediate": {
-    num: "",
-    label: "Step 9 · Remediate and prevent",
-    title: "Fix each red rule at the source, then stop it coming back",
+    num: "08",
+    label: "Remediation and Prevention",
+    title: "Each failure is fixed at the source, with an owner and a retest it must pass",
     notes: [
       "Left: the five red-rule issues (R11 and R33 are one consent-timing issue) with owner, tactical fix, strategic fix and the retest criterion, condensed from the remediation plan. Target dates are still to be confirmed with each owner, so they are not shown.",
       "Right: prevent, detect, correct, each with its owner, from the controls and remediation slide in the appendix.",
+    ],
+  },
+  "new-daniel": {
+    num: "",
+    label: "Our running example",
+    title: "Follow Daniel, one customer, from his payment to his offer",
+    notes: [
+      "Daniel is the customer we follow. He is a Mari Savings customer with no credit card, and he pays for a flight in yen with his Mari Debit Card (MCC 4511, airlines). The end product for him is the 0% FX fee Mari Credit Card offer, shown only if his data is right and his consent is on file.",
+      "The next slides follow his data: what we hold and which fields matter, what each one means and how his record flows through two gates; then the policies, culture and owners that keep those controls binding; then where the data fails in our test, and how each failure is fixed. Daniel is a character in our deck, not in the report: the click-through on the data flow slide is his story.",
+    ],
+  },
+  "new-answer": {
+    num: "09",
+    label: "Implementation and Conclusion",
+    title: "How our proposal answers the project question",
+    notes: [
+      "Each part of project question 2, and the slides that answer it. Slide numbers are looked up from the deck order, so the chips always go to the right slide. The appendix chips open the failure scenarios and the remediation tables, and Back returns here.",
     ],
   },
   "new-app-register": { num: "", label: "Appendix: CDE register", title: "The CDE register: 24 CDEs, each with one owner", notes: ["All 24 CDEs with their group, tier, golden source and accountable owner. C10 and C14 are CDEs by owner override. Full register, scoring and data dictionary: Appendix E.", "Definitions are condensed to one line from the full register (v16 Table C2); each CDE has one glossary definition and one data-dictionary entry in the data catalogue, signed off by its owner."] },
