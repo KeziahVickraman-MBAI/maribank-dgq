@@ -1,6 +1,6 @@
 "use client";
 
-import { crossSellSpacing, rolloutSpacing } from "@/data/layoutTweaks";
+import { crossSellSpacing, retitle, rolloutSpacing } from "@/data/layoutTweaks";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import deckData from "@/data/deck.json";
 import type { DeckData, DeckSlide } from "./types";
@@ -116,7 +116,7 @@ function entryOf(o: OrderEntry): Entry {
   if (o.kind === "pptx") {
     const s = DECK.slides.find((x) => x.n === o.n);
     if (!s) throw new Error(`slideOrder: no PowerPoint slide ${o.n}`);
-    const fixed = revalue(o.n === 16 ? rolloutSpacing(s) : o.n === 12 ? crossSellSpacing(s) : s);
+    const fixed = revalue(retitle(o.n === 16 ? rolloutSpacing(s) : o.n === 12 ? crossSellSpacing(s) : s));
     const moved = o.appendix ? MOVED_LABEL[o.n] : undefined;
     const base = moved ? withHeader(fixed, "?", moved.label) : fixed;
     return { ...base, notes: NOTES[o.n] ?? base.notes, id: o.id, isNew: false, orig: o.n, appendix: o.appendix };

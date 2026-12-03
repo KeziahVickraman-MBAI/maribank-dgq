@@ -38,7 +38,7 @@ export const NEW_META: Record<string, NewMeta> = {
   },
   "new-08": {
     ...S04,
-    title: "Which data we protect first: 24 critical data elements in ten groups, chosen against eight selection criteria",
+    title: "24 CDEs were categorised into 10 groups based on 8 selection criteria",
     notes: [
       "We worked backwards from the output, as in the Lecture 4 “fine revenue” example. About 40 fields were broken into atomic fields, each with one definition and one golden source, and scored against the eight criteria. 22 met at least three criteria including 1, 2 or 5. Two more enter by owner override: C10 consent effective time (one late opt-out is a PDPA breach whatever the volume) and C14 rule version (without it no offer decision can be reproduced for MAS or for a complaint). That gives 24 CDEs in ten groups: 15 Tier 1 and 9 Tier 2, each signed off by its owner.",
       "Judgements that shaped the list: (1) criterion 1 is read broadly to include compliance inputs such as consent before a message or income before a credit offer; under the strict reading C05, C08 and C09 would enter by override instead, so the list does not change. (2) The single event timestamp is split: C23 prompt dispatch is Tier 1 (frequency cap, opt-out evidence, start of the attribution window) and C24 response receipt is Tier 2. (3) Four reference items are registered as critical reference data: the MCC map (RD01), FX rates (RD02), cashback rates (RD03) and eligibility parameters (RD04). (4) C13 eligibility flag is computed but registered, because the rules engine is its system of record.",
@@ -49,7 +49,7 @@ export const NEW_META: Record<string, NewMeta> = {
   },
   "new-09": {
     ...S04,
-    title: "How a customer record travels from source to screen, and where bad data is stopped",
+    title: "Customer Record Journey Illustration",
     steps: 7,
     notes: [
       "Figure 1 in the report: seven stages, each naming its CDEs and the rules that test them. Gate 1 (data quality checks) sits at stage 3 and Gate 2 (consent and eligibility) at stage 5. Customer ID matching, stage 2, comes before Gate 1.",
@@ -62,7 +62,7 @@ export const NEW_META: Record<string, NewMeta> = {
   },
   "new-10": {
     ...S05,
-    title: "33 rules across seven dimensions, and two controls on every rule",
+    title: "Data Quality Rules Design",
     steps: 2,
     auto: { 0: 700, 1: 2600 },
     notes: [
@@ -74,7 +74,7 @@ export const NEW_META: Record<string, NewMeta> = {
   },
   "new-11": {
     ...S05,
-    title: "Consent is the most urgent of six red rules",
+    title: "Data Rules Flag “Customer Consent” for Immediate Attention",
     notes: [
       "An illustrative November 2026 run of 33 rules returns 6 red, 6 amber and 21 green. The dashboard shows each CDE group against each dimension, with the worst rule first in each cell. Click a cell to see the rules in it.",
       "Gaps are ranked by exposure, not failure count. Consent comes first even though R11 and R33 have the fewest failures of the red rules: nothing contained them in November, and each late prompt is a potential PDPA breach. 7 prompts reached 5 customers after they opted out; 18 opt-outs took more than 24 hours to take effect. Then duplicate response events (R26), which overstate campaign ROI at 72.8% against 58.4% corrected. Then revenue: unmapped MCCs (R19, about S$20,400 a year) and missing income (R8, about S$4,100 a year), both contained by fail-closed exclusion.",

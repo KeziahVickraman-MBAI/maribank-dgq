@@ -46,3 +46,25 @@ export function rolloutSpacing(slide: DeckSlide): DeckSlide {
   Object.assign(moves, set([23, 26, 29], { y: 5.0, h: 1.15, sz: 14 }));
   return apply(slide, moves);
 }
+
+/** New titles for old slides 8, 9, 10 and 11 (the slide's title text and its title field; nothing else changes). */
+export const RETITLE: Record<number, string> = {
+  8: "Data Sourcing Breakdown: 24 CDEs identified across 6 key Business Process",
+  9: "Governed Data Flow from Golden Sources to AI and Customer Delivery",
+  10: "Aligning Data Quality to Risk",
+  11: "Data Quality Dashboard–When “Very Good” is not Enough",
+};
+
+export function retitle(slide: DeckSlide): DeckSlide {
+  const text = RETITLE[slide.n];
+  if (!text) return slide;
+  const els = slide.elements.map((e) => {
+    if (e.t !== "shape") return e;
+    const s = e as DeckShape;
+    if (s.ph !== "title" || !s.text) return e;
+    const [p0, ...rest] = s.text.paras;
+    const [r0] = p0.runs;
+    return { ...s, text: { ...s.text, paras: [{ ...p0, runs: [{ ...r0, text }] }, ...rest] } } as DeckElement;
+  });
+  return { ...slide, title: text, elements: els };
+}
