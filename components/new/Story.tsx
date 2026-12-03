@@ -411,6 +411,9 @@ export function Answer(p: NewProps) {
   const lw = 420;
   return (
     <Frame p={p}>
+      <div className={sans} style={{ ...abs(X0, 124, CW, 26), display: "flex", alignItems: "center", boxSizing: "border-box", padding: "0 12px", background: T.peach, borderRadius: 6, fontSize: 13, color: T.ink }}>
+        <b style={{ color: T.deep, marginRight: 8 }}>For the group to check:</b> does this mapping cover each part of the question? Please confirm or correct the slides before we finalise.
+      </div>
       <div className={sans} style={{ ...abs(X0, TOP - 6, lw), fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep }}>Project question 2, in parts</div>
       <div className={sans} style={{ ...abs(X0 + lw + 20, TOP - 6, 600), fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep }}>Where this deck answers it</div>
       {ANSWERS.map((a, i) => (

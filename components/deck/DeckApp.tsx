@@ -614,7 +614,7 @@ export function DeckApp() {
       row("new-stakeholders", "new-stakeholders", "Governance and responsibilities", "Owners, lines of defence, regulators"),
       row("new-classify", "new-11", "Data quality assessment", "Classify, test and read the results"),
       row("new-remediate", "new-remediate", "Remediation and prevention", "Fix at the source, then prevent"),
-      row("p16", "p17", "Implementation and conclusion", "Rollout, how we answer the question, recommendation"),
+      row("p16", "new-answer", "Implementation and conclusion", "Rollout, how we answer the question, recommendation"),
     ].filter((r) => Number.isFinite(r.from));
   }, [SLIDES]);
   const introLinks = useMemo(() => introLinksIn(SLIDES), [SLIDES]);

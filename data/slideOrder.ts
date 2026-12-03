@@ -69,8 +69,8 @@ export const ORDER: OrderEntry[] = [
 
   // ---- rollout, conclusion, thank you ------------------------------------------------------------------------
   { id: "p16", status: "old", kind: "pptx", n: 16 },
-  { id: "new-answer", status: "new", kind: "new", after: 16 }, // how the proposal answers project question 2
   { id: "p17", status: "old", kind: "pptx", n: 17 },
+  { id: "new-answer", status: "new", kind: "new", after: 17 }, // how the proposal answers project question 2 (for the group to check, just before thank you)
   { id: "p18", status: "old", kind: "pptx", n: 18 }, // thank you
 
   // ---- appendix ---------------------------------------------------------------------------------------------
