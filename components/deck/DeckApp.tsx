@@ -112,19 +112,22 @@ const withHeader = (s: DeckSlide, letter: string, label?: string): DeckSlide => 
   }),
 });
 
+/** Section numbers after the three component sections (06 to 08) moved to the appendix: governance 09 → 06, implementation 10 → 07. */
+const SECTION_NUM: Record<number, string> = { 15: "06", 16: "07", 17: "07" };
+
 function entryOf(o: OrderEntry): Entry {
   if (o.kind === "pptx") {
     const s = DECK.slides.find((x) => x.n === o.n);
     if (!s) throw new Error(`slideOrder: no PowerPoint slide ${o.n}`);
     const fixed = revalue(retitle(o.n === 16 ? rolloutSpacing(s) : o.n === 12 ? crossSellSpacing(s) : s));
     const moved = o.appendix ? MOVED_LABEL[o.n] : undefined;
-    const base = moved ? withHeader(fixed, "?", moved.label) : fixed;
+    const base = moved ? withHeader(fixed, "?", moved.label) : SECTION_NUM[o.n] ? withHeader(fixed, SECTION_NUM[o.n]) : fixed;
     return { ...base, notes: NOTES[o.n] ?? base.notes, id: o.id, isNew: false, orig: o.n, appendix: o.appendix };
   }
   if (o.kind === "scene") return { n: 0, id: o.id, isNew: false, orig: null, scene: o.slug, after: o.after, layout: "scene", bg: "#FFFFFF", title: SCENE_META[o.slug].title, elements: [], notes: [], hidden: false };
   const meta = NEW_META[o.id];
   if (!meta) throw new Error(`slideOrder: no NEW_META for ${o.id}`);
-  if (o.kind === "clone") return { ...revalue({ ...(o.src === 12 ? crossSellSpacing(componentCopy(o.src)) : componentCopy(o.src)), n: o.src }), id: o.id, isNew: true, orig: null, after: o.after, notes: meta.notes, edge: `p${o.src}` };
+  if (o.kind === "clone") return { ...revalue({ ...(o.src === 12 ? crossSellSpacing(componentCopy(o.src)) : componentCopy(o.src)), n: o.src }), id: o.id, isNew: true, orig: null, after: o.after, notes: meta.notes, edge: `p${o.src}`, appendix: o.appendix };
   return { n: 0, id: o.id, isNew: true, orig: null, after: o.after, newId: o.id, layout: "new", bg: "#FFFFFF", title: meta.title, elements: [], notes: meta.notes, hidden: false, steps: meta.steps, auto: meta.auto, appendix: o.appendix };
 }
 
@@ -133,7 +136,14 @@ const buildSlides = (mode: Mode): Entry[] => {
   const out = ORDER.filter((o) => mode === "all" || (mode === "old") === (o.status === "old")).map((o, i) => ({ ...entryOf(o), n: i + 1 }));
   // .pptx appendix slides (and slides moved into the appendix) take their letter from their place among the appendix
   // slides, so a slide left out or moved in never leaves a gap in the letters
-  return out.map((e, i) => (e.orig != null && (e.orig > APPENDIX_DIVIDER || e.appendix) ? { ...e, ...withHeader(e, appendixLetterAt(out, i)) } : e));
+  // the component summary slides (clones) moved into the appendix take their letter and label the same way
+  return out.map((e, i) =>
+    e.orig != null && (e.orig > APPENDIX_DIVIDER || e.appendix)
+      ? { ...e, ...withHeader(e, appendixLetterAt(out, i)) }
+      : e.edge && e.appendix
+        ? { ...e, ...withHeader(e, appendixLetterAt(out, i), NEW_META[e.id].label) }
+        : e,
+  );
 };
 
 /** The id to land on when the show mode changes: the same slide if it is still there, else the next slide in the order that is. */
@@ -162,8 +172,8 @@ const webRangeIn = (slides: Entry[], a: number, b: number): [number, number] => 
   const sectionOf = (e: Entry) => (e.orig != null ? (e.appendix ? APPENDIX_DIVIDER : e.orig) : (e.after ?? NaN));
   const ns = slides.filter((e) => inRange(sectionOf(e))).map((e) => e.n);
   if (ns.length) return [Math.min(...ns), Math.max(...ns)];
-  // one slide that is not in the deck (left out, as the "S$2.8m" slide): no number, so the appendix divider drops its row
-  return a === b ? [NaN, NaN] : [a, b];
+  // nothing of this section is in the deck (a slide left out, as the "S$2.8m" slide, or the three component sections, now in the appendix): no number, so the agenda and the appendix divider drop its row
+  return [NaN, NaN];
 };
 
 /** The slide after web slide i (0-based): its number and its section label, e.g. "02 Our innovation". */
@@ -188,19 +198,21 @@ const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 /** Scenes and NEW slides placed in the appendix, as extra rows on the appendix divider. */
 const appendixRowsIn = (slides: Entry[]): AppendixRow[] =>
   slides
-    .filter((e) => (e.scene && SCENE_META[e.scene].appendix) || (e.newId && e.appendix) || (e.orig != null && e.appendix && MOVED_LABEL[e.orig]))
+    .filter((e) => (e.scene && SCENE_META[e.scene].appendix) || (e.appendix && e.orig == null && !e.scene) || (e.orig != null && e.appendix && MOVED_LABEL[e.orig]))
     .map((e) => {
       if (e.orig != null && MOVED_LABEL[e.orig]) return { letter: "", name: MOVED_LABEL[e.orig].name, topic: MOVED_LABEL[e.orig].topic, web: e.n };
       if (e.scene) {
         const m = SCENE_META[e.scene];
         return { letter: m.num, name: m.appendix!, topic: m.label.replace(/^Appendix:\s*(.)/, (_, c: string) => c.toUpperCase()), web: e.n };
       }
-      return { letter: "", name: capital(NEW_META[e.newId!].label.replace(/^Appendix:\s*/, "")), topic: "", web: e.n, isNew: true };
+      return { letter: "", name: capital(NEW_META[e.id].label.replace(/^Appendix:\s*/, "")), topic: "", web: e.n, isNew: true };
     });
 
 /** Letter of the appendix slide at index i: its position among the appendix slides (scenes A, B; the .pptx's C to I; NEW ones after). */
-const appendixLetterAt = (slides: Entry[], i: number) =>
-  String.fromCharCode(65 + slides.slice(0, i).filter((e) => (e.scene && SCENE_META[e.scene].appendix) || (e.orig != null && (e.orig > APPENDIX_DIVIDER || !!e.appendix)) || (e.newId && e.appendix)).length);
+const appendixLetterAt = (slides: Entry[], i: number) => {
+  const k = slides.slice(0, i).filter((e) => (e.scene && SCENE_META[e.scene].appendix) || (e.orig != null && (e.orig > APPENDIX_DIVIDER || !!e.appendix)) || (e.appendix && e.orig == null && !e.scene)).length;
+  return k < 26 ? String.fromCharCode(65 + k) : "A" + String.fromCharCode(65 + k - 26); // A to Z, then AA, AB, …
+};
 
 /** Deck slides (by their PowerPoint number) that can also open a scene full screen (D key or the toolbar). */
 const DEMO_SLIDES: Record<number, SceneSlug> = { 12: "cross-sell", 13: "targeting", 14: "customer-experience" };
@@ -356,7 +368,7 @@ export function DeckApp() {
       const q = new URLSearchParams(window.location.search);
       const pres = q.get("present") === "1";
       setPresent(pres);
-      const pick = q.get("show") ?? (pres ? null : localStorage.getItem(MODE_PREF_KEY));
+      const pick = q.get("show"); // no on-screen toggle any more, and no saved choice: the deck always opens on all slides
       if (pick === "old" || pick === "new" || pick === "all") {
         setMode(pick);
         slidesRef.current = buildSlides(pick);
@@ -602,19 +614,6 @@ export function DeckApp() {
           ▶
         </button>
         <span className="sep" />
-        {!present && (
-          <>
-            <span className="show-group" role="group" aria-label="Show slides">
-              <span className="lbl">Show:</span>
-              {(["all", "old", "new"] as const).map((m) => (
-                <button key={m} onClick={() => changeMode(m)} className={mode === m ? "on" : ""} title={m === "all" ? "Every slide, old and NEW" : m === "old" ? "The deck as it was before the CDE and data quality update" : "Only the NEW slides"}>
-                  {m === "all" ? "all" : m === "old" ? "old only" : "new only"}
-                </button>
-              ))}
-            </span>
-            <span className="sep" />
-          </>
-        )}
         <button onClick={() => setReveal(!revealAll)} className={revealAll ? "" : "on"} title="Step through each block, or show every block at once (V)">
           {revealAll ? "Reveal: all at once" : "Reveal: one by one"}
         </button>
