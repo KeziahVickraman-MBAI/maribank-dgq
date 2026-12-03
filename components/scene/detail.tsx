@@ -61,10 +61,13 @@ export function PointCards({
                 {c.chips.map((x, i) => {
                   const key = c.chipKeys?.[i];
                   const Icon = key ? chipIcons[key] : undefined;
+                  const [label, note] = x.split(" ~~");
+                  const tag = note ? <span className="italic text-muted" style={{ fontSize: pt(9.5) }}> {note.replace(/~~$/, "")}</span> : null;
                   if (!fixed || !key)
                     return (
                       <span key={x} className={`rounded-full px-[9px] py-[1px] font-sans ${on ? "bg-peach" : "bg-white"}`} style={{ fontSize: pt(10.5) }}>
-                        {x}
+                        {label}
+                        {tag}
                       </span>
                     );
                   return (

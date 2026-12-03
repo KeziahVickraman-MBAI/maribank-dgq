@@ -1032,7 +1032,7 @@ export const CROSS_SELL_DETAIL = {
       id: "checks",
       label: "Checks before sending",
       body: "",
-      chips: ["Card active", "Consent Y (read at send time)", "No late payment", "Credit bureau grade within approved range", "Offer terms match the approved catalogue"],
+      chips: ["Card active", "Consent Y (read at send time)", "No late payment", "Credit bureau grade within approved range ~~illustrative~~", "Offer terms match the approved catalogue"],
     },
     { id: "value", label: "Value and owner", body: "Improve: cost reduction and increased revenue · Head of Cards accountable; Credit Risk and Compliance approve the offer." },
     { id: "wrong", label: "If the data is wrong", body: "A day-old card status means a loan offer to a blocked card; an offer-table typo shows S$50, not S$5.", warning: true },
@@ -1063,7 +1063,7 @@ export const CUSTOMER_EXPERIENCE_DETAIL = {
       chipKeys: ["dob", "consent", "card", "spending"],
     },
     { id: "rule", label: "Rule", body: "We store the date of birth, not the age; the age group is derived." },
-    { id: "value", label: "Value and owner", body: "Engagement → loyalty → retention · Head of Digital Experience accountable · [Placeholder] value figure." },
+    { id: "value", label: "Value and owner", body: "Engagement → loyalty → retention · Head of Digital Experience accountable." },
     { id: "wrong", label: "If the data is wrong", body: "A wrong date of birth sends “Happy birthday” in the wrong month; a duplicate record sends it twice.", warning: true },
   ] as PointCard[],
   /** Cards that stay emphasised on every step (no step-by-step highlight on this slide). */
