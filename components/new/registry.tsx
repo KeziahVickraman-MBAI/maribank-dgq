@@ -2,12 +2,20 @@ import { AppArchitecture, AppCosts, AppLineage, AppLineageA2, AppLineageA3, AppR
 import { DataSources, WhichData } from "./Foundation";
 import { HowDataFlows } from "./Flow";
 import { HowWeTest, WhatTestShowed } from "./Quality";
+import { Classify, Culture, GlossaryDict, HaveGap, Policies, Remediate, Stakeholders } from "./Story";
 import type { NewProps } from "./ui";
 import type { ReactElement } from "react";
 
 /** NEW slide id (data/slideOrder.ts) -> its component. new-04 (overview copy) and new-12..14 (component copies) are drawn by DeckApp. */
 export const NEW_COMPONENTS: Record<string, (p: NewProps) => ReactElement> = {
   "new-08b": DataSources,
+  "new-have-gap": HaveGap,
+  "new-glossary": GlossaryDict,
+  "new-policies": Policies,
+  "new-culture": Culture,
+  "new-stakeholders": Stakeholders,
+  "new-classify": Classify,
+  "new-remediate": Remediate,
   "new-08": WhichData,
   "new-09": HowDataFlows,
   "new-10": HowWeTest,

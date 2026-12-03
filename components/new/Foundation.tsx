@@ -53,32 +53,32 @@ export function WhichData(p: NewProps) {
   const gw = X0 + CW - gx;
   const cardW = (gw - 10) / 2;
   const cardH = 84;
-  const gridTop = 168;
+  const gridTop = 162;
   return (
     <Frame p={p}>
       {/* funnel */}
       {FUNNEL.map((f, i) => {
-        const y = 168 + i * 57;
+        const y = 162 + i * 52;
         const last = i === FUNNEL.length - 1;
         return (
           <div key={f.big}>
-            <Card tone={last ? "peach" : "white"} style={{ ...abs(X0, y, leftW, 50), display: "flex", alignItems: "center", gap: 12, padding: "0 12px", background: last ? T.orange : undefined, borderColor: last ? T.orange : undefined, color: last ? T.white : T.ink }}>
+            <Card tone={last ? "peach" : "white"} style={{ ...abs(X0, y, leftW, 46), display: "flex", alignItems: "center", gap: 12, padding: "0 12px", background: last ? T.orange : undefined, borderColor: last ? T.orange : undefined, color: last ? T.white : T.ink }}>
               <span className="font-serif" style={{ fontSize: 28, lineHeight: 1, width: 58, flexShrink: 0, color: last ? T.white : T.deep }}>{f.big}</span>
               <span className="font-sans" style={{ fontSize: 12.5, lineHeight: 1.25 }}>{f.text}</span>
             </Card>
-            {!last && <ArrowDown size={14} color={T.muted} style={{ position: "absolute", left: X0 + 22, top: y + 50, zIndex: 1 }} />}
+            {!last && <ArrowDown size={14} color={T.muted} style={{ position: "absolute", left: X0 + 22, top: y + 46, zIndex: 1 }} />}
           </div>
         );
       })}
       {/* selection rule */}
-      <Card tone="peach" style={{ ...abs(X0, 404, leftW, 72), padding: "9px 14px" }}>
+      <Card tone="peach" style={{ ...abs(X0, 374, leftW, 68), padding: "8px 14px" }}>
         <Label>Selection rule</Label>
         <div className="font-sans" style={{ fontSize: 14, lineHeight: 1.3, marginTop: 4 }}>{SELECTION_RULE}</div>
       </Card>
       {/* the eight criteria */}
-      <Label style={abs(X0, 486)}>The 8 criteria</Label>
+      <Label style={abs(X0, 452)}>The 8 criteria</Label>
       {CRITERIA.map((c, i) => (
-        <div key={c.n} className="font-sans" style={{ ...abs(X0 + (i % 2) * (leftW / 2 + 3), 506 + Math.floor(i / 2) * 38, leftW / 2 - 3, 34), display: "flex", alignItems: "center", gap: 7, fontSize: 12.5, lineHeight: 1.15, background: T.cream, borderRadius: 8, padding: "0 8px" }}>
+        <div key={c.n} className="font-sans" style={{ ...abs(X0 + (i % 2) * (leftW / 2 + 3), 472 + Math.floor(i / 2) * 35, leftW / 2 - 3, 31), display: "flex", alignItems: "center", gap: 7, fontSize: 12.5, lineHeight: 1.15, background: T.cream, borderRadius: 8, padding: "0 8px" }}>
           <Badge n={c.n} fill />
           <span>{c.name}</span>
         </div>
@@ -87,7 +87,7 @@ export function WhichData(p: NewProps) {
       {/* the ten groups */}
       {GROUPS.map((g, i) => {
         const x = gx + (i % 2) * (cardW + 10);
-        const y = gridTop + Math.floor(i / 2) * (cardH + 4);
+        const y = gridTop + Math.floor(i / 2) * (cardH + 3);
         const t1 = g.tier === 1;
         return (
           <Card
@@ -112,7 +112,7 @@ export function WhichData(p: NewProps) {
         );
       })}
       {/* tier legend */}
-      <div className="font-sans" style={{ ...abs(gx, gridTop + 5 * (cardH + 4) + 2, gw), fontSize: 12, lineHeight: 1.3 }}>
+      <div className="font-sans" style={{ ...abs(gx, gridTop + 5 * (cardH + 3) + 2, gw), fontSize: 12, lineHeight: 1.3 }}>
         <div style={{ display: "flex", gap: 8 }}>
           <span style={{ flexShrink: 0, width: 12, height: 12, borderRadius: 3, background: T.peach, borderLeft: `4px solid ${T.orange}`, marginTop: 2 }} />
           <span><b>Tier 1 · 15 CDEs.</b> {TIER_LEGEND[1]}</span>

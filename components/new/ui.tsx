@@ -67,10 +67,10 @@ const CHIP: Record<Tone, { bg: string; fg: string; bd: string }> = {
   dark: { bg: T.ink, fg: T.white, bd: T.ink },
 };
 /** CDE id (peach), rule id (white), reference data (sand). */
-export function Chip({ children, tone = "cde", style }: { children: ReactNode; tone?: Tone; style?: CSSProperties }) {
+export function Chip({ children, tone = "cde", style, title }: { children: ReactNode; tone?: Tone; style?: CSSProperties; title?: string }) {
   const c = CHIP[tone];
   return (
-    <span className="font-sans" style={{ display: "inline-block", fontSize: 12, fontWeight: 700, lineHeight: "18px", padding: "0 7px", borderRadius: 999, background: c.bg, color: c.fg, border: `1px solid ${c.bd}`, whiteSpace: "nowrap", ...style }}>
+    <span title={title} className="font-sans" style={{ display: "inline-block", fontSize: 12, fontWeight: 700, lineHeight: "18px", padding: "0 7px", borderRadius: 999, background: c.bg, color: c.fg, border: `1px solid ${c.bd}`, whiteSpace: "nowrap", ...style }}>
       {children}
     </span>
   );
