@@ -50,13 +50,10 @@ export const ORDER: OrderEntry[] = [
   { id: "p11", status: "old", kind: "pptx", n: 11 }, // "very good" was not good enough
   { id: "new-11", status: "new", kind: "new", after: 11, replaces: ["p11"] }, // what the test showed: dashboard
 
-  // ---- 06 to 08 the three components: the summary slides (CDE-aligned copies new-12 to new-14) now sit at the end of the appendix; the demos stay here ----
+  // ---- 06 to 08 the three components: the summary slides (CDE-aligned copies new-12 to new-14) now sit at the end of the appendix; the demos moved with them ----
   // CUT: { id: "p12", status: "old", kind: "pptx", n: 12 }, // cross-sell
-  { id: "s-cross-sell", status: "old", kind: "scene", slug: "cross-sell", after: 12 }, // demo, unchanged
   // CUT: { id: "p13", status: "old", kind: "pptx", n: 13 }, // targeting
-  { id: "s-targeting", status: "old", kind: "scene", slug: "targeting", after: 13 }, // demo, unchanged
   // CUT: { id: "p14", status: "old", kind: "pptx", n: 14 }, // customer experience
-  { id: "s-customer-experience", status: "old", kind: "scene", slug: "customer-experience", after: 14 }, // demo, unchanged
 
   // ---- 09 to 10 governance, rollout, conclusion ------------------------------------------------------------
   { id: "p15", status: "old", kind: "pptx", n: 15 },
@@ -90,8 +87,11 @@ export const ORDER: OrderEntry[] = [
   { id: "new-app-remediation-amber", status: "new", kind: "new", after: 26, appendix: true },
   { id: "new-app-refdata", status: "new", kind: "new", after: 26, appendix: true },
   { id: "new-app-shopee", status: "new", kind: "new", after: 26, appendix: true, replaces: ["p26"] },
-  // the three component summary slides (cross-sell, targeting, customer experience), moved here from sections 06 to 08
+  // the three components, moved here from sections 06 to 08: each demo (unchanged) then its summary slide (CDE-aligned copy)
+  { id: "s-cross-sell", status: "old", kind: "scene", slug: "cross-sell", after: 26 },
   { id: "new-12", status: "new", kind: "clone", src: 12, after: 26, appendix: true, replaces: ["p12"] },
+  { id: "s-targeting", status: "old", kind: "scene", slug: "targeting", after: 26 },
   { id: "new-13", status: "new", kind: "clone", src: 13, after: 26, appendix: true, replaces: ["p13"] },
+  { id: "s-customer-experience", status: "old", kind: "scene", slug: "customer-experience", after: 26 },
   { id: "new-14", status: "new", kind: "clone", src: 14, after: 26, appendix: true, replaces: ["p14"] },
 ];

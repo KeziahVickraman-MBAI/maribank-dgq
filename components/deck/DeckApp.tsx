@@ -206,8 +206,10 @@ const appendixRowsIn = (slides: Entry[]): AppendixRow[] =>
     });
 
 /** Letter of the appendix slide at index i: its position among the appendix slides (scenes A, B; the .pptx's C to I; NEW ones after). */
-const appendixLetterAt = (slides: Entry[], i: number) =>
-  String.fromCharCode(65 + slides.slice(0, i).filter((e) => (e.scene && SCENE_META[e.scene].appendix) || (e.orig != null && (e.orig > APPENDIX_DIVIDER || !!e.appendix)) || (e.appendix && e.orig == null && !e.scene)).length);
+const appendixLetterAt = (slides: Entry[], i: number) => {
+  const k = slides.slice(0, i).filter((e) => (e.scene && SCENE_META[e.scene].appendix) || (e.orig != null && (e.orig > APPENDIX_DIVIDER || !!e.appendix)) || (e.appendix && e.orig == null && !e.scene)).length;
+  return k < 26 ? String.fromCharCode(65 + k) : "A" + String.fromCharCode(65 + k - 26); // A to Z, then AA, AB, …
+};
 
 /** Deck slides (by their PowerPoint number) that can also open a scene full screen (D key or the toolbar). */
 const DEMO_SLIDES: Record<number, SceneSlug> = { 12: "cross-sell", 13: "targeting", 14: "customer-experience" };

@@ -377,7 +377,7 @@ export function AppendixSlide({ slide, deck, nav, extra = [] }: { slide: DeckSli
     .concat(extra)
     // in slide order, lettered A, B, C … (scenes placed in the appendix sit among the .pptx slides)
     .sort((a, b) => (Number.isFinite(a.web) ? a.web : 1e9) - (Number.isFinite(b.web) ? b.web : 1e9))
-    .map((r, i) => ({ ...r, letter: String.fromCharCode(65 + i) }));
+    .map((r, i) => ({ ...r, letter: i < 26 ? String.fromCharCode(65 + i) : "A" + String.fromCharCode(65 + i - 26) }));
   const top = 124;
   const rowH = Math.min(92, (640 - top) / Math.max(rows.length, 1));
   // with both old and NEW slides listed there are too many rows for two lines each: one compact line per row
