@@ -420,8 +420,14 @@ export function DeckApp() {
   // --- full screen (the title slide's bands change with it) -----------------------
   const [full, setFull] = useState(false);
   useEffect(() => {
-    const on = () => setFull(!!document.fullscreenElement);
-    on();
+    const on = () => {
+      setFull(!!document.fullscreenElement);
+      // the full-screen button keeps focus after the click; drop it so the arrow keys drive the deck straight away
+      const a = document.activeElement as HTMLElement | null;
+      if (a && a !== document.body && !a.closest("input,select,textarea")) a.blur();
+      window.focus();
+    };
+    setFull(!!document.fullscreenElement);
     document.addEventListener("fullscreenchange", on);
     return () => document.removeEventListener("fullscreenchange", on);
   }, []);
@@ -453,7 +459,8 @@ export function DeckApp() {
       const t = e.target as HTMLElement;
       if (demoFor) return;
       if (t.closest?.("input,select,textarea")) return;
-      if (["ArrowRight", " ", "PageDown"].includes(e.key) && t.tagName !== "BUTTON") {
+      // Space still presses a focused button; the arrows always move the deck, even after clicking a button
+      if (["ArrowRight", "PageDown"].includes(e.key) || (e.key === " " && t.tagName !== "BUTTON")) {
         e.preventDefault();
         if (e.key === "PageDown") show(cur + 1);
         else next();

@@ -230,7 +230,7 @@ function AgendaIllustration() {
     </g>
   );
   return (
-    <svg style={abs(914, 228)} width={306} height={396} viewBox="0 0 680 880" aria-hidden>
+    <svg style={abs(904, 195)} width={306} height={396} viewBox="0 0 680 880" aria-hidden>
       <ellipse cx={334} cy={818} rx={300} ry={38} fill={C.peach} />
       <ellipse cx={334} cy={818} rx={195} ry={22} fill="#FFD7C2" />
       {card(330, 182, 8.7, C.ink, "#FFC53A", "#6E625B", ["#6E625B", "#E9B43C"], [180, 112])}
