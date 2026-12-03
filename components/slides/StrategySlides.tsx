@@ -456,7 +456,7 @@ export function ValueSlide({ slide, workings, go }: { slide: DeckSlide; workings
 
         {/* the takeaway */}
         <div style={abs(X, body + bodyH + 22, { width: W, height: 44, borderRadius: 10, background: "#FFF6F0", border: "1px solid #FFE0CF", boxSizing: "border-box", display: "flex", alignItems: "center", padding: "0 18px" })}>
-          <span className="font-serif" style={{ fontSize: 16, fontStyle: "italic", color: INK }}>
+          <span className="font-serif" style={{ fontSize: 15, color: INK }}>
             {V.takeaway}
           </span>
         </div>
