@@ -188,18 +188,54 @@ export function Policies(p: NewProps) {
   );
 }
 
-/** Step 6 · slide 13 */
+/**
+ * Step 6 · slide 13. Laid out like the Lecture 4 "lego blocks" of data culture: a dark head tile starts each row
+ * (tone at the top; embedding into operations), three block tiles follow, and both rows build to long term sustainability.
+ */
 export function Culture(p: NewProps) {
-  const w = (CW - 2 * 14) / 3;
-  const h = 146;
+  const act = (name: string) => CULTURE.find((c) => c.block === name)!;
+  const rows = [
+    { tone: "peach", cap: "Set from the top", names: ["Tone at the top", "KPIs and rewards structure", "Corporate values", "Senior communications"] },
+    { tone: "sand", cap: "Built into daily work", names: ["Embedding into operations", "Decision making", "Data-enabled processes", "Capability building"] },
+  ] as const;
+  const leftW = 884;
+  const headW = 232;
+  const gap = 12;
+  const tileW = (leftW - headW - 3 * gap) / 3;
+  const rowH = 206;
+  const y0 = TOP + 20;
+  const rightX = X0 + leftW + 50;
+  const rightW = X0 + CW - rightX;
+  const lst = act("Long term sustainability");
   return (
     <Frame p={p}>
-      {CULTURE.map((c, i) => (
-        <Card key={c.block} tone="cream" style={{ ...abs(X0 + (i % 3) * (w + 14), TOP + Math.floor(i / 3) * (h + 10), w, h), padding: "12px 16px", borderLeft: `4px solid ${T.orange}` }}>
-          <Label>{c.block}</Label>
-          <div className={sans} style={{ fontSize: 17, lineHeight: 1.32, marginTop: 8 }}>{c.action}</div>
-        </Card>
+      <div className={sans} style={{ ...abs(X0, TOP - 4), fontSize: 14, fontStyle: "italic", color: T.muted }}>The starting “lego blocks” of data culture, each with one MariBank action</div>
+      {rows.map((r, ri) => (
+        <div key={r.cap}>
+          {r.names.map((n, i) => {
+            const head = i === 0;
+            const x = X0 + (head ? 0 : headW + gap + (i - 1) * (tileW + gap));
+            const w = head ? headW : tileW;
+            const c = act(n);
+            return (
+              <div key={n} style={{ ...abs(x, y0 + ri * (rowH + 14), w, rowH), background: head ? T.ink : r.tone === "peach" ? T.peach : T.sand, color: head ? T.white : T.ink, borderRadius: 10, padding: "16px 18px", boxSizing: "border-box" }}>
+                <div className={sans} style={{ fontSize: head ? 21 : 16, fontWeight: 700, lineHeight: 1.15, color: head ? T.white : T.ink }}>{c.block}</div>
+                {head && <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.orange, marginTop: 6 }}>{r.cap}</div>}
+                <div className={sans} style={{ fontSize: head ? 14.5 : 14, lineHeight: 1.32, marginTop: head ? 10 : 8, color: head ? "#F3ECE6" : T.ink }}>{c.action}</div>
+              </div>
+            );
+          })}
+        </div>
       ))}
+      {/* the arrow both rows build along, into long term sustainability */}
+      <svg width={44} height={2 * rowH + 14} style={abs(X0 + leftW + 3, y0)} aria-hidden>
+        <path d={`M4 ${rowH - 70} L40 ${rowH + 7} L4 ${rowH + 84} Z`} fill={T.orange} opacity={0.85} />
+      </svg>
+      <div style={{ ...abs(rightX, y0, rightW, 2 * rowH + 14), background: T.orange, color: T.white, borderRadius: 10, padding: "20px 20px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+        <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.ink }}>The result</div>
+        <div className="font-serif" style={{ fontSize: 28, lineHeight: 1.12, marginTop: 8 }}>{lst.block}</div>
+        <div className={sans} style={{ fontSize: 15, lineHeight: 1.35, marginTop: 14 }}>{lst.action}</div>
+      </div>
       {foot("Proposed. The nine building blocks of data culture are from Lecture 4; the actions are ours.")}
     </Frame>
   );
