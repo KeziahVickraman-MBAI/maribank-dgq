@@ -276,3 +276,31 @@ export const SHOPEE_RULES = [
   { rule: "MAS Technology Risk Management Guidelines", requires: "Role-based access, encryption and tokenisation of PII, segregation from Shopee systems" },
 ];
 export const SHOPEE_WHY = "MariBank tells customers that what they do on the MariBank platform, even when reached from the Shopee app, is kept separate from Shopee. Flows in either direction therefore need their own basis.";
+
+/* ------------------------------ story deck (slides 8 onwards) ------------------------------ */
+
+export type DataType = "External reference" | "Internal reference" | "Unique identifier" | "Date" | "Amount" | "Other";
+/** v16 Table C2, "Data type" column, for all 24 CDEs. C07 and C13 are typed "Other (indicator)". */
+export const DATA_TYPE: Record<string, DataType> = {
+  C01: "Unique identifier", C02: "Unique identifier", C03: "Date", C04: "Amount", C05: "Date", C06: "Amount",
+  C07: "Other", C08: "Internal reference", C09: "Internal reference", C10: "Date", C11: "Internal reference", C12: "Internal reference",
+  C13: "Other", C14: "Internal reference", C15: "Unique identifier", C16: "Amount", C17: "External reference", C18: "External reference",
+  C19: "Amount", C20: "Unique identifier", C21: "Internal reference", C22: "Internal reference", C23: "Date", C24: "Date",
+};
+
+export type Obtained = "Collected" | "Received" | "Bought" | "Shared";
+/**
+ * How each CDE is obtained, worked out from its golden source in the register (v16 Table C2).
+ * Collected: the golden source is a MariBank system and the value originates there.
+ * Received: the value originates outside the bank (MyInfo or a KYC document; the card scheme's settlement).
+ * Bought (credit bureau) and Shared (Shopee): no CDE has such a golden source, so both are 0.
+ * C04 income is Received by decision: verified income comes from MyInfo, so the bank cannot fix it at source.
+ * C05 (verification date) is recorded by the bank's own system, so it is Collected.
+ */
+export const OBTAINED: Record<string, Obtained> = {
+  C01: "Collected", C02: "Received", C03: "Received", C04: "Received", C05: "Collected", C06: "Collected",
+  C07: "Collected", C08: "Collected", C09: "Collected", C10: "Collected", C11: "Collected", C12: "Collected",
+  C13: "Collected", C14: "Collected", C15: "Received", C16: "Received", C17: "Received", C18: "Received",
+  C19: "Collected", C20: "Collected", C21: "Collected", C22: "Collected", C23: "Collected", C24: "Collected",
+};
+export const OBTAINED_COUNTS = (["Collected", "Received", "Bought", "Shared"] as const).map((k) => ({ k, n: Object.values(OBTAINED).filter((v) => v === k).length }));
