@@ -365,7 +365,7 @@ export function DeckApp() {
       const q = new URLSearchParams(window.location.search);
       const pres = q.get("present") === "1";
       setPresent(pres);
-      const pick = q.get("show") ?? (pres ? null : localStorage.getItem(MODE_PREF_KEY));
+      const pick = q.get("show"); // no on-screen toggle any more, and no saved choice: the deck always opens on all slides
       if (pick === "old" || pick === "new" || pick === "all") {
         setMode(pick);
         slidesRef.current = buildSlides(pick);
@@ -611,19 +611,6 @@ export function DeckApp() {
           ▶
         </button>
         <span className="sep" />
-        {!present && (
-          <>
-            <span className="show-group" role="group" aria-label="Show slides">
-              <span className="lbl">Show:</span>
-              {(["all", "old", "new"] as const).map((m) => (
-                <button key={m} onClick={() => changeMode(m)} className={mode === m ? "on" : ""} title={m === "all" ? "Every slide, old and NEW" : m === "old" ? "The deck as it was before the CDE and data quality update" : "Only the NEW slides"}>
-                  {m === "all" ? "all" : m === "old" ? "old only" : "new only"}
-                </button>
-              ))}
-            </span>
-            <span className="sep" />
-          </>
-        )}
         <button onClick={() => setReveal(!revealAll)} className={revealAll ? "" : "on"} title="Step through each block, or show every block at once (V)">
           {revealAll ? "Reveal: all at once" : "Reveal: one by one"}
         </button>
