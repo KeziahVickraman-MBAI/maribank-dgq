@@ -34,7 +34,7 @@ function RuleChip({ id }: { id: string }) {
   );
 }
 
-/** Step 3 · slide 8 */
+
 export function HaveGap(p: NewProps) {
   const w = (CW - 2 * 16) / 3;
   const h = 436;
@@ -96,7 +96,7 @@ export function HaveGap(p: NewProps) {
   );
 }
 
-/** Step 4 · slide 10 */
+
 export function GlossaryDict(p: NewProps) {
   const lw = 354;
   const gap = 14;
@@ -158,7 +158,7 @@ export function GlossaryDict(p: NewProps) {
   );
 }
 
-/** Step 5 · slide 12 */
+
 export function Policies(p: NewProps) {
   const w = (CW - 2 * 14) / 3;
   const h = 232;
@@ -189,7 +189,7 @@ export function Policies(p: NewProps) {
 }
 
 /**
- * Step 6 · slide 13. Laid out like the Lecture 4 "lego blocks" of data culture: a dark head tile starts each row
+ * Data culture. Laid out like the Lecture 4 "lego blocks" of data culture: a dark head tile starts each row
  * (tone at the top; embedding into operations), three block tiles follow, and both rows build to long term sustainability.
  */
 export function Culture(p: NewProps) {
@@ -236,12 +236,12 @@ export function Culture(p: NewProps) {
         <div className="font-serif" style={{ fontSize: 28, lineHeight: 1.12, marginTop: 8 }}>{lst.block}</div>
         <div className={sans} style={{ fontSize: 15, lineHeight: 1.35, marginTop: 14 }}>{lst.action}</div>
       </div>
-      {foot("Proposed. The nine building blocks are from Lecture 4; the actions are ours. Not included here: “Enabled by” (frameworks, policies, procedures; policies are Step 5) and the outcome tiles.", CW)}
+      {foot("Proposed. The nine building blocks are from Lecture 4; the actions are ours. Not included here: “Enabled by” (frameworks, policies, procedures; policies have their own slide) and the outcome tiles.", CW)}
     </Frame>
   );
 }
 
-/** Step 7 · slide 14 */
+
 export function Stakeholders(p: NewProps) {
   const lw = 740;
   const rx = X0 + lw + 22;
@@ -297,7 +297,7 @@ export function Stakeholders(p: NewProps) {
   );
 }
 
-/** Step 8 · slide 15 */
+
 export function Classify(p: NewProps) {
   const w = (CW - 5 * 10) / 6;
   const colH = 358;
@@ -351,7 +351,7 @@ export function Classify(p: NewProps) {
   );
 }
 
-/** Step 9 · slide 18 */
+
 export function Remediate(p: NewProps) {
   const lw = 806;
   const rx = X0 + lw + 20;
@@ -393,6 +393,39 @@ export function Remediate(p: NewProps) {
         ))}
       </div>
       {foot("Condensed from our remediation plan; dates are still to be confirmed.")}
+    </Frame>
+  );
+}
+
+/** Section 09 · slide 21: where the deck answers each part of project question 2. Slide numbers come from the deck order. */
+const ANSWERS: { part: string; where: { id: string; label: string }[]; also?: string }[] = [
+  { part: "Why good-quality data matters for innovation", where: [{ id: "new-04", label: "The innovation" }, { id: "new-10", label: "A dry run of 33 checks" }, { id: "new-11", label: "What the test showed" }] },
+  { part: "Examples of the data that supports the innovation, and its financial value", where: [{ id: "new-04", label: "The innovation" }, { id: "p6", label: "Data strategy" }, { id: "p7", label: "Financial value" }, { id: "p8", label: "Data sourcing" }, { id: "new-08", label: "The 24 CDEs" }] },
+  { part: "Roles and responsibilities to ensure data quality", where: [{ id: "new-culture", label: "Culture" }, { id: "new-stakeholders", label: "Owners and defence lines" }] },
+  { part: "Pitfalls of poor-quality data, and their causes", where: [{ id: "new-have-gap", label: "Five gaps" }, { id: "new-10", label: "A dry run of 33 checks" }, { id: "new-11", label: "What the test showed" }], also: "Failure scenarios in the appendix" },
+  { part: "How they should be remediated", where: [{ id: "new-remediate", label: "Fix, then prevent" }], also: "Remediation tables in the appendix" },
+];
+export function Answer(p: NewProps) {
+  const { goId, numOf } = useDeckNav();
+  const rowH = 80;
+  const lw = 420;
+  return (
+    <Frame p={p}>
+      <div className={sans} style={{ ...abs(X0, TOP - 6, lw), fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep }}>Project question 2, in parts</div>
+      <div className={sans} style={{ ...abs(X0 + lw + 20, TOP - 6, 600), fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep }}>Where this deck answers it</div>
+      {ANSWERS.map((a, i) => (
+        <div key={a.part} style={{ ...abs(X0, TOP + 16 + i * (rowH + 8), CW, rowH), display: "flex", alignItems: "center", gap: 20, background: i % 2 ? T.white : T.cream, border: `1px solid ${T.line}`, borderRadius: 10, padding: "0 18px", boxSizing: "border-box" }}>
+          <div className={sans} style={{ width: lw - 18, flexShrink: 0, fontSize: 17, fontWeight: 700, lineHeight: 1.25 }}>{a.part}</div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+            {a.where.map((w) => (
+              <button key={w.id + w.label} type="button" onClick={() => goId(w.id)} className={sans} style={{ all: "unset", cursor: "pointer", boxSizing: "border-box", fontSize: 14, lineHeight: "26px", padding: "0 12px", borderRadius: 999, background: T.peach, color: T.ink, border: "1px solid #FFD2B8", whiteSpace: "nowrap" }}>
+                <b style={{ color: T.deep }}>Slide {numOf(w.id)}</b> · {w.label}
+              </button>
+            ))}
+            {a.also && <span className={sans} style={{ fontSize: 13, fontStyle: "italic", color: T.muted }}>and {a.also.charAt(0).toLowerCase() + a.also.slice(1)}</span>}
+          </div>
+        </div>
+      ))}
     </Frame>
   );
 }

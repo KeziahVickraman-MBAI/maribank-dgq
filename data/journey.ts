@@ -27,6 +27,11 @@ export const SEE_MORE: Record<string, Chip[]> = {
     { id: "new-app-shopee", label: "Shopee design rules" },
   ],
   "new-stakeholders": [{ id: "p25", label: "RACI matrix" }],
+  "new-answer": [
+    { id: "p20", label: "Failure scenarios" },
+    { id: "new-app-remediation", label: "Remediation, red rules" },
+    { id: "new-app-remediation-amber", label: "Remediation, amber rules" },
+  ],
   "new-11": [
     { id: "new-app-rules", label: "All 33 rules" },
     { id: "new-app-costs", label: "Cost of the red rules" },
@@ -46,5 +51,5 @@ for (const [src, cs] of Object.entries(SEE_MORE)) for (const c of cs) if (!FIRST
 
 /** Small notes placed bottom left of a kept slide. */
 export const NOTE: Record<string, string> = {
-  "new-08": "Grouped by business domain for ownership (this slide); classified by data type to design quality rules (Step 8).",
+  "new-08": "Grouped by business domain for ownership (this slide); classified by data type to design quality rules (Data Quality Assessment).",
 };

@@ -60,7 +60,7 @@ export function Frame({ bg, children, className = "" }: { bg: string; children: 
 export const abs = (left: number, top: number, extra?: CSSProperties): CSSProperties => ({ position: "absolute", left, top, ...extra });
 
 /** Hand-drawn underline: a bold white stroke and a thin peach one beneath it. `tail: "end"` flicks the end up (thank you). */
-function Swoosh({ left, top, width, tail }: { left: number; top: number; width: number; tail: "start" | "end" }) {
+export function Swoosh({ left, top, width, tail }: { left: number; top: number; width: number; tail: "start" | "end" }) {
   const w = width;
   const main =
     tail === "start"

@@ -4,7 +4,7 @@ import { createContext, useContext } from "react";
 import type { Chip } from "@/data/journey";
 
 /** Navigation by slide id, provided by DeckApp. `via` records where a chip was clicked from, for the Back chip. */
-export const DeckNav = createContext<{ goId: (id: string, via?: boolean) => void }>({ goId: () => {} });
+export const DeckNav = createContext<{ goId: (id: string, via?: boolean) => void; numOf: (id: string) => number }>({ goId: () => {}, numOf: () => 0 });
 export const useDeckNav = () => useContext(DeckNav);
 
 const ORANGE = "#FF6100";
