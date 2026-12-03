@@ -36,27 +36,38 @@ export const ORDER: OrderEntry[] = [
   // ---- 03 data strategy and financial value ----------------------------------------------------------------
   { id: "p6", status: "old", kind: "pptx", n: 6 },
   { id: "p7", status: "old", kind: "pptx", n: 7 },
+  { id: "p8", status: "old", kind: "pptx", n: 8 }, // Step 2: data sourcing breakdown (slide 7); body updated to the 24 CDEs
 
-  // ---- 04 the shared data foundation -----------------------------------------------------------------------
-  { id: "p8", status: "old", kind: "pptx", n: 8 }, // six groups of data, ten critical elements
-  // CUT: { id: "new-08b", status: "new", kind: "new", after: 8, replaces: ["p8"] }, // data sources: six domains
+  // ---- the story from slide 8: nine steps (data/journey.ts). Steps 1 and 2 are slides 5 to 7 above ----------
+  // Step 3 · what MariBank has and doesn't
+  { id: "new-have-gap", status: "new", kind: "new", after: 8 },
+  // Step 4 · define the data
+  // (old slide 8 = slide 7, above, is Step 2)
   { id: "new-08", status: "new", kind: "new", after: 8, replaces: ["p8"] }, // which data matters: 24 CDEs in ten groups
-  { id: "p9", status: "old", kind: "pptx", n: 9 }, // data flow, four stages
+  { id: "new-glossary", status: "new", kind: "new", after: 8 }, // glossary, dictionary and lifecycle
+  // PARKED: { id: "p9", status: "old", kind: "pptx", n: 9 }, // data flow, four stages (replaced by new-09)
   { id: "new-09", status: "new", kind: "new", after: 9, replaces: ["p9"] }, // how the data flows: seven stages, two gates
-
-  // ---- 05 data quality assessment --------------------------------------------------------------------------
-  { id: "p10", status: "old", kind: "pptx", n: 10 }, // thresholds by risk tier
+  // Step 5 · policies, Step 6 · culture
+  { id: "new-policies", status: "new", kind: "new", after: 15 },
+  { id: "new-culture", status: "new", kind: "new", after: 15 },
+  // Step 7 · stakeholders (the old governance slide p15, reworked)
+  // PARKED: { id: "p15", status: "old", kind: "pptx", n: 15 }, // governance and stakeholders, ten-CDE version (reworked as new-stakeholders)
+  { id: "new-stakeholders", status: "new", kind: "new", after: 15, replaces: ["p15"] },
+  // Step 8 · data quality
+  { id: "new-classify", status: "new", kind: "new", after: 10 },
+  // PARKED: { id: "p10", status: "old", kind: "pptx", n: 10 }, // thresholds by risk tier, 14 rules (replaced by new-10)
   { id: "new-10", status: "new", kind: "new", after: 10, replaces: ["p10"] }, // how we test: 33 rules, two controls
-  { id: "p11", status: "old", kind: "pptx", n: 11 }, // "very good" was not good enough
+  // PARKED: { id: "p11", status: "old", kind: "pptx", n: 11 }, // "very good" was not good enough, 9 of 14 (replaced by new-11)
   { id: "new-11", status: "new", kind: "new", after: 11, replaces: ["p11"] }, // what the test showed: dashboard
+  // Step 9 · remediate and prevent
+  { id: "new-remediate", status: "new", kind: "new", after: 11 },
 
-  // ---- 06 to 08 the three components: the summary slides (CDE-aligned copies new-12 to new-14) now sit at the end of the appendix; the demos moved with them ----
+  // ---- the three components: the summary slides (CDE-aligned copies new-12 to new-14) now sit at the end of the appendix; the demos moved with them ----
   // CUT: { id: "p12", status: "old", kind: "pptx", n: 12 }, // cross-sell
   // CUT: { id: "p13", status: "old", kind: "pptx", n: 13 }, // targeting
   // CUT: { id: "p14", status: "old", kind: "pptx", n: 14 }, // customer experience
 
-  // ---- 09 to 10 governance, rollout, conclusion ------------------------------------------------------------
-  { id: "p15", status: "old", kind: "pptx", n: 15 },
+  // ---- rollout, conclusion, thank you ------------------------------------------------------------------------
   { id: "p16", status: "old", kind: "pptx", n: 16 },
   { id: "p17", status: "old", kind: "pptx", n: 17 },
   { id: "p18", status: "old", kind: "pptx", n: 18 }, // thank you

@@ -154,7 +154,23 @@ interface AgendaItem {
   pill: { bg: string; fg: string; border?: string };
 }
 
-function agendaItems(slide: DeckSlide, appendix: DeckSlide | undefined, nav: CoverNav): AgendaItem[] {
+/** Agenda rows set by the story deck: slide numbers come from the deck order (by id), so the rows follow the new flow. */
+export interface AgendaRow {
+  from: number;
+  to: number;
+  title: string;
+  sub: string;
+}
+
+function agendaItems(slide: DeckSlide, appendix: DeckSlide | undefined, nav: CoverNav, rows?: AgendaRow[]): AgendaItem[] {
+  if (rows) {
+    const items: AgendaItem[] = rows.map((r, i) => ({ label: range(r.from, r.to), title: r.title, sub: r.sub, to: r.from, pill: PILLS[i % PILLS.length] }));
+    if (appendix) {
+      const [from, to] = nav.webRange(appendix.n, Infinity);
+      items.push({ label: "+", title: textOf(bySize(appendix, 72, true)) || "Appendix", sub: `Supporting material, slides ${from}–${to}`, to: from, pill: { bg: "transparent", fg: C.muted, border: `1.5px dashed ${C.muted}` } });
+    }
+    return items;
+  }
   const all = shapes(slide);
   const near = (x: number, y: number) => all.find((e) => Math.abs(e.x - x) < 0.05 && Math.abs(e.y - y) < 0.05 && e.text);
   const pills = all.filter((e) => e.geom === "roundRect" && e.fill).sort((a, b) => a.x - b.x || a.y - b.y);
@@ -252,13 +268,13 @@ function AgendaIllustration() {
   );
 }
 
-export function AgendaSlide({ slide, appendix, nav }: { slide: DeckSlide; appendix?: DeckSlide; nav: CoverNav }) {
+export function AgendaSlide({ slide, appendix, nav, rows }: { slide: DeckSlide; appendix?: DeckSlide; nav: CoverNav; rows?: AgendaRow[] }) {
   const title = textOf(bySize(slide, 28));
   const words = title.split(" ");
   const plain = words.slice(0, -2).join(" ");
   const italic = words.slice(-2).join(" ");
   const footer = textOf(shapes(slide).find((e) => e.y > 6.95 && textOf(e).length > 3));
-  const items = agendaItems(slide, appendix, nav);
+  const items = agendaItems(slide, appendix, nav, rows);
   const perCol = Math.ceil(items.length / 2);
   const rowH = Math.min(97, 470 / perCol);
   return (
