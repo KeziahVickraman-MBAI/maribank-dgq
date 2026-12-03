@@ -158,17 +158,21 @@ function agendaItems(slide: DeckSlide, appendix: DeckSlide | undefined, nav: Cov
   const all = shapes(slide);
   const near = (x: number, y: number) => all.find((e) => Math.abs(e.x - x) < 0.05 && Math.abs(e.y - y) < 0.05 && e.text);
   const pills = all.filter((e) => e.geom === "roundRect" && e.fill).sort((a, b) => a.x - b.x || a.y - b.y);
-  const items: AgendaItem[] = pills.map((p, i) => {
+  // a section with no slides left in the deck (the three components, now in the appendix) has no row; colours stay by original position
+  const items: AgendaItem[] = pills.flatMap((p, i): AgendaItem[] => {
     const num = textOf(all.find((e) => e !== p && Math.abs(e.x - p.x) < 0.02 && Math.abs(e.y - p.y) < 0.02 && e.text));
     const [a, b = a] = num.split(/[–-]/).map((v) => parseInt(v, 10));
     const [from, to] = nav.webRange(a, b);
-    return {
-      label: range(from, to),
-      title: textOf(near(p.x + 1.15, p.y - 0.06)),
-      sub: textOf(near(p.x + 1.15, p.y + 0.27)),
-      to: from,
-      pill: PILLS[i % PILLS.length],
-    };
+    if (!Number.isFinite(from)) return [];
+    return [
+      {
+        label: range(from, to),
+        title: textOf(near(p.x + 1.15, p.y - 0.06)),
+        sub: textOf(near(p.x + 1.15, p.y + 0.27)),
+        to: from,
+        pill: PILLS[i % PILLS.length],
+      },
+    ];
   });
   if (appendix) {
     const [from, to] = nav.webRange(appendix.n, Infinity);
