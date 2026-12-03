@@ -17,7 +17,7 @@ import { BirthdayScene } from "@/components/scene/BirthdayScene";
 import { TargetingScene } from "@/components/scene/TargetingScene";
 import { useSteps } from "@/components/scene/useSteps";
 import { SCENE_META, type SceneSlug } from "@/components/scene/meta";
-import { AgendaSlide, AppendixSlide, ThankYouSlide, TitleSlide, type AppendixRow, type CoverNav } from "@/components/slides/Covers";
+import { AgendaSlide, AppendixSlide, C, ThankYouSlide, TitleSlide, type AppendixRow, type CoverNav } from "@/components/slides/Covers";
 import { IntroSlide } from "@/components/slides/IntroSlide";
 import { StrategySlide, ValueSlide } from "@/components/slides/StrategySlides";
 import { ORDER, type OrderEntry } from "@/data/slideOrder";
@@ -254,6 +254,34 @@ function TitleFill({ stage, scale }: { stage: { w: number; h: number }; scale: n
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={TITLE_PIC.src} alt="" draggable={false} style={{ position: "absolute", left, top: 0, width: w, height: h }} />
       {left + w < stage.w && <div style={{ position: "absolute", left: left + w - 1, top: 0, right: 0, height: h, background: "#FFF8F5" }} />}
+    </div>
+  );
+}
+/**
+ * In full screen the thank-you slide fills the screen the same way: orange, with the phone and confetti drawn at the
+ * full height of the screen (the slide's own copy is hidden in globals.css), and the appendix slide's orange panel
+ * runs to the top and bottom of the screen, with the cream behind the list.
+ */
+const THANKS_PIC = DECK.slides[17].elements.find((e) => e.t === "pic") as Extract<DeckData["slides"][number]["elements"][number], { t: "pic" }> | undefined;
+const THANKS_PIC_PX = { w: 1920, h: 2160 }; // public/deck-media/image-18-1.png
+function ThanksFill({ stage, scale }: { stage: { w: number; h: number }; scale: number }) {
+  if (!THANKS_PIC) return null;
+  const x0 = (stage.w - 1280 * scale) / 2;
+  const h = stage.h;
+  const w = (h * THANKS_PIC_PX.w) / THANKS_PIC_PX.h;
+  const left = Math.max(x0 + THANKS_PIC.x * 96 * scale, stage.w - w);
+  return (
+    <div className="deck-band" aria-hidden style={{ position: "absolute", inset: 0, zIndex: 0, overflow: "hidden", background: C.orange }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={THANKS_PIC.src} alt="" draggable={false} style={{ position: "absolute", left, top: 0, width: w, height: h }} />
+    </div>
+  );
+}
+function AppendixFill({ stage, scale }: { stage: { w: number; h: number }; scale: number }) {
+  const panel = (stage.w - 1280 * scale) / 2 + 576 * scale; // right edge of the slide's orange panel
+  return (
+    <div className="deck-band" aria-hidden style={{ position: "absolute", inset: 0, zIndex: 0, background: C.cream }}>
+      <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: panel, background: C.orange }} />
     </div>
   );
 }
@@ -570,7 +598,7 @@ export function DeckApp() {
     <div className={`deck-root ${idle && !notes ? "is-idle" : ""}`}>
       <div className="deck-shell" style={{ right: notes ? 380 : 0 }}>
         <div ref={stageRef} className="deck-stage">
-          {full && slide.orig === COVER.title ? <TitleFill stage={stage} scale={scale} /> : <Bands edges={edgesOf(slide)} stage={stage} scale={scale} />}
+          {full && slide.orig === COVER.title ? <TitleFill stage={stage} scale={scale} /> : full && slide.orig === COVER.thanks ? <ThanksFill stage={stage} scale={scale} /> : full && slide.orig === COVER.appendix ? <AppendixFill stage={stage} scale={scale} /> : <Bands edges={edgesOf(slide)} stage={stage} scale={scale} />}
           <div className="deck-scaler" style={{ width: 1280 * scale, height: 720 * scale }}>
             <div className="deck-slides" style={{ transform: `scale(${scale})` }}>
               {SLIDES.map((s, i) => (

@@ -57,6 +57,9 @@ body {
    (TitleFill in DeckApp), so the slide's own copies are hidden and only its text shows on top. */
 :root:fullscreen .title-frame { background: transparent !important; }
 :root:fullscreen .title-photo { visibility: hidden; }
+/* the thank-you slide's phone is drawn full screen height too (ThanksFill in DeckApp) */
+:root:fullscreen .thanks-photo { visibility: hidden; }
+:root:fullscreen .thanks-frame, :root:fullscreen .appendix-frame { background: transparent !important; }
 .deck-el[data-hidden] { opacity: 0; pointer-events: none; }
 
 .deck-toolbar {

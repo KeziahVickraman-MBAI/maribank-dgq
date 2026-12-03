@@ -326,10 +326,10 @@ export function ThankYouSlide({ slide }: { slide: DeckSlide }) {
   const sub = textOf(bySize(slide, 24, true));
   const ask = textOf(bySize(slide, 16));
   return (
-    <Frame bg={C.orange}>
+    <Frame bg={C.orange} className="thanks-frame">
       {pic && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={pic.src} alt={pic.alt || ""} draggable={false} style={abs(pic.x * IN, 0, { width: pic.w * IN, height: 720 })} />
+        <img className="thanks-photo" src={pic.src} alt={pic.alt || ""} draggable={false} style={abs(pic.x * IN, 0, { width: pic.w * IN, height: 720 })} />
       )}
       <div className="font-serif text-white" style={abs(58, 220, { fontSize: 123, lineHeight: 1, letterSpacing: "-0.01em", whiteSpace: "nowrap" })}>
         {cut > 0 ? title.slice(0, cut) : title} {cut > 0 && <span style={{ fontStyle: "italic" }}>{title.slice(cut + 1)}</span>}
@@ -387,7 +387,7 @@ export function AppendixSlide({ slide, deck, nav, extra = [] }: { slide: DeckSli
   // with both old and NEW slides listed there are too many rows for two lines each: one compact line per row
   const compact = rows.length > 12;
   return (
-    <Frame bg={C.cream}>
+    <Frame bg={C.cream} className="appendix-frame">
       <div style={abs(0, 0, { width: 576, height: 720, background: C.orange })} />
       <div className="font-serif text-white" style={abs(58, 196, { fontSize: 123, lineHeight: 1, fontStyle: "italic", fontWeight: 300, letterSpacing: "-0.01em" })}>
         {title}
