@@ -1,47 +1,6 @@
 /**
- * The story deck's journey (slide 8 onwards): nine steps, which slide belongs to which step, where each tracker dot
- * jumps, and the "See more" chips. Everything is addressed by slide id (data/slideOrder.ts), never by slide number.
+ * The story deck's "See more" chips (slide 8 onwards). Everything is addressed by slide id (data/slideOrder.ts), never by slide number.
  */
-export const STEPS = [
-  { n: 1, label: "Value", name: "Know what we want and what it is worth" },
-  { n: 2, label: "Data universe", name: "Map the universe of data" },
-  { n: 3, label: "Have vs gap", name: "What MariBank has vs doesn't" },
-  { n: 4, label: "Define", name: "Define the data" },
-  { n: 5, label: "Policies", name: "Put policies in place" },
-  { n: 6, label: "Culture", name: "Build the data culture" },
-  { n: 7, label: "Stakeholders", name: "Name the stakeholders" },
-  { n: 8, label: "Quality", name: "Profile, assess and control data quality" },
-  { n: 9, label: "Remediate", name: "Remediate and prevent" },
-] as const;
-
-/** First slide of each step (dots 1 and 2 jump to slides 5 and 7, which are already done). */
-export const STEP_FIRST: Record<number, string> = {
-  1: "p6",
-  2: "p8",
-  3: "new-have-gap",
-  4: "new-08",
-  5: "new-policies",
-  6: "new-culture",
-  7: "new-stakeholders",
-  8: "new-classify",
-  9: "new-remediate",
-};
-
-/** Slides that carry the tracker, and their step. */
-export const STEP_OF: Record<string, number> = {
-  "new-have-gap": 3,
-  "new-08": 4,
-  "new-glossary": 4,
-  "new-09": 4,
-  "new-policies": 5,
-  "new-culture": 6,
-  "new-stakeholders": 7,
-  "new-classify": 8,
-  "new-10": 8,
-  "new-11": 8,
-  "new-remediate": 9,
-};
-
 export interface Chip {
   id: string;
   label: string;

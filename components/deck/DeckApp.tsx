@@ -18,8 +18,8 @@ import { TargetingScene } from "@/components/scene/TargetingScene";
 import { useSteps } from "@/components/scene/useSteps";
 import { SCENE_META, type SceneSlug } from "@/components/scene/meta";
 import { AgendaSlide, AppendixSlide, C, ThankYouSlide, TitleSlide, type AgendaRow, type AppendixRow, type CoverNav } from "@/components/slides/Covers";
-import { BackChip, DeckNav, SeeMore, SlideNote, Tracker } from "./Journey";
-import { FIRST_SOURCE, LINKED, NOTE, SEE_MORE, STEP_OF } from "@/data/journey";
+import { BackChip, DeckNav, SeeMore, SlideNote } from "./Journey";
+import { FIRST_SOURCE, LINKED, NOTE, SEE_MORE } from "@/data/journey";
 import { IntroSlide } from "@/components/slides/IntroSlide";
 import { StrategySlide, ValueSlide } from "@/components/slides/StrategySlides";
 import { ORDER, type OrderEntry } from "@/data/slideOrder";
@@ -669,7 +669,6 @@ export function DeckApp() {
                   }
                 >
                   {renderSlide(s, i)}
-                  {STEP_OF[s.id] && <Tracker current={STEP_OF[s.id]} go={(id) => goId(id)} />}
                   {SEE_MORE[s.id] && <SeeMore chips={SEE_MORE[s.id]} go={(id) => goId(id, true)} />}
                   {NOTE[s.id] && <SlideNote>{NOTE[s.id]}</SlideNote>}
                   {LINKED.has(s.id) && <BackChip onClick={() => goBack(s.id)} />}

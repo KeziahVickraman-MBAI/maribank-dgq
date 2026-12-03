@@ -1,46 +1,14 @@
 "use client";
 
 import { createContext, useContext } from "react";
-import { STEPS, STEP_FIRST, type Chip } from "@/data/journey";
+import type { Chip } from "@/data/journey";
 
 /** Navigation by slide id, provided by DeckApp. `via` records where a chip was clicked from, for the Back chip. */
 export const DeckNav = createContext<{ goId: (id: string, via?: boolean) => void }>({ goId: () => {} });
 export const useDeckNav = () => useContext(DeckNav);
 
-const INK = "#2B2420";
 const ORANGE = "#FF6100";
 const DEEP = "#C74400";
-
-/** The slim journey tracker across the top of a step slide: nine numbered dots with short labels. */
-export function Tracker({ current, go }: { current: number; go: (id: string) => void }) {
-  return (
-    <nav aria-label="Journey" style={{ position: "absolute", left: 57.6, width: 1164.8, top: 3, height: 20, display: "grid", gridTemplateColumns: "repeat(9, 1fr)", alignItems: "center", zIndex: 30 }}>
-      {STEPS.map((s, i) => {
-        const done = s.n <= 2 || s.n < current;
-        const now = s.n === current;
-        return (
-          <div key={s.n} style={{ display: "flex", alignItems: "center", minWidth: 0 }}>
-            <button
-              type="button"
-              onClick={() => go(STEP_FIRST[s.n])}
-              title={`Step ${s.n}: ${s.name}`}
-              aria-current={now ? "step" : undefined}
-              className="font-sans"
-              style={{ all: "unset", cursor: "pointer", display: "flex", alignItems: "center", gap: 5, whiteSpace: "nowrap" }}
-            >
-              <span
-                style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 18, height: 18, borderRadius: "50%", boxSizing: "border-box", fontSize: 12, fontWeight: 700, lineHeight: 1, background: now ? ORANGE : done ? INK : "#fff", color: now || done ? "#fff" : INK, border: `1.5px solid ${now ? ORANGE : done ? INK : "#B9AEA6"}` }}
-              >
-                {s.n}
-              </span>
-              <span style={{ fontSize: 12, lineHeight: 1, fontWeight: now ? 700 : 500, color: now ? DEEP : done ? INK : "#6F665F" }}>{s.label}</span>
-            </button>
-          </div>
-        );
-      })}
-    </nav>
-  );
-}
 
 /** "See more →" chips, bottom right: small, orange outline. */
 export function SeeMore({ chips, go }: { chips: Chip[]; go: (id: string) => void }) {
