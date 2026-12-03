@@ -35,7 +35,6 @@ export function Tracker({ current, go }: { current: number; go: (id: string) => 
               </span>
               <span style={{ fontSize: 12, lineHeight: 1, fontWeight: now ? 700 : 500, color: now ? DEEP : done ? INK : "#6F665F" }}>{s.label}</span>
             </button>
-            {i < STEPS.length - 1 && <span aria-hidden style={{ width: 14, flexShrink: 0, height: 1.5, margin: "0 8px", background: s.n < current ? INK : "#E3D9D1" }} />}
           </div>
         );
       })}
