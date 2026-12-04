@@ -53,7 +53,7 @@ export const RETITLE: Record<number, string> = {
   9: "Governed Data Flow from Golden Sources to AI and Customer Delivery",
   10: "Aligning Data Quality to Risk",
   11: "Data Quality Dashboard–When “Very Good” is not Enough",
-  16: "Foundations first, pilot next, scale last",
+  16: "Our proposed rollout follows three phases: build the foundation, run a pilot, and scale",
 };
 
 export function retitle(slide: DeckSlide): DeckSlide {

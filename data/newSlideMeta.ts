@@ -38,7 +38,7 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-08": {
     num: "04",
     label: "The Shared Data Foundation",
-    title: "Of about 40 fields, 24 critical data elements need protecting first",
+    title: "24 CDEs were identified based on 8 selection criteria from 40 inventoried data fields",
     notes: [
       "We worked backwards from the output, as in the Lecture 4 “fine revenue” example. About 40 fields were broken into atomic fields, each with one definition and one golden source, and scored against the eight criteria. 22 met at least three criteria including 1, 2 or 5. Two more enter by owner override: C10 consent effective time (one late opt-out is a PDPA breach whatever the volume) and C14 rule version (without it no offer decision can be reproduced for MAS or for a complaint). That gives 24 CDEs in ten groups: 15 Tier 1 and 9 Tier 2, each signed off by its owner.",
       "Judgements that shaped the list: (1) criterion 1 is read broadly to include compliance inputs such as consent before a message or income before a credit offer; under the strict reading C05, C08 and C09 would enter by override instead, so the list does not change. (2) The single event timestamp is split: C23 prompt dispatch is Tier 1 (frequency cap, opt-out evidence, start of the attribution window) and C24 response receipt is Tier 2. (3) Four reference items are registered as critical reference data: the MCC map (RD01), FX rates (RD02), cashback rates (RD03) and eligibility parameters (RD04). (4) C13 eligibility flag is computed but registered, because the rules engine is its system of record.",
@@ -50,7 +50,7 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-09": {
     num: "04",
     label: "The Shared Data Foundation",
-    title: "Every record passes two gates before it reaches a customer",
+    title: "Governed Data Flow from Golden Sources to AI and Customer Delivery",
     steps: 7,
     notes: [
       "Figure 1 in the report: seven stages, each naming its CDEs and the rules that test them. Gate 1 (data quality checks) sits at stage 3 and Gate 2 (consent and eligibility) at stage 5. Customer ID matching, stage 2, comes before Gate 1.",
@@ -64,7 +64,7 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-10": {
     num: "07",
     label: "Data Quality Assessment",
-    title: "A dry run of 33 checks looks “very good”, yet six fail",
+    title: "Data Quality Dashboard – When “Very Good” is not Enough",
     steps: 2,
     auto: { 0: 700, 1: 2600 },
     notes: [
@@ -77,7 +77,7 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-11": {
     num: "07",
     label: "Data Quality Assessment",
-    title: "Consent comes first: it fails least but harms most",
+    title: "Data Rules Flag “Customer Consent” for Immediate Attention",
     notes: [
       "An illustrative November 2026 run of 33 rules returns 6 red, 6 amber and 21 green. The dashboard shows each CDE group against each dimension, with the worst rule first in each cell. Click a cell to see the rules in it.",
       "Gaps are ranked by exposure, not failure count. Consent comes first even though R11 and R33 have the fewest failures of the red rules: nothing contained them in November, and each late prompt is a potential PDPA breach. 7 prompts reached 5 customers after they opted out; 18 opt-outs took more than 24 hours to take effect. Then duplicate response events (R26), which overstate campaign ROI at 72.8% against 58.4% corrected. Then revenue: unmapped MCCs (R19, about S$20,400 a year) and missing income (R8, about S$4,100 a year), both contained by fail-closed exclusion.",
@@ -102,7 +102,7 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-glossary": {
     num: "04",
     label: "The Shared Data Foundation",
-    title: "Each of the 24 needs one meaning, one definition and one owner before it is used",
+    title: "Each 24 CDEs requires a single established meaning, definition and owner",
     notes: [
       "One CDE, C07 the marketing consent permission value, shown three ways. The glossary entry says what it means in plain English, who owns it and why it is critical. The data dictionary entry says how it is stored: type, format, permitted values, golden source, refresh and the rules that test it (R10, R12, R33). The field name is our proposal.",
       "Lifecycle (Proposed): captured in the app or the channel, stored on the consent platform (the golden source), copied to the feature store within 24 hours and checked again at send time, used at Gate 2 before every prompt, shared with Shopee only under the data sharing agreement, then retained and deleted as the PDPA and our retention rule require.",
@@ -112,7 +112,7 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-policies": {
     num: "05",
     label: "Data Policies and Culture",
-    title: "Six policy changes make these controls binding, not optional",
+    title: "We are introducing six policy changes to make these controls mandatory, not optional",
     notes: [
       "Everything on this slide is proposed. Four existing policies are amended (Data Management, Data Sharing, Consent and Marketing (PDPA) procedures, Information Lifecycle / Retention) and two are new (Data Quality, AI and Model Risk).",
       "Each clause is mapped to one component of a data management policy from Lecture 5: purpose and governance; applicable laws and regulations; key definitions (glossary); data governance; data culture; data architecture; information lifecycle management.",
@@ -121,7 +121,7 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-culture": {
     num: "05",
     label: "Data Policies and Culture",
-    title: "The controls only hold if people own them: nine culture actions",
+    title: "Sustaining these controls requires people-driven ownership through 9 targeted culture actions",
     notes: [
       "The nine building blocks of data culture are from Lecture 4. Each has one MariBank action, all proposed. Communications and decision making are our suggestions; so are long term sustainability and data-enabled processes.",
     ],
@@ -129,7 +129,7 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-stakeholders": {
     num: "06",
     label: "Data Governance and Stakeholder Responsibilities",
-    title: "Seven named owners, three lines of defence, and people approve every offer",
+    title: "Data Owners, 3-Line of Defence and Stakeholders",
     notes: [
       "Reworked from the old governance slide. Owners come from the CDE register: Consumer Banking, KYC Operations, Credit Risk, Marketing (with DPO oversight), the NBA product owner, Cards and Deposits. Together they own all 24 CDEs.",
       "Kept from the old slide: three lines of defence, human in the loop, and centralised now, federated later. Added: Shopee as a data provider, and MAS and PDPC as external stakeholders. The full RACI matrix is in the appendix.",
@@ -138,7 +138,7 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-classify": {
     num: "07",
     label: "Data Quality Assessment",
-    title: "Each CDE’s data type decides which quality checks it needs",
+    title: "Quality checks determined by each CDE’s data type",
     notes: [
       "The second part of our rules method (Lecture 7): classify each CDE by data type. Every CDE is placed using the Data type column of the register: 2 external reference, 7 internal reference, 4 unique identifiers, 5 dates, 4 amounts and 2 others (the two indicators, C07 and C13) = 24.",
       "Each type decides the rule types it needs. Profiling findings shaped the rules: placeholders in income, default dates and the 0000 merchant code, duplicate event IDs, and bad currency formats. Counts are from the synthetic November 2026 sample.",
@@ -147,7 +147,7 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-remediate": {
     num: "08",
     label: "Remediation and Prevention",
-    title: "Each failure is fixed at the source, with an owner and a retest it must pass",
+    title: "All failures must undergo root-cause remediation by an assigned owner and pass mandatory retesting",
     notes: [
       "Left: the five red-rule issues (R11 and R33 are one consent-timing issue) with owner, tactical fix, strategic fix and the retest criterion, condensed from the remediation plan. Target dates are still to be confirmed with each owner, so they are not shown.",
       "Right: prevent, detect, correct, each with its owner, from the controls and remediation slide in the appendix.",
