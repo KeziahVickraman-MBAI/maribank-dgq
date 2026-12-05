@@ -357,11 +357,11 @@ export function Remediate(p: NewProps) {
   const rx = X0 + lw + 20;
   const rw = X0 + CW - rx;
   const cols = [150, 252, 196, 176];
-  const rowH = 84;
+  const rowH = 88;
   const head = ["Issue and owner", "Tactical fix", "Strategic fix", "Retest when"];
   return (
     <Frame p={p}>
-      <Card tone="white" style={{ ...abs(X0, TOP, lw, 22 + 5 * rowH + 20), padding: 0, overflow: "hidden" }}>
+      <Card tone="white" style={{ ...abs(X0, TOP, lw, 26 + 5 * rowH), padding: 0, overflow: "hidden" }}>
         <div style={{ display: "flex", background: T.cream, height: 24, alignItems: "center", padding: "0 10px" }}>
           {head.map((h, i) => (
             <div key={h} className={sans} style={{ width: i === 0 ? cols[0] + 10 : cols[i], flexShrink: 0, fontSize: 12, fontWeight: 700, color: T.deep, textTransform: "uppercase", letterSpacing: "0.05em", paddingRight: 8 }}>{h}</div>
@@ -374,8 +374,11 @@ export function Remediate(p: NewProps) {
               <div style={{ marginTop: 2, display: "flex", gap: 3, flexWrap: "wrap" }}>{r.rules.map((x) => <Chip key={x} tone="rule" style={{ fontSize: 12 }}>{x}</Chip>)}</div>
               <div className={sans} style={{ fontSize: 12, color: T.muted, lineHeight: 1.15, marginTop: 2 }}>{r.owner}</div>
             </div>
-            {[r.tactical, r.strategic, r.retest].map((t, i) => (
-              <div key={i} className={sans} style={{ width: cols[i + 1], flexShrink: 0, fontSize: 12, lineHeight: 1.25, paddingRight: 8 }}>{t}</div>
+            {[[r.tactical, r.tDate], [r.strategic, r.sDate], [r.retest, ""]].map(([t, d], i) => (
+              <div key={i} className={sans} style={{ width: cols[i + 1], flexShrink: 0, fontSize: 12, lineHeight: 1.25, paddingRight: 8 }}>
+                {t}
+                {d && <div style={{ fontWeight: 700, color: T.deep, marginTop: 2 }}>{d}</div>}
+              </div>
             ))}
           </div>
         ))}
@@ -392,7 +395,7 @@ export function Remediate(p: NewProps) {
           </Fragment>
         ))}
       </div>
-      {foot("Condensed from our remediation plan; dates are still to be confirmed.")}
+      {foot("Proposed, not achieved. Owners follow Section 05; dates: Appendix J.", 380)}
     </Frame>
   );
 }
