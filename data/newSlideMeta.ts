@@ -219,7 +219,7 @@ export const NEW_META: Record<string, NewMeta> = {
   },
   "new-culture": {
     num: "06",
-    label: "How do I control it, and who performs the controls?",
+    label: "Data Governance and Stakeholder Responsibilities",
     title: "A sustainable data culture starts at the top and is built into daily work, tools and recognition",
     notes: [
       "Report Section 09, Figure 13: twelve culture-building blocks in four groups, each with an owner. Tone at the top (CEO; Head of Data), Embedding into operations (business heads; stewards), Enabling employees (DMO; CTO) and Long-term sustainability (Head of Data, with HR). Incentives should not reward pass rates alone, which could discourage defect reporting or narrow assessment populations. Every issue enters the DMO’s register, is assigned to its owner and prioritised by consequence; the Data Governance Committee reviews material issues monthly.",
@@ -227,7 +227,7 @@ export const NEW_META: Record<string, NewMeta> = {
   },
   "new-gov-lead": {
     num: "06",
-    label: "How do I control it, and who performs the controls?",
+    label: "Data Governance and Stakeholder Responsibilities",
     title: "Head of Data leads, reporting to the CEO",
     notes: [
       "Report Section 09, Figure 10 and the governance arrangements. The Head of Data reports to the CEO because the role is coordinating and needs risk oversight; the report notes that a CRO line might cast data as a control, a CTO line might frame quality as a technology issue and a CFO line might narrow the focus to financial reporting. These are tendencies, not certainties (Appendix K). Start centralised for the pilot, then federate only once maturity has progressed: established ownership, maintained documentation, capable stewards, sustained data quality (for example, two quarters within threshold), effective remediation, enough resources and clear decision rights, assessed periodically against DCAM. Federation is a preferred direction, not an obligatory end state. The Board approves material data policies; the Data Governance Committee coordinates priorities and resolves ownership disputes; the Head of Data approves standards; a lean DMO coordinates without becoming a bottleneck; Business and Technology keep accountability for their data, systems and controls. Human in the loop: the engine recommends but people remain accountable. Marketing, Credit Risk and Compliance approve the offers, eligibility rules and frequency caps; the NBA product owner answers for the engine; Risk validates and challenges it independently.",
@@ -235,7 +235,7 @@ export const NEW_META: Record<string, NewMeta> = {
   },
   "new-gov-owners": {
     num: "06",
-    label: "How do I control it, and who performs the controls?",
+    label: "Data Governance and Stakeholder Responsibilities",
     title: "Each CDE gets an owner chosen by six principles, from closeness to the data to authority to change it",
     notes: [
       "Report Section 09, Figure 11. Proposed assignments, not current appointments, consistent with the CDE register: customer identity with the Head of Consumer Banking (Table 5 splits C02 and C03 to Operations/KYC), income with the Head of Credit Risk, consent with the Head of Marketing with DPO oversight, and the derived eligibility flag and engine performance with the NBA product owner; credit requirements stay with the designated Credit Risk authority. The six principles: identify the data elements, consider proximity to data capture, assess authority to initiate changes, consider where data is materially transformed, resolve ambiguity through the CDO function, and document and hand over.",
@@ -243,7 +243,7 @@ export const NEW_META: Record<string, NewMeta> = {
   },
   "new-gov-roles": {
     num: "06",
-    label: "How do I control it, and who performs the controls?",
+    label: "Data Governance and Stakeholder Responsibilities",
     title: "Nine roles, checked by three lines of defence",
     notes: [
       "Report Section 09, Figure 12 and Table 10 (adapted from the IIA, 2020); the detailed RACI is Appendix K. External providers are not accountable roles; MariBank owners stay accountable through agreements and validation. First line: data owners, NBA product owner, stewards, Operations, data engineering, Technology. Second line: the DMO in its oversight capacity, independent Risk, Compliance and the DPO. Third line: Internal Audit, reporting to the Audit Committee. In the consent withdrawal case, Marketing is accountable for consent data; Operations and Technology run the consent record, suppression and send-time checks; the DMO, Risk, Compliance and the DPO challenge; Internal Audit provides assurance.",
