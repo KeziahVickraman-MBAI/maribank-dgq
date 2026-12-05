@@ -59,10 +59,9 @@ export function Approach(p: NewProps) {
   const head = (icon: string, n: number, title: string, desc: string) => (
     <>
       <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <span className="font-serif" style={{ width: 22, fontSize: 32, lineHeight: 1, color: T.orange, textAlign: "left", flexShrink: 0 }}>{n}</span>
         <Icon kind={icon} />
-        <div>
-          <div className="font-serif" style={{ fontSize: 22, lineHeight: 1.1 }}><span style={{ color: T.orange }}>{n}</span>  {title}</div>
-        </div>
+        <div className="font-serif" style={{ fontSize: 22, lineHeight: 1.1 }}>{title}</div>
       </div>
       <div className={sans} style={{ fontSize: 14.5, lineHeight: 1.35, marginTop: 10 }}>{desc}</div>
     </>
@@ -90,8 +89,9 @@ export function Approach(p: NewProps) {
       {/* question 3 is the foundation under both: governed throughout */}
       <div style={{ ...abs(X0, TOP + 268, lw, 204), border: `1.5px dashed ${T.orange}`, borderRadius: 12, background: T.cream, padding: "14px 18px", boxSizing: "border-box" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <span className="font-serif" style={{ width: 22, fontSize: 32, lineHeight: 1, color: T.orange, flexShrink: 0 }}>3</span>
           <Icon kind="shield" />
-          <div className="font-serif" style={{ fontSize: 22, lineHeight: 1.1 }}><span style={{ color: T.orange }}>3</span>  How do I control it, and who performs the controls?</div>
+          <div className="font-serif" style={{ fontSize: 22, lineHeight: 1.1 }}>How do I control it, and who performs the controls?</div>
         </div>
         <div className={sans} style={{ position: "absolute", left: 18, top: -9, background: T.white, padding: "0 8px", fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep }}>Governed throughout</div>
         <div className={sans} style={{ fontSize: 14.5, lineHeight: 1.35, marginTop: 10 }}>Data policy, data culture and lines of defence, underneath questions 1 and 2.</div>
