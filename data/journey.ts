@@ -21,15 +21,13 @@ export const SEE_MORE: Record<string, Chip[]> = {
     { id: "new-app-lineage-a3", label: "A3" },
   ],
   "new-dqmethod": [{ id: "new-app-rules", label: "All 33 rules" }],
-  "new-results": [{ id: "new-app-rules", label: "All 33 rules" }],
+  "new-results": [
+    { id: "new-app-rules", label: "All 33 rules" },
+    { id: "p20", label: "Failure scenarios" },
+  ],
   "new-culture": [{ id: "new-app-policies", label: "Policy areas" }],
   "new-gaps": [{ id: "new-app-shopee", label: "Shopee design rules" }],
   "new-gov-roles": [{ id: "p25", label: "RACI matrix" }],
-  "new-answer": [
-    { id: "p20", label: "Failure scenarios" },
-    { id: "new-app-remediation", label: "Remediation, red rules" },
-    { id: "new-app-remediation-amber", label: "Remediation, amber rules" },
-  ],
   "new-remediate": [
     { id: "new-app-remediation", label: "Remediation, red rules" },
     { id: "new-app-remediation-amber", label: "Remediation, amber rules" },

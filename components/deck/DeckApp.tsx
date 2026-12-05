@@ -613,7 +613,7 @@ export function DeckApp() {
       row("new-req", "new-arch", "What data do I need?", "Requirements, inventory, gaps, CDEs, architecture"),
       row("new-dqmethod", "new-remediate", "Is it good enough?", "Method, thresholds, results, remediation"),
       row("new-culture", "new-gov-roles", "How do I control it, and who performs the controls?", "Culture, governance, owners, lines of defence"),
-      row("p16", "new-answer", "Implementation and conclusion", "Rollout, how we answer the question, recommendation"),
+      row("new-rollout", "new-conclusion", "Implementation and conclusion", "Rollout, recommendation"),
     ].filter((r) => Number.isFinite(r.from));
   }, [SLIDES]);
   const introLinks = useMemo(() => introLinksIn(SLIDES), [SLIDES]);

@@ -276,6 +276,22 @@ export const NEW_META: Record<string, NewMeta> = {
       "The next slides follow his data: what we hold and which fields matter, what each one means and how his record flows through two gates; then the policies, culture and owners that keep those controls binding; then where the data fails in our test, and how each failure is fixed. Daniel is a character in our deck, not in the report: the click-through on the data flow slide is his story.",
     ],
   },
+  "new-rollout": {
+    num: "07",
+    label: "Implementation and conclusion",
+    title: "We fix the data foundations first, pilot with a holdout group, and scale only when the controls hold",
+    notes: [
+      "Four phases, proposed. Phase 1 builds the foundations (CDE register, owners, dictionary, rules, thresholds, consent gate); the red-rule fixes carry the report’s dates, from 4 December 2026 for consent to 31 March 2027 for income (Appendix J). Phase 2 integrates Customer 360 on bank data only; the pilot needs no Shopee data. Phase 3 is the pilot with a randomised holdout; the lean DMO coordinates, starting with the NBA pilot. Phase 4 evaluates and scales: federation follows demonstrated maturity (for example, two quarters within threshold), and Shopee data only once consent, authorisation and value are proven. Success criteria before scaling: Tier 1 rules green and the eleven zero-tolerance rules at 100% with no consent incident; uplift against the holdout judged against build, running and promotional costs; human oversight working with no fairness finding. Month ranges and numeric targets from the earlier draft are not in the report and are not shown.",
+    ],
+  },
+  "new-conclusion": {
+    num: "07",
+    label: "Implementation and conclusion",
+    title: "Good-quality data makes AI-driven hyperpersonalisation reliable, but it is necessary, not sufficient",
+    notes: [
+      "Report Section 10. Value depends on data that is of good quality and fit for its purpose: unmapped merchant codes mean missed opportunities, outdated consent compromises customer trust, and duplicate response events distort campaign measurement. Critical data elements direct limited resources to where errors matter most; lineage shows how a defect at source reaches a customer decision; quality assessment and remediation turn failures into lasting controls, which endure when business owners are accountable, governance clarifies decision rights and a culture of shared responsibility reduces reactive remediation. Good data is necessary but insufficient: model effectiveness, customer receptiveness, responsible data use and execution also matter. The illustrative assessments need validation with MariBank’s own data, and Shopee data remains conditional. Recommendation: adopt a controlled pilot and scale only when data quality, customer outcomes and financial returns justify it.",
+    ],
+  },
   "new-answer": {
     num: "07",
     label: "Implementation and Conclusion",

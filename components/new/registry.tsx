@@ -6,6 +6,7 @@ import { Controls, DqMethod, Results } from "./ReportDQ";
 import { HowWeTest, WhatTestShowed } from "./Quality";
 import { Answer, Classify, Culture, GlossaryDict, HaveGap, Policies, Remediate } from "./Story";
 import { GovLead, GovOwners, GovRoles } from "./Governance";
+import { Conclusion, Rollout } from "./Closing";
 import { DanielSlide } from "@/components/slides/DanielSlide";
 import type { NewProps } from "./ui";
 import type { ReactElement } from "react";
@@ -26,7 +27,8 @@ export const NEW_COMPONENTS: Record<string, (p: NewProps) => ReactElement> = {
   "new-results": Results,
   "new-daniel": DanielSlide,
   "new-have-gap": HaveGap,
-  "new-answer": Answer,
+  "new-rollout": Rollout,
+  "new-conclusion": Conclusion,
   "new-glossary": GlossaryDict,
   "new-app-policies": Policies,
   "new-culture": Culture,

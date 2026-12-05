@@ -70,9 +70,9 @@ export const ORDER: OrderEntry[] = [
   // CUT: { id: "p14", status: "old", kind: "pptx", n: 14 }, // customer experience
 
   // ---- rollout, conclusion, thank you ------------------------------------------------------------------------
-  { id: "p16", status: "old", kind: "pptx", n: 16 },
-  { id: "p17", status: "old", kind: "pptx", n: 17 },
-  { id: "new-answer", status: "new", kind: "new", after: 17 }, // how the proposal answers project question 2 (for the group to check, just before thank you)
+  { id: "new-rollout", status: "new", kind: "new", after: 17, replaces: ["p16"] }, // phases and success criteria
+  { id: "new-conclusion", status: "new", kind: "new", after: 17, replaces: ["p17"] }, // conclusion and recommendation
+  // PARKED: { id: "new-answer" } // how the proposal answers project question 2; { id: "p16" }, { id: "p17" } replaced by the two slides above
   { id: "p18", status: "old", kind: "pptx", n: 18 }, // thank you
 
   // ---- appendix ---------------------------------------------------------------------------------------------
