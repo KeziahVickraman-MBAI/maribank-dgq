@@ -225,7 +225,7 @@ export function Inventory(p: NewProps) {
           r.ex,
           <span key="s" style={{ fontWeight: 600 }}>{r.src}</span>,
           r.use,
-          <Tag key="f" tone="sand" style={{ whiteSpace: "normal", lineHeight: "17px", borderRadius: 10, padding: "1px 9px", fontStyle: "normal" }}>{r.fresh}</Tag>,
+          r.fresh,
         ])}
         fs={13.5}
         headH={32}
