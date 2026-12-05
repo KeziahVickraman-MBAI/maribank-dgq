@@ -267,17 +267,17 @@ const AV_BG = {
   sand: { bg: T.sand, fg: T.ink, bar: T.muted },
 };
 
-const SOURCES: [string, string, string][] = [
-  ["Collected by MariBank", "Data owner, at source", "Entry validation, mandatory fields, maker-checker where needed"],
-  ["Received from external sources", "Provider, once escalated", "Validated on receipt at Gate 1; scheme releases monitored"],
-  ["Purchased: Credit Bureau Singapore", "Bureau, to contracted levels", "Quality requirements in the contract; Head of Credit Risk accountable"],
-  ["Shopee (conditional)", "Shopee, under the agreement", "Consent, sharing agreement and impact assessment; DPO confirms scope"],
+const SOURCES: [string, string, string, string][] = [
+  ["Collected by MariBank", "Data owner, at source", "Entry validation, mandatory fields, maker-checker where needed", "/slides/maribank-logo.png"],
+  ["External: Singpass MyInfo, card schemes", "Provider, once escalated", "Validated on receipt at Gate 1; scheme releases monitored", "/logos/myinfo.png"],
+  ["Purchased: Credit Bureau Singapore", "Bureau, to contracted levels", "Quality requirements in the contract; Head of Credit Risk accountable", "/logos/cbs.png"],
+  ["Shopee (conditional)", "Shopee, under the agreement", "Consent, sharing agreement and impact assessment; DPO confirms scope", "/slides/shopee-logo.png"],
 ];
 
 export function Gaps(p: NewProps) {
   const gw = 14;
   const cw = (CW - 3 * gw) / 4;
-  const y2 = 516;
+  const y2 = 512;
   return (
     <Frame p={p}>
       <Table
@@ -294,11 +294,15 @@ export function Gaps(p: NewProps) {
       />
       <Label style={{ position: "absolute", left: X0, top: y2 }}>Who fixes the defects at each source</Label>
       <Txt x={X0 + 330} y={y2 - 1} w={CW - 330} size={12.5} color={T.muted} italic style={{ textAlign: "right" }}>MariBank stays accountable for fitness for use, whoever supplies the data. Current-state assessment is illustrative.</Txt>
-      {SOURCES.map(([src, who, how], i) => (
-        <Card key={src} tone={i === 3 ? "cream" : "white"} dashed={i === 3} style={{ ...abs(X0 + i * (cw + gw), y2 + 22, cw, 98), padding: "10px 14px", borderTop: i === 3 ? undefined : `4px solid ${T.orange}` }}>
-          <div className={sans} style={{ fontSize: 12, fontWeight: 700, color: T.muted, lineHeight: 1.2 }}>{src}</div>
-          <div className="font-serif" style={{ fontSize: 17, lineHeight: 1.12, marginTop: 4, color: T.deep }}>{who}</div>
-          <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.25, marginTop: 4 }}>{how}</div>
+      {SOURCES.map(([src, who, how, logo], i) => (
+        <Card key={src} tone={i === 3 ? "cream" : "white"} dashed={i === 3} style={{ ...abs(X0 + i * (cw + gw), y2 + 22, cw, 100), padding: "8px 14px", borderTop: i === 3 ? undefined : `4px solid ${T.orange}` }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, height: 30 }}>
+            <div className={sans} style={{ fontSize: 12, fontWeight: 700, color: T.muted, lineHeight: 1.15, maxWidth: 140 }}>{src}</div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={logo} alt="" style={{ height: 28, width: "auto", maxWidth: 92, objectFit: "contain" }} />
+          </div>
+          <div className="font-serif" style={{ fontSize: 17, lineHeight: 1.12, marginTop: 3, color: T.deep }}>{who}</div>
+          <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.25, marginTop: 3 }}>{how}</div>
         </Card>
       ))}
     </Frame>
