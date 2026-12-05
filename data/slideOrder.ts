@@ -55,7 +55,7 @@ export const ORDER: OrderEntry[] = [
   { id: "new-dqmethod", status: "new", kind: "new", after: 10 }, // 16: method
   { id: "new-controls", status: "new", kind: "new", after: 10, replaces: ["p10"] }, // 17: thresholds and controls
   { id: "new-results", status: "new", kind: "new", after: 11, replaces: ["p11"] }, // 18: results
-  { id: "new-remediate", status: "new", kind: "new", after: 11 }, // 19
+  // PARKED (replaced by new-fix in section 06): { id: "new-remediate", status: "new", kind: "new", after: 11 }
   // teammate slides on pitfalls, root causes and remediation: the end of section 05
   { id: "new-pitfalls", status: "new", kind: "new", after: 11 },
   { id: "new-rootcause", status: "new", kind: "new", after: 11 },

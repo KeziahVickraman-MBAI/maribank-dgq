@@ -291,8 +291,8 @@ const FIXES: [string, string, string, string, string, string][] = [
 
 export function FixPrevent(p: NewProps) {
   const th = 30;
-  const rowH = 50;
-  const ty = TOP;
+  const rowH = 48;
+  const ty = TOP + 12;
   const tEnd = ty + th + FIXES.length * rowH + 6;
   const colGap = 14;
   const cw = (CW - 2 * colGap) / 3;

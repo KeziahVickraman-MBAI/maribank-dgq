@@ -225,7 +225,7 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-culture": {
-    num: "06",
+    num: "07",
     label: "Data Governance and Stakeholder Responsibilities",
     title: "A sustainable data culture starts at the top and is built into daily work, tools and recognition",
     notes: [
@@ -233,7 +233,7 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-gov-lead": {
-    num: "06",
+    num: "07",
     label: "Data Governance and Stakeholder Responsibilities",
     title: "Head of Data leads, reporting to the CEO",
     notes: [
@@ -241,7 +241,7 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-gov-owners": {
-    num: "06",
+    num: "07",
     label: "Data Governance and Stakeholder Responsibilities",
     title: "Each CDE gets an owner chosen by six principles, from closeness to the data to authority to change it",
     notes: [
@@ -249,7 +249,7 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-gov-roles": {
-    num: "06",
+    num: "07",
     label: "Data Governance and Stakeholder Responsibilities",
     title: "Owners answer for the data, stewards and system owners run the controls, and three lines of defence check them",
     notes: [
@@ -266,8 +266,8 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-pitfalls": {
-    num: "05",
-    label: "Is it good enough?",
+    num: "06",
+    label: "Remediation and prevention",
     title: "Rank data quality issues by consequence, not by count: contained is not harmless",
     notes: [
       "About 40 seconds. Six rules failed, but they come down to five issues, and the number of bad records does not tell us which one matters most. Take the first one. Only seven prompts went to five customers after they said stop, a tiny failure rate, yet it ranks first because it reached real customers and could be a regulatory breach. Duplicate events also got through, into our reports. The other three were contained: no wrong offer went out. But look at the chain for unmapped merchant codes. The controls blocked wrong offers, and good offers were lost too. Contained is not harmless.",
@@ -275,8 +275,8 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-rootcause": {
-    num: "05",
-    label: "Is it good enough?",
+    num: "06",
+    label: "Remediation and prevention",
     title: "A root cause is only a hypothesis until the data proves it",
     steps: 4,
     auto: { 0: 1200, 1: 1800, 2: 2200, 3: 1600 },
@@ -286,11 +286,11 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-fix": {
-    num: "05",
-    label: "Is it good enough?",
-    title: "Fix the cause, prove the fix, prevent the repeat",
+    num: "06",
+    label: "Remediation and prevention",
+    title: "All failures must undergo root-cause remediation by an assigned owner and pass mandatory retesting",
     notes: [
-      "About 40 seconds. Every issue gets two fixes. The tactical fix puts the damage right now, for example suppressing outreach and adding a send-time check for consent. The strategic fix removes the weakness for good, for example one real-time consent service. Each has a named owner and a retest, and we close an issue only when the cause is validated and the control is tested. Underneath, three kinds of control keep the problem from coming back: preventive controls stop bad data entering, detective controls spot it quickly, and corrective controls put it right. AI can help with all three, but it suggests and owners approve.",
+      "About 40 seconds. The rule is simple: every failure gets root-cause remediation by an assigned owner, and it must pass a mandatory retest. Every issue gets two fixes. The tactical fix puts the damage right now, for example suppressing outreach and adding a send-time check for consent. The strategic fix removes the weakness for good, for example one real-time consent service. Each has a named owner and a retest, and we close an issue only when the cause is validated and the control is tested. Underneath, three kinds of control keep the problem from coming back: preventive controls stop bad data entering, detective controls spot it quickly, and corrective controls put it right. AI can help with all three, but it suggests and owners approve.",
       "Report Section 08, Table 9 and Figure 9; owners follow the CDE owners. Proposed, not achieved. Dates and supporting roles for the red and amber rules are in Appendix J (Tables J12 and J13). Retest criteria are the report’s, shortened: duplicates at or below 0.1% for two consecutive weeks (with no duplicate outcomes reported); at least 99.5% for three weekly runs (with mapping verified); at least 99.5% for a month on a stable population. A sustained pass rate counts only where the population includes the relevant events, so seeded tests supplement monitoring.",
     ],
   },
@@ -321,7 +321,7 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-rollout": {
-    num: "07",
+    num: "08",
     label: "Implementation and conclusion",
     title: "We fix the data foundations first, pilot with a holdout group, and scale only when the controls hold",
     notes: [
@@ -329,7 +329,7 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-conclusion": {
-    num: "07",
+    num: "08",
     label: "Implementation and conclusion",
     title: "Good-quality data makes AI-driven hyperpersonalisation reliable, but it is necessary, not sufficient",
     notes: [

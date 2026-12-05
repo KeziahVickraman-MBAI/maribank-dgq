@@ -611,7 +611,8 @@ export function DeckApp() {
       row("p6", "p7", "Data strategy and financial value", "Current to target state, and what it is worth"),
       row("new-approach", "new-approach", "Our data management approach", "Three questions, and our running example, Daniel"),
       row("new-req", "new-arch", "What data do I need?", "Requirements, inventory, gaps, CDEs, architecture"),
-      row("new-dqmethod", "new-fix", "Is it good enough?", "Method, thresholds, results, remediation, pitfalls, root causes"),
+      row("new-dqmethod", "new-results", "Is it good enough?", "Method, thresholds, results"),
+      row("new-pitfalls", "new-fix", "Remediation and prevention", "Pitfalls, root causes, fixes and controls"),
       row("new-culture", "new-gov-roles", "Data governance and stakeholder responsibilities", "Culture, governance, owners, lines of defence"),
       row("new-rollout", "new-conclusion", "Implementation and conclusion", "Rollout, recommendation"),
     ].filter((r) => Number.isFinite(r.from));

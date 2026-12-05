@@ -39,11 +39,6 @@ export const SEE_MORE: Record<string, Chip[]> = {
     { id: "p21", label: "Controls and remediation" },
   ],
   "new-gov-roles": [{ id: "p25", label: "RACI matrix" }],
-  "new-remediate": [
-    { id: "new-app-remediation", label: "Remediation, red rules" },
-    { id: "new-app-remediation-amber", label: "Remediation, amber rules" },
-    { id: "p21", label: "Controls and remediation" },
-  ],
 };
 
 /** Every appendix slide that a chip links to gets a "← Back to the presentation" chip. */
