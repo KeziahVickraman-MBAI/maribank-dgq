@@ -5,7 +5,7 @@
  * order here: Section 03 (approach), 04 (requirements, inventory, gaps, acquisition), 05 (CDEs, documentation, reference
  * data, lifecycle) and 06 (architecture, flow, lineage, technology).
  */
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { useDeckNav } from "@/components/deck/Journey";
 import { Card, Chip, Frame, Label, T, X0, CW, abs, type NewProps } from "./ui";
 import { Arrow, TOP, Table, Tag, Txt } from "./ReportUI";
@@ -276,25 +276,15 @@ const SOURCES: [string, string, string, string][] = [
   ["Intra-group sharing (conditional: Shopee)", "Shopee, under the agreement", "Consent, sharing agreement and impact assessment; DPO confirms scope", "/slides/shopee-logo.png"],
 ];
 
-/** One gap card: the proposed enhancement on its face; the key gap appears on hover or click. */
+/** One gap card: what is missing, then what we propose. */
 function GapCard({ g }: { g: (typeof GAP_ITEMS)[number] }) {
-  const [open, setOpen] = useState(false);
   const c = AV_BG[avKey(g.av)];
   return (
-    <button
-      type="button"
-      title={`Key gap: ${g.gapShort}`}
-      onClick={() => setOpen((o) => !o)}
-      className="font-sans"
-      style={{ all: "unset", cursor: "pointer", boxSizing: "border-box", display: "block", width: "100%", background: open ? c.bg : T.white, border: `1px solid ${T.line}`, borderLeft: `5px solid ${c.bar}`, borderRadius: 10, padding: "10px 12px", color: T.ink }}
-    >
+    <div className="font-sans" style={{ boxSizing: "border-box", background: T.white, border: `1px solid ${T.line}`, borderRadius: 10, padding: "8px 12px", color: T.ink }}>
       <div style={{ fontSize: 14.5, fontWeight: 700, lineHeight: 1.22 }}>{g.item}</div>
-      {open ? (
-        <div style={{ fontSize: 13.5, lineHeight: 1.28, marginTop: 4, color: c.fg }}><b>Key gap:</b> {g.gapShort}</div>
-      ) : (
-        <div style={{ fontSize: 13.5, lineHeight: 1.28, marginTop: 4, color: T.ink }}><span style={{ color: c.bar, fontWeight: 700 }}>→</span> {g.short}</div>
-      )}
-    </button>
+      <div style={{ fontSize: 12.5, lineHeight: 1.28, marginTop: 4, color: T.muted }}><b style={{ color: T.ink }}>Key gap:</b> {g.gapShort}</div>
+      <div style={{ fontSize: 13.5, lineHeight: 1.28, marginTop: 3 }}><span style={{ color: c.bar, fontWeight: 700 }}>→</span> {g.short}</div>
+    </div>
   );
 }
 
@@ -302,30 +292,34 @@ export function Gaps(p: NewProps) {
   const gw = 14;
   const cw = (CW - 3 * gw) / 4;
   const y0 = TOP + 6;
-  const colH = 290;
-  const y2 = y0 + colH + 18;
+  const colH = 312;
+  const y2 = y0 + colH + 10;
   return (
     <Frame p={p}>
-      {AV_COLS.map((av, i) => {
-        const c = AV_BG[avKey(av)];
-        const items = GAP_ITEMS.filter((g) => g.av === av);
-        return (
-          <div key={av} style={{ ...abs(X0 + i * (cw + gw), y0, cw, colH), background: T.cream, borderRadius: 12, overflow: "hidden", display: "flex", flexDirection: "column" }}>
-            <div className="font-sans" style={{ background: c.bg, color: c.fg, borderBottom: `3px solid ${c.bar}`, padding: "0 14px", height: 38, display: "flex", alignItems: "center", gap: 8, fontSize: 14.5, fontWeight: 700 }}>
-              <span style={{ width: 9, height: 9, borderRadius: "50%", background: c.bar }} />
-              {av}
+      {(() => {
+        const ws = [0.2, 0.36, 0.27, 0.17];
+        const avail = CW - 3 * gw;
+        let x = X0;
+        return AV_COLS.map((av, i) => {
+          const c = AV_BG[avKey(av)];
+          const w = avail * ws[i];
+          const x0 = x;
+          x += w + gw;
+          const head = { green: { bg: T.green.edge, fg: T.white }, amber: { bg: T.amber.edge, fg: T.ink }, red: { bg: T.red.edge, fg: T.white }, sand: { bg: T.muted, fg: T.white } }[avKey(av)];
+          return (
+            <div key={av} style={{ ...abs(x0, y0, w, colH), background: c.bg, borderRadius: 12, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+              <div className="font-sans" style={{ background: head.bg, color: head.fg, padding: "0 16px", height: 38, flexShrink: 0, display: "flex", alignItems: "center", fontSize: 15, fontWeight: 700, letterSpacing: "0.02em" }}>{av}</div>
+              <div style={{ padding: 9, display: "flex", flexDirection: "column", gap: 7 }}>
+                {GAP_ITEMS.filter((g) => g.av === av).map((g) => <GapCard key={g.item} g={g} />)}
+              </div>
             </div>
-            <div style={{ padding: 10, display: "flex", flexDirection: "column", gap: 8 }}>
-              {items.map((g) => <GapCard key={g.item} g={g} />)}
-            </div>
-          </div>
-        );
-      })}
-      <Txt x={X0 + 560} y={y2 - 1} w={CW - 560} size={12} color={T.muted} italic style={{ textAlign: "right" }}>Click a card to see its key gap.</Txt>
+          );
+        });
+      })()}
       <Label style={{ position: "absolute", left: X0, top: y2 }}>Who fixes the defects at each source</Label>
-      <Txt x={X0} y={y2 + 18} w={CW} size={13} color={T.muted}>MariBank stays accountable for fitness for use, whoever supplies the data.</Txt>
+      <Txt x={X0 + 420} y={y2 - 1} w={CW - 420} size={13} color={T.muted} style={{ textAlign: "right" }}>MariBank stays accountable for fitness for use, whoever supplies the data.</Txt>
       {SOURCES.map(([src, who, how, logo], i) => (
-        <Card key={src} tone="white" style={{ ...abs(X0 + i * (cw + gw), y2 + 42, cw, 106), padding: "7px 14px 8px", borderTop: `4px solid ${i === 3 ? T.muted : T.orange}`, ...(i === 3 ? { background: T.sand, border: `1px solid ${T.sand}`, borderTopWidth: 4 } : {}), display: "flex", flexDirection: "column" }}>
+        <Card key={src} tone="white" style={{ ...abs(X0 + i * (cw + gw), y2 + 26, cw, 106), padding: "7px 14px 8px", borderTop: `4px solid ${i === 3 ? T.muted : T.orange}`, ...(i === 3 ? { background: T.sand, border: `1px solid ${T.sand}`, borderTopWidth: 4 } : {}), display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, minHeight: 30 }}>
             <div className={sans} style={{ fontSize: 12, fontWeight: 700, color: T.muted, lineHeight: 1.2, maxWidth: 182 }}>{src}</div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -335,7 +329,7 @@ export function Gaps(p: NewProps) {
           <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.25, marginTop: 3 }}>{how}</div>
         </Card>
       ))}
-      <Txt x={X0} y={y2 + 42 + 106 + 4} w={CW} size={12} color={T.muted} italic>Assessment is illustrative, subject to validation with MariBank.</Txt>
+      <Txt x={X0} y={y2 + 26 + 106 + 4} w={CW} size={12} color={T.muted} italic>Assessment is illustrative, subject to validation with MariBank.</Txt>
     </Frame>
   );
 }
