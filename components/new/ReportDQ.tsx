@@ -217,13 +217,13 @@ export function Controls(p: NewProps) {
 
 /* ------------------------------------------------------------------ 18 · results */
 
-/** The five priority issues, in the report's order (Tables 7 and 8). */
-const ISSUES: { n: number; issue: string; rules: string; failed: string; pass: string; contained: boolean; impact: string }[] = [
-  { n: 1, issue: "Consent withdrawal", rules: "R11 with R33", failed: "18 delayed requests; 7 prompts to 5 customers", pass: "99.40% · 99.9995%", contained: false, impact: "Outdated consent used; potentially unauthorised outreach" },
-  { n: 2, issue: "Duplicate response events", rules: "R26", failed: "11,700 event records", pass: "98.70%", contained: false, impact: "Distorted ROI and model feedback" },
-  { n: 3, issue: "Unmapped MCCs", rules: "R19", failed: "34,661 transactions", pass: "97.10%", contained: true, impact: "Missed cross-selling" },
-  { n: 4, issue: "Consent copies", rules: "R12", failed: "640 combinations", pass: "99.98%", contained: true, impact: "Recommendations suppressed" },
-  { n: 5, issue: "Missing income", rules: "R8", failed: "1,200 customers", pass: "97.60%", contained: true, impact: "Eligible customers excluded" },
+const RED_BARS: [string, string][] = [
+  ["R11", "Consent timing"],
+  ["R33", "Prompts after withdrawal"],
+  ["R26", "Duplicate response events"],
+  ["R19", "Unmapped merchant codes"],
+  ["R12", "Consent copies"],
+  ["R8", "Missing income"],
 ];
 
 export function Results(p: NewProps) {
@@ -254,35 +254,32 @@ export function Results(p: NewProps) {
         <span style={{ color: T.muted, fontSize: 12.5 }}>Simulated scenario, 1–30 November 2026, not MariBank data.</span>
       </div>
 
-      {/* the five issues, in priority order */}
-      <Label style={{ position: "absolute", left: X0, top: TOP + 82 }}>The five priority issues</Label>
-      <Table
-        x={X0}
-        y={y0 + 6}
-        w={tw}
-        cols={[{ h: "Issue and what it causes", w: 3.1 }, { h: "What failed", w: 2.3 }, { h: "Pass rate", w: 1.3 }, { h: "In November", w: 1.4 }]}
-        rows={ISSUES.map((i) => [
-          <div key="i" style={{ display: "flex", gap: 10, alignItems: "baseline" }}>
-            <span className="font-serif" style={{ fontSize: 22, lineHeight: 1, color: T.orange }}>{i.n}</span>
-            <span>
-              <span className="font-serif" style={{ fontSize: 17, lineHeight: 1.1, fontWeight: 400 }}>{i.issue}</span>
-              <br />
-              <span style={{ fontSize: 13, color: T.muted }}>{i.impact}</span>
-            </span>
-          </div>,
-          i.failed,
-          i.pass,
-          <div key="c" style={{ display: "flex", alignItems: "center", gap: 7, fontWeight: 700, color: i.contained ? T.green.text : T.red.text }}>
-            <span style={{ width: 9, height: 9, borderRadius: "50%", background: i.contained ? T.green.edge : T.red.edge, flexShrink: 0 }} />
-            {i.contained ? "Contained" : "Not contained"}
-          </div>,
-        ])}
-        fs={14}
-        headH={30}
-        pad="9px 12px"
-        boldFirst={false}
-        rowBg={(i) => (i % 2 ? T.white : "#FFFAF6")}
-      />
+      {/* the six red rules: pass rate against the lines, no ranking (the next slide ranks them by consequence) */}
+      <Label style={{ position: "absolute", left: X0, top: TOP + 82 }}>The six red rules: pass rate against the lines</Label>
+      {RED_BARS.map(([id, name], i) => {
+        const r = RULE(id);
+        const by = y0 + 8 + i * 56;
+        const bx = X0 + 270;
+        const bw = tw - 270 - 130;
+        const lo = 96; // the bar runs from 96% to 100%
+        const pos = (v: number) => bx + ((Math.min(100, Math.max(lo, v)) - lo) / (100 - lo)) * bw;
+        return (
+          <div key={id}>
+            <div className={sans} style={{ ...abs(X0, by, 262, 40), display: "flex", flexDirection: "column", justifyContent: "center", fontSize: 15, fontWeight: 700, lineHeight: 1.15 }}>
+              {name}
+            </div>
+            <div style={{ ...abs(bx, by + 14, bw, 12), background: T.cream, borderRadius: 6, border: `1px solid ${T.line}`, boxSizing: "border-box" }} />
+            <div style={{ ...abs(bx, by + 14, pos(passRate(r)) - bx, 12), background: T.red.edge, borderRadius: 6 }} />
+            <div style={{ ...abs(pos(r.green) - 1, by + 8, 2, 24), background: T.ink }} />
+            <div className={sans} style={{ ...abs(bx + bw + 14, by, 116, 40), display: "flex", alignItems: "center", fontSize: 15, fontWeight: 700, color: T.red.text }}>
+              {id === "R33" ? "99.9995%" : resultText(r)}
+            </div>
+          </div>
+        );
+      })}
+      <div className={sans} style={{ ...abs(X0 + 270, y0 + 8 + 6 * 56 - 2, tw - 270 - 130), fontSize: 12.5, color: T.muted }}>
+        Bars run from 96% to 100%. The black mark is the target.
+      </div>
 
       {/* why consent ranks first */}
       <div style={{ ...abs(rx, y0 + 6, rw, 355), background: T.ink, color: T.white, borderRadius: 14, padding: "20px 22px", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>

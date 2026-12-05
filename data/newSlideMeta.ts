@@ -193,7 +193,7 @@ export const NEW_META: Record<string, NewMeta> = {
     label: "Is it good enough?",
     title: "Six rules failed, and consent ranks first: seven prompts reached customers who had opted out",
     notes: [
-      "Report Section 07: Table 7 and the findings. The cell-by-cell dashboard (Figure 7) is not on this slide; every rule and its result is in the appendix (All 33 rules). Six red rules form five issues because R11 and R33 are one consent issue. Priority follows severity, not failure count: R33 passes at 99.9995%, but seven prompts reached five customers after withdrawal. Contained or uncontained is the assumed November baseline (Table 8). Financial scale can be estimated reliably only through controlled measurement, so no monetary figures are shown. All figures are illustrative.",
+      "Report Section 07: Table 7 and the findings. The cell-by-cell dashboard (Figure 7) is not on this slide; every rule and its result is in the appendix (All 33 rules). Six red rules form five issues because R11 and R33 are one consent issue. The ranking by consequence is on the next slide. Priority follows severity, not failure count: R33 passes at 99.9995%, but seven prompts reached five customers after withdrawal. Contained or uncontained is the assumed November baseline (Table 8). Financial scale can be estimated reliably only through controlled measurement, so no monetary figures are shown. All figures are illustrative.",
     ],
   },
   "new-have-gap": {
@@ -263,6 +263,43 @@ export const NEW_META: Record<string, NewMeta> = {
     notes: [
       "The second part of our rules method (Lecture 7): classify each CDE by data type. Every CDE is placed using the Data type column of the register: 2 external reference, 7 internal reference, 4 unique identifiers, 5 dates, 4 amounts and 2 others (the two indicators, C07 and C13) = 24.",
       "Each type decides the rule types it needs. Profiling findings shaped the rules: placeholders in income, default dates and the 0000 merchant code, duplicate event IDs, and bad currency formats. Counts are from the synthetic November 2026 sample.",
+    ],
+  },
+  "new-pitfalls": {
+    num: "05",
+    label: "Is it good enough?",
+    title: "Rank data quality issues by consequence, not by count: contained is not harmless",
+    notes: [
+      "About 40 seconds. Six rules failed, but they come down to five issues, and the number of bad records does not tell us which one matters most. Take the first one. Only seven prompts went to five customers after they said stop, a tiny failure rate, yet it ranks first because it reached real customers and could be a regulatory breach. Duplicate events also got through, into our reports. The other three were contained: no wrong offer went out. But look at the chain for unmapped merchant codes. The controls blocked wrong offers, and good offers were lost too. Contained is not harmless.",
+      "Report Section 08, Table 8 and Figure 8. Counts are hypothetical, in each rule’s own unit. R19 is tested against 1,195,200 transactions with a valid merchant code (about 1.2 million card transactions); 34,661 of them are unmapped, which gives 97.10%. Thresholds are the report’s two lines: R26 target 99.9%, red below 99%; R19 and R8 target 99.5%, red below 98%; R11, R33 and R12 are 100% on both lines. Consent copies and unmapped codes are contained by the decision controls. Financial scale could be estimated only through controlled measurement, so no money figures are shown.",
+    ],
+  },
+  "new-rootcause": {
+    num: "05",
+    label: "Is it good enough?",
+    title: "A root cause is only a hypothesis until the data proves it",
+    steps: 4,
+    auto: { 0: 1200, 1: 1800, 2: 2200, 3: 1600 },
+    notes: [
+      "About 40 seconds. When a rule goes red, we do not guess the cause, we test it. We gather four kinds of evidence: the source records, the system logs, the lineage, and a reconciliation of source against target. Then we walk backwards from the symptom. Here the symptom is the merchant code rule turning red. The profile is missing travel spend, because the category map does not know the new code. The card platform passed the code on, and the card scheme issued a valid code. So the break is the hop in between: the map was never updated. Across all five issues, most causes are program logic and data operations.",
+      "Report Section 08, Root Cause Analysis, and Appendix J (Table J10). Five categories: manual entry, external parties, program logic or transformation, data operations, end-user computing. Only R7 reflects manual entry. Valid new scheme codes are not an external-party error unless the supplied data proves defective. Consent copies (R12) are program logic and operations in the report: the feature store copies consent once a day, so intraday changes lag. Missing income is a fitness-for-purpose gap, not a faulty savings journey. No issue traces to end-user computing, but spreadsheets holding critical data would still need access, version and validation controls. Causes are hypotheses until owners confirm them. Numbers in brackets are the pitfalls on the previous slide.",
+    ],
+  },
+  "new-fix": {
+    num: "05",
+    label: "Is it good enough?",
+    title: "Fix the cause, prove the fix, prevent the repeat",
+    notes: [
+      "About 40 seconds. Every issue gets two fixes. The tactical fix puts the damage right now, for example suppressing outreach and adding a send-time check for consent. The strategic fix removes the weakness for good, for example one real-time consent service. Each has a named owner and a retest, and we close an issue only when the cause is validated and the control is tested. Underneath, three kinds of control keep the problem from coming back: preventive controls stop bad data entering, detective controls spot it quickly, and corrective controls put it right. AI can help with all three, but it suggests and owners approve.",
+      "Report Section 08, Table 9 and Figure 9; owners follow the CDE owners. Proposed, not achieved. Dates and supporting roles for the red and amber rules are in Appendix J (Tables J12 and J13). Retest criteria are the report’s, shortened: duplicates at or below 0.1% for two consecutive weeks (with no duplicate outcomes reported); at least 99.5% for three weekly runs (with mapping verified); at least 99.5% for a month on a stable population. A sustained pass rate counts only where the population includes the relevant events, so seeded tests supplement monitoring.",
+    ],
+  },
+  "new-app-rootcauses": {
+    num: "",
+    label: "Appendix: root causes of all 12 red and amber rules",
+    title: "Root causes of all 12 red and amber rules",
+    notes: [
+      "Report Appendix J (Tables J10, J12 and J13). Six red rules and six amber rules, with the likely cause as a hypothesis. Categories are our mapping onto the five root-cause categories; causes are hypotheses until the owners confirm them. Counts are hypothetical. Contained means a decision control stops the effect reaching the customer; R11, R33 and R26 are not contained in the assumed November baseline.",
     ],
   },
   "new-remediate": {
