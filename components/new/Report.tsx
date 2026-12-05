@@ -269,15 +269,15 @@ const AV_BG = {
 
 const SOURCES: [string, string, string, string][] = [
   ["Collected by MariBank", "Data owner, at source", "Entry validation, mandatory fields, maker-checker where needed", "/slides/maribank-logo.png"],
-  ["External: Singpass MyInfo, card schemes", "Provider, once escalated", "Validated on receipt at Gate 1; scheme releases monitored", "/logos/myinfo.png"],
-  ["Purchased: Credit Bureau Singapore", "Bureau, to contracted levels", "Quality requirements in the contract; Head of Credit Risk accountable", "/logos/cbs.png"],
+  ["External sources", "Provider, once escalated", "Validated on receipt at Gate 1; scheme releases monitored", "/logos/myinfo.png"],
+  ["Purchased data", "Bureau, to contracted levels", "Quality requirements in the contract; Head of Credit Risk accountable", "/logos/cbs.png"],
   ["Shopee (conditional)", "Shopee, under the agreement", "Consent, sharing agreement and impact assessment; DPO confirms scope", "/slides/shopee-logo.png"],
 ];
 
 export function Gaps(p: NewProps) {
   const gw = 14;
   const cw = (CW - 3 * gw) / 4;
-  const y2 = 512;
+  const y2 = 502;
   return (
     <Frame p={p}>
       <Table
@@ -288,21 +288,21 @@ export function Gaps(p: NewProps) {
         rows={GAPS3.map((g) => [<span key="i" className="font-serif" style={{ fontSize: 15, fontWeight: 400, lineHeight: 1.15 }}>{g.item}</span>, <div key="t" style={{ margin: "-3px -6px", padding: "0 10px", flex: 1, display: "flex", alignItems: "center", gap: 8, borderRadius: 8, background: AV_BG[avTone(g.av)].bg, color: AV_BG[avTone(g.av)].fg, fontWeight: 700, fontSize: 13.5 }}><span style={{ width: 8, height: 8, borderRadius: "50%", background: AV_BG[avTone(g.av)].bar, flexShrink: 0 }} />{g.av}</div>, g.gap, g.fix])}
         fs={13.5}
         headH={28}
-        pad="4px 12px"
+        pad="3px 12px"
         boldFirst={false}
         rowBg={(i) => (i % 2 ? T.white : "#FFFAF6")}
       />
       <Label style={{ position: "absolute", left: X0, top: y2 }}>Who fixes the defects at each source</Label>
       <Txt x={X0 + 330} y={y2 - 1} w={CW - 330} size={12.5} color={T.muted} italic style={{ textAlign: "right" }}>MariBank stays accountable for fitness for use, whoever supplies the data. Current-state assessment is illustrative.</Txt>
       {SOURCES.map(([src, who, how, logo], i) => (
-        <Card key={src} tone={i === 3 ? "cream" : "white"} dashed={i === 3} style={{ ...abs(X0 + i * (cw + gw), y2 + 22, cw, 100), padding: "8px 14px", borderTop: i === 3 ? undefined : `4px solid ${T.orange}` }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, height: 30 }}>
-            <div className={sans} style={{ fontSize: 12, fontWeight: 700, color: T.muted, lineHeight: 1.15, maxWidth: 140 }}>{src}</div>
+        <Card key={src} tone={i === 3 ? "cream" : "white"} dashed={i === 3} style={{ ...abs(X0 + i * (cw + gw), y2 + 22, cw, 108), padding: i === 3 ? "12px 14px 10px" : "8px 14px 10px", borderTop: i === 3 ? undefined : `4px solid ${T.orange}`, display: "flex", flexDirection: "column" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, height: 32 }}>
+            <div className={sans} style={{ fontSize: 12, fontWeight: 700, color: T.muted, lineHeight: 1.15, whiteSpace: "nowrap" }}>{src}</div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={logo} alt="" style={{ height: 28, width: "auto", maxWidth: 92, objectFit: "contain" }} />
+            <img src={logo} alt="" style={{ height: 26, width: 88, objectFit: "contain", objectPosition: "right center" }} />
           </div>
-          <div className="font-serif" style={{ fontSize: 17, lineHeight: 1.12, marginTop: 3, color: T.deep }}>{who}</div>
-          <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.25, marginTop: 3 }}>{how}</div>
+          <div className="font-serif" style={{ fontSize: 18, lineHeight: 1.1, marginTop: 8, color: T.deep }}>{who}</div>
+          <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.28, marginTop: 5 }}>{how}</div>
         </Card>
       ))}
     </Frame>
