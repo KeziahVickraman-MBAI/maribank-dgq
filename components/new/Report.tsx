@@ -1,0 +1,541 @@
+"use client";
+
+/**
+ * Slides 7 to 15 of the report-aligned deck. The final report (5 Dec) is the source for every word, number, owner and
+ * order here: Section 03 (approach), 04 (requirements, inventory, gaps, acquisition), 05 (CDEs, documentation, reference
+ * data, lifecycle) and 06 (architecture, flow, lineage, technology).
+ */
+import { useDeckNav } from "@/components/deck/Journey";
+import { Card, Chip, Frame, Label, T, X0, CW, abs, type NewProps } from "./ui";
+import { Arrow, GoChip, TOP, Table, Tag, Txt } from "./ReportUI";
+
+const sans = "font-sans";
+
+/* ------------------------------------------------------------------ 7 · approach + Daniel */
+
+export function Approach(p: NewProps) {
+  const { goId, numOf } = useDeckNav();
+  const go = (label: string, id: string) => <GoChip key={label} label={label} n={numOf(id)} onClick={() => goId(id)} />;
+  const lw = 770;
+  return (
+    <Frame p={p}>
+      {/* question 1 */}
+      <Card tone="cream" style={{ ...abs(X0, TOP, lw, 158), padding: "12px 16px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <span className="font-serif" style={{ fontSize: 34, lineHeight: 1, color: T.orange }}>1</span>
+          <span className="font-serif" style={{ fontSize: 24, lineHeight: 1.1 }}>What data do I need?</span>
+        </div>
+        <div className={sans} style={{ fontSize: 12.5, color: T.muted, marginTop: 6 }}>Produces five deliverables, from the business questions to the lineage of the three key outputs</div>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 10 }}>
+          {go("Data inventory", "new-inventory")}
+          {go("Gap assessment", "new-gaps")}
+          {go("CDE register", "new-cde")}
+          {go("Data catalogue", "new-docs")}
+          {go("Data flow and lineage", "new-flow")}
+        </div>
+      </Card>
+      <div className="font-serif" style={{ ...abs(X0 + 18, TOP + 160, 30, 22), color: T.orange, fontSize: 20, lineHeight: "22px" }}>↓</div>
+      {/* question 2 */}
+      <Card tone="cream" style={{ ...abs(X0, TOP + 184, lw, 106), padding: "12px 16px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <span className="font-serif" style={{ fontSize: 34, lineHeight: 1, color: T.orange }}>2</span>
+          <span className="font-serif" style={{ fontSize: 24, lineHeight: 1.1 }}>Is it good enough?</span>
+        </div>
+        <div className={sans} style={{ fontSize: 12.5, color: T.muted, marginTop: 6 }}>Data profiling, rules and thresholds, measurement and reporting, root cause analysis</div>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 10 }}>
+          {go("DQ dashboard", "new-results")}
+          {go("Remediation plan", "new-remediate")}
+        </div>
+      </Card>
+      {/* governed throughout */}
+      <div style={{ ...abs(X0, TOP + 302, lw, 160), border: `1.5px dashed ${T.orange}`, borderRadius: 12, padding: "12px 16px", boxSizing: "border-box" }}>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 12 }}>
+          <Label>Governed throughout</Label>
+          <span className="font-serif" style={{ fontSize: 20, lineHeight: 1.1 }}>3 · How do I control it, and who performs the controls?</span>
+        </div>
+        <div style={{ display: "flex", gap: 24, marginTop: 12 }}>
+          <div style={{ flex: 1 }}>
+            <div className={sans} style={{ fontSize: 13, fontWeight: 700 }}>How do I control it?</div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 6 }}>
+              {["DCAM", "Data policies", "Data culture"].map((c) => <Chip key={c} tone="plain">{c}</Chip>)}
+            </div>
+          </div>
+          <div style={{ flex: 1.3 }}>
+            <div className={sans} style={{ fontSize: 13, fontWeight: 700 }}>Who performs the controls?</div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 6 }}>
+              {["Data Management Office (DMO)", "Data owners and stakeholders", "Three lines of defence"].map((c) => <Chip key={c} tone="plain">{c}</Chip>)}
+            </div>
+          </div>
+        </div>
+        <div style={{ marginTop: 14 }}>{go("Owners, policies and culture", "new-stakeholders")}</div>
+      </div>
+      {/* Daniel */}
+      <div style={{ ...abs(X0 + lw + 22, TOP, CW - lw - 22, 462), background: T.orange, color: T.white, borderRadius: 14, padding: "20px 22px", boxSizing: "border-box" }}>
+        <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" }}>Our running example</div>
+        <div className="font-serif" style={{ fontSize: 44, lineHeight: 1.05, marginTop: 8 }}>
+          Meet <span style={{ fontStyle: "italic" }}>Daniel</span>
+        </div>
+        <div className={sans} style={{ fontSize: 14.5, lineHeight: 1.4, marginTop: 12 }}>
+          A Mari Savings customer who does not hold a Mari Credit Card. His debit card spend in JPY at MCC 4511 (airlines) suggests he may benefit from the Mari Credit Card, which has charged no FX fees since 1 January 2026.
+        </div>
+        {[
+          ["His payment", "Mari Debit Card, JPY, MCC 4511"],
+          ["His data", "Checked at two gates"],
+          ["His offer", "Mari Credit Card, no FX fee"],
+        ].map(([a, b], i) => (
+          <div key={a}>
+            <div className={sans} style={{ marginTop: i ? 0 : 16, background: i === 2 ? T.ink : T.white, color: i === 2 ? T.white : T.ink, borderRadius: 10, padding: "8px 12px" }}>
+              <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: i === 2 ? T.orange : T.deep }}>{a}</div>
+              <div style={{ fontSize: 14, fontWeight: 600, marginTop: 2 }}>{b}</div>
+            </div>
+            {i < 2 && <div className="font-serif" style={{ textAlign: "center", fontSize: 18, lineHeight: "20px" }}>↓</div>}
+          </div>
+        ))}
+        <div className={sans} style={{ fontSize: 13, lineHeight: 1.35, marginTop: 12 }}>We follow his data through the next slides.</div>
+      </div>
+    </Frame>
+  );
+}
+
+/* ------------------------------------------------------------------ 8 · requirements (Table 1) */
+
+const REQ = [
+  ["Who is the customer?", "Customer ID, NRIC/FIN token, linked accounts", "Incorrect customer identification or duplicate customer profiles"],
+  ["Can we contact the customer?", "Marketing consent by channel and purpose", "Unauthorised marketing, regulatory risks and customer complaints"],
+  ["Is the customer eligible?", "Date of birth, income, products held, credit standing", "Inappropriate product recommendations and potential credit or compliance risks"],
+  ["What are the customer’s needs?", "Transaction amount, currency, MCC, savings balance, in-app views", "Irrelevant recommendations and wasted marketing expenditure"],
+  ["Which offer is appropriate, and on what terms?", "Eligibility flag, offer and campaign ID", "Incorrect offers, rates or terms, resulting in reputational risk"],
+  ["How effective was the recommendation?", "Campaign ID, treatment/holdout assignment, response outcome and timestamps", "Inaccurate campaign ROI and unreliable feedback for model improvement"],
+];
+
+export function Requirements(p: NewProps) {
+  const bw = (CW - 2 * 34) / 3;
+  const chain = [
+    ["Business objectives", "KPIs such as card expenditure, product uptake and campaign ROI, and relevant regulatory obligations"],
+    ["Customer use case", "Daniel: no Mari Credit Card, but debit card spend in JPY on airlines and hotels, so the Mari Credit Card may suit him"],
+    ["Data the engine requires", "Spending behaviour, product holdings, eligibility, marketing consent and app usage, plus data to measure the offer’s effect"],
+  ];
+  return (
+    <Frame p={p}>
+      <Txt x={X0} y={TOP - 4} w={CW} size={12} weight={700} color={T.deep} style={{ letterSpacing: "0.1em", textTransform: "uppercase" }}>Working backwards, as in the Fine Revenue example discussed in class</Txt>
+      {chain.map(([h, t], i) => (
+        <div key={h}>
+          <Card tone="cream" style={{ ...abs(X0 + i * (bw + 34), TOP + 18, bw, 84), padding: "8px 14px" }}>
+            <div className={sans} style={{ fontSize: 14, fontWeight: 700 }}>{h}</div>
+            <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.3, marginTop: 3 }}>{t}</div>
+          </Card>
+          {i < 2 && <Arrow style={{ position: "absolute", left: X0 + i * (bw + 34) + bw + 6, top: TOP + 48 }} />}
+        </div>
+      ))}
+      <Table
+        x={X0}
+        y={TOP + 116}
+        w={CW}
+        cols={[{ h: "Illustrative business question", w: 2.2 }, { h: "Required data elements", w: 3 }, { h: "Potential impact of poor data quality", w: 3.4 }]}
+        rows={REQ}
+        rowBg={(i) => (i % 2 ? T.white : "#FFFAF6")}
+        pad="5px 10px"
+      />
+      <Txt x={X0} y={TOP + 116 + 28 + 6 * 41 + 10} w={CW} size={12} color={T.muted} italic>
+        Eligibility here means whether a customer meets the criteria for an invitation to apply, not formal credit approval. Because the engine uses AI, requirements also cover sensitivity, representativeness, accuracy, completeness, accessibility and coverage.
+      </Txt>
+    </Frame>
+  );
+}
+
+/* ------------------------------------------------------------------ 9 · inventory (Table 2) */
+
+const INV: { name: string; kind: string; ex: string; src: string; use: string; fresh: string; cond?: boolean }[] = [
+  { name: "Customer profile and products", kind: "Internal data domain", ex: "Customer ID, NRIC/FIN, date of birth, income, KYC status, products held", src: "CIF, core banking systems and verified MyInfo data", use: "Identity, eligibility, segments", fresh: "Daily" },
+  { name: "Card transactions and account data", kind: "Internal data domain", ex: "Amount, currency, MCC, merchant country, credit limit, days past due", src: "Card platform (Credit and Debit Card)", use: "Travel, dining and home spend; FX use", fresh: "Near real time" },
+  { name: "Savings balances", kind: "Internal data domain", ex: "End-of-day balance, salary and PayNow inflows, Fixed Deposit maturity", src: "Core banking deposit ledger", use: "Idle-cash and payday triggers", fresh: "End of day" },
+  { name: "In-app behaviour", kind: "Internal data domain", ex: "Product page views, click-throughs, notification opens", src: "App event stream", use: "Intent signals, timing of prompts", fresh: "Real time" },
+  { name: "Responses and consent", kind: "Internal data domain", ex: "Offer ID, campaign ID, treatment/holdout assignment, click, application, dismissal; consent by channel and purpose", src: "Consent and campaign platforms", use: "Suppression, caps, ROI, feedback loop", fresh: "Real time" },
+  { name: "Shopee data", kind: "Conditional external data domain", ex: "Account-link flag, Instant Checkout use, purchase category", src: "Shopee, via a governed API", use: "Richer intent for card and loan offers", fresh: "Daily", cond: true },
+  { name: "Reference and external data", kind: "Supporting data", ex: "MCC list (ISO 18245), currency (ISO 4217), product catalogue, bureau report", src: "Reference data service; Credit Bureau Singapore", use: "Standard codes; credit checks", fresh: "On release; as required for Credit Bureau data" },
+];
+
+export function Inventory(p: NewProps) {
+  return (
+    <Frame p={p}>
+      <Table
+        x={X0}
+        y={TOP}
+        w={CW}
+        cols={[{ h: "Data domain / category", w: 2.1 }, { h: "Example elements", w: 3.4 }, { h: "Proposed golden source", w: 2.4 }, { h: "Used for", w: 2.2 }, { h: "Data freshness", w: 1.5 }]}
+        rows={INV.map((r) => [
+          <span key="a"><b>{r.name}</b><span style={{ display: "block", fontWeight: 400, fontSize: 12, color: T.muted }}>{r.kind}</span></span>,
+          r.ex,
+          r.src,
+          r.use,
+          r.fresh,
+        ])}
+        rowBg={(i) => (INV[i].cond ? T.cream : i % 2 ? T.white : "#FFFAF6")}
+        rowStyle={(i) => (INV[i].cond ? { fontStyle: "italic" } : undefined)}
+        pad="5px 10px"
+        boldFirst={false}
+      />
+      <Txt x={X0} y={TOP + 28 + 7 * 52 + 12} w={CW} size={12} color={T.muted} italic>
+        Note 1: proposed golden sources are system roles, subject to confirmation of system names with MariBank, as this information is not disclosed. Note 2: the Shopee link already exists for payments, but this does not automatically authorise the use of Shopee behavioural data for hyperpersonalisation.
+      </Txt>
+    </Frame>
+  );
+}
+
+/* ------------------------------------------------------------------ 10 · gaps (Table 3) and acquisition (Table 4) */
+
+const GAPS3: { item: string; av: "Available" | "Partially available" | "Potential capability gap" | "Conditional"; gap: string; fix: string }[] = [
+  { item: "Customer, transaction and behavioural data", av: "Available", gap: "Potential fragmentation across product systems", fix: "Integrated Customer 360 and feature store" },
+  { item: "Marketing consent", av: "Partially available", gap: "Fragmented consent records and potential delays in synchronisation", fix: "Real-time consent service and send-time validation" },
+  { item: "Income and credit standing", av: "Partially available", gap: "Income data may not be available for all customers", fix: "Income verification where required and timely updates to credit standing" },
+  { item: "Reference data", av: "Partially available", gap: "Potential gaps in ownership and change controls", fix: "Critical reference data register, assigned owners and quality controls" },
+  { item: "Eligibility and decision management", av: "Potential capability gap", gap: "Limited ability to trace and reproduce historical decisions, subject to validation", fix: "Version-controlled eligibility rules and decision lineage" },
+  { item: "Campaign measurement and data quality management", av: "Potential capability gap", gap: "Integrated campaign tracking and DQ monitoring capabilities require validation", fix: "Dispatch logs, randomised holdout groups, data catalogue and DQ dashboard" },
+  { item: "Shopee behavioural data", av: "Conditional", gap: "Data access subject to permitted usage and sharing arrangements", fix: "Governed data sharing and quality validation" },
+];
+const avTone = (a: string) => (a === "Available" ? "green" : a === "Partially available" ? "amber" : a === "Conditional" ? "sand" : "red") as "green" | "amber" | "sand" | "red";
+
+const ACQ = [
+  ["Collected by MariBank", "Customer ID, consent, balances, campaign responses", "Data owners are accountable for data quality, supported by business process owners and technology custodians in implementing entry validation, mandatory fields, maker-checker controls where appropriate, and remediation at source."],
+  ["Received from external sources", "Identity data from MyInfo, merchant codes from card schemes", "Validate data upon receipt at Gate 1, monitor card scheme releases and escalate discrepancies to the relevant data providers."],
+  ["Purchased data", "Credit Bureau Singapore reports", "Establish contractual data quality requirements and service levels, validate data upon receipt and assign accountability for appropriate usage to the Head of Credit Risk."],
+  ["Intra-group data sharing (conditional)", "Shopee purchase categories", "Establish purpose-specific consent, a data-sharing agreement and an approved impact assessment. Shopee addresses source-related defects, while MariBank’s Data Protection Officer confirms the permitted scope of usage."],
+];
+
+export function Gaps(p: NewProps) {
+  const lw = 660;
+  const rx = X0 + lw + 16;
+  const rw = CW - lw - 16;
+  return (
+    <Frame p={p}>
+      <Label style={{ position: "absolute", left: X0, top: TOP - 4 }}>Existing data and capabilities against what the engine needs (illustrative)</Label>
+      <Table
+        x={X0}
+        y={TOP + 18}
+        w={lw}
+        cols={[{ h: "Data or capability", w: 2 }, { h: "Assumed availability", w: 1.75 }, { h: "Key gap", w: 2.4 }, { h: "Proposed enhancement", w: 2.5 }]}
+        rows={GAPS3.map((g) => [g.item, <Tag key="t" tone={avTone(g.av)}>{g.av}</Tag>, g.gap, g.fix])}
+        fs={12}
+        headH={36}
+        pad="5px 8px"
+      />
+      <Label style={{ position: "absolute", left: rx, top: TOP - 4 }}>How data is acquired decides who controls its quality</Label>
+      <Table
+        x={rx}
+        y={TOP + 18}
+        w={rw}
+        cols={[{ h: "Acquisition method", w: 1.8 }, { h: "Examples", w: 1.7 }, { h: "Data quality responsibilities", w: 3.6 }]}
+        rows={ACQ}
+        fs={12}
+        headH={36}
+        pad="6px 8px"
+        rowStyle={(i) => (i === 3 ? { fontStyle: "italic", background: T.cream } : undefined)}
+      />
+      <Txt x={rx} y={TOP + 18 + 36 + 4 * 92 + 22} w={rw} size={12} color={T.muted} italic>
+        While external data providers are responsible for remediating source-related defects, MariBank remains accountable for ensuring that externally obtained data is fit for its intended use.
+      </Txt>
+    </Frame>
+  );
+}
+
+/* ------------------------------------------------------------------ 11 · CDEs */
+
+const OWNERS5 = [
+  ["Customer identity (C01–C03)", "Consumer Banking (C01); Operations/KYC (C02–C03)", "CIF, incorporating verified MyInfo data"],
+  ["Income (C04–C05)", "Head of Credit Risk", "Credit application system"],
+  ["Credit standing (C06)", "Head of Credit Risk", "Card and loan platforms"],
+  ["Marketing consent (C07–C10)", "Head of Marketing, with DPO oversight", "Consent platform"],
+  ["Product holdings (C11–C12)", "Head of Consumer Banking", "CIF product records"],
+  ["Offer eligibility (C13–C14)", "NBA product owner", "Rules engine"],
+  ["Prompt dispatch (C23)", "Head of Marketing", "Messaging gateway log"],
+  ["Card transactions (C15–C18)", "Head of Cards", "Card platform"],
+  ["Savings balances (C19)", "Head of Deposits", "Core banking ledger"],
+  ["Offer responses (C20–C22, C24)", "Head of Marketing", "App events and campaign platform"],
+];
+const CRIT = ["Regulatory data", "Information security / privacy", "Reporting level", "Reputational impact", "Financial impact", "Enterprise performance", "Operational risk", "Risk management"];
+
+export function Cdes(p: NewProps) {
+  const fw = (CW - 4 * 28) / 5;
+  const funnel = [
+    ["~40", "candidate data elements identified in Section 04"],
+    ["8", "criteria and the proposed selection rule"],
+    ["22 + 2", "standard selections and owner overrides (C10, C14)"],
+    ["24", "CDEs organised into ten groups"],
+    ["15 · 9", "Tier 1 and Tier 2 CDEs"],
+  ];
+  const lw = 560;
+  const rx = X0 + lw + 20;
+  const rw = CW - lw - 20;
+  return (
+    <Frame p={p}>
+      {funnel.map(([big, t], i) => (
+        <div key={big}>
+          <Card tone={i === 4 ? "dark" : "cream"} style={{ ...abs(X0 + i * (fw + 28), TOP - 6, fw, 64), padding: "4px 10px", textAlign: "center", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+            <div className="font-serif" style={{ fontSize: 24, lineHeight: 1, color: i === 4 ? T.white : T.deep }}>{big}</div>
+            <div className={sans} style={{ fontSize: 12, lineHeight: 1.2, marginTop: 2 }}>{t}</div>
+          </Card>
+          {i < 4 && <Arrow style={{ position: "absolute", left: X0 + i * (fw + 28) + fw + 5, top: TOP + 14 }} />}
+        </div>
+      ))}
+      {/* left: criteria, selection rules, tiers */}
+      <div style={{ ...abs(X0, TOP + 66, lw), display: "flex", flexWrap: "wrap", gap: 5 }}>
+        {CRIT.map((c, i) => (
+          <Chip key={c} tone="cde"><b>{i + 1}</b> {c}</Chip>
+        ))}
+      </div>
+      <Txt x={X0} y={TOP + 152} w={lw} size={12.5}>
+        <b>Standard selection:</b> a data element is a CDE if it meets at least three criteria, including at least one of regulatory data, information security/privacy, or financial impact.
+      </Txt>
+      <Txt x={X0} y={TOP + 194} w={lw} size={12.5}>
+        <b>Data owner override:</b> a data element may still qualify where a single consequence is sufficiently material (illustratively, losses above S$100,000 annually). The DMO approves, with the rationale documented. C10 consent timestamp and C14 eligibility rule version qualify this way.
+      </Txt>
+      <Card tone="dark" style={{ ...abs(X0, TOP + 266, lw, 100), padding: "8px 14px" }}>
+        <div className="font-serif" style={{ fontSize: 20, lineHeight: 1 }}><span style={{ color: T.orange }}>Tier 1</span> <span className={sans} style={{ fontSize: 12, fontWeight: 700 }}>15 CDEs</span></div>
+        <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.3, marginTop: 4 }}>Defects could directly compromise customer identity, mandatory eligibility, regulatory compliance, customer protection or decision traceability. Failures go to the accountable owner the same day. Example: C23 prompt dispatch timestamp supports traceability of offer delivery.</div>
+      </Card>
+      <Card tone="peach" style={{ ...abs(X0, TOP + 372, lw, 100), padding: "8px 14px" }}>
+        <div className="font-serif" style={{ fontSize: 20, lineHeight: 1 }}><span style={{ color: T.deep }}>Tier 2</span> <span className={sans} style={{ fontSize: 12, fontWeight: 700 }}>9 CDEs</span></div>
+        <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.3, marginTop: 4 }}>Mainly support features, analytics and performance measurement; monitored daily and reviewed weekly by data stewards. Example: C24 response receipt timestamp supports campaign performance measurement. A Tier 2 defect in a shared mapping table gets Tier 1 treatment.</div>
+      </Card>
+      {/* right: Table 5 */}
+      <Table
+        x={rx}
+        y={TOP + 66}
+        w={rw}
+        cols={[{ h: "CDE group", w: 2.5 }, { h: "Proposed accountable owner", w: 3 }, { h: "Proposed golden source", w: 2.4 }]}
+        rows={OWNERS5}
+        fs={12}
+        headH={28}
+        pad="4px 8px"
+        rowBg={(i) => (i < 7 ? "#FFFAF6" : T.white)}
+      />
+      <Txt x={rx} y={TOP + 66 + 28 + 10 * 30 + 12} w={rw} size={12} color={T.muted} italic>Groups are for presentation; ownership and golden sources apply to each individual CDE.</Txt>
+    </Frame>
+  );
+}
+
+/* ------------------------------------------------------------------ 12 · documentation + lifecycle */
+
+const DOCS = [
+  { h: "Business glossary", k: "Business meaning", t: "A four-digit card-scheme code identifying the merchant’s business activity, used to classify customer expenditure.", f: "Proposed approval: Head of Cards" },
+  { h: "Data dictionary", k: "Technical specification", t: "Obtained from the card platform as received from the card scheme; based on ISO 18245; four-digit format; near-real-time availability; mapped to spending categories using reference table RD01.", f: "Proposed maintenance: data steward and reference data team" },
+  { h: "CDE register", k: "Rationale for control", t: "C18, classified as Tier 2 based on criteria 4, 5, 6, 7 and 8. Subject to DQ rules R18 (conformity) and R19 (mapping coverage), with documented thresholds, ownership and lineage.", f: "Proposed approval: Head of Cards" },
+];
+const LIFE = [
+  ["Create", "Capture data at source, including verified MyInfo information during onboarding and consent through the relevant customer channel."],
+  ["Store", "Preserve required source records, tokenise sensitive identifiers and establish appropriate storage and access controls."],
+  ["Use", "Generate customer features and recommendations, recording relevant decision inputs and rule versions to support traceability."],
+  ["Share", "Provide authorised data and insights to relevant business teams. Shopee data sharing remains conditional upon approved arrangements."],
+  ["Retain", "Retain decision and consent records as required for business, regulatory and audit purposes."],
+  ["Dispose", "Securely dispose of data when retention obligations and legitimate purposes have ended. Withdrawal of consent stops marketing use; records may be kept where retention obligations remain."],
+];
+
+export function Documentation(p: NewProps) {
+  const cw = (CW - 2 * 16) / 3;
+  const lw = (CW - 5 * 6) / 6;
+  return (
+    <Frame p={p}>
+      <Txt x={X0} y={TOP - 4} w={CW} size={13.5}>
+        <b>One data element, three artefacts.</b> The Merchant Category Code (CDE C18) is how the engine classifies spending into travel, dining and household categories. A wrong classification could mean inappropriate recommendations or missed cross-selling.
+      </Txt>
+      {DOCS.map((d, i) => (
+        <Card key={d.h} tone="peach" style={{ ...abs(X0 + i * (cw + 16), TOP + 40, cw, 178), padding: "12px 16px" }}>
+          <div className={sans} style={{ fontSize: 15, fontWeight: 700, color: T.deep }}>{d.h}</div>
+          <Label style={{ marginTop: 6, color: T.muted }}>{d.k}</Label>
+          <div className={sans} style={{ fontSize: 13, lineHeight: 1.35, marginTop: 6 }}>{d.t}</div>
+          <div className={sans} style={{ position: "absolute", left: 16, right: 16, bottom: 10, borderTop: `1px solid ${T.line}`, paddingTop: 6, fontSize: 12, fontStyle: "italic", color: T.muted }}>{d.f}</div>
+        </Card>
+      ))}
+      <Label style={{ position: "absolute", left: X0, top: TOP + 238 }}>Proposed lifecycle controls</Label>
+      {LIFE.map(([h, t], i) => (
+        <div key={h} style={abs(X0 + i * (lw + 6), TOP + 262, lw)}>
+          <div className={sans} style={{ background: i === 5 ? T.ink : T.orange, color: T.white, fontWeight: 700, fontSize: 14, textAlign: "center", lineHeight: "32px", borderRadius: 4, clipPath: "polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%)" }}>{h}</div>
+          <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.32, marginTop: 8 }}>{t}</div>
+        </div>
+      ))}
+      <Txt x={X0} y={TOP + 262 + 170} w={CW} size={12.5}>
+        Each CDE is then built into the data flow documentation, with its lineage, quality rules and monitoring thresholds.
+      </Txt>
+    </Frame>
+  );
+}
+
+/* ------------------------------------------------------------------ 13 · critical reference data and computed fields */
+
+const CRD = [
+  { id: "RD01", name: "MCC-to-category mapping", owner: "Head of Cards", check: "Coverage (R19) daily; a steward reviews a sample of 200 mapped codes monthly; weekly drift check", fail: "A wrong mapping is systematic: affected features frozen the same day" },
+  { id: "RD02", name: "Foreign exchange rates", owner: "Head of Finance", check: "Compared daily, before the feature run, with a second independent source (±1%, illustrative)", fail: "Feature run held for that currency" },
+  { id: "RD03", name: "Cashback rates", owner: "Head of Cards", check: "Rates equal the published product terms; recalculated cashback equals posted cashback, monthly", fail: "Cashback posting stopped for the affected category" },
+  { id: "RD04", name: "Eligibility rule parameters", owner: "NBA product owner; Risk and Compliance approve", check: "Production parameters equal the approved version; boundary test pack (R24), daily and on every change", fail: "Rule version suspended" },
+];
+
+export function RefData(p: NewProps) {
+  const cw = (CW - 3 * 14) / 4;
+  const hw = (CW - 16) / 2;
+  return (
+    <Frame p={p}>
+      <Txt x={X0} y={TOP - 4} w={CW} size={13}>
+        A single incorrect mapping or rate can affect every transaction or customer record that relies on it. A coverage check alone would not catch a mapping that exists but is wrong.
+      </Txt>
+      {CRD.map((c, i) => (
+        <Card key={c.id} tone="peach" style={{ ...abs(X0 + i * (cw + 14), TOP + 38, cw, 214), padding: "10px 14px" }}>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
+            <span className="font-serif" style={{ fontSize: 22, color: T.deep }}>{c.id}</span>
+            <span className={sans} style={{ fontSize: 13.5, fontWeight: 700, lineHeight: 1.15 }}>{c.name}</span>
+          </div>
+          <div className={sans} style={{ fontSize: 13, marginTop: 8 }}><b>Owner:</b> {c.owner}</div>
+          <div className={sans} style={{ fontSize: 13.5, lineHeight: 1.32, marginTop: 8 }}><b>Control:</b> {c.check}</div>
+          <div className={sans} style={{ fontSize: 13.5, lineHeight: 1.32, marginTop: 8 }}><b style={{ color: T.deep }}>If it fails:</b> {c.fail}</div>
+        </Card>
+      ))}
+      <Card tone="cream" style={{ ...abs(X0, TOP + 266, hw, 146), padding: "12px 16px" }}>
+        <div className={sans} style={{ fontSize: 16, fontWeight: 700 }}>Computed fields: controlled through inputs and logic</div>
+        <div className={sans} style={{ fontSize: 14, lineHeight: 1.4, marginTop: 8 }}>
+          SGD-equivalent spend and 90-day spending proportions are governed through controls over their inputs, computation logic, regression testing and recomputation checks. Model-generated propensity scores are also subject to model risk management.
+        </div>
+      </Card>
+      <Card tone="cream" style={{ ...abs(X0 + hw + 16, TOP + 266, hw, 146), padding: "12px 16px" }}>
+        <div className={sans} style={{ fontSize: 16, fontWeight: 700 }}>The eligibility flag is still a CDE</div>
+        <div className={sans} style={{ fontSize: 14, lineHeight: 1.4, marginTop: 8 }}>
+          Although it is derived, the offer eligibility flag is registered as a CDE because it directly decides whether an offer may proceed. The rules engine is its system of record, and its criteria are set out in Appendix G.
+        </div>
+      </Card>
+      <div className={sans} style={{ ...abs(X0, TOP + 430, CW, 48), display: "flex", alignItems: "center", background: T.ink, color: T.white, borderRadius: 10, padding: "0 22px", boxSizing: "border-box", fontSize: 16, lineHeight: 1.3, fontStyle: "italic" }}>
+        <span className="font-serif">Data criticality is set by business consequence, not by whether the data is captured, referenced or computed.</span>
+      </div>
+    </Frame>
+  );
+}
+
+/* ------------------------------------------------------------------ 14 · architecture (Figure 2) */
+
+export function Architecture(p: NewProps) {
+  const gw = 34;
+  const gap = 8;
+  // column widths: 1, 2, gate, 3, 4, gate, 5
+  const u = (CW - 2 * gw - 6 * gap) / 8.4;
+  const w = [u, u, u * 2.1, u * 1.9, u * 1.4];
+  let x = X0;
+  const pos: number[] = [];
+  const gatePos: number[] = [];
+  w.forEach((ww, i) => {
+    pos.push(x);
+    x += ww + gap;
+    if (i === 1 || i === 3) { gatePos.push(x); x += gw + gap; }
+  });
+  const top = TOP + 24;
+  const bh = 262;
+  const groups: [string, number, number][] = [["Capture", pos[0], pos[1] + w[1] - pos[0]], ["Curate", pos[2], w[2]], ["Consume", pos[3], pos[4] + w[4] - pos[3]]];
+  const layers = [
+    ["1 · Data sources", "Systems of record: core banking and deposit ledger, card platform, CIF with MyInfo, consent platform, app events, reference data"],
+    ["2 · Data acquisition", "Batch, APIs, event streaming and CDC; schema, mandatory-field and valid-value checks; NRIC/FIN tokenised; defective records quarantined"],
+    ["3 · Integration and preparation", ""],
+    ["4 · Decide", "Data services feed the NBA engine: preliminary eligibility screen; approved rules; propensity scoring and ranking; arbitration and frequency caps; may suppress an offer"],
+    ["5 · Deliver", "Personalised offers and insights; analytics and reports; decision, rule version and responses logged; human review of exceptions"],
+  ];
+  const curate: [string, string][] = [["Raw zone", "as received, secured"], ["Curation", "cleanse, standardise, match to one Customer ID"], ["Enterprise zone", "Customer 360"], ["Provisioning", "reference mappings, SGD, aggregation, features"], ["For-purpose zone", "NBA feature store"]];
+  return (
+    <Frame p={p}>
+      {groups.map(([g, gx, gww]) => (
+        <div key={g} className={sans} style={{ ...abs(gx, TOP - 4, gww, 22), background: T.peach, borderRadius: 6, textAlign: "center", fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: T.deep, lineHeight: "22px" }}>{g}</div>
+      ))}
+      {layers.map(([h, t], i) => (
+        <Card key={h} tone="cream" style={{ ...abs(pos[i], top, w[i], bh), padding: "10px 10px" }}>
+          <div className={sans} style={{ fontSize: 13, fontWeight: 700, lineHeight: 1.15 }}>{h}</div>
+          {i === 2 ? (
+            <div className={sans} style={{ fontSize: 12, lineHeight: 1.28, marginTop: 6 }}>
+              {curate.map(([a, b]) => (
+                <div key={a} style={{ marginBottom: 3 }}><b style={{ color: T.deep }}>› {a}:</b> {b}</div>
+              ))}
+              <div style={{ color: T.muted, marginTop: 4, borderTop: `1px solid ${T.line}`, paddingTop: 4 }}>Reconciled to source; match exceptions to data stewards</div>
+            </div>
+          ) : (
+            <div className={sans} style={{ fontSize: 12, lineHeight: 1.3, marginTop: 6 }}>{t}</div>
+          )}
+        </Card>
+      ))}
+      {[["Gate 1 · incoming data quality", gatePos[0]], ["Gate 2 · final eligibility and consent", gatePos[1]]].map(([t, gx]) => (
+        <div key={String(t)} style={{ ...abs(gx as number, top, gw, bh), background: T.orange, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <span className={sans} style={{ writingMode: "vertical-rl", transform: "rotate(180deg)", color: T.white, fontSize: 12, fontWeight: 700, whiteSpace: "nowrap" }}>{t as string}</span>
+        </div>
+      ))}
+      <Txt x={X0} y={top + bh + 8} w={CW} size={12.5}>
+        <b style={{ color: T.deep }}>↺ Feedback.</b> Responses and performance data return to Capture for performance measurement; they are validated before any controlled model retraining.
+      </Txt>
+      <div className={sans} style={{ ...abs(X0, top + bh + 34, CW, 36), border: `1.5px dashed ${T.orange}`, borderRadius: 10, display: "flex", alignItems: "center", gap: 14, padding: "0 14px", boxSizing: "border-box", fontSize: 12.5 }}>
+        <Label>Governed throughout</Label>
+        {["Data governance and management", "Metadata management", "Data quality controls", "Data security and authorised access", "Auditability and monitoring"].map((c) => <span key={c}>{c}</span>)}
+      </div>
+      <Txt x={X0} y={top + bh + 84} w={(CW - 20) / 2} size={12.5}>
+        <b>Two gates, two risks.</b> Gate 1 validates incoming data against quality rules before downstream use. Gate 2 repeats the eligibility and current-consent check immediately before dispatch, because data that passed Gate 1 may no longer be fit at the point of decision: a consent record becomes outdated once consent is withdrawn.
+      </Txt>
+      <Txt x={X0 + (CW + 20) / 2} y={top + bh + 84} w={(CW - 20) / 2} size={12.5}>
+        <b>Golden sources.</b> Before designating the proposed systems as golden sources, MariBank should validate their governance: business sign-off of documentation and testing, maintained source-to-target mappings, integrity checks, reconciliation of key data elements and, where end-user computing is involved, compliance with the EUC policy. A source system alone is not a golden source.
+      </Txt>
+    </Frame>
+  );
+}
+
+/* ------------------------------------------------------------------ 15 · end-to-end flow, lineage, technology */
+
+const STAGES = [
+  ["Capture", "A Mari Debit Card transaction posted in JPY with MCC 4511 (airlines). The card platform streams it; Gate 1 validates the MCC against the ISO 18245 code list and the currency against ISO 4217. Failing records are quarantined, not passed to the model."],
+  ["Curate", "The transaction is linked to Daniel’s Customer ID, converted into SGD using approved FX reference data and classified as travel through the MCC-to-category mapping (RD01). The feature store updates the 90-day share of overseas spending."],
+  ["Decide", "The engine weighs the Mari Credit Card against alternatives such as Mari Invest, under approved rules: verified age, no card held, no days past due, and income. MAS requires annual income of at least S$30,000 for card applicants aged 55 or under, so we propose screening on verified income before inviting the customer: an internal policy, not a legal requirement for the invitation. Arbitration applies the proposed 14-day frequency cap."],
+  ["Deliver", "Gate 2 validates eligibility and current marketing consent before dispatch; Daniel then sees the Mari Credit Card’s no-FX-fee offer. Clicks or dismissals are recorded against the offer ID and fed back for performance measurement and controlled model improvement."],
+];
+const OUTPUTS = [
+  ["Offer eligibility flag: compliance and customer protection", "For the Mari Credit Card invitation, the flag is “yes” only if five computed checks pass: identity, consent, date of birth, income, product holdings and credit standing feed them. It is distinct from the final send-time check at Gate 2."],
+  ["NBA recommendation: commercial effectiveness", "Transaction and financial data become the features that rank offers: FX conversion into SGD spend, an MCC lookup (RD01) for the 90-day travel share, and aggregation into the 30-day average balance."],
+  ["Campaign ROI: reliability of financial measurement", "Customers are assigned at random to treatment or holdout before delivery; the difference in application rates gives incremental applications, valued at a net contribution that excludes promotion cost, so cost is deducted once."],
+];
+const TECH = [
+  ["Understanding the data", "Data inventory, business glossary, data dictionary, CDE register, golden sources, ownership and automated lineage"],
+  ["Trusting the data", "Data profiling, DQ rules, dashboards, auditability and exception management"],
+  ["Using the data", "Data pipelines, preparation, analytics, feature generation and authorised access"],
+];
+
+export function Flow(p: NewProps) {
+  const lw = 566;
+  const rx = X0 + lw + 20;
+  const rw = CW - lw - 20;
+  const hs = [88, 86, 150, 86];
+  let y = TOP - 4;
+  const tw = (rw - 20) / 3;
+  return (
+    <Frame p={p}>
+      {STAGES.map(([h, t], i) => {
+        const yy = y;
+        y += hs[i] + 8;
+        return (
+          <Card key={h} tone={i === 3 ? "peach" : "cream"} style={{ ...abs(X0, yy, lw, hs[i]), padding: "8px 12px", display: "flex", gap: 10 }}>
+            <span className="font-serif" style={{ fontSize: 26, lineHeight: 1, color: T.orange }}>{i + 1}</span>
+            <div>
+              <div className={sans} style={{ fontSize: 13.5, fontWeight: 700 }}>{h}</div>
+              <div className={sans} style={{ fontSize: 12, lineHeight: 1.28, marginTop: 2 }}>{t}</div>
+            </div>
+          </Card>
+        );
+      })}
+      <Txt x={X0} y={y + 2} w={lw} size={12} color={T.muted} italic>The frequency cap and marketing eligibility requirements are proposed parameters, subject to approval by Product, Risk and Compliance, and stored as a versioned rule set.</Txt>
+      <Label style={{ position: "absolute", left: rx, top: TOP - 4 }}>Lineage of the three key outputs</Label>
+      {OUTPUTS.map(([h, t], i) => (
+        <Card key={h} tone="white" style={{ ...abs(rx, TOP + 16 + i * 84, rw, 78), padding: "7px 12px", borderLeft: `4px solid ${T.orange}` }}>
+          <div className={sans} style={{ fontSize: 13, fontWeight: 700 }}>{h}</div>
+          <div className={sans} style={{ fontSize: 12, lineHeight: 1.27, marginTop: 2 }}>{t}</div>
+        </Card>
+      ))}
+      <Label style={{ position: "absolute", left: rx, top: TOP + 272 }}>Technology requirements</Label>
+      {TECH.map(([h, t], i) => (
+        <Card key={h} tone="cream" style={{ ...abs(rx + i * (tw + 10), TOP + 292, tw, 104), padding: "7px 10px" }}>
+          <div className={sans} style={{ fontSize: 12.5, fontWeight: 700 }}>{h}</div>
+          <div className={sans} style={{ fontSize: 12, lineHeight: 1.25, marginTop: 2 }}>{t}</div>
+        </Card>
+      ))}
+      <Txt x={rx} y={TOP + 402} w={rw} size={12}>
+        Informatica is strong on data quality checks and Collibra on the catalogue and governance; some firms run both. Ab Initio merits further evaluation for integrated data quality, metadata and automated lineage. With no clear market winner, selection should weigh functional coverage, integration, costs, scalability and local support.
+      </Txt>
+    </Frame>
+  );
+}
+
