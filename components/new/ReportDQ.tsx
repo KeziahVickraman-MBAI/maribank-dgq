@@ -7,8 +7,8 @@
  */
 import { COUNTS, DIMENSIONS, RULE, RULES, passRate, resultText, statusOf } from "@/data/dq";
 import { POPULATION, fmtInt, fmtMillions } from "@/data/config";
-import { Card, Frame, Gate, InsightBar, Label, STATUS_STYLE, StatusTag, T, X0, CW, abs, type NewProps } from "./ui";
-import { Arrow, TOP, Table, Tag, Txt } from "./ReportUI";
+import { Card, Frame, Gate, Label, STATUS_STYLE, StatusTag, T, X0, CW, abs, type NewProps } from "./ui";
+import { Arrow, TOP, Table, Tag } from "./ReportUI";
 
 const sans = "font-sans";
 
@@ -110,29 +110,26 @@ export function DqMethod(p: NewProps) {
 
 /* ------------------------------------------------------------------ 17 · thresholds and controls */
 
-/** Lecture 7 standard band: 95% and up is "Very good". The line is only shown while it is true of every rule. */
-const VERY_GOOD = 95;
 
 export function Controls(p: NewProps) {
   const r12 = RULE("R12");
-  const lowest = Math.min(...RULES.map(passRate));
-  const allVeryGood = lowest >= VERY_GOOD;
   const s = p.step; // 0 start, 1 record travels and is blocked, 2 gauge fills and turns red
   const half = (CW - 16) / 2;
-  const py = TOP + 90;
+  const py = TOP + 60;
   const ph = 200;
   const track = { x: 30, w: 330 };
   const ty = 112;
   return (
     <Frame p={p}>
-      <Card tone="peach" style={{ ...abs(X0, TOP - 6, half, 88), padding: "8px 14px" }}>
-        <div className={sans} style={{ fontSize: 13.5, fontWeight: 700, color: T.deep }}>Record- and process-level controls</div>
-        <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.3, marginTop: 3 }}>Critical Tier 1 decision controls operate fail-closed: a customer without established consent gets no offer. R24 samples and can suspend a rule version; R33 detects late prompts; R21 checks snapshot timing.</div>
-      </Card>
-      <Card tone="peach" style={{ ...abs(X0 + half + 16, TOP - 6, half, 88), padding: "8px 14px" }}>
-        <div className={sans} style={{ fontSize: 13.5, fontWeight: 700, color: T.deep }}>Population-level reporting thresholds</div>
-        <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.3, marginTop: 3 }}>These trigger remediation: green at or above the green threshold, amber at or above red but below green, red below the red threshold. Eleven zero-tolerance rules set both at 100%.</div>
-      </Card>
+      {[
+        ["Record level", "stops the bad record", "Tier 1 controls fail closed: no established consent, no offer."],
+        ["Population level", "shows how healthy the data is", "Green, amber or red against set thresholds; red triggers a fix by the owner."],
+      ].map(([a, b2, c], i) => (
+        <div key={a} style={{ ...abs(X0 + i * (half + 16), TOP - 6, half, 58) }}>
+          <div className="font-serif" style={{ fontSize: 22, lineHeight: 1.1 }}><span style={{ color: T.orange }}>{a}</span> {b2}</div>
+          <div className={sans} style={{ fontSize: 14, lineHeight: 1.3, marginTop: 5, color: T.muted }}>{c}</div>
+        </div>
+      ))}
 
       {/* left: record-level control */}
       <Card tone="white" style={{ ...abs(X0, py, half, ph), padding: "10px 16px", overflow: "hidden" }}>
@@ -187,19 +184,40 @@ export function Controls(p: NewProps) {
         </div>
       </Card>
 
-      {/* consent timing */}
-      <Card tone="cream" style={{ ...abs(X0, py + ph + 10, CW, 100), padding: "8px 16px" }}>
-        <Label>Consent timing: three times kept apart</Label>
-        <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.32, marginTop: 4 }}>
-          <b>Request time</b> is when the customer asked to withdraw. <b>Effective time (C10)</b> is when the withdrawal takes effect; by policy it equals the request time. <b>Engine update time</b> is when the engine’s copy changed. <b>R11</b> measures propagation from request to engine update against a proposed 24-hour internal service level, not a statutory deadline. <b>R33</b> compares each prompt’s dispatch time (C23) with the effective time in the consent platform, so a prompt sent during a propagation delay is caught.
-        </div>
+      {/* consent timing: four moments on one line */}
+      <Card tone="cream" style={{ ...abs(X0, py + ph + 12, CW, 182), padding: "10px 20px" }}>
+        <Label>Consent timing: four moments, and the two rules that watch them</Label>
+        {(() => {
+          const xs = [110, 410, 710, 1010];
+          const lineY = 86;
+          const nodes: [string, string][] = [
+            ["Request time", "The customer asks to withdraw"],
+            ["Effective time (C10)", "Takes effect; same as the request"],
+            ["Engine update time", "The engine’s copy of consent changes"],
+            ["Prompt sent (C23)", "A marketing prompt is dispatched"],
+          ];
+          return (
+            <div style={{ position: "relative", height: 144, marginTop: 8 }}>
+              <div style={{ position: "absolute", left: 20, right: 20, top: lineY, height: 2, background: T.line }} />
+              {/* R11: request to engine update */}
+              <div className={sans} style={{ position: "absolute", left: xs[0], top: 22, width: xs[2] - xs[0], height: 14, borderTop: `3px solid ${T.orange}`, borderLeft: `3px solid ${T.orange}`, borderRight: `3px solid ${T.orange}`, borderRadius: "6px 6px 0 0", boxSizing: "border-box" }} />
+              <div className={sans} style={{ position: "absolute", left: xs[0], top: 2, width: xs[2] - xs[0], textAlign: "center", fontSize: 13, fontWeight: 700, color: T.deep }}>R11 · request to engine update within 24 hours</div>
+              {/* R33: effective time to prompt */}
+              <div style={{ position: "absolute", left: xs[1], top: 58, width: xs[3] - xs[1], height: 14, borderTop: `3px solid ${T.red.edge}`, borderLeft: `3px solid ${T.red.edge}`, borderRight: `3px solid ${T.red.edge}`, borderRadius: "6px 6px 0 0", boxSizing: "border-box" }} />
+              {nodes.map(([h, g], i) => (
+                <div key={h}>
+                  <div style={{ position: "absolute", left: xs[i] - 8, top: lineY - 7, width: 16, height: 16, borderRadius: "50%", background: i === 3 ? T.red.edge : T.orange, border: `3px solid ${T.cream}`, boxSizing: "content-box" }} />
+                  <div className={sans} style={{ position: "absolute", left: xs[i] - 120, top: lineY + 14, width: 240, textAlign: "center" }}>
+                    <div style={{ fontSize: 14, fontWeight: 700 }}>{h}</div>
+                    <div style={{ fontSize: 13, lineHeight: 1.25, color: T.muted, marginTop: 2 }}>{g}</div>
+                  </div>
+                </div>
+              ))}
+              <div className={sans} style={{ position: "absolute", left: xs[1], top: 38, width: xs[3] - xs[1], textAlign: "center", fontSize: 13, fontWeight: 700, color: T.red.text }}>R33 · no prompt after the effective time</div>
+            </div>
+          );
+        })()}
       </Card>
-      {allVeryGood ? (
-        <Txt x={X0} y={py + ph + 118} w={CW} size={14}>
-          All {COUNTS.rules} rules would score <b>“Very good”</b> on the Lecture 7 band ({VERY_GOOD}% and up; the lowest is {lowest.toFixed(2)}%), yet <b style={{ color: T.red.text }}>{COUNTS.red} are red</b>. The standard band is from Lecture 7, not the report.
-        </Txt>
-      ) : null}
-      <InsightBar style={abs(X0, py + ph + 146, CW, 40)}>Only record-level controls stop bad data reaching a customer; the dashboard shows how healthy the process is.</InsightBar>
     </Frame>
   );
 }
