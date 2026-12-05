@@ -278,8 +278,6 @@ export const NEW_META: Record<string, NewMeta> = {
     num: "06",
     label: "Remediation and prevention",
     title: "A root cause is only a hypothesis until the data proves it",
-    steps: 4,
-    auto: { 0: 1200, 1: 1800, 2: 2200, 3: 1600 },
     notes: [
       "About 40 seconds. When a rule goes red, we do not guess the cause, we test it. We gather four kinds of evidence: the source records, the system logs, the lineage, and a reconciliation of source against target. Then we walk backwards from the symptom. Here the symptom is the merchant code rule turning red. The profile is missing travel spend, because the category map does not know the new code. The card platform passed the code on, and the card scheme issued a valid code. So the break is the hop in between: the map was never updated. Across all five issues, most causes are program logic and data operations.",
       "Report Section 08, Root Cause Analysis, and Appendix J (Table J10). Five categories: manual entry, external parties, program logic or transformation, data operations, end-user computing. Only R7 reflects manual entry. Valid new scheme codes are not an external-party error unless the supplied data proves defective. Consent copies (R12) are program logic and operations in the report: the feature store copies consent once a day, so intraday changes lag. Missing income is a fitness-for-purpose gap, not a faulty savings journey. No issue traces to end-user computing, but spreadsheets holding critical data would still need access, version and validation controls. Causes are hypotheses until owners confirm them. Numbers in brackets are the pitfalls on the previous slide.",
@@ -317,7 +315,7 @@ export const NEW_META: Record<string, NewMeta> = {
     title: "Follow Daniel, one customer, from his payment to his offer",
     notes: [
       "Daniel is the customer we follow. He is a Mari Savings customer with no credit card, and he pays for a flight in yen with his Mari Debit Card (MCC 4511, airlines). The end product for him is the 0% FX fee Mari Credit Card offer, shown only if his data is right and his consent is on file.",
-      "The next slides follow his data: what we hold and which fields matter, what each one means and how his record flows through two gates; then the policies, culture and owners that keep those controls binding; then where the data fails in our test, and how each failure is fixed. Daniel is a character in our deck, not in the report: the click-through on the data flow slide is his story.",
+      "The next slides follow his data: what we hold and which fields matter, what each one means and how his record flows through two gates; then the policies, culture and owners that keep those controls binding; then where the data fails in our test, and how each failure is fixed. Daniel is a character in our deck, not in the report: the walk-back on the data flow slide is his story.",
     ],
   },
   "new-rollout": {

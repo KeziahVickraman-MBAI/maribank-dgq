@@ -189,7 +189,7 @@ const CATEGORIES: { name: string; text: string; hit: boolean }[] = [
 ];
 
 export function RootCauses(p: NewProps) {
-  const s = p.step; // 0..4: how far down the walk we have got
+  const s = HOPS.length - 1; // the whole walk is shown at once
   const lw = 252;
   const mx = X0 + lw + 16;
   const mw = 556;
@@ -224,8 +224,7 @@ export function RootCauses(p: NewProps) {
                 alignItems: "center",
                 gap: 14,
                 opacity: on ? 1 : 0.35,
-                transition: "opacity .4s",
-                borderLeft: `5px solid ${showV ? c.edge : T.sand}`,
+                                borderLeft: `5px solid ${showV ? c.edge : T.sand}`,
                 background: showV && h.verdict === "break" ? T.red.bg : T.white,
               }}
             >
