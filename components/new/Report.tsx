@@ -339,12 +339,12 @@ export function Acquisition(p: NewProps) {
         return (
           <div key={m}>
             <Card tone={cond ? "cream" : "white"} dashed={cond} style={{ ...abs(X0, y, aw, rh), padding: "12px 14px", boxShadow: cond ? undefined : "0 1px 3px rgba(43,36,32,0.08)", overflow: "hidden" }}>
-              <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", opacity: 0.12, pointerEvents: "none" }}>
-                {v.marks.map((mk) => <Mark key={mk.label} {...mk} h={rh - 26} w={aw - 40} />)}
+              <div style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: "47%", clipPath: "polygon(24% 0, 100% 0, 100% 100%, 0 100%)", background: cond ? "#F1E8E0" : "#FBF3EC", display: "flex", alignItems: "center", justifyContent: "flex-end", paddingRight: 16, pointerEvents: "none" }}>
+                {v.marks.map((mk) => <Mark key={mk.label} {...mk} h={rh - 44} w={110} />)}
               </div>
-              <div style={{ position: "relative", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", textShadow: "0 0 8px #fff, 0 0 8px #fff, 0 0 3px #fff" }}>
-                <div className="font-serif" style={{ fontSize: 21, lineHeight: 1.1 }}>{m}</div>
-                <div className={sans} style={{ fontSize: 13, fontWeight: 600, color: T.ink, marginTop: 5, lineHeight: 1.25 }}>e.g. {ex}</div>
+              <div style={{ position: "relative", height: "100%", maxWidth: 176, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+                <div className="font-serif" style={{ fontSize: 20, lineHeight: 1.1 }}>{m}</div>
+                <div className={sans} style={{ fontSize: 12.5, color: T.muted, marginTop: 5, lineHeight: 1.25 }}>e.g. {ex}</div>
               </div>
             </Card>
             <Card tone="cream" dashed={cond} style={{ ...abs(X0 + aw + ar, y, bw, rh), padding: "10px 0 0", display: "flex", flexDirection: "column", border: cond ? undefined : `1px solid ${T.line}`, overflow: "hidden" }}>
