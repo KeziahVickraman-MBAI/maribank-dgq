@@ -139,24 +139,24 @@ export function Controls(p: NewProps) {
         <Label>Data control · preventive</Label>
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 8 }}>
           <Card tone="cream" style={{ padding: "4px 10px", flex: 1 }}>
-            <div className={sans} style={{ fontSize: 12, color: T.muted }}>Consent platform (authoritative)</div>
-            <div className={sans} style={{ fontSize: 14, fontWeight: 700 }}>Withdrawn: N</div>
+            <div className={sans} style={{ fontSize: 12, color: T.muted }}>Consent platform (the source of truth)</div>
+            <div className={sans} style={{ fontSize: 14, fontWeight: 700 }}>Customer has opted out</div>
           </Card>
           <span className="font-serif" style={{ fontSize: 24, color: T.deep }}>≠</span>
           <Card tone="cream" style={{ padding: "4px 10px", flex: 1 }}>
             <div className={sans} style={{ fontSize: 12, color: T.muted }}>Feature-store copy of consent</div>
-            <div className={sans} style={{ fontSize: 14, fontWeight: 700 }}>Opted in: Y</div>
+            <div className={sans} style={{ fontSize: 14, fontWeight: 700 }}>Still shows opted in</div>
           </Card>
         </div>
         <div style={{ position: "absolute", left: track.x, top: ty + 28, width: track.w + 92, height: 2, background: T.line }} />
         <div
           key={`rec-${p.run}`}
           className={sans}
-          style={{ position: "absolute", top: ty + 10, left: track.x, width: 130, height: 38, transform: `translateX(${s >= 1 ? track.w - 172 : 0}px)`, transition: "transform 1.5s cubic-bezier(.4,0,.2,1)", background: s >= 1 ? "#FFF3EE" : T.white, border: `1.5px solid ${s >= 1 ? T.red.edge : T.ink}`, borderRadius: 8, padding: "3px 9px", fontSize: 12, lineHeight: 1.2, boxSizing: "border-box" }}
+          style={{ position: "absolute", top: ty + 10, left: track.x, width: 150, height: 38, transform: `translateX(${s >= 1 ? track.w - 192 : 0}px)`, transition: "transform 1.5s cubic-bezier(.4,0,.2,1)", background: s >= 1 ? "#FFF3EE" : T.white, border: `1.5px solid ${s >= 1 ? T.red.edge : T.ink}`, borderRadius: 8, padding: "3px 9px", fontSize: 12, lineHeight: 1.2, boxSizing: "border-box" }}
         >
           <b>Customer record</b>
           <br />
-          consent copy: Y
+          copy says: opted in
         </div>
         <div style={{ position: "absolute", left: track.x + track.w - 12, top: ty + 6, display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
           <Gate n={2} size={30} />
