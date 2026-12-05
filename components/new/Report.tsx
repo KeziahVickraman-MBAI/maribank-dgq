@@ -200,33 +200,41 @@ const INV: { name: string; kind: string; ex: string; src: string; use: string; f
   { name: "Reference and external data", kind: "Supporting data", ex: "MCC list (ISO 18245), currency (ISO 4217), product catalogue, bureau report", src: "Reference data service; Credit Bureau Singapore", use: "Standard codes; credit checks", fresh: "On release; as required for Credit Bureau data" },
 ];
 
+/** Colour code: internal domains orange, the conditional external domain amber, supporting data grey. */
+const KIND_TONE = (r: { kind: string; cond?: boolean }) => (r.cond ? "amber" : r.kind === "Supporting data" ? "sand" : "peach") as "amber" | "sand" | "peach";
+const KIND_EDGE = (r: { kind: string; cond?: boolean }) => (r.cond ? T.amber.edge : r.kind === "Supporting data" ? "#9A8F86" : T.orange);
+
 export function Inventory(p: NewProps) {
-  const fast = (f: string) => f === "Real time" || f === "Near real time";
   return (
     <Frame p={p}>
+      <div style={{ ...abs(X0, TOP + 8, CW), display: "flex", gap: 10, alignItems: "center" }}>
+        {([["Internal data domain", "peach"], ["Conditional external data domain", "amber"], ["Supporting data", "sand"]] as const).map(([k, t]) => (
+          <Tag key={k} tone={t} style={{ fontSize: 13, lineHeight: "22px", padding: "0 12px" }}>{k}</Tag>
+        ))}
+      </div>
       <Table
         x={X0}
-        y={TOP + 6}
+        y={TOP + 40}
         w={CW}
         cols={[{ h: "Data domain", w: 2.4 }, { h: "Example elements", w: 3.6 }, { h: "Proposed golden source", w: 2.5 }, { h: "Used for", w: 2.2 }, { h: "Freshness", w: 1.6 }]}
         rows={INV.map((r) => [
           <span key="a">
             <span className="font-serif" style={{ fontSize: 16, lineHeight: 1.15, display: "block" }}>{r.name}</span>
-            <span style={{ fontWeight: 400, fontSize: 12, color: r.cond ? T.deep : T.muted }}>{r.kind}</span>
+
           </span>,
           r.ex,
           <span key="s" style={{ fontWeight: 600 }}>{r.src}</span>,
           r.use,
-          <Tag key="f" tone={fast(r.fresh) ? "peach" : "sand"} style={{ whiteSpace: "normal", lineHeight: "17px", borderRadius: 10, padding: "1px 9px" }}>{r.fresh}</Tag>,
+          <Tag key="f" tone="sand" style={{ whiteSpace: "normal", lineHeight: "17px", borderRadius: 10, padding: "1px 9px", fontStyle: "normal" }}>{r.fresh}</Tag>,
         ])}
         fs={13.5}
         headH={32}
-        rowBg={(i) => (INV[i].cond ? T.cream : i % 2 ? T.white : "#FFFAF6")}
-        rowStyle={(i) => (INV[i].cond ? { fontStyle: "italic" } : undefined)}
+        rowBg={(i) => (INV[i].cond ? "#FFFBEF" : i % 2 ? T.white : "#FFFAF6")}
+        rowStyle={(i) => ({ borderLeft: `5px solid ${KIND_EDGE(INV[i])}`, ...(INV[i].cond ? { fontStyle: "italic" } : {}) })}
         pad="5px 12px"
         boldFirst={false}
       />
-      <Txt x={X0} y={TOP + 6 + 32 + 7 * 59 - 5} w={CW} size={12} color={T.muted} italic style={{ textAlign: "right" }}>
+      <Txt x={X0} y={TOP + 40 + 32 + 7 * 54 + 10} w={CW} size={12} color={T.muted} italic style={{ textAlign: "right" }}>
         Golden sources are proposed systems, not the actual system names used in MariBank. The existing Shopee payment link does not authorise the use of Shopee behavioural data.
       </Txt>
     </Frame>
