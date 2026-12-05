@@ -99,44 +99,51 @@ export function Approach(p: NewProps) {
 /* ------------------------------------------------------------------ 8 · requirements (Table 1) */
 
 const REQ = [
-  ["Who is the customer?", "Customer ID, NRIC/FIN token, linked accounts", "Incorrect customer identification or duplicate customer profiles"],
-  ["Can we contact the customer?", "Marketing consent by channel and purpose", "Unauthorised marketing, regulatory risks and customer complaints"],
-  ["Is the customer eligible?", "Date of birth, income, products held, credit standing", "Inappropriate product recommendations and potential credit or compliance risks"],
-  ["What are the customer’s needs?", "Transaction amount, currency, MCC, savings balance, in-app views", "Irrelevant recommendations and wasted marketing expenditure"],
-  ["Which offer is appropriate, and on what terms?", "Eligibility flag, offer and campaign ID", "Incorrect offers, rates or terms, resulting in reputational risk"],
-  ["How effective was the recommendation?", "Campaign ID, treatment/holdout assignment, response outcome and timestamps", "Inaccurate campaign ROI and unreliable feedback for model improvement"],
+  ["Who is the customer?", "Customer ID, NRIC/FIN token, linked accounts", "**Incorrect customer identification** or **duplicate customer profiles**"],
+  ["Can we contact the customer?", "Marketing consent by channel and purpose", "**Unauthorised marketing**, **regulatory risks** and customer complaints"],
+  ["Is the customer eligible?", "Date of birth, income, products held, credit standing", "**Inappropriate product recommendations** and potential **credit or compliance risks**"],
+  ["What are the customer’s needs?", "Transaction amount, currency, MCC, savings balance, in-app views", "**Irrelevant recommendations** and wasted marketing expenditure"],
+  ["Which offer is appropriate, and on what terms?", "Eligibility flag, offer and campaign ID", "Incorrect offers, rates or terms, resulting in **reputational risk**"],
+  ["How effective was the recommendation?", "Campaign ID, treatment/holdout assignment, response outcome and timestamps", "**Inaccurate campaign ROI** and unreliable feedback for model improvement"],
 ];
+/** **word** marks the key words in a cell. */
+const hl = (t: string) => <span>{t.split("**").map((part, i) => (i % 2 ? <b key={i} style={{ color: T.red.text }}>{part}</b> : part))}</span>;
 
 export function Requirements(p: NewProps) {
-  const bw = (CW - 2 * 34) / 3;
+  const gapW = 56;
+  const bw = (CW - 2 * gapW) / 3;
   const chain = [
-    ["Business objectives", "KPIs such as card expenditure, product uptake and campaign ROI, and relevant regulatory obligations"],
-    ["Customer use case", "Daniel: no Mari Credit Card, but debit card spend in JPY on airlines and hotels, so the Mari Credit Card may suit him"],
-    ["Data the engine requires", "Spending behaviour, product holdings, eligibility, marketing consent and app usage, plus data to measure the offer’s effect"],
+    ["Business objectives", "KPIs such as card expenditure, product uptake and campaign ROI, and the regulatory obligations that apply."],
+    ["Customer use case", "Daniel holds no Mari Credit Card, but his debit card spend in JPY on airlines and hotels suggests it may suit him."],
+    ["Data the engine requires", "Spending behaviour, product holdings, eligibility, marketing consent and app usage, plus data to measure the offer’s effect."],
   ];
   return (
     <Frame p={p}>
-      <Txt x={X0} y={TOP - 4} w={CW} size={12} weight={700} color={T.deep} style={{ letterSpacing: "0.1em", textTransform: "uppercase" }}>Working backwards, as in the Fine Revenue example discussed in class</Txt>
       {chain.map(([h, t], i) => (
         <div key={h}>
-          <Card tone="cream" style={{ ...abs(X0 + i * (bw + 34), TOP + 18, bw, 84), padding: "8px 14px" }}>
-            <div className={sans} style={{ fontSize: 14, fontWeight: 700 }}>{h}</div>
-            <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.3, marginTop: 3 }}>{t}</div>
-          </Card>
-          {i < 2 && <Arrow style={{ position: "absolute", left: X0 + i * (bw + 34) + bw + 6, top: TOP + 48 }} />}
+          <div style={{ ...abs(X0 + i * (bw + gapW), TOP - 4, bw, 118), borderRadius: 12, padding: "14px 18px", boxSizing: "border-box", background: i === 2 ? T.ink : T.cream, color: i === 2 ? T.white : T.ink, borderTop: `4px solid ${T.orange}` }}>
+            <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
+              <span className="font-serif" style={{ fontSize: 26, lineHeight: 1, color: T.orange }}>{i + 1}</span>
+              <span className="font-serif" style={{ fontSize: 20, lineHeight: 1.1 }}>{h}</span>
+            </div>
+            <div className={sans} style={{ fontSize: 13.5, lineHeight: 1.35, marginTop: 8 }}>{t}</div>
+          </div>
+          {i < 2 && <span className="font-serif" style={{ position: "absolute", left: X0 + i * (bw + gapW) + bw + 10, top: TOP + 38, fontSize: 34, lineHeight: 1, color: T.orange }}>→</span>}
         </div>
       ))}
       <Table
         x={X0}
-        y={TOP + 116}
+        y={TOP + 134}
         w={CW}
-        cols={[{ h: "Illustrative business question", w: 2.2 }, { h: "Required data elements", w: 3 }, { h: "Potential impact of poor data quality", w: 3.4 }]}
-        rows={REQ}
+        cols={[{ h: "Illustrative business question", w: 2.3 }, { h: "Required data elements", w: 3 }, { h: "Potential impact of poor data quality", w: 3.4 }]}
+        rows={REQ.map(([q, d, i]) => [<span key="q" className="font-serif" style={{ fontSize: 16, fontWeight: 400, lineHeight: 1.2 }}>{q}</span>, d, hl(i)])}
+        fs={13.5}
         rowBg={(i) => (i % 2 ? T.white : "#FFFAF6")}
-        pad="5px 10px"
+        pad="7px 12px"
+        boldFirst={false}
       />
-      <Txt x={X0} y={TOP + 116 + 28 + 6 * 41 + 10} w={CW} size={12} color={T.muted} italic>
-        Eligibility here means whether a customer meets the criteria for an invitation to apply, not formal credit approval. Because the engine uses AI, requirements also cover sensitivity, representativeness, accuracy, completeness, accessibility and coverage.
+      <Txt x={X0} y={TOP + 134 + 28 + 6 * 48 + 14} w={CW} size={12} color={T.muted} italic>
+        Eligibility means meeting the criteria for an invitation to apply, not formal credit approval.
       </Txt>
     </Frame>
   );

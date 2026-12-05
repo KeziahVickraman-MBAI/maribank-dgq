@@ -103,7 +103,7 @@ export const NEW_META: Record<string, NewMeta> = {
     label: "What data do I need?",
     title: "Working backwards from business objectives, six business questions define the data the engine needs",
     notes: [
-      "Report Section 04, Table 1. Following the Fine Revenue example from class, we work backwards from business objectives and customer use cases to the data required, and name the impact if that data is poor. Eligibility here means meeting the criteria for an invitation to apply, not formal credit approval.",
+      "Report Section 04, Table 1. Following the Fine Revenue example from class, we work backwards from business objectives and customer use cases to the data required, and name the impact if that data is poor. Eligibility here means meeting the criteria for an invitation to apply, not formal credit approval. Because the engine uses AI, requirements must also consider sensitivity, representativeness, accuracy, completeness, accessibility and coverage (report Section 04).",
     ],
   },
   "new-inventory": {
