@@ -20,7 +20,7 @@ export function Approach(p: NewProps) {
   return (
     <Frame p={p}>
       {/* question 1 */}
-      <Card tone="cream" style={{ ...abs(X0, TOP, lw, 158), padding: "12px 16px" }}>
+      <Card tone="cream" style={{ ...abs(X0, TOP, lw, 150), padding: "12px 16px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <span className="font-serif" style={{ fontSize: 34, lineHeight: 1, color: T.orange }}>1</span>
           <span className="font-serif" style={{ fontSize: 24, lineHeight: 1.1 }}>What data do I need?</span>
@@ -34,9 +34,8 @@ export function Approach(p: NewProps) {
           {go("Data flow and lineage", "new-flow")}
         </div>
       </Card>
-      <div className="font-serif" style={{ ...abs(X0 + 18, TOP + 160, 30, 22), color: T.orange, fontSize: 20, lineHeight: "22px" }}>↓</div>
       {/* question 2 */}
-      <Card tone="cream" style={{ ...abs(X0, TOP + 184, lw, 106), padding: "12px 16px" }}>
+      <Card tone="cream" style={{ ...abs(X0, TOP + 158, lw, 104), padding: "12px 16px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <span className="font-serif" style={{ fontSize: 34, lineHeight: 1, color: T.orange }}>2</span>
           <span className="font-serif" style={{ fontSize: 24, lineHeight: 1.1 }}>Is it good enough?</span>
@@ -47,30 +46,40 @@ export function Approach(p: NewProps) {
           {go("Remediation plan", "new-remediate")}
         </div>
       </Card>
-      {/* governed throughout */}
-      <div style={{ ...abs(X0, TOP + 302, lw, 160), border: `1.5px dashed ${T.orange}`, borderRadius: 12, padding: "12px 16px", boxSizing: "border-box" }}>
-        <div style={{ display: "flex", alignItems: "baseline", gap: 12 }}>
-          <Label>Governed throughout</Label>
-          <span className="font-serif" style={{ fontSize: 20, lineHeight: 1.1 }}>3 · How do I control it, and who performs the controls?</span>
+      <div className="font-serif" style={{ ...abs(X0 + 18, TOP + 272, 30, 20), color: T.orange, fontSize: 20, lineHeight: "20px" }}>↓</div>
+      {/* question 3 */}
+      <Card tone="cream" style={{ ...abs(X0, TOP + 270, lw, 168), padding: "12px 16px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <span className="font-serif" style={{ fontSize: 34, lineHeight: 1, color: T.orange }}>3</span>
+          <span className="font-serif" style={{ fontSize: 22, lineHeight: 1.1 }}>How do I control it, and who performs the controls?</span>
         </div>
-        <div style={{ display: "flex", gap: 24, marginTop: 12 }}>
-          <div style={{ flex: 1 }}>
-            <div className={sans} style={{ fontSize: 13, fontWeight: 700 }}>How do I control it?</div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 6 }}>
-              {["DCAM", "Data policies", "Data culture"].map((c) => <Chip key={c} tone="plain">{c}</Chip>)}
+        <div style={{ position: "absolute", right: 16, top: 50 }}>{go("Owners, policies and culture", "new-stakeholders")}</div>
+        <div className={sans} style={{ fontSize: 12.5, color: T.muted, marginTop: 6 }}>Policies, culture, owners and lines of defence (Section 09)</div>
+        <div style={{ display: "flex", gap: 28, marginTop: 10, position: "relative" }}>
+          {[
+            ["How do I control it?", ["DCAM", "Data policies", "Data culture"]],
+            ["Who performs the controls?", ["Data Management Office (DMO)", "Data owners and stakeholders", "Three lines of defence"]],
+          ].map(([h, items]) => (
+            <div key={h as string} style={{ flex: 1 }}>
+              <div className={sans} style={{ fontSize: 13, fontWeight: 700, color: T.deep }}>{h as string}</div>
+              {(items as string[]).map((it) => (
+                <div key={it} className={sans} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14, lineHeight: "22px" }}>
+                  <span style={{ width: 6, height: 6, borderRadius: "50%", background: T.orange, flexShrink: 0 }} />
+                  {it}
+                </div>
+              ))}
             </div>
-          </div>
-          <div style={{ flex: 1.3 }}>
-            <div className={sans} style={{ fontSize: 13, fontWeight: 700 }}>Who performs the controls?</div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 6 }}>
-              {["Data Management Office (DMO)", "Data owners and stakeholders", "Three lines of defence"].map((c) => <Chip key={c} tone="plain">{c}</Chip>)}
-            </div>
-          </div>
+          ))}
+          
         </div>
-        <div style={{ marginTop: 14 }}>{go("Owners, policies and culture", "new-stakeholders")}</div>
+      </Card>
+      {/* the governed-throughout layer */}
+      <div className={sans} style={{ ...abs(X0, TOP + 446, lw, 34), border: `1.5px dashed ${T.orange}`, borderRadius: 10, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 14, padding: "0 16px" }}>
+        <Label>Governed throughout</Label>
+        <span style={{ fontSize: 13.5 }}>Section 09 applies to every step above, from the first requirement to the last remediation.</span>
       </div>
       {/* Daniel */}
-      <div style={{ ...abs(X0 + lw + 22, TOP, CW - lw - 22, 462), background: T.orange, color: T.white, borderRadius: 14, padding: "20px 22px", boxSizing: "border-box" }}>
+      <div style={{ ...abs(X0 + lw + 22, TOP, CW - lw - 22, 480), background: T.orange, color: T.white, borderRadius: 14, padding: "20px 22px", boxSizing: "border-box" }}>
         <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" }}>Our running example</div>
         <div className="font-serif" style={{ fontSize: 44, lineHeight: 1.05, marginTop: 8 }}>
           Meet <span style={{ fontStyle: "italic" }}>Daniel</span>
