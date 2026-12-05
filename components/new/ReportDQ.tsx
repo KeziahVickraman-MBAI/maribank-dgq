@@ -16,12 +16,12 @@ const sans = "font-sans";
 
 /** The six steps of the method, each with the same rule (R11, consent timing) followed through it. */
 const STEPS: [string, string][] = [
-  ["Profiling", "Look for problems in the data"],
-  ["Classification", "Label each field by type and tier"],
-  ["Rule design", "Write a rule that can be tested"],
-  ["Thresholds", "Set green and red lines by risk"],
-  ["Measurement", "Count the passes and failures"],
-  ["Reporting", "Show it on the dashboard"],
+  ["Profiling", "Spot what is wrong in the data"],
+  ["Classification", "Sort each field by type and tier"],
+  ["Rule design", "Turn it into a rule we can test"],
+  ["Thresholds", "Draw the green and red lines by risk"],
+  ["Measurement", "Count what passes and what fails"],
+  ["Reporting", "Put it on the dashboard"],
 ];
 
 export function DqMethod(p: NewProps) {
@@ -30,12 +30,12 @@ export function DqMethod(p: NewProps) {
   const gapS = 20;
   const sw = (CW - 5 * gapS) / 6;
   const examples = [
-    "Consent copies lag behind withdrawals",
-    "C10 consent time: a date and time, Tier 1",
-    "R11: the copy is updated within 24 hours of a withdrawal",
-    `Zero tolerance: green and red both at ${r11.green}%`,
-    `${fmtInt(r11.assessed)} withdrawals tested, ${r11.failed} were late: ${resultText(r11)}`,
-    "Red: flagged to the Head of Marketing to fix",
+    "Opt-outs reach the engine late",
+    "Consent time is a date and time, and a Tier 1 field",
+    "The engine’s copy must update within 24 hours of an opt-out",
+    `No slack: green and red are both ${r11.green}%`,
+    `${fmtInt(r11.assessed)} opt-outs checked, ${r11.failed} came late: ${resultText(r11)}`,
+    "Red, so the Head of Marketing gets it to fix",
   ];
   const tiles = [
     [fmtInt(POPULATION.customers), "active customers"],
@@ -48,29 +48,29 @@ export function DqMethod(p: NewProps) {
   const tw = (CW - lw - 4 * tg) / 4;
   const dimCounts = DIMENSIONS.map((d) => [d, RULES.filter((r) => r.dim === d).length] as const).sort((a, b) => b[1] - a[1]);
   const max = dimCounts[0][1];
-  const by = TOP + 310; // bars card
+  const by = TOP + 322; // bars card
   return (
     <Frame p={p}>
       {/* the simulated month */}
-      <div style={{ ...abs(X0, TOP - 4, lw, 64), background: T.ink, color: T.white, borderRadius: 12, padding: "8px 16px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+      <div style={{ ...abs(X0, TOP + 6, lw, 64), background: T.ink, color: T.white, borderRadius: 12, padding: "8px 16px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
         <div className="font-serif" style={{ fontSize: 24, lineHeight: 1.05 }}>November 2026</div>
         <div className={sans} style={{ fontSize: 12.5, fontWeight: 700, color: T.orange, marginTop: 3 }}>Simulated, not MariBank data</div>
       </div>
       {tiles.map(([big, t], i) => (
-        <Card key={t} tone="cream" style={{ ...abs(X0 + lw + tg + i * (tw + tg), TOP - 4, tw, 64), display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", borderTop: `3px solid ${T.orange}` }}>
+        <Card key={t} tone="cream" style={{ ...abs(X0 + lw + tg + i * (tw + tg), TOP + 6, tw, 64), display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", borderTop: `3px solid ${T.orange}` }}>
           <span className="font-serif" style={{ fontSize: 26, lineHeight: 1, color: T.deep, whiteSpace: "nowrap" }}>{big}</span>
           <span className={sans} style={{ fontSize: 13, lineHeight: 1.2, marginTop: 4 }}>{t}</span>
         </Card>
       ))}
 
       {/* one rule, followed through the six steps */}
-      <Label style={{ position: "absolute", left: X0, top: TOP + 76 }}>How the test works: follow one rule, R11 consent timing, through the six steps</Label>
+      <Label style={{ position: "absolute", left: X0, top: TOP + 88 }}>Follow one rule, consent timing, through the six steps</Label>
       {STEPS.map(([h, g], i) => {
         const x = X0 + i * (sw + gapS);
         const last = i === 5;
         return (
           <div key={h}>
-            <div style={{ ...abs(x, TOP + 100, sw, 196), borderRadius: 12, overflow: "hidden", border: `1px solid ${T.line}`, boxSizing: "border-box", display: "flex", flexDirection: "column", background: T.white }}>
+            <div style={{ ...abs(x, TOP + 112, sw, 196), borderRadius: 12, overflow: "hidden", border: `1px solid ${T.line}`, boxSizing: "border-box", display: "flex", flexDirection: "column", background: T.white }}>
               <div style={{ background: T.cream, padding: "10px 12px", height: 84, boxSizing: "border-box" }}>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 7 }}>
                   <span className="font-serif" style={{ fontSize: 22, lineHeight: 1, color: T.orange }}>{i + 1}</span>
@@ -83,13 +83,13 @@ export function DqMethod(p: NewProps) {
                 <div className={sans} style={{ fontSize: 14, lineHeight: 1.3, fontWeight: 600, marginTop: 4, color: last ? STATUS_STYLE[st].text : T.ink }}>{examples[i]}</div>
               </div>
             </div>
-            {!last && <Arrow style={{ position: "absolute", left: x + sw + 2, top: TOP + 188, fontSize: 18 }} />}
+            {!last && <Arrow style={{ position: "absolute", left: x + sw + 2, top: TOP + 200, fontSize: 18 }} />}
           </div>
         );
       })}
 
       {/* 33 rules across seven dimensions */}
-      <Card tone="white" style={{ ...abs(X0, by, CW, 160), padding: "12px 20px" }}>
+      <Card tone="white" style={{ ...abs(X0, by, CW, 152), padding: "12px 20px" }}>
         <Label>{COUNTS.rules} rules across seven dimensions, covering all 24 CDEs</Label>
         <div style={{ display: "flex", alignItems: "flex-end", gap: 18, marginTop: 8, height: 108 }}>
           {dimCounts.map(([d, n]) => (
@@ -100,7 +100,7 @@ export function DqMethod(p: NewProps) {
             </div>
           ))}
           <div className={sans} style={{ flex: 1, alignSelf: "center", marginLeft: 12, fontSize: 14, lineHeight: 1.4, paddingLeft: 20, borderLeft: `1px solid ${T.line}` }}>
-            <b>Accuracy leads</b> because many Tier 1 decisions depend on matching a value to its evidence. The rules are an initial, risk-based set, and the results do not estimate real defect rates.
+            <b>Accuracy has the most rules</b> because so many Tier 1 decisions rest on checking a value against its evidence. This is a first, risk-based set, and the results say nothing about MariBank’s real defect rates.
           </div>
         </div>
       </Card>

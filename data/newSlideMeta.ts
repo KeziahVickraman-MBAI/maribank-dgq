@@ -165,7 +165,7 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-dqmethod": {
     num: "05",
     label: "Is it good enough?",
-    title: "A simulated month, tested against 33 data quality rules, shows how the method works",
+    title: "We ran a simulated month through 33 data quality rules to show how the method works",
     steps: 0,
     notes: [
       "Report Section 07, Figure 6 (six steps) and Table 6. The scenario is hypothetical: 200,000 customers, 120,000 cards, 1.2 million transactions and 1.5 million prompts in November 2026. No actual MariBank data or record-level synthetic datasets were assessed. The 33 rules span accuracy, completeness, consistency, conformity, timeliness, uniqueness and coverage. All rules and thresholds: Appendix J.",
