@@ -249,14 +249,14 @@ export function Inventory(p: NewProps) {
 
 /* ------------------------------------------------------------------ 10 · gaps (Table 3) and acquisition (Table 4) */
 
-const GAPS3: { item: string; av: "Available" | "Partially available" | "Potential capability gap" | "Conditional"; gap: string; fix: string }[] = [
-  { item: "Customer, transaction and behavioural data", av: "Available", gap: "Potential fragmentation across product systems", fix: "Integrated Customer 360 and feature store" },
-  { item: "Marketing consent", av: "Partially available", gap: "Fragmented consent records and potential delays in synchronisation", fix: "Real-time consent service and send-time validation" },
-  { item: "Income and credit standing", av: "Partially available", gap: "Income data may not be available for all customers", fix: "Income verification where required and timely updates to credit standing" },
-  { item: "Reference data", av: "Partially available", gap: "Potential gaps in ownership and change controls", fix: "Critical reference data register, assigned owners and quality controls" },
-  { item: "Eligibility and decision management", av: "Potential capability gap", gap: "Limited ability to trace and reproduce historical decisions, subject to validation", fix: "Version-controlled eligibility rules and decision lineage" },
-  { item: "Campaign measurement and data quality management", av: "Potential capability gap", gap: "Integrated campaign tracking and DQ monitoring capabilities require validation", fix: "Dispatch logs, randomised holdout groups, data catalogue and DQ dashboard" },
-  { item: "Shopee behavioural data", av: "Conditional", gap: "Data access subject to permitted usage and sharing arrangements", fix: "Governed data sharing and quality validation" },
+const GAPS3: { item: string; av: "Available" | "Partially available" | "Potential capability gap" | "Conditional"; gap: string; fix: string; tag?: string }[] = [
+  { item: "Customer, transaction and behavioural data", av: "Available", gap: "Fragmentation across product systems", fix: "Integrated Customer 360 and feature store" },
+  { item: "Marketing consent", av: "Partially available", gap: "Fragmented consent records and delays in synchronisation", fix: "Real-time consent service and send-time validation", tag: "R11 · R33 · R12" },
+  { item: "Income and credit standing", av: "Partially available", gap: "Income data may not be available for all customers", fix: "Income verification where required and timely updates to credit standing", tag: "R8" },
+  { item: "Reference data", av: "Partially available", gap: "Gaps in ownership and change controls", fix: "Critical reference data register, assigned owners and quality controls", tag: "R19" },
+  { item: "Eligibility and decision management", av: "Potential capability gap", gap: "Limited ability to trace and reproduce historical decisions", fix: "Version-controlled eligibility rules and decision lineage" },
+  { item: "Campaign measurement and data quality management", av: "Potential capability gap", gap: "Integrated campaign tracking and DQ monitoring not confirmed", fix: "Dispatch logs, randomised holdout groups, data catalogue and DQ dashboard", tag: "R26" },
+  { item: "Shopee behavioural data", av: "Conditional", gap: "Access depends on permitted usage and sharing arrangements", fix: "Governed data sharing and quality validation" },
 ];
 const avTone = (a: string) => (a === "Available" ? "green" : a === "Partially available" ? "amber" : a === "Conditional" ? "sand" : "red") as "green" | "amber" | "sand" | "red";
 
@@ -267,25 +267,34 @@ const AV_BG = {
   sand: { bg: T.sand, fg: T.ink, bar: T.muted },
 };
 
-const SOURCES: [string, string, string, string][] = [
-  ["Collected by MariBank", "Data owner, at source", "Entry validation, mandatory fields, maker-checker where needed", "/slides/maribank-logo.png"],
-  ["External sources", "Provider, once escalated", "Validated on receipt at Gate 1; scheme releases monitored", "/logos/myinfo.png"],
-  ["Purchased data", "Bureau, to contracted levels", "Quality requirements in the contract; Head of Credit Risk accountable", "/logos/cbs.png"],
-  ["Shopee (conditional)", "Shopee, under the agreement", "Consent, sharing agreement and impact assessment; DPO confirms scope", "/slides/shopee-logo.png"],
+const SOURCES: [string, string, string][] = [
+  ["Collected by MariBank", "Data owner, at source", "Entry validation, mandatory fields, maker-checker where needed"],
+  ["Received from external sources (MyInfo, card schemes)", "Provider, once escalated", "Validated on receipt at Gate 1; scheme releases monitored"],
+  ["Purchased data (Credit Bureau Singapore)", "Bureau, to contracted levels", "Quality requirements in the contract; Head of Credit Risk accountable"],
+  ["Intra-group sharing (conditional: Shopee)", "Shopee, under the agreement", "Consent, sharing agreement and impact assessment; DPO confirms scope"],
 ];
 
 export function Gaps(p: NewProps) {
+  const { goId } = useDeckNav();
   const gw = 14;
   const cw = (CW - 3 * gw) / 4;
-  const y2 = 502;
+  const y2 = 494;
   return (
     <Frame p={p}>
       <Table
         x={X0}
         y={TOP + 2}
         w={CW}
-        cols={[{ h: "Data or capability", w: 2.3 }, { h: "Assumed availability", w: 2.2 }, { h: "Key gap", w: 3 }, { h: "Proposed enhancement", w: 2.9 }]}
-        rows={GAPS3.map((g) => [<span key="i" className="font-serif" style={{ fontSize: 15, fontWeight: 400, lineHeight: 1.15 }}>{g.item}</span>, <div key="t" style={{ margin: "-3px -6px", padding: "0 10px", flex: 1, display: "flex", alignItems: "center", gap: 8, borderRadius: 8, background: AV_BG[avTone(g.av)].bg, color: AV_BG[avTone(g.av)].fg, fontWeight: 700, fontSize: 13.5 }}><span style={{ width: 8, height: 8, borderRadius: "50%", background: AV_BG[avTone(g.av)].bar, flexShrink: 0 }} />{g.av}</div>, g.gap, g.fix])}
+        cols={[{ h: "Data or capability", w: 2.3 }, { h: "Assumed availability", w: 1.9 }, { h: "Key gap", w: 2.7 }, { h: "Proposed enhancement", w: 2.7 }, { h: "DQ rules", w: 1.3 }]}
+        rows={GAPS3.map((g) => [
+          <span key="i" className="font-serif" style={{ fontSize: 15, fontWeight: 400, lineHeight: 1.15 }}>{g.item}</span>,
+          <div key="t" style={{ margin: "-3px -6px", padding: "0 10px", flex: 1, display: "flex", alignItems: "center", gap: 8, borderRadius: 8, background: AV_BG[avTone(g.av)].bg, color: AV_BG[avTone(g.av)].fg, fontWeight: 700, fontSize: 13.5 }}><span style={{ width: 8, height: 8, borderRadius: "50%", background: AV_BG[avTone(g.av)].bar, flexShrink: 0 }} />{g.av}</div>,
+          g.gap,
+          g.fix,
+          g.tag ? (
+            <button key="g" type="button" onClick={() => goId("new-results")} className={sans} style={{ all: "unset", cursor: "pointer", boxSizing: "border-box", alignSelf: "flex-start", fontSize: 12.5, fontWeight: 700, lineHeight: "20px", padding: "0 10px", borderRadius: 999, background: T.peach, color: T.deep, border: "1px solid #FFD2B8", whiteSpace: "nowrap" }}>{g.tag}</button>
+          ) : null,
+        ])}
         fs={13.5}
         headH={28}
         pad="3px 12px"
@@ -293,18 +302,16 @@ export function Gaps(p: NewProps) {
         rowBg={(i) => (i % 2 ? T.white : "#FFFAF6")}
       />
       <Label style={{ position: "absolute", left: X0, top: y2 }}>Who fixes the defects at each source</Label>
-      <Txt x={X0 + 560} y={134} w={CW - 560} size={12} color={T.muted} italic style={{ textAlign: "right", whiteSpace: "nowrap" }}>MariBank stays accountable for fitness for use, whoever supplies the data. Assessment is illustrative.</Txt>
-      {SOURCES.map(([src, who, how, logo], i) => (
-        <Card key={src} tone="white" style={{ ...abs(X0 + i * (cw + gw), y2 + 22, cw, 108), padding: "8px 14px 10px", borderTop: `4px solid ${i === 3 ? T.muted : T.orange}`, ...(i === 3 ? { background: T.sand, border: `1px solid ${T.sand}`, borderTopWidth: 4 } : {}), display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, height: 32 }}>
-            <div className={sans} style={{ fontSize: 12, fontWeight: 700, color: T.muted, lineHeight: 1.15, whiteSpace: "nowrap" }}>{src}</div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={logo} alt="" style={{ height: 26, width: 88, objectFit: "contain", objectPosition: "right center" }} />
-          </div>
-          <div className="font-serif" style={{ fontSize: 18, lineHeight: 1.1, marginTop: 8, color: T.deep }}>{who}</div>
-          <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.28, marginTop: 5 }}>{how}</div>
+      <Txt x={X0} y={y2 + 18} w={CW} size={13} color={T.muted}>MariBank stays accountable for fitness for use, whoever supplies the data.</Txt>
+      <Txt x={X0 + 560} y={y2 - 1} w={CW - 560} size={12} color={T.muted} italic style={{ textAlign: "right" }}>Tags: the rules that later fail in our illustrative DQ test.</Txt>
+      {SOURCES.map(([src, who, how], i) => (
+        <Card key={src} tone="white" style={{ ...abs(X0 + i * (cw + gw), y2 + 42, cw, 102), padding: "8px 14px 8px", borderTop: `4px solid ${i === 3 ? T.muted : T.orange}`, ...(i === 3 ? { background: T.sand, border: `1px solid ${T.sand}`, borderTopWidth: 4 } : {}), display: "flex", flexDirection: "column" }}>
+          <div className={sans} style={{ fontSize: 12.5, fontWeight: 700, color: T.muted, lineHeight: 1.2, minHeight: 30 }}>{src}</div>
+          <div className="font-serif" style={{ fontSize: 17, lineHeight: 1.1, marginTop: 2, color: T.deep }}>{who}</div>
+          <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.25, marginTop: 3 }}>{how}</div>
         </Card>
       ))}
+      <Txt x={X0} y={y2 + 42 + 102 + 4} w={CW} size={12} color={T.muted} italic>Assessment is illustrative.</Txt>
     </Frame>
   );
 }

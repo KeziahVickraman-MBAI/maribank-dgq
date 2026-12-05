@@ -117,7 +117,7 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-gaps": {
     num: "04",
     label: "What data do I need?",
-    title: "Six gaps need closing, and every data source has a named party responsible for fixing its defects",
+    title: "MariBank holds most of the data it needs; the gaps are in integration, consent, income, reference data and decision tracking",
     notes: [
       "Report Section 04, Table 3 (assumed availability, key gap, proposed enhancement). The strip underneath is Table 4 (data acquisition methods and who fixes source defects): collected by MariBank (data owner, at source), received from external sources (validated on receipt, escalated to the provider), purchased (Credit Bureau Singapore, contractual service levels, Head of Credit Risk accountable) and intra-group (Shopee, conditional on consent, a sharing agreement and an impact assessment; the DPO confirms scope). MariBank stays accountable for fitness for use. The current-state assessment is illustrative and subject to validation with MariBank; the detailed version is Appendix E. Data quality rule results are not gaps: they belong to the data quality section.",
     ],
