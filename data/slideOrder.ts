@@ -55,7 +55,11 @@ export const ORDER: OrderEntry[] = [
   { id: "new-dqmethod", status: "new", kind: "new", after: 10 }, // 16: method
   { id: "new-controls", status: "new", kind: "new", after: 10, replaces: ["p10"] }, // 17: thresholds and controls
   { id: "new-results", status: "new", kind: "new", after: 11, replaces: ["p11"] }, // 18: results
-  { id: "new-remediate", status: "new", kind: "new", after: 11 }, // 19
+  // PARKED (replaced by new-fix in section 06): { id: "new-remediate", status: "new", kind: "new", after: 11 }
+  // teammate slides on pitfalls, root causes and remediation: the end of section 05
+  { id: "new-pitfalls", status: "new", kind: "new", after: 11 },
+  { id: "new-rootcause", status: "new", kind: "new", after: 11 },
+  { id: "new-fix", status: "new", kind: "new", after: 11 },
   // 06 How do I control it, and who performs the controls?
   { id: "new-culture", status: "new", kind: "new", after: 15 },
   { id: "new-gov-lead", status: "new", kind: "new", after: 15 }, // Head of Data, who decides what
@@ -97,6 +101,7 @@ export const ORDER: OrderEntry[] = [
   { id: "new-app-architecture", status: "new", kind: "new", after: 26, appendix: true }, // the five-layer view, moved off new-09
   { id: "new-app-rules", status: "new", kind: "new", after: 26, appendix: true, replaces: ["p23"] },
   // PARKED: { id: "new-app-costs" } // S$ estimates are not in the final report, which says financial scale needs controlled measurement
+  { id: "new-app-rootcauses", status: "new", kind: "new", after: 26, appendix: true }, // root causes of all 12 red and amber rules (report Appendix J)
   { id: "new-app-remediation", status: "new", kind: "new", after: 26, appendix: true, replaces: ["p21"] },
   { id: "new-app-remediation-amber", status: "new", kind: "new", after: 26, appendix: true },
   { id: "new-app-policies", status: "new", kind: "new", after: 26, appendix: true }, // the eight policy areas, moved from section 06

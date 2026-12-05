@@ -30,12 +30,15 @@ export const SEE_MORE: Record<string, Chip[]> = {
     { id: "new-app-gaps", label: "Detailed gap assessment" },
     { id: "new-app-shopee", label: "Shopee design rules" },
   ],
-  "new-gov-roles": [{ id: "p25", label: "RACI matrix" }],
-  "new-remediate": [
+  "new-pitfalls": [{ id: "new-app-rootcauses", label: "Root causes of all 12" }],
+  "new-rootcause": [{ id: "new-app-rootcauses", label: "Root causes of all 12" }],
+  "new-fix": [
     { id: "new-app-remediation", label: "Remediation, red rules" },
     { id: "new-app-remediation-amber", label: "Remediation, amber rules" },
+    { id: "new-app-rootcauses", label: "Root causes of all 12" },
     { id: "p21", label: "Controls and remediation" },
   ],
+  "new-gov-roles": [{ id: "p25", label: "RACI matrix" }],
 };
 
 /** Every appendix slide that a chip links to gets a "← Back to the presentation" chip. */

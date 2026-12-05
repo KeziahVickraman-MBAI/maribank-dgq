@@ -84,7 +84,7 @@ export function Approach(p: NewProps) {
         {item("Data profiling and DQ rules", "new-dqmethod")}
         {item("Thresholds and controls", "new-controls")}
         {item("DQ dashboard", "new-results")}
-        {item("Remediation plan", "new-remediate")}
+        {item("Remediation plan", "new-fix")}
       </Card>
       {/* question 3 is the foundation under both: governed throughout */}
       <div style={{ ...abs(X0, TOP + 268, lw, 204), border: `1.5px dashed ${T.orange}`, borderRadius: 12, background: T.cream, padding: "14px 18px", boxSizing: "border-box" }}>
@@ -225,7 +225,7 @@ export function Inventory(p: NewProps) {
         cols={[{ h: "Data domain", w: 2.4 }, { h: "Example elements", w: 3.6 }, { h: "Proposed golden source", w: 2.5 }, { h: "Used for", w: 2.2 }, { h: "Freshness", w: 1.6 }]}
         rows={INV.map((r) => [
           <span key="a">
-            <span className="font-serif" style={{ fontSize: 16, lineHeight: 1.15, display: "block" }}>{r.name}</span>
+            <span className="font-serif" style={{ fontSize: 16, lineHeight: 1.15, display: "block" }}>{r.name}{r.cond ? "*" : ""}</span>
 
           </span>,
           r.ex,
@@ -242,6 +242,9 @@ export function Inventory(p: NewProps) {
       />
       <Txt x={X0} y={TOP + 40 + 32 + 7 * 54 + 22} w={CW} size={12} color={T.muted} italic style={{ textAlign: "right" }}>
         Golden sources are proposed systems, not the actual system names used in MariBank. The existing Shopee payment link does not authorise the use of Shopee behavioural data.
+      </Txt>
+      <Txt x={X0} y={TOP + 40 + 32 + 7 * 54 + 42} w={CW} size={12} color={T.muted} italic style={{ textAlign: "right" }}>
+        * Used conditionally, subject to consent and data-sharing arrangements.
       </Txt>
     </Frame>
   );
