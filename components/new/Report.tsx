@@ -295,7 +295,7 @@ export function Gaps(p: NewProps) {
       <Label style={{ position: "absolute", left: X0, top: y2 }}>Who fixes the defects at each source</Label>
       <Txt x={X0 + 560} y={134} w={CW - 560} size={12} color={T.muted} italic style={{ textAlign: "right", whiteSpace: "nowrap" }}>MariBank stays accountable for fitness for use, whoever supplies the data. Assessment is illustrative.</Txt>
       {SOURCES.map(([src, who, how, logo], i) => (
-        <Card key={src} tone="white" style={{ ...abs(X0 + i * (cw + gw), y2 + 22, cw, 108), padding: "8px 14px 10px", borderTop: `4px solid ${T.orange}`, display: "flex", flexDirection: "column" }}>
+        <Card key={src} tone="white" style={{ ...abs(X0 + i * (cw + gw), y2 + 22, cw, 108), padding: "8px 14px 10px", borderTop: `4px solid ${i === 3 ? T.amber.edge : T.orange}`, ...(i === 3 ? { background: T.amber.bg, border: `1px solid ${T.amber.edge}`, borderTopWidth: 4 } : {}), display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, height: 32 }}>
             <div className={sans} style={{ fontSize: 12, fontWeight: 700, color: T.muted, lineHeight: 1.15, whiteSpace: "nowrap" }}>{src}</div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
