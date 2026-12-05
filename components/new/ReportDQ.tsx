@@ -122,8 +122,8 @@ export function Controls(p: NewProps) {
   return (
     <Frame p={p}>
       {[
-        ["Record level", "stops the bad record", "Tier 1 controls fail closed: no established consent, no offer."],
-        ["Population level", "shows how healthy the data is", "Green, amber or red against set thresholds; red triggers a fix by the owner."],
+        ["Data control", "stops the bad record", "A preventive control at Gate 2: if consent isn’t confirmed, no offer is sent."],
+        ["DQ threshold", "shows whether the data is fit for use", "Measured against a threshold agreed with the data owner; red goes on the dashboard and triggers remediation."],
       ].map(([a, b2, c], i) => (
         <div key={a} style={{ ...abs(X0 + i * (half + 16), TOP - 6, half, 58) }}>
           <div className="font-serif" style={{ fontSize: 22, lineHeight: 1.1 }}><span style={{ color: T.orange }}>{a}</span> {b2}</div>
@@ -133,7 +133,7 @@ export function Controls(p: NewProps) {
 
       {/* left: record-level control */}
       <Card tone="white" style={{ ...abs(X0, py, half, ph), padding: "10px 16px", overflow: "hidden" }}>
-        <Label>Record-level control · fail-closed</Label>
+        <Label>Data control · preventive</Label>
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 8 }}>
           <Card tone="cream" style={{ padding: "4px 10px", flex: 1 }}>
             <div className={sans} style={{ fontSize: 12, color: T.muted }}>Consent platform (authoritative)</div>
@@ -166,7 +166,7 @@ export function Controls(p: NewProps) {
 
       {/* right: population threshold; R12's green and red lines are both 100% */}
       <Card tone="white" style={{ ...abs(X0 + half + 16, py, half, ph), padding: "10px 16px", overflow: "hidden" }}>
-        <Label>Population threshold</Label>
+        <Label>DQ threshold · detective</Label>
         <div className={sans} style={{ fontSize: 12.5, color: T.muted, marginTop: 3 }}>R12 · the feature store’s consent equals the consent platform</div>
         <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginTop: 6 }}>
           <span className="font-serif" style={{ fontSize: 42, lineHeight: 1, color: s >= 2 ? T.red.text : T.ink, transition: "color .6s" }}>{resultText(r12)}</span>
@@ -177,7 +177,7 @@ export function Controls(p: NewProps) {
         </div>
         <div style={{ position: "absolute", right: 36, top: 104, width: 3, height: 36, background: T.green.edge, borderRadius: 2 }} />
         <div className={sans} style={{ position: "absolute", left: 16, top: 142, fontSize: 12, color: T.muted }}>← lower pass rate</div>
-        <div className={sans} style={{ position: "absolute", right: 16, top: 142, fontSize: 12, fontWeight: 700, color: T.green.text, textAlign: "right" }}>green and red lines: both 100%</div>
+        <div className={sans} style={{ position: "absolute", right: 16, top: 142, fontSize: 12, fontWeight: 700, color: T.green.text, textAlign: "right" }}>threshold: 100% (zero tolerance)</div>
         <div className={sans} style={{ position: "absolute", left: 16, right: 16, top: 170, opacity: s >= 2 ? 1 : 0, transition: "opacity .5s .9s", display: "flex", alignItems: "center", gap: 10 }}>
           <StatusTag s="red" />
           <span style={{ fontSize: 13.5, fontWeight: 700, color: T.red.text }}>Any shortfall is red, so remediation by the owner is triggered</span>

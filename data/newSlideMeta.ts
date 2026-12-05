@@ -174,11 +174,11 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-controls": {
     num: "05",
     label: "Is it good enough?",
-    title: "One control stops a bad record reaching a customer, another shows when the whole dataset is unhealthy",
+    title: "Data controls stop a bad record reaching the customer; DQ thresholds show when the data falls short",
     steps: 2,
     auto: { 0: 700, 1: 2600 },
     notes: [
-      "Report Section 07. Record- and process-level controls act on single records (Tier 1 fail-closed); population-level thresholds trigger remediation (green, amber, red; eleven rules set both lines at 100%). R12’s green and red lines are both 100%. Consent timing: R11 measures propagation against a proposed 24-hour internal service level, R33 compares each prompt with the authoritative withdrawal time. The “Very good” band is from Lecture 7, not the report: all 33 rules would score “Very good” on that band (95% and up; the lowest is 96.40%), yet six are red.",
+      "In the report these are the record-level controls and population-level thresholds. Report Section 07. Record- and process-level controls act on single records (Tier 1 fail-closed); population-level thresholds trigger remediation (green, amber, red; eleven rules set both lines at 100%). R12’s green and red lines are both 100%. Consent timing: R11 measures propagation against a proposed 24-hour internal service level, R33 compares each prompt with the authoritative withdrawal time. The “Very good” band is from Lecture 7, not the report: all 33 rules would score “Very good” on that band (95% and up; the lowest is 96.40%), yet six are red.",
     ],
   },
   "new-results": {
