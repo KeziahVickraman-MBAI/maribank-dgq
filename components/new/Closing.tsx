@@ -26,9 +26,9 @@ const CRITERIA: [string, string][] = [
 export function Rollout(p: NewProps) {
   const gap = 34;
   const w = (CW - 3 * gap) / 4;
-  const y0 = TOP + 6;
+  const y0 = TOP + 22;
   const ph = 206;
-  const cy = y0 + ph + 38;
+  const cy = y0 + ph + 44;
   const cg = 14;
   const cw = (CW - 2 * cg) / 3;
   return (
