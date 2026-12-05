@@ -4,7 +4,7 @@
  * with a new title, and draws its own body. All figures are the report's hypothetical figures.
  */
 import type { CSSProperties, ReactNode } from "react";
-import { ArrowRight, Ban, Check, TrendingUp, X as Cross } from "lucide-react";
+import { ArrowRight, Ban, TrendingUp } from "lucide-react";
 import { PptxSlide } from "@/components/deck/PptxSlide";
 import type { DeckElement, DeckSlide } from "@/components/deck/types";
 
@@ -235,196 +235,175 @@ export function StrategySlide({ slide }: { slide: DeckSlide }) {
   );
 }
 
-// ---------- slide 7: valuing the data with the Income Approach ------------------------
+// ---------- slide 7: the financial value the data enables (for senior management) -----------
+/**
+ * Leads with the two commercial outcomes and the S$213,000 net benefit; the valuation method sits underneath as
+ * support. Every figure is from Appendix D (WORKINGS below): no new assumptions.
+ */
 export const VALUE = {
-  title: "Valued by the Income Approach, the data adds about S$213,000 a year in net benefit",
-  steps: ["Choose the approach", "Apply its two methods", "Prefer Incremental Revenue"],
-  approaches: [
-    { name: "Market Approach", fit: false, text: "Few comparable transactions in proprietary banking and ecosystem data" },
-    { name: "Cost Approach", fit: false, text: "Replacement cost misses the data’s commercial potential" },
-    { name: "Income Approach", fit: true, text: "Captures the economic benefit of using data to Improve and Wrap" },
-  ],
-  methods: [
-    { name: "Incremental Revenue", tag: "Preferred", benefits: "S$288,000", costs: "(S$75,000)", net: "S$213,000" },
-    { name: "Reduced Cost", tag: "Complementary", benefits: "S$145,800", costs: "(S$75,000)", net: "S$70,800" },
-  ],
-  why: "It covers the main way hyperpersonalisation supports MariBank’s profitability: revenue growth.",
-  /** What each method counts, shown in its card. */
-  counted: [
-    { label: "Revenue counted from", items: ["Mari Credit Card", "Mari Instant Loan", "Mari Invest"] },
-    { label: "Cost areas counted", items: ["Deposit funding", "Marketing", "Data preparation", "Cross-sell automation"] },
-  ],
-  scale: {
-    label: "Room to scale",
-    text: "These benefits cover only this project’s use cases. They grow as MariBank takes hyperpersonalisation to more products and journeys.",
-  },
-  takeaway: "Income Approach - Incremental Revenue was used to estimate the data’s value, with high room to scale across the bank when applied to more use cases.",
+  title: "Using the Income Approach, we estimate that data-enabled hyperpersonalisation could generate S$213,000 in annual net benefits",
+  scale: "Covers this project’s use cases only, with room to scale as hyperpersonalisation reaches more products and journeys.",
+  note: "Calculations are estimates, refer to appendix for full assumptions and calculations.",
 };
 
-function StepHead({ x, w, n, text }: { x: number; w: number; n: number; text: string }) {
-  return (
-    <div style={abs(x, 0, { width: w, display: "flex", alignItems: "center", gap: 9 })}>
-      <span style={{ width: 24, height: 24, borderRadius: 999, background: ORANGE, color: "#FFFFFF", fontSize: 13, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center" }}>{n}</span>
-      <span style={{ ...caps, fontSize: 12.5, color: DEEP }}>{text}</span>
-    </div>
-  );
-}
+/** The bridge layout's own words. Figures are Appendix D's. */
+const BRIDGE = {
+  headline: "The data opportunity is sized at S$213k a year, net of additional operating costs",
+  subhead: "Income Approach · Incremental Revenue Method · S$, per year",
+  steps: [
+    { label: "Mari Credit Card", v: 192, kind: "up" as const },
+    { label: "Mari Instant Loan", v: 75, kind: "up" as const },
+    { label: "Mari Invest", v: 21, kind: "up" as const },
+    { label: "Annual benefits", v: 288, kind: "total" as const },
+    { label: "Additional operating costs", v: -75, kind: "down" as const },
+    { label: "Net annual benefit", v: 213, kind: "net" as const },
+  ],
+  whyLabel: "Key methodology",
+  why: [
+    {
+      lead: "Income Approach adopted",
+      text: ", as the value of data in hyperpersonalisation lies in the economic benefits it enables, not its replacement cost or market price, neither of which is visible for this project",
+    },
+    {
+      lead: "Incremental Revenue Method favoured",
+      text: " over Reduced Cost, as revenue growth is the key outcome of hyperpersonalisation and directly supports MariBank’s objective of sustainable profitability",
+    },
+    {
+      lead: "Cross-checked against the Reduced Cost Method",
+      text: ", which gives S$70,800 in annual net benefit, giving management a comparison of the operational savings we can expect from this initiative",
+    },
+  ],
+};
 
-function Method({
-  m,
-  preferred,
-  counted,
-  x,
-  y,
-  w,
-  h,
-}: {
-  m: (typeof VALUE.methods)[number];
-  preferred: boolean;
-  counted: { label: string; items: string[] };
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-}) {
-  const row = (label: string, value: string): ReactNode => (
-    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10, fontSize: 13, color: MUTED, padding: "6px 0", borderTop: `1px solid ${preferred ? "#FFD9C4" : LINE}` }}>
-      <span>{label}</span>
-      <span style={{ fontWeight: 600, color: INK, fontVariantNumeric: "tabular-nums" }}>{value}</span>
-    </div>
-  );
-  return (
-    <div
-      style={abs(x, y, {
-        width: w,
-        height: h,
-        borderRadius: 14,
-        background: preferred ? SOFT : "#FFFFFF",
-        border: preferred ? `2px solid ${ORANGE}` : `1px solid ${LINE}`,
-        boxShadow: preferred ? "0 10px 22px rgba(255,97,0,0.14)" : undefined,
-        boxSizing: "border-box",
-        padding: "14px 18px",
-        display: "flex",
-        flexDirection: "column",
-        opacity: preferred ? 1 : 0.9,
-      })}
-    >
-      <span
-        style={{
-          alignSelf: "flex-start",
-          borderRadius: 999,
-          padding: "2px 10px",
-          fontSize: 10.5,
-          fontWeight: 700,
-          letterSpacing: "0.12em",
-          textTransform: "uppercase",
-          color: preferred ? "#FFFFFF" : MUTED,
-          background: preferred ? ORANGE : "#F3ECE6",
-        }}
-      >
-        {m.tag}
-      </span>
-      <div className="font-serif" style={{ fontSize: 21, lineHeight: 1.15, margin: "8px 0 8px" }}>
-        {m.name}
-      </div>
-      {row("Annual benefits", m.benefits)}
-      {row("Operating costs", m.costs)}
-      <div style={{ marginTop: 9, fontSize: 10.5, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: preferred ? DEEP : MUTED }}>{counted.label}</div>
-      <div style={{ marginTop: 5, display: "flex", flexWrap: "wrap", gap: 5 }}>
-        {counted.items.map((c) => (
-          <span key={c} style={{ borderRadius: 999, background: preferred ? "#FFFFFF" : "#F7F4F1", border: `1px solid ${preferred ? "#FFD9C4" : LINE}`, padding: "2px 8px", fontSize: 11.5, color: INK, whiteSpace: "nowrap" }}>
-            {c}
-          </span>
-        ))}
-      </div>
-      <div style={{ flex: 1 }} />
-      <div style={{ fontSize: 11, fontWeight: 700, color: preferred ? DEEP : MUTED, textTransform: "uppercase", letterSpacing: "0.1em" }}>Net annual benefit</div>
-      <div className="font-serif" style={{ fontSize: preferred ? 34 : 28, lineHeight: 1.1, color: preferred ? ORANGE : INK, marginTop: 2 }}>
-        {m.net}
-      </div>
-    </div>
-  );
-}
+const fmtK = (v: number) => `S$${Math.abs(v)}k`;
 
-/** `workings`: the appendix slide with the full workings, and how to go there. */
-export function ValueSlide({ slide, workings, go }: { slide: DeckSlide; workings?: { n: number; letter: string }; go?: (n: number) => void }) {
+function ValueBridge({ slide, workings, go }: { slide: DeckSlide; workings?: { n: number; letter: string }; go?: (n: number) => void }) {
   const V = VALUE;
-  const top = 186; // step headings
-  const body = top + 36; // cards
-  const bodyH = 340;
-  const c1 = { x: X, w: 300 };
-  const gap = 40; // room for the arrow between steps
-  const c3w = 306;
-  const c2 = { x: c1.x + c1.w + gap, w: W - c1.w - c3w - 2 * gap };
-  const c3 = { x: c2.x + c2.w + gap, w: c3w };
-  const mW = (c2.w - 14) / 2;
-  const apH = (bodyH - 2 * 10) / 3;
-  const arrow = (x: number, y: number) => (
-    <span style={abs(x, y - 15, { width: gap, height: 30, display: "flex", alignItems: "center", justifyContent: "center" })}>
-      <ArrowRight size={24} strokeWidth={2.5} color={ORANGE} />
-    </span>
-  );
+  const B = BRIDGE;
+  const top = 182;
+  const h = 438;
+  const gap = 20;
+  const rightW = 420;
+  const leftW = W - rightW - gap;
+  const rx = X + leftW + gap;
+
+  // the chart, inside the left card
+  const padX = 22;
+  const plotTop = 104; // room for the chart title, its subtitle and the value over the tallest bar
+  const plotH = 208;
+  const base = plotTop + plotH; // y of zero, inside the card
+  const colW = (leftW - 2 * padX) / B.steps.length;
+  const barW = 64;
+  const k = plotH / 288;
+  let run = 0;
+  const bars = B.steps.map((s) => {
+    let from: number;
+    let to: number;
+    if (s.kind === "up") {
+      from = run;
+      to = run + s.v;
+      run = to;
+    } else if (s.kind === "down") {
+      from = run + s.v;
+      to = run;
+      run = from;
+    } else {
+      from = 0;
+      to = s.v;
+      run = s.v;
+    }
+    return { ...s, from, to };
+  });
+  const fill = (kind: string) => (kind === "net" ? ORANGE : kind === "total" ? INK : kind === "down" ? "#D9CFC7" : "#FFB98F");
+
   return (
     <PptxSlide slide={chrome(slide, V.title)}>
       <div className="font-sans" style={{ position: "absolute", inset: 0, color: INK }}>
-        <div style={abs(0, top, { width: 1280, height: 26 })}>
-          <StepHead x={c1.x} w={c1.w} n={1} text={V.steps[0]} />
-          <StepHead x={c2.x} w={c2.w} n={2} text={V.steps[1]} />
-          <StepHead x={c3.x} w={c3.w} n={3} text={V.steps[2]} />
-        </div>
-
-        {/* 1: three approaches, one fits */}
-        {V.approaches.map((a, i) => (
+        {/* one picture: products → annual benefits → less costs → net */}
+        <div style={abs(X, top, { width: leftW, height: h, borderRadius: 16, background: "#FFFFFF", border: `1px solid ${LINE}`, boxSizing: "border-box" })}>
+          <div style={abs(padX, 18, { width: leftW - 2 * padX })}>
+            <div style={{ fontSize: 17, fontWeight: 700, lineHeight: 1.3, color: INK }}>{B.headline}</div>
+            <div style={{ marginTop: 3, fontSize: 12, color: MUTED }}>{B.subhead}</div>
+          </div>
+          {/* baseline */}
+          <div style={abs(padX, base, { width: leftW - 2 * padX, height: 1.5, background: INK })} />
+          {bars.map((b, i) => {
+            const cx = padX + i * colW + colW / 2;
+            const y1 = base - b.to * k;
+            const y0 = base - b.from * k;
+            const net = b.kind === "net";
+            const next = bars[i + 1];
+            return (
+              <div key={b.label}>
+                {/* value */}
+                <div
+                  className={net ? "font-serif" : undefined}
+                  style={abs(cx - colW / 2 - 12, y1 - (net ? 32 : 22), {
+                    width: colW + 24,
+                    textAlign: "center",
+                    fontSize: net ? 24 : 14,
+                    fontWeight: net ? 400 : 700,
+                    color: net ? ORANGE : b.kind === "down" ? MUTED : INK,
+                    fontVariantNumeric: "tabular-nums",
+                  })}
+                >
+                  {net ? "S$213,000" : b.kind === "down" ? `(${fmtK(b.v)})` : fmtK(b.v)}
+                </div>
+                {/* bar */}
+                <div style={abs(cx - barW / 2, y1, { width: barW, height: Math.max(2, y0 - y1), borderRadius: 4, background: fill(b.kind), boxShadow: net ? "0 8px 18px rgba(255,97,0,0.28)" : undefined })} />
+                {/* connector to the next bar */}
+                {next && (
+                  <div
+                    style={abs(cx + barW / 2, base - (b.kind === "down" ? b.from : b.to) * k, {
+                      width: colW - barW,
+                      borderTop: `1px dashed #BFB3A9`,
+                    })}
+                  />
+                )}
+                {/* label */}
+                <div style={abs(cx - colW / 2, base + 10, { width: colW, textAlign: "center" })}>
+                  <div style={{ fontSize: 12.5, fontWeight: net || b.kind === "total" ? 700 : 600, color: net ? DEEP : INK, lineHeight: 1.25 }}>{b.label}</div>
+                </div>
+              </div>
+            );
+          })}
+          {/* room to scale, along the bottom of the chart card */}
           <div
-            key={a.name}
-            style={abs(c1.x, body + i * (apH + 10), {
-              width: c1.w,
-              height: apH,
+            style={abs(padX - 8, h - 70, {
+              width: leftW - 2 * padX + 16,
+              height: 56,
               borderRadius: 12,
-              background: a.fit ? SOFT : "#FFFFFF",
-              border: a.fit ? `2px solid ${ORANGE}` : `1px solid ${LINE}`,
+              background: "linear-gradient(90deg, #FFE3D2 0%, #FFF1E8 100%)",
+              borderLeft: `4px solid ${ORANGE}`,
               boxSizing: "border-box",
-              padding: "0 16px",
+              padding: "0 16px 0 12px",
               display: "flex",
               alignItems: "center",
               gap: 12,
             })}
           >
-            <span style={{ flexShrink: 0, width: 28, height: 28, borderRadius: 999, background: a.fit ? ORANGE : "#F3ECE6", display: "flex", alignItems: "center", justifyContent: "center" }}>
-              {a.fit ? <Check size={16} strokeWidth={3} color="#FFFFFF" /> : <Cross size={15} strokeWidth={2.75} color={MUTED} />}
+            <span style={{ flexShrink: 0, width: 32, height: 32, borderRadius: 999, background: ORANGE, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 10px rgba(255,97,0,0.3)" }}>
+              <TrendingUp size={17} strokeWidth={2.5} color="#FFFFFF" />
             </span>
-            <div>
-              <div className="font-serif" style={{ fontSize: 18, whiteSpace: "nowrap", color: a.fit ? INK : MUTED, textDecoration: a.fit ? undefined : "line-through", textDecorationColor: "#C9BCB2" }}>
-                {a.name}
-              </div>
-              <div style={{ fontSize: 12.5, lineHeight: 1.35, color: a.fit ? INK : MUTED, marginTop: 3 }}>
-                <b style={{ fontWeight: 700, color: a.fit ? ORANGE : INK }}>{a.fit ? "Suitable:" : "Not suitable:"}</b> {a.text.charAt(0).toLowerCase() + a.text.slice(1)}
-              </div>
-            </div>
-          </div>
-        ))}
-        {arrow(c1.x + c1.w, body + 2 * (apH + 10) + apH / 2)}
-
-        {/* 2: the Income Approach's two methods */}
-        {V.methods.map((m, i) => (
-          <Method key={m.name} m={m} preferred={i === 0} counted={V.counted[i]} x={c2.x + i * (mW + 14)} y={body} w={mW} h={bodyH} />
-        ))}
-        {arrow(c2.x + c2.w, body + bodyH / 2)}
-
-        {/* 3: why Incremental Revenue, the room to scale it, and the full workings */}
-        <div style={abs(c3.x, body, { width: c3.w, height: bodyH, borderRadius: 14, background: PEACH, boxSizing: "border-box", padding: "16px 18px", display: "flex", flexDirection: "column" })}>
-          <div className="font-serif" style={{ fontSize: 17.5, lineHeight: 1.3, color: INK }}>
-            {V.why}
-          </div>
-          <div style={{ marginTop: 16, borderRadius: 12, background: "#FFFFFF", padding: "12px 14px", display: "flex", gap: 10, boxShadow: "0 4px 12px rgba(255,97,0,0.10)" }}>
-            <span style={{ flexShrink: 0, width: 30, height: 30, borderRadius: 999, background: ORANGE, display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <TrendingUp size={16} strokeWidth={2.5} color="#FFFFFF" />
+            <span style={{ fontSize: 13.5, lineHeight: 1.35, color: INK }}>
+              <b style={{ fontWeight: 700, color: DEEP }}>Room to scale:</b> {V.scale.replace("Covers", "covers")}
             </span>
-            <div>
-              <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: DEEP }}>{V.scale.label}</div>
-              <div style={{ marginTop: 3, fontSize: 13, lineHeight: 1.4, color: INK }}>{V.scale.text}</div>
-            </div>
           </div>
+        </div>
+
+        {/* why the number holds up */}
+        <div style={abs(rx, top, { width: rightW, height: h, borderRadius: 16, background: SOFT, border: "1px solid #FFE0CF", boxSizing: "border-box", padding: "18px 22px", display: "flex", flexDirection: "column" })}>
+          <div style={{ ...caps, fontSize: 11.5 }}>{B.whyLabel}</div>
+          <ul style={{ margin: "12px 0 0", padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 12, fontSize: 13.5, lineHeight: 1.42 }}>
+            {B.why.map((b) => (
+              <li key={b.lead} style={{ display: "flex", gap: 10 }}>
+                <span style={{ flexShrink: 0, width: 6, height: 6, marginTop: 7, borderRadius: 1, background: ORANGE }} />
+                <span>
+                  <b style={{ fontWeight: 700 }}>{b.lead}</b>{b.text}
+                </span>
+              </li>
+            ))}
+          </ul>
           <div style={{ flex: 1 }} />
           {workings && (
             <button
@@ -433,7 +412,6 @@ export function ValueSlide({ slide, workings, go }: { slide: DeckSlide; workings
               title={`Go to appendix ${workings.letter} (slide ${workings.n})`}
               style={{
                 all: "unset",
-                alignSelf: "stretch",
                 boxSizing: "border-box",
                 borderRadius: 999,
                 background: ORANGE,
@@ -454,15 +432,15 @@ export function ValueSlide({ slide, workings, go }: { slide: DeckSlide; workings
           )}
         </div>
 
-        {/* the takeaway */}
-        <div style={abs(X, body + bodyH + 22, { width: W, height: 44, borderRadius: 10, background: "#FFF6F0", border: "1px solid #FFE0CF", boxSizing: "border-box", display: "flex", alignItems: "center", padding: "0 18px" })}>
-          <span className="font-serif" style={{ fontSize: 15, color: INK }}>
-            {V.takeaway}
-          </span>
-        </div>
+        <div style={abs(X + 4, top + h + 8, { width: leftW, fontSize: 11, color: MUTED })}>{V.note}</div>
       </div>
     </PptxSlide>
   );
+}
+
+/** `workings`: the appendix slide with the full workings, and how to go there. */
+export function ValueSlide(props: { slide: DeckSlide; workings?: { n: number; letter: string }; go?: (n: number) => void }) {
+  return <ValueBridge {...props} />;
 }
 
 // ---------- appendix: the valuation workings (report, Appendix D) ----------------------
