@@ -57,9 +57,11 @@ export const ORDER: OrderEntry[] = [
   { id: "new-results", status: "new", kind: "new", after: 11, replaces: ["p11"] }, // 18: results
   { id: "new-remediate", status: "new", kind: "new", after: 11 }, // 19
   // 06 How do I control it, and who performs the controls?
-  { id: "new-policies", status: "new", kind: "new", after: 15 },
   { id: "new-culture", status: "new", kind: "new", after: 15 },
-  { id: "new-stakeholders", status: "new", kind: "new", after: 15, replaces: ["p15"] },
+  { id: "new-gov-lead", status: "new", kind: "new", after: 15 }, // Head of Data, who decides what
+  { id: "new-gov-owners", status: "new", kind: "new", after: 15 }, // data owners and how they are chosen
+  { id: "new-gov-roles", status: "new", kind: "new", after: 15, replaces: ["p15"] }, // nine roles, three lines of defence
+  // MOVED to the appendix (new-app-policies): the eight policy areas. PARKED: new-stakeholders (replaced by the three new-gov slides)
   // PARKED (replaced by the report-aligned slides above): new-daniel, new-have-gap, new-08, new-glossary, new-09, new-classify, new-10, new-11
 
   // ---- the three components: the summary slides (CDE-aligned copies new-12 to new-14) now sit at the end of the appendix; the demos moved with them ----
@@ -97,6 +99,7 @@ export const ORDER: OrderEntry[] = [
   // PARKED: { id: "new-app-costs" } // S$ estimates are not in the final report, which says financial scale needs controlled measurement
   { id: "new-app-remediation", status: "new", kind: "new", after: 26, appendix: true, replaces: ["p21"] },
   { id: "new-app-remediation-amber", status: "new", kind: "new", after: 26, appendix: true },
+  { id: "new-app-policies", status: "new", kind: "new", after: 26, appendix: true }, // the eight policy areas, moved from section 06
   { id: "new-app-docs", status: "new", kind: "new", after: 26, appendix: true }, // glossary, dictionary, register and lifecycle, moved from section 04
   { id: "new-app-crd", status: "new", kind: "new", after: 26, appendix: true }, // the four reference tables RD01 to RD04, moved from section 04
   { id: "new-app-refdata", status: "new", kind: "new", after: 26, appendix: true },

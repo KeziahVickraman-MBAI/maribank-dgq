@@ -22,11 +22,9 @@ export const SEE_MORE: Record<string, Chip[]> = {
   ],
   "new-dqmethod": [{ id: "new-app-rules", label: "All 33 rules" }],
   "new-results": [{ id: "new-app-rules", label: "All 33 rules" }],
-  "new-policies": [
-    { id: "p21", label: "Controls and remediation" },
-    { id: "new-app-shopee", label: "Shopee design rules" },
-  ],
-  "new-stakeholders": [{ id: "p25", label: "RACI matrix" }],
+  "new-culture": [{ id: "new-app-policies", label: "Policy areas" }],
+  "new-gaps": [{ id: "new-app-shopee", label: "Shopee design rules" }],
+  "new-gov-roles": [{ id: "p25", label: "RACI matrix" }],
   "new-answer": [
     { id: "p20", label: "Failure scenarios" },
     { id: "new-app-remediation", label: "Remediation, red rules" },

@@ -4,7 +4,8 @@ import { HowDataFlows } from "./Flow";
 import { Approach, Architecture, Cdes, Documentation, Gaps, Inventory, RefData, Requirements } from "./Report";
 import { Controls, DqMethod, Results } from "./ReportDQ";
 import { HowWeTest, WhatTestShowed } from "./Quality";
-import { Answer, Classify, Culture, GlossaryDict, HaveGap, Policies, Remediate, Stakeholders } from "./Story";
+import { Answer, Classify, Culture, GlossaryDict, HaveGap, Policies, Remediate } from "./Story";
+import { GovLead, GovOwners, GovRoles } from "./Governance";
 import { DanielSlide } from "@/components/slides/DanielSlide";
 import type { NewProps } from "./ui";
 import type { ReactElement } from "react";
@@ -27,9 +28,11 @@ export const NEW_COMPONENTS: Record<string, (p: NewProps) => ReactElement> = {
   "new-have-gap": HaveGap,
   "new-answer": Answer,
   "new-glossary": GlossaryDict,
-  "new-policies": Policies,
+  "new-app-policies": Policies,
   "new-culture": Culture,
-  "new-stakeholders": Stakeholders,
+  "new-gov-lead": GovLead,
+  "new-gov-owners": GovOwners,
+  "new-gov-roles": GovRoles,
   "new-classify": Classify,
   "new-remediate": Remediate,
   "new-08": WhichData,

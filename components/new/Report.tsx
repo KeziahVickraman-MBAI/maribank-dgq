@@ -99,14 +99,14 @@ export function Approach(p: NewProps) {
           <div style={{ flex: 1 }}>
             <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep }}>How do I control it?</div>
             {item("DCAM")}
-            {item("Data policies", "new-policies")}
+            {item("Data policies", "new-app-policies")}
             {item("Data culture", "new-culture")}
           </div>
           <div style={{ flex: 1 }}>
             <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep }}>Who performs the controls?</div>
-            {item("Data Management Office")}
-            {item("Data owners and stakeholders", "new-stakeholders")}
-            {item("Three lines of defence", "new-stakeholders")}
+            {item("Data Management Office", "new-gov-lead")}
+            {item("Data owners and stakeholders", "new-gov-owners")}
+            {item("Three lines of defence", "new-gov-roles")}
           </div>
         </div>
       </div>

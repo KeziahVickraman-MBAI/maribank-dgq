@@ -199,7 +199,7 @@ export function Policies(p: NewProps) {
 const CULTURE_GROUPS: { name: string; owner: string; blocks: string; actions: string[] }[] = [
   { name: "Tone at the top", owner: "CEO; Head of Data", blocks: "KPIs and rewards, corporate values, senior communications", actions: ["Leaders champion trusted data, and heads answer for their CDEs", "Data quality is tied to commercial and customer outcomes"] },
   { name: "Embedding into operations", owner: "Business heads; stewards", blocks: "Decision-making, data-enabled processes, capability building", actions: ["Data readiness checks in product and campaign planning", "Stewards in each function, role-specific data literacy, quality designed in"] },
-  { name: "Enabling employees", owner: "DMO; CTO", blocks: "Frameworks, policies, procedures, better tools", actions: ["Common definitions, formal issue management and escalation", "Shared catalogue, governed self-service, automated monitoring"] },
+  { name: "Enabling employees", owner: "Data Management Office; CTO", blocks: "Frameworks, policies, procedures, better tools", actions: ["Common definitions, formal issue management and escalation", "Shared catalogue, governed self-service, automated monitoring"] },
   { name: "Long-term sustainability", owner: "Head of Data, with HR", blocks: "Success stories, worker empowerment", actions: ["Share remediation successes and encourage defect reporting", "Stewards empowered to improve; sustained results recognised"] },
 ];
 
@@ -237,7 +237,7 @@ export function Culture(p: NewProps) {
       </div>
       <div style={{ ...abs(X0 + (CW - gap) / 2 + gap, TOP + h + 16, (CW - gap) / 2, 96), border: `1.5px solid ${T.orange}`, borderRadius: 12, padding: "14px 20px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
         <div className="font-serif" style={{ fontSize: 19, lineHeight: 1.1, color: T.deep }}>Every issue has a home</div>
-        <div className={sans} style={{ fontSize: 14, lineHeight: 1.35, marginTop: 5 }}>Each issue enters the DMO’s register, goes to its owner and is ranked by consequence. The Data Governance Committee reviews material issues monthly.</div>
+        <div className={sans} style={{ fontSize: 14, lineHeight: 1.35, marginTop: 5 }}>Each issue goes into a register, then to its owner, and is ranked by consequence. Material issues are reviewed every month.</div>
       </div>
     </Frame>
   );
@@ -405,7 +405,7 @@ export function Remediate(p: NewProps) {
 const ANSWERS: { part: string; where: { id: string; label: string }[]; also?: string }[] = [
   { part: "Why good-quality data matters for innovation", where: [{ id: "new-04", label: "The innovation" }, { id: "new-dqmethod", label: "How we test" }, { id: "new-results", label: "What the test showed" }] },
   { part: "Examples of the data that supports the innovation, and its financial value", where: [{ id: "new-04", label: "The innovation" }, { id: "p6", label: "Data strategy" }, { id: "p7", label: "Financial value" }, { id: "new-inventory", label: "Data inventory" }, { id: "new-cde", label: "The 24 CDEs" }] },
-  { part: "Roles and responsibilities to ensure data quality", where: [{ id: "new-culture", label: "Culture" }, { id: "new-stakeholders", label: "Owners and defence lines" }] },
+  { part: "Roles and responsibilities to ensure data quality", where: [{ id: "new-culture", label: "Culture" }, { id: "new-gov-lead", label: "Governance" }, { id: "new-gov-owners", label: "Data owners" }, { id: "new-gov-roles", label: "Roles and defence lines" }] },
   { part: "Pitfalls of poor-quality data, and their causes", where: [{ id: "new-gaps", label: "Gaps" }, { id: "new-controls", label: "Controls" }, { id: "new-results", label: "What the test showed" }], also: "Failure scenarios in the appendix" },
   { part: "How they should be remediated", where: [{ id: "new-remediate", label: "Fix, then prevent" }], also: "Remediation tables in the appendix" },
 ];

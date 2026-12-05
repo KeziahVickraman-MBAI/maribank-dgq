@@ -209,9 +209,9 @@ export const NEW_META: Record<string, NewMeta> = {
       "Glossary and dictionary are signed off by each owner and reviewed yearly. The full register is in the appendix.",
     ],
   },
-  "new-policies": {
-    num: "06",
-    label: "How do I control it, and who performs the controls?",
+  "new-app-policies": {
+    num: "",
+    label: "Appendix: policy areas",
     title: "Eight policy areas make these controls mandatory, and every one has a named owner",
     notes: [
       "Report Section 09, Table 11: eight proposed policy areas, each with its responsible owner. Everything on this slide is proposed, subject to a gap assessment. MariBank’s policy inventory is unverified, and many requirements may need only an amendment or a supplementary standard, not a separate document. Personal Data Protection carries the opt-out controls: authoritative consent, a shared suppression list and a send-time check; the 24-hour propagation target is a proposed internal service level, not a statutory deadline.",
@@ -225,13 +225,28 @@ export const NEW_META: Record<string, NewMeta> = {
       "Report Section 09, Figure 13: twelve culture-building blocks in four groups, each with an owner. Tone at the top (CEO; Head of Data), Embedding into operations (business heads; stewards), Enabling employees (DMO; CTO) and Long-term sustainability (Head of Data, with HR). Incentives should not reward pass rates alone, which could discourage defect reporting or narrow assessment populations. Every issue enters the DMO’s register, is assigned to its owner and prioritised by consequence; the Data Governance Committee reviews material issues monthly.",
     ],
   },
-  "new-stakeholders": {
+  "new-gov-lead": {
     num: "06",
     label: "How do I control it, and who performs the controls?",
-    title: "Data Owners, 3-Line of Defence and Stakeholders",
+    title: "Head of Data leads, reporting to the CEO",
     notes: [
-      "Reworked from the old governance slide. Owners come from the CDE register: Consumer Banking, KYC Operations, Credit Risk, Marketing (with DPO oversight), the NBA product owner, Cards and Deposits. Together they own all 24 CDEs.",
-      "Kept from the old slide: three lines of defence, human in the loop, and centralised now, federated later. Added: Shopee as a data provider, and MAS and PDPC as external stakeholders. The full RACI matrix is in the appendix.",
+      "Report Section 09, Figure 10 and the governance arrangements. The Head of Data reports to the CEO because the role is coordinating and needs risk oversight; the report notes that a CRO line might cast data as a control, a CTO line might frame quality as a technology issue and a CFO line might narrow the focus to financial reporting. These are tendencies, not certainties (Appendix K). Start centralised for the pilot, then federate only once maturity has progressed: established ownership, maintained documentation, capable stewards, sustained data quality (for example, two quarters within threshold), effective remediation, enough resources and clear decision rights, assessed periodically against DCAM. Federation is a preferred direction, not an obligatory end state. The Board approves material data policies; the Data Governance Committee coordinates priorities and resolves ownership disputes; the Head of Data approves standards; a lean DMO coordinates without becoming a bottleneck; Business and Technology keep accountability for their data, systems and controls. Human in the loop: the engine recommends but people remain accountable. Marketing, Credit Risk and Compliance approve the offers, eligibility rules and frequency caps; the NBA product owner answers for the engine; Risk validates and challenges it independently.",
+    ],
+  },
+  "new-gov-owners": {
+    num: "06",
+    label: "How do I control it, and who performs the controls?",
+    title: "Each CDE gets an owner chosen by six principles, from closeness to the data to authority to change it",
+    notes: [
+      "Report Section 09, Figure 11. Proposed assignments, not current appointments, consistent with the CDE register: customer identity with the Head of Consumer Banking (Table 5 splits C02 and C03 to Operations/KYC), income with the Head of Credit Risk, consent with the Head of Marketing with DPO oversight, and the derived eligibility flag and engine performance with the NBA product owner; credit requirements stay with the designated Credit Risk authority. The six principles: identify the data elements, consider proximity to data capture, assess authority to initiate changes, consider where data is materially transformed, resolve ambiguity through the CDO function, and document and hand over.",
+    ],
+  },
+  "new-gov-roles": {
+    num: "06",
+    label: "How do I control it, and who performs the controls?",
+    title: "Nine roles, checked by three lines of defence",
+    notes: [
+      "Report Section 09, Figure 12 and Table 10 (adapted from the IIA, 2020); the detailed RACI is Appendix K. External providers are not accountable roles; MariBank owners stay accountable through agreements and validation. First line: data owners, NBA product owner, stewards, Operations, data engineering, Technology. Second line: the DMO in its oversight capacity, independent Risk, Compliance and the DPO. Third line: Internal Audit, reporting to the Audit Committee. In the consent withdrawal case, Marketing is accountable for consent data; Operations and Technology run the consent record, suppression and send-time checks; the DMO, Risk, Compliance and the DPO challenge; Internal Audit provides assurance.",
     ],
   },
   "new-classify": {

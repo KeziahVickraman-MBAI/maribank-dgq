@@ -18,7 +18,7 @@ const FLOW = [
 ];
 const TILES = [
   { from: "new-have-gap", to: "new-09", text: "The data behind his offer: what we hold, which fields matter, how his record flows" },
-  { from: "new-policies", to: "new-stakeholders", text: "What keeps it binding: policies, culture and named owners" },
+  { from: "new-culture", to: "new-gov-roles", text: "What keeps it binding: policies, culture and named owners" },
   { from: "new-classify", to: "new-remediate", text: "Where it breaks in our test, and how each failure is fixed" },
 ];
 
