@@ -47,7 +47,7 @@ export const ORDER: OrderEntry[] = [
   // MERGED into new-gaps: { id: "new-acq" } // Table 4, how data is acquired
   { id: "new-cde", status: "new", kind: "new", after: 8 }, // 11: CDE method, owners, golden sources, tiers (Table 5)
   // MERGED into new-cde: { id: "new-cde-owners" }
-  { id: "new-docs", status: "new", kind: "new", after: 8 }, // 12: glossary, dictionary, register (C18), lifecycle
+  // MOVED to the appendix (new-app-docs): glossary, dictionary, register (C18), lifecycle
   // MOVED to the appendix (new-app-crd): critical reference data and computed fields
   { id: "new-arch", status: "new", kind: "new", after: 9, replaces: ["p9"] }, // 14: five layers, two gates
   // PARKED: { id: "new-flow" } // Daniel's four stages, lineage and technology; the lineage chips now sit on new-arch
@@ -97,6 +97,7 @@ export const ORDER: OrderEntry[] = [
   // PARKED: { id: "new-app-costs" } // S$ estimates are not in the final report, which says financial scale needs controlled measurement
   { id: "new-app-remediation", status: "new", kind: "new", after: 26, appendix: true, replaces: ["p21"] },
   { id: "new-app-remediation-amber", status: "new", kind: "new", after: 26, appendix: true },
+  { id: "new-app-docs", status: "new", kind: "new", after: 26, appendix: true }, // glossary, dictionary, register and lifecycle, moved from section 04
   { id: "new-app-crd", status: "new", kind: "new", after: 26, appendix: true }, // the four reference tables RD01 to RD04, moved from section 04
   { id: "new-app-refdata", status: "new", kind: "new", after: 26, appendix: true },
   { id: "new-app-shopee", status: "new", kind: "new", after: 26, appendix: true, replaces: ["p26"] },

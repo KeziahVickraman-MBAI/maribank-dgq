@@ -10,9 +10,7 @@ export const SEE_MORE: Record<string, Chip[]> = {
   "new-cde": [
     { id: "new-app-register", label: "CDE register" },
     { id: "new-app-scoring", label: "CDE scoring" },
-  ],
-  "new-docs": [
-    { id: "new-app-register", label: "CDE register" },
+    { id: "new-app-docs", label: "Glossary and lifecycle" },
     { id: "new-app-crd", label: "Reference data tables" },
     { id: "new-app-refdata", label: "Escalation triggers" },
   ],

@@ -76,7 +76,7 @@ export function Approach(p: NewProps) {
         {item("Data inventory", "new-inventory")}
         {item("Gap assessment", "new-gaps")}
         {item("CDE register", "new-cde")}
-        {item("Data catalogue", "new-docs")}
+        {item("Data catalogue", "new-app-docs")}
         {item("Data flow and lineage", "new-arch")}
       </Card>
       <Card tone="cream" style={{ ...abs(X0 + cw + 14, TOP, cw, 250), padding: "16px 18px" }}>

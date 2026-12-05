@@ -130,9 +130,9 @@ export const NEW_META: Record<string, NewMeta> = {
       "Report Section 05. Eight criteria (regulatory data, information security/privacy, reporting level, reputational impact, financial impact, enterprise performance, operational risk, risk management). Standard selection: at least three criteria, including regulatory data, information security/privacy or financial impact. Owner override: C10 consent timestamp and C14 eligibility rule version, approved by the DMO. About 40 candidates, 22 + 2 = 24 CDEs in ten groups, 15 Tier 1 and 9 Tier 2. Table 5 (right) gives the proposed accountable owner and golden source for each group; orange bars are Tier 1 groups (a defect could directly compromise customer identity, eligibility, regulatory compliance, customer protection or decision traceability; failures go to the owner the same day), grey bars are Tier 2 (features, analytics and performance measurement; monitored daily, reviewed weekly by data stewards; a defect in a shared mapping table gets Tier 1 treatment). C23 (Tier 1) versus C24 (Tier 2) is the report's example. Scoring, register and the five escalation triggers: Appendix F.",
     ],
   },
-  "new-docs": {
-    num: "04",
-    label: "What data do I need?",
+  "new-app-docs": {
+    num: "",
+    label: "Appendix: glossary, dictionary and register",
     title: "Each CDE is defined once in a glossary, a dictionary and a register, and managed across its lifecycle",
     notes: [
       "Report Section 05. The MCC (C18) example shows the same data element documented three ways, with the report’s wording. The lifecycle (create, store, use, share, retain, dispose) shows the proposed controls from the report. Full register and dictionary: Appendix F.",

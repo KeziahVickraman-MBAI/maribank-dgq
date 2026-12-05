@@ -17,7 +17,7 @@ export const NEW_COMPONENTS: Record<string, (p: NewProps) => ReactElement> = {
   "new-inventory": Inventory,
   "new-gaps": Gaps,
   "new-cde": Cdes,
-  "new-docs": Documentation,
+  "new-app-docs": Documentation,
   "new-app-crd": RefData,
   "new-arch": Architecture,
   "new-dqmethod": DqMethod,
