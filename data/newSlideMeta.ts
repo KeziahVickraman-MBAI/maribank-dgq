@@ -295,8 +295,8 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-app-rootcauses": {
-    num: "05",
-    label: "Is it good enough?",
+    num: "",
+    label: "Appendix: root causes of all 12 red and amber rules",
     title: "Root causes of all 12 red and amber rules",
     notes: [
       "Report Appendix J (Tables J10, J12 and J13). Six red rules and six amber rules, with the likely cause as a hypothesis. Categories are our mapping onto the five root-cause categories; causes are hypotheses until the owners confirm them. Counts are hypothetical. Contained means a decision control stops the effect reaching the customer; R11, R33 and R26 are not contained in the assumed November baseline.",
