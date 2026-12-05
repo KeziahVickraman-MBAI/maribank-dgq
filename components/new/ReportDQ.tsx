@@ -7,78 +7,101 @@
  */
 import { COUNTS, DIMENSIONS, RULE, RULES, passRate, resultText, statusOf } from "@/data/dq";
 import { POPULATION, fmtInt, fmtMillions } from "@/data/config";
-import { Card, Chip, Frame, Gate, InsightBar, Label, STATUS_STYLE, StatusTag, T, X0, CW, abs, type NewProps } from "./ui";
+import { Card, Frame, Gate, InsightBar, Label, STATUS_STYLE, StatusTag, T, X0, CW, abs, type NewProps } from "./ui";
 import { Arrow, TOP, Table, Tag, Txt } from "./ReportUI";
 
 const sans = "font-sans";
 
 /* ------------------------------------------------------------------ 16 · method */
 
-const STEPS = [
-  ["Profiling", "Nulls, duplicates, defaults, outliers"],
-  ["Classification", "Identifiers, dates, amounts, reference data"],
-  ["Rule design", "Business and technical rules"],
-  ["Thresholds", "By business need and risk"],
-  ["Measurement", "Pass rates and failures"],
-  ["Reporting", "Dashboard; issues flagged"],
-];
-const T6 = [
-  ["Customer ID (C01)", "Identifier", "Several IDs per NRIC/FIN token", "Uniqueness", "R1 (T): one ID per token"],
-  ["Date of birth (C03)", "Date", "Default dates; mixed precision", "Conformity", "R7 (T): format; defaults flagged"],
-  ["Annual income (C04)", "Amount", "Missing; 0 or 99,999 placeholders", "Completeness", "R8 (B): present for offer population"],
-  ["Consent time (C10)", "Date/time", "Lag from withdrawal to update", "Timeliness", "R11 (B): updated within 24 hours"],
-  ["MCC (C18)", "External reference", "Valid codes not in category map", "Coverage", "R19 (B): every valid MCC mapped"],
-  ["Event ID (C20)", "Identifier", "Duplicate event IDs", "Uniqueness", "R26 (T): each event ID stored once"],
+/** The six steps of the method, each with the same rule (R11, consent timing) followed through it. */
+const STEPS: [string, string][] = [
+  ["Profiling", "Look for problems in the data"],
+  ["Classification", "Label each field by type and tier"],
+  ["Rule design", "Write a rule that can be tested"],
+  ["Thresholds", "Set green and red lines by risk"],
+  ["Measurement", "Count the passes and failures"],
+  ["Reporting", "Show it on the dashboard"],
 ];
 
 export function DqMethod(p: NewProps) {
-  const sw = (CW - 6 * 14 - 150) / 6;
+  const r11 = RULE("R11");
+  const st = statusOf(r11);
+  const gapS = 20;
+  const sw = (CW - 5 * gapS) / 6;
+  const examples = [
+    "Consent copies lag behind withdrawals",
+    "C10 consent time: a date and time, Tier 1",
+    "R11: the copy is updated within 24 hours of a withdrawal",
+    `Zero tolerance: green and red both at ${r11.green}%`,
+    `${fmtInt(r11.assessed)} withdrawals tested, ${r11.failed} were late: ${resultText(r11)}`,
+    "Red: flagged to the Head of Marketing to fix",
+  ];
+  const tiles = [
+    [fmtInt(POPULATION.customers), "active customers"],
+    [fmtInt(POPULATION.activeCards), "cards"],
+    [fmtMillions(POPULATION.cardTransactions), "card transactions"],
+    [fmtMillions(POPULATION.promptsDispatched), "prompts sent"],
+  ];
+  const lw = 250;
+  const tg = 10;
+  const tw = (CW - lw - 4 * tg) / 4;
   const dimCounts = DIMENSIONS.map((d) => [d, RULES.filter((r) => r.dim === d).length] as const).sort((a, b) => b[1] - a[1]);
-  const half = (CW - 16) / 2;
+  const max = dimCounts[0][1];
+  const by = TOP + 310; // bars card
   return (
     <Frame p={p}>
-      {STEPS.map(([h, t], i) => (
-        <div key={h}>
-          <Card tone="cream" style={{ ...abs(X0 + i * (sw + 14), TOP - 6, sw, 66), padding: "6px 10px" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-              <span className="font-serif" style={{ fontSize: 20, lineHeight: 1, color: T.orange }}>{i + 1}</span>
-              <span className={sans} style={{ fontSize: 13, fontWeight: 700 }}>{h}</span>
-            </div>
-            <div className={sans} style={{ fontSize: 12, lineHeight: 1.22, marginTop: 3 }}>{t}</div>
-          </Card>
-          <Arrow style={{ position: "absolute", left: X0 + i * (sw + 14) + sw + 1, top: TOP + 14, fontSize: 16 }} />
-        </div>
+      {/* the simulated month */}
+      <div style={{ ...abs(X0, TOP - 4, lw, 64), background: T.ink, color: T.white, borderRadius: 12, padding: "8px 16px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+        <div className="font-serif" style={{ fontSize: 24, lineHeight: 1.05 }}>November 2026</div>
+        <div className={sans} style={{ fontSize: 12.5, fontWeight: 700, color: T.orange, marginTop: 3 }}>Simulated, not MariBank data</div>
+      </div>
+      {tiles.map(([big, t], i) => (
+        <Card key={t} tone="cream" style={{ ...abs(X0 + lw + tg + i * (tw + tg), TOP - 4, tw, 64), display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", borderTop: `3px solid ${T.orange}` }}>
+          <span className="font-serif" style={{ fontSize: 26, lineHeight: 1, color: T.deep, whiteSpace: "nowrap" }}>{big}</span>
+          <span className={sans} style={{ fontSize: 13, lineHeight: 1.2, marginTop: 4 }}>{t}</span>
+        </Card>
       ))}
-      <Card tone="dark" style={{ ...abs(X0 + 6 * (sw + 14), TOP - 6, 150, 66), padding: "6px 10px", display: "flex", flexDirection: "column", justifyContent: "center", textAlign: "center" }}>
-        <div className={sans} style={{ fontSize: 13, fontWeight: 700 }}>Root cause and remediation</div>
-        <div className={sans} style={{ fontSize: 12, opacity: 0.8 }}>Section 08</div>
-      </Card>
-      <Label style={{ position: "absolute", left: X0, top: TOP + 72 }}>From profiling to rule design: illustrative examples</Label>
-      <Table
-        x={X0}
-        y={TOP + 92}
-        w={CW}
-        cols={[{ h: "CDE", w: 2 }, { h: "Data type", w: 1.5 }, { h: "Profiling consideration", w: 3 }, { h: "Dimension", w: 1.5 }, { h: "Proposed DQ rule", w: 3.2 }]}
-        rows={T6}
-        rowBg={(i) => (i % 2 ? T.white : "#FFFAF6")}
-        pad="4px 10px"
-        headH={26}
-      />
-      <Card tone="cream" style={{ ...abs(X0, TOP + 300, half, 170), padding: "10px 16px" }}>
-        <Label>Illustrative scenario, not MariBank data</Label>
-        <div className={sans} style={{ fontSize: 14, lineHeight: 1.4, marginTop: 8 }}>
-          One month, November 2026: <b>{fmtInt(POPULATION.customers)}</b> active customers, <b>{fmtInt(POPULATION.activeCards)}</b> cards, <b>{fmtMillions(POPULATION.cardTransactions)}</b> card transactions and <b>{fmtMillions(POPULATION.promptsDispatched)}</b> prompts. No actual MariBank data or record-level synthetic datasets were assessed, so the results do not estimate real defect rates or control effectiveness.
-        </div>
-      </Card>
-      <Card tone="cream" style={{ ...abs(X0 + half + 16, TOP + 300, half, 170), padding: "10px 16px" }}>
-        <Label>{COUNTS.rules} rules across seven dimensions</Label>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 }}>
+
+      {/* one rule, followed through the six steps */}
+      <Label style={{ position: "absolute", left: X0, top: TOP + 76 }}>How the test works: follow one rule, R11 consent timing, through the six steps</Label>
+      {STEPS.map(([h, g], i) => {
+        const x = X0 + i * (sw + gapS);
+        const last = i === 5;
+        return (
+          <div key={h}>
+            <div style={{ ...abs(x, TOP + 100, sw, 196), borderRadius: 12, overflow: "hidden", border: `1px solid ${T.line}`, boxSizing: "border-box", display: "flex", flexDirection: "column", background: T.white }}>
+              <div style={{ background: T.cream, padding: "10px 12px", height: 84, boxSizing: "border-box" }}>
+                <div style={{ display: "flex", alignItems: "baseline", gap: 7 }}>
+                  <span className="font-serif" style={{ fontSize: 22, lineHeight: 1, color: T.orange }}>{i + 1}</span>
+                  <span className={sans} style={{ fontSize: 14.5, fontWeight: 700 }}>{h}</span>
+                </div>
+                <div className={sans} style={{ fontSize: 13, lineHeight: 1.25, marginTop: 6, color: T.muted }}>{g}</div>
+              </div>
+              <div style={{ flex: 1, padding: "10px 12px", background: last ? STATUS_STYLE[st].bg : T.peach, borderTop: `3px solid ${last ? STATUS_STYLE[st].edge : T.orange}` }}>
+                <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: last ? STATUS_STYLE[st].text : T.deep }}>Example</div>
+                <div className={sans} style={{ fontSize: 14, lineHeight: 1.3, fontWeight: 600, marginTop: 4, color: last ? STATUS_STYLE[st].text : T.ink }}>{examples[i]}</div>
+              </div>
+            </div>
+            {!last && <Arrow style={{ position: "absolute", left: x + sw + 2, top: TOP + 188, fontSize: 18 }} />}
+          </div>
+        );
+      })}
+
+      {/* 33 rules across seven dimensions */}
+      <Card tone="white" style={{ ...abs(X0, by, CW, 160), padding: "12px 20px" }}>
+        <Label>{COUNTS.rules} rules across seven dimensions, covering all 24 CDEs</Label>
+        <div style={{ display: "flex", alignItems: "flex-end", gap: 18, marginTop: 8, height: 108 }}>
           {dimCounts.map(([d, n]) => (
-            <Chip key={d} tone="plain">{d} <b>{n}</b></Chip>
+            <div key={d} style={{ width: 78, textAlign: "center" }}>
+              <div className="font-serif" style={{ fontSize: 22, lineHeight: 1, color: T.deep }}>{n}</div>
+              <div style={{ height: Math.max(8, (n / max) * 56), background: T.orange, borderRadius: "6px 6px 0 0", margin: "4px 14px 0" }} />
+              <div className={sans} style={{ fontSize: 12.5, fontWeight: 600, borderTop: `2px solid ${T.ink}`, paddingTop: 5 }}>{d}</div>
+            </div>
           ))}
-        </div>
-        <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.3, marginTop: 8 }}>
-          The rules cover all 24 CDEs as an initial, risk-based set. Accuracy dominates because many Tier 1 decisions depend on matching a value to its evidence. B: business rule; T: technical rule.
+          <div className={sans} style={{ flex: 1, alignSelf: "center", marginLeft: 12, fontSize: 14, lineHeight: 1.4, paddingLeft: 20, borderLeft: `1px solid ${T.line}` }}>
+            <b>Accuracy leads</b> because many Tier 1 decisions depend on matching a value to its evidence. The rules are an initial, risk-based set, and the results do not estimate real defect rates.
+          </div>
         </div>
       </Card>
     </Frame>
