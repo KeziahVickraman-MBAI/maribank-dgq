@@ -178,16 +178,16 @@ export function Requirements(p: NewProps) {
       ))}
       <Table
         x={X0}
-        y={TOP + 162}
+        y={TOP + 174}
         w={CW}
         cols={[{ h: "Illustrative business question", w: 2.3 }, { h: "Required data elements", w: 3 }, { h: "Potential impact of poor data quality", w: 3.4 }]}
         rows={REQ.map(([q, d, i]) => [<span key="q" className="font-serif" style={{ fontSize: 16, fontWeight: 400, lineHeight: 1.2 }}>{q}</span>, d, hl(i)])}
         fs={13.5}
         rowBg={(i) => (i % 2 ? T.white : "#FFFAF6")}
-        pad="5px 12px"
+        pad="4px 12px"
         boldFirst={false}
       />
-      <Txt x={X0} y={TOP + 166 + 28 + 6 * 42 + 14} w={CW} size={12} color={T.muted} italic style={{ textAlign: "right" }}>
+      <Txt x={X0} y={TOP + 174 + 28 + 6 * 42 + 14} w={CW} size={12} color={T.muted} italic style={{ textAlign: "right" }}>
         Eligibility means meeting the criteria for an invitation to apply, not formal credit approval.
       </Txt>
     </Frame>

@@ -429,9 +429,6 @@ export function AppendixSlide({ slide, deck, nav, extra = [] }: { slide: DeckSli
           <span className="font-serif" style={compact ? abs(48, rowH / 2 - 10, { fontSize: 16, lineHeight: 1.1, color: C.ink, whiteSpace: "nowrap" }) : abs(80, rowH / 2 - (r.topic ? 22 : 12), { fontSize: 21, lineHeight: 1.1, color: C.ink, whiteSpace: "nowrap" })}>
             {r.name}
           </span>
-          {r.isNew && (
-            <span className="font-sans" style={abs(compact ? 400 : 470, rowH / 2 - 8, { fontSize: 12, fontWeight: 700, letterSpacing: "0.14em", color: C.orange, border: `1.5px solid ${C.orange}`, borderRadius: 999, padding: "2px 8px 1px", lineHeight: 1 })}>NEW</span>
-          )}
           {r.topic && !compact && (
             <span className="font-sans" style={abs(80, rowH / 2 + 4, { fontSize: 13.5, fontWeight: 600, color: C.deep, whiteSpace: "nowrap" })}>
               {r.topic}

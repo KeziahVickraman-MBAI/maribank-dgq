@@ -669,11 +669,6 @@ export function DeckApp() {
                   {SEE_MORE[s.id] && <SeeMore chips={SEE_MORE[s.id]} go={(id) => goId(id, true)} />}
                   {NOTE[s.id] && <SlideNote>{NOTE[s.id]}</SlideNote>}
                   {LINKED.has(s.id) && <BackChip onClick={() => goBack(s.id)} />}
-                  {s.isNew && s.id !== "new-04" && !present && (
-                    <span className="new-pill" aria-label="New slide">
-                      New
-                    </span>
-                  )}
                 </section>
               ))}
             </div>
@@ -722,7 +717,6 @@ export function DeckApp() {
           Speaker notes · slide {slide.n}
           {slide.orig != null && slide.orig !== slide.n ? ` (PowerPoint slide ${slide.orig})` : ""}
           {slide.scene ? " · mockup" : ""}
-          {slide.isNew ? " · NEW" : ""}
         </h6>
         {slide.notes.length ? slide.notes.map((p, i) => <p key={i}>{p}</p>) : <p className="empty">No notes for this slide.</p>}
       </aside>
