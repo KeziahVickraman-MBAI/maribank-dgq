@@ -170,7 +170,7 @@ export function Controls(p: NewProps) {
       {/* right: population threshold; R12's green and red lines are both 100% */}
       <Card tone="white" style={{ ...abs(X0 + half + 16 + 12, py, half - 24, ph), padding: "10px 16px", overflow: "hidden" }}>
         <Label>DQ threshold · detective</Label>
-        <div className={sans} style={{ fontSize: 12.5, color: T.muted, marginTop: 3 }}>R12 · the feature store’s consent equals the consent platform</div>
+        <div className={sans} style={{ fontSize: 12.5, color: T.muted, marginTop: 3 }}>Consent copy match · the feature store’s consent equals the consent platform</div>
         <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginTop: 6 }}>
           <span className="font-serif" style={{ fontSize: 42, lineHeight: 1, color: s >= 2 ? T.red.text : T.ink, transition: "color .6s" }}>{resultText(r12)}</span>
           <span className={sans} style={{ fontSize: 13, color: T.muted }}>{fmtInt(r12.failed)} failed of {fmtInt(r12.assessed)}</span>
@@ -193,8 +193,8 @@ export function Controls(p: NewProps) {
         <div style={{ display: "flex", alignItems: "stretch", gap: 10, marginTop: 8, height: 118 }}>
           {[
             ["1", "Customer opts out", "Unsubscribes reach the consent platform in a nightly batch.", null],
-            ["2", "Engine still shows opt-in", "Its copy of consent is refreshed only once a day.", "R11 checks the copy is updated within 24 hours"],
-            ["3", "A prompt is sent anyway", "The engine acts on the old copy before it changes.", "R33 catches any prompt sent after the opt-out"],
+            ["2", "Engine still shows opt-in", "Its copy of consent is refreshed only once a day.", "Consent timing check: the copy is updated within 24 hours"],
+            ["3", "A prompt is sent anyway", "The engine acts on the old copy before it changes.", "Opt-out send check: catches any prompt sent after the opt-out"],
           ].map(([n, h, t, rule]) => (
             <div key={n} style={{ display: "contents" }}>
               <div style={{ flex: 1, background: T.white, border: `1px solid ${T.line}`, borderRadius: 10, padding: "10px 14px", display: "flex", flexDirection: "column" }}>
