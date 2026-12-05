@@ -7,14 +7,17 @@ export interface Chip {
 }
 /** "See more →" chips (bottom right): appendix slides, by id. */
 export const SEE_MORE: Record<string, Chip[]> = {
-  "new-cde-owners": [
+  "new-cde": [
     { id: "new-app-register", label: "CDE register" },
     { id: "new-app-scoring", label: "CDE scoring" },
   ],
-  "new-docs": [{ id: "new-app-register", label: "CDE register" }],
-  "new-crd": [{ id: "new-app-refdata", label: "Reference data" }],
-  "new-arch": [{ id: "new-app-architecture", label: "Architecture" }],
-  "new-flow": [
+  "new-docs": [
+    { id: "new-app-register", label: "CDE register" },
+    { id: "new-app-crd", label: "Reference data tables" },
+    { id: "new-app-refdata", label: "Escalation triggers" },
+  ],
+  "new-arch": [
+    { id: "new-app-architecture", label: "Architecture" },
     { id: "new-app-lineage", label: "Lineage A1" },
     { id: "new-app-lineage-a2", label: "A2" },
     { id: "new-app-lineage-a3", label: "A3" },

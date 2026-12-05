@@ -44,13 +44,13 @@ export const ORDER: OrderEntry[] = [
   { id: "new-req", status: "new", kind: "new", after: 8 }, // 8: Table 1
   { id: "new-inventory", status: "new", kind: "new", after: 8, replaces: ["p8"] }, // 9: Table 2
   { id: "new-gaps", status: "new", kind: "new", after: 8 }, // 10: Table 3
-  { id: "new-acq", status: "new", kind: "new", after: 8 }, // 11: Table 4, how data is acquired
-  { id: "new-cde", status: "new", kind: "new", after: 8 }, // 12: CDE method
-  { id: "new-cde-owners", status: "new", kind: "new", after: 8 }, // 13: owners, golden sources, tiers
+  // MERGED into new-gaps: { id: "new-acq" } // Table 4, how data is acquired
+  { id: "new-cde", status: "new", kind: "new", after: 8 }, // 11: CDE method, owners, golden sources, tiers (Table 5)
+  // MERGED into new-cde: { id: "new-cde-owners" }
   { id: "new-docs", status: "new", kind: "new", after: 8 }, // 12: glossary, dictionary, register (C18), lifecycle
-  { id: "new-crd", status: "new", kind: "new", after: 8 }, // 13: critical reference data and computed fields
+  // MOVED to the appendix (new-app-crd): critical reference data and computed fields
   { id: "new-arch", status: "new", kind: "new", after: 9, replaces: ["p9"] }, // 14: five layers, two gates
-  { id: "new-flow", status: "new", kind: "new", after: 9 }, // 15: flow, lineage, technology
+  // PARKED: { id: "new-flow" } // Daniel's four stages, lineage and technology; the lineage chips now sit on new-arch
   // 05 Is it good enough?
   { id: "new-dqmethod", status: "new", kind: "new", after: 10 }, // 16: method
   { id: "new-controls", status: "new", kind: "new", after: 10, replaces: ["p10"] }, // 17: thresholds and controls
@@ -97,6 +97,7 @@ export const ORDER: OrderEntry[] = [
   // PARKED: { id: "new-app-costs" } // S$ estimates are not in the final report, which says financial scale needs controlled measurement
   { id: "new-app-remediation", status: "new", kind: "new", after: 26, appendix: true, replaces: ["p21"] },
   { id: "new-app-remediation-amber", status: "new", kind: "new", after: 26, appendix: true },
+  { id: "new-app-crd", status: "new", kind: "new", after: 26, appendix: true }, // the four reference tables RD01 to RD04, moved from section 04
   { id: "new-app-refdata", status: "new", kind: "new", after: 26, appendix: true },
   { id: "new-app-shopee", status: "new", kind: "new", after: 26, appendix: true, replaces: ["p26"] },
   // the three components, moved here from sections 06 to 08: each demo (unchanged) then its summary slide (CDE-aligned copy)

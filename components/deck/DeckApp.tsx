@@ -610,7 +610,7 @@ export function DeckApp() {
       row("new-04", "new-04", "Our innovation", "Three components and our data journey"),
       row("p6", "p7", "Data strategy and financial value", "Current to target state, and what it is worth"),
       row("new-approach", "new-approach", "Our data management approach", "Three questions, and our running example, Daniel"),
-      row("new-req", "new-flow", "What data do I need?", "Requirements, inventory, gaps, CDEs, architecture, lineage"),
+      row("new-req", "new-arch", "What data do I need?", "Requirements, inventory, gaps, CDEs, documentation, architecture"),
       row("new-dqmethod", "new-remediate", "Is it good enough?", "Method, thresholds, results, remediation"),
       row("new-policies", "new-stakeholders", "How do I control it, and who performs the controls?", "Policies, culture, owners, lines of defence"),
       row("p16", "new-answer", "Implementation and conclusion", "Rollout, how we answer the question, recommendation"),

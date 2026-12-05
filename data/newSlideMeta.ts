@@ -117,17 +117,9 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-gaps": {
     num: "04",
     label: "What data do I need?",
-    title: "Six gaps in integration, consent, income, reference data, decision traceability and quality monitoring need closing",
+    title: "Six gaps need closing, and every data source has a named party responsible for fixing its defects",
     notes: [
-      "Report Section 04, Table 3 (assumed availability, key gap, proposed enhancement). The next slide covers Table 4, data acquisition methods and their data quality responsibilities. The current-state assessment is illustrative and subject to validation with MariBank; the detailed version is Appendix E. Data quality rule results are not gaps: they belong to the data quality section.",
-    ],
-  },
-  "new-acq": {
-    num: "04",
-    label: "What data do I need?",
-    title: "Internal data is fixed at source, while external data is validated on receipt and escalated to its provider",
-    notes: [
-      "Report Section 04, Table 4: collected by MariBank, received from external sources, purchased, and intra-group shared (conditional, Shopee). Internally generated data is controlled and remediated at source; externally obtained data needs validation upon receipt, escalation to data providers and contractual or data-sharing arrangements. MariBank stays accountable for fitness for use.",
+      "Report Section 04, Table 3 (assumed availability, key gap, proposed enhancement). The strip underneath is Table 4 (data acquisition methods and who fixes source defects): collected by MariBank (data owner, at source), received from external sources (validated on receipt, escalated to the provider), purchased (Credit Bureau Singapore, contractual service levels, Head of Credit Risk accountable) and intra-group (Shopee, conditional on consent, a sharing agreement and an impact assessment; the DPO confirms scope). MariBank stays accountable for fitness for use. The current-state assessment is illustrative and subject to validation with MariBank; the detailed version is Appendix E. Data quality rule results are not gaps: they belong to the data quality section.",
     ],
   },
   "new-cde": {
@@ -135,15 +127,7 @@ export const NEW_META: Record<string, NewMeta> = {
     label: "What data do I need?",
     title: "24 CDEs were identified based on 8 selection criteria from 40 inventoried data fields",
     notes: [
-      "Report Section 05. Eight criteria (regulatory data, information security/privacy, reporting level, reputational impact, financial impact, enterprise performance, operational risk, risk management). Standard selection: at least three criteria, including regulatory data, information security/privacy or financial impact. Owner override: C10 consent timestamp and C14 eligibility rule version, approved by the DMO. About 40 candidates, 22 + 2 = 24 CDEs in ten groups, 15 Tier 1 and 9 Tier 2. Table 5 gives owners and golden sources; C23 (Tier 1) and C24 (Tier 2) illustrate the tiers. Scoring and register: Appendix F.",
-    ],
-  },
-  "new-cde-owners": {
-    num: "04",
-    label: "What data do I need?",
-    title: "Every CDE group has an accountable owner and golden source, and Tier 1 failures go to the owner the same day",
-    notes: [
-      "Report Section 05, Table 5 (groups, proposed accountable owners and golden sources) and the two-tier classification. Tier 1 (15 CDEs): defects could directly compromise customer identity, eligibility, regulatory compliance, customer protection or decision traceability; failures escalate to the accountable owner the same day. Tier 2 (9 CDEs): features, analytics and performance measurement; monitored daily and reviewed weekly by data stewards; a Tier 2 defect affecting a shared mapping table or a large population gets Tier 1 treatment. C23 (Tier 1) versus C24 (Tier 2) is the report's example. Scoring, register and the five escalation triggers: Appendix F.",
+      "Report Section 05. Eight criteria (regulatory data, information security/privacy, reporting level, reputational impact, financial impact, enterprise performance, operational risk, risk management). Standard selection: at least three criteria, including regulatory data, information security/privacy or financial impact. Owner override: C10 consent timestamp and C14 eligibility rule version, approved by the DMO. About 40 candidates, 22 + 2 = 24 CDEs in ten groups, 15 Tier 1 and 9 Tier 2. Table 5 (right) gives the proposed accountable owner and golden source for each group; orange bars are Tier 1 groups (a defect could directly compromise customer identity, eligibility, regulatory compliance, customer protection or decision traceability; failures go to the owner the same day), grey bars are Tier 2 (features, analytics and performance measurement; monitored daily, reviewed weekly by data stewards; a defect in a shared mapping table gets Tier 1 treatment). C23 (Tier 1) versus C24 (Tier 2) is the report's example. Scoring, register and the five escalation triggers: Appendix F.",
     ],
   },
   "new-docs": {
@@ -154,9 +138,9 @@ export const NEW_META: Record<string, NewMeta> = {
       "Report Section 05. The MCC (C18) example shows the same data element documented three ways, with the report’s wording. The lifecycle (create, store, use, share, retain, dispose) shows the proposed controls from the report. Full register and dictionary: Appendix F.",
     ],
   },
-  "new-crd": {
-    num: "04",
-    label: "What data do I need?",
+  "new-app-crd": {
+    num: "",
+    label: "Appendix: reference data tables",
     title: "Criticality follows business consequence, so four reference tables are governed like CDEs",
     notes: [
       "Report Section 05 and Appendix G. RD01 MCC-to-category mapping, RD02 FX rates, RD03 cashback rates, RD04 eligibility rule parameters, each with an owner and checks. Computed fields are governed through inputs, logic, regression testing and recomputation; propensity scores fall under model risk management. The offer eligibility flag is computed but registered as a CDE because the rules engine is its system of record and every offer decision depends on it.",

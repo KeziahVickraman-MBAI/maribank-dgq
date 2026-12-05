@@ -5,7 +5,7 @@
  * order here: Section 03 (approach), 04 (requirements, inventory, gaps, acquisition), 05 (CDEs, documentation, reference
  * data, lifecycle) and 06 (architecture, flow, lineage, technology).
  */
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { useDeckNav } from "@/components/deck/Journey";
 import { Card, Chip, Frame, Label, T, X0, CW, abs, type NewProps } from "./ui";
 import { Arrow, TOP, Table, Tag, Txt } from "./ReportUI";
@@ -77,7 +77,7 @@ export function Approach(p: NewProps) {
         {item("Gap assessment", "new-gaps")}
         {item("CDE register", "new-cde")}
         {item("Data catalogue", "new-docs")}
-        {item("Data flow and lineage", "new-flow")}
+        {item("Data flow and lineage", "new-arch")}
       </Card>
       <Card tone="cream" style={{ ...abs(X0 + cw + 14, TOP, cw, 250), padding: "16px 18px" }}>
         {head("check", 2, "Is it good enough?", "Data quality, and the rules that test it.")}
@@ -267,119 +267,40 @@ const AV_BG = {
   sand: { bg: T.sand, fg: T.ink, bar: T.muted },
 };
 
-const ACQ = [
-  ["Collected by MariBank", "Customer ID, consent, balances, campaign responses", "Data owners are accountable for data quality, supported by business process owners and technology custodians in implementing entry validation, mandatory fields, maker-checker controls where appropriate, and remediation at source."],
-  ["Received from external sources", "Identity data from MyInfo, merchant codes from card schemes", "Validate data upon receipt at Gate 1, monitor card scheme releases and escalate discrepancies to the relevant data providers."],
-  ["Purchased data", "Credit Bureau Singapore reports", "Establish contractual data quality requirements and service levels, validate data upon receipt and assign accountability for appropriate usage to the Head of Credit Risk."],
-  ["Intra-group data sharing (conditional)", "Shopee purchase categories", "Establish purpose-specific consent, a data-sharing agreement and an approved impact assessment. Shopee addresses source-related defects, while MariBank’s Data Protection Officer confirms the permitted scope of usage."],
+const SOURCES: [string, string, string][] = [
+  ["Collected by MariBank", "Data owner, at source", "Entry validation, mandatory fields, maker-checker where needed"],
+  ["Received from external sources", "Provider, once escalated", "Validated on receipt at Gate 1; scheme releases monitored"],
+  ["Purchased: Credit Bureau Singapore", "Bureau, to contracted levels", "Quality requirements in the contract; Head of Credit Risk accountable"],
+  ["Shopee (conditional)", "Shopee, under the agreement", "Consent, sharing agreement and impact assessment; DPO confirms scope"],
 ];
 
 export function Gaps(p: NewProps) {
+  const gw = 14;
+  const cw = (CW - 3 * gw) / 4;
+  const y2 = 516;
   return (
     <Frame p={p}>
       <Table
         x={X0}
-        y={TOP + 6}
+        y={TOP + 2}
         w={CW}
         cols={[{ h: "Data or capability", w: 2.3 }, { h: "Assumed availability", w: 2.2 }, { h: "Key gap", w: 3 }, { h: "Proposed enhancement", w: 2.9 }]}
-        rows={GAPS3.map((g) => [<span key="i" className="font-serif" style={{ fontSize: 16, fontWeight: 400, lineHeight: 1.2 }}>{g.item}</span>, <div key="t" style={{ margin: "-4px -6px", padding: "0 12px", flex: 1, display: "flex", alignItems: "center", gap: 9, borderRadius: 8, background: AV_BG[avTone(g.av)].bg, color: AV_BG[avTone(g.av)].fg, fontWeight: 700, fontSize: 14.5 }}><span style={{ width: 9, height: 9, borderRadius: "50%", background: AV_BG[avTone(g.av)].bar, flexShrink: 0 }} />{g.av}</div>, g.gap, g.fix])}
-        fs={14.5}
-        headH={34}
-        pad="8px 14px"
+        rows={GAPS3.map((g) => [<span key="i" className="font-serif" style={{ fontSize: 15, fontWeight: 400, lineHeight: 1.15 }}>{g.item}</span>, <div key="t" style={{ margin: "-3px -6px", padding: "0 10px", flex: 1, display: "flex", alignItems: "center", gap: 8, borderRadius: 8, background: AV_BG[avTone(g.av)].bg, color: AV_BG[avTone(g.av)].fg, fontWeight: 700, fontSize: 13.5 }}><span style={{ width: 8, height: 8, borderRadius: "50%", background: AV_BG[avTone(g.av)].bar, flexShrink: 0 }} />{g.av}</div>, g.gap, g.fix])}
+        fs={13.5}
+        headH={28}
+        pad="4px 12px"
         boldFirst={false}
         rowBg={(i) => (i % 2 ? T.white : "#FFFAF6")}
       />
-      <Txt x={X0} y={TOP + 6 + 34 + 7 * 56 + 16} w={CW} size={12} color={T.muted} italic style={{ textAlign: "right" }}>The current-state assessment is illustrative and subject to validation with MariBank.</Txt>
-    </Frame>
-  );
-}
-
-/* ------------------------------------------------------------------ 10b · how data is acquired (Table 4) */
-
-/** A faded logo behind a source card. The image is optional (public/logos/); without it the name is shown as a plain wordmark. */
-function Mark({ src, label, h = 34, w = 118 }: { src?: string; label: string; h?: number; w?: number }) {
-  const [ok, setOk] = useState(!!src);
-  return ok && src ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt={label} onError={() => setOk(false)} style={{ height: h, width: "auto", maxWidth: w, objectFit: "contain" }} />
-  ) : (
-    <span className="font-sans" style={{ fontSize: 15, fontWeight: 800, letterSpacing: "-0.01em", color: "#B9AEA5", lineHeight: 1.05, textAlign: "right" }}>{label}</span>
-  );
-}
-
-const ACQ_VISUAL: { line: string; marks: { src?: string; label: string; h?: number }[]; steps: [string, string][] }[] = [
-  { line: "Data owners are accountable, and defects are fixed at source.", marks: [{ src: "/slides/maribank-logo.png", label: "MariBank", h: 40 }], steps: [["user", "Data owners accountable"], ["check", "Entry validation, mandatory fields"], ["edit", "Maker-checker where needed"], ["db", "Remediation at source"]] },
-  { line: "Validated on receipt, discrepancies escalated to providers.", marks: [{ src: "/logos/myinfo.png", label: "Singpass MyInfo" }], steps: [["gates", "Validate at Gate 1"], ["eye", "Monitor scheme releases"], ["up", "Escalate to providers"]] },
-  { line: "Contract first, then validate every delivery.", marks: [{ src: "/logos/cbs.png", label: "Credit Bureau Singapore" }], steps: [["doc", "Quality requirements and service levels"], ["check", "Validate on receipt"], ["user", "Head of Credit Risk accountable"]] },
-  { line: "Consent and agreement first, then Shopee data.", marks: [{ src: "/slides/shopee-logo.png", label: "Shopee", h: 38 }], steps: [["check", "Purpose-specific consent"], ["link", "Data-sharing agreement"], ["doc", "Approved impact assessment"], ["shield", "DPO confirms scope"]] },
-];
-
-export function Acquisition(p: NewProps) {
-  const y0 = TOP + 4;
-  const rh = 104;
-  const gap = 8;
-  const aw = 336;
-  const ar = 42; // arrow length
-  const bw = 530;
-  const cx = X0 + aw + ar + bw + ar;
-  const cw = X0 + CW - cx;
-  const total = 4 * rh + 3 * gap;
-  const arrow = (x1: number, x2: number, y: number, dashed: boolean) => (
-    <g key={`${x1}-${y}`}>
-      <line x1={x1} y1={y} x2={x2 - 6} y2={y} stroke="#FFE0CE" strokeWidth="14" strokeLinecap="round" />
-      <line x1={x1} y1={y} x2={x2 - 8} y2={y} stroke={T.orange} strokeWidth="3.5" strokeLinecap="round" strokeDasharray={dashed ? "2 9" : "9 7"} />
-      <polygon points={`${x2 - 10},${y - 8} ${x2},${y} ${x2 - 10},${y + 8}`} fill={T.orange} />
-    </g>
-  );
-  return (
-    <Frame p={p}>
-      <svg width={1280} height={720} style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none" }} aria-hidden>
-        {ACQ.map((_, i) => {
-          const y = y0 + i * (rh + gap) + rh / 2;
-          return [arrow(X0 + aw + 6, X0 + aw + ar - 2, y, i === 3), arrow(X0 + aw + ar + bw + 6, cx - 2, y, i === 3)];
-        })}
-      </svg>
-      {ACQ.map(([m, ex], i) => {
-        const y = y0 + i * (rh + gap);
-        const cond = i === 3;
-        const v = ACQ_VISUAL[i];
-        return (
-          <div key={m}>
-            <Card tone={cond ? "cream" : "white"} dashed={cond} style={{ ...abs(X0, y, aw, rh), padding: "12px 14px", boxShadow: cond ? undefined : "0 1px 3px rgba(43,36,32,0.08)", overflow: "hidden" }}>
-              <div style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: "47%", clipPath: "polygon(24% 0, 100% 0, 100% 100%, 0 100%)", background: cond ? "#F1E8E0" : "#FBF3EC", display: "flex", alignItems: "center", justifyContent: "flex-end", paddingRight: 16, pointerEvents: "none" }}>
-                {v.marks.map((mk) => <Mark key={mk.label} {...mk} h={rh - 44} w={110} />)}
-              </div>
-              <div style={{ position: "relative", height: "100%", maxWidth: 176, display: "flex", flexDirection: "column", justifyContent: "center" }}>
-                <div className="font-serif" style={{ fontSize: 19, lineHeight: 1.08 }}>{m}</div>
-                <div className={sans} style={{ fontSize: 12.5, color: T.muted, marginTop: 4, lineHeight: 1.22 }}>e.g. {ex}</div>
-              </div>
-            </Card>
-            <Card tone="cream" dashed={cond} style={{ ...abs(X0 + aw + ar, y, bw, rh), padding: "10px 0 0", display: "flex", flexDirection: "column", border: cond ? undefined : `1px solid ${T.line}`, overflow: "hidden" }}>
-              <div className="font-serif" style={{ fontSize: 17, lineHeight: 1.15, padding: "0 18px" }}>{v.line}</div>
-              <div style={{ display: "flex", flex: 1, marginTop: 8, borderTop: `1px solid ${T.line}` }}>
-                {v.steps.map(([ic, label], k) => (
-                  <div key={label} style={{ flex: 1, minWidth: 0, display: "flex", alignItems: "center", gap: 9, padding: "0 12px 0 14px", borderLeft: k ? `1px solid ${T.line}` : undefined }}>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={T.orange} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }} aria-hidden>{ICONS[ic]}</svg>
-                    <span className={sans} style={{ fontSize: 12.5, lineHeight: 1.22, fontWeight: 600 }}>{label}</span>
-                  </div>
-                ))}
-              </div>
-            </Card>
-          </div>
-        );
-      })}
-      <div style={{ ...abs(cx, y0, cw, total), background: T.ink, borderRadius: 14 }} />
-      {[["Data owner", "at source"], ["Data provider", "after MariBank escalates"], ["Credit bureau", "to the contracted service levels"], ["Shopee", "under the sharing agreement"]].map(([who, how], i) => (
-        <div key={who} style={{ ...abs(cx, y0 + i * (rh + gap), cw, rh), color: T.white, padding: "0 20px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center", borderTop: i ? "1px solid rgba(255,255,255,0.16)" : undefined, marginTop: i ? -4 : 0 }}>
-          <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: T.orange }}>Defects fixed by</div>
-          <div className="font-serif" style={{ fontSize: 24, lineHeight: 1.1, marginTop: 4 }}>{who}</div>
-          <div className={sans} style={{ fontSize: 13.5, lineHeight: 1.3, marginTop: 3, opacity: 0.9 }}>{how}</div>
-        </div>
+      <Label style={{ position: "absolute", left: X0, top: y2 }}>Who fixes the defects at each source</Label>
+      <Txt x={X0 + 330} y={y2 - 1} w={CW - 330} size={12.5} color={T.muted} italic style={{ textAlign: "right" }}>MariBank stays accountable for fitness for use, whoever supplies the data. Current-state assessment is illustrative.</Txt>
+      {SOURCES.map(([src, who, how], i) => (
+        <Card key={src} tone={i === 3 ? "cream" : "white"} dashed={i === 3} style={{ ...abs(X0 + i * (cw + gw), y2 + 22, cw, 98), padding: "10px 14px", borderTop: i === 3 ? undefined : `4px solid ${T.orange}` }}>
+          <div className={sans} style={{ fontSize: 12, fontWeight: 700, color: T.muted, lineHeight: 1.2 }}>{src}</div>
+          <div className="font-serif" style={{ fontSize: 17, lineHeight: 1.12, marginTop: 4, color: T.deep }}>{who}</div>
+          <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.25, marginTop: 4 }}>{how}</div>
+        </Card>
       ))}
-      <div className={sans} style={{ ...abs(X0, y0 + total + 12, CW, 44), border: `1.5px solid ${T.orange}`, borderRadius: 10, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 12, padding: "0 18px", fontSize: 15 }}>
-        <Icon kind="shield" size={30} />
-        <span><b>MariBank stays accountable</b> for ensuring all data is fit for its intended use, whoever supplies it and whoever fixes the source defects.</span>
-      </div>
     </Frame>
   );
 }
@@ -401,103 +322,67 @@ const OWNERS5 = [
 const CRIT = ["Regulatory data", "Information security / privacy", "Reporting level", "Reputational impact", "Financial impact", "Enterprise performance", "Operational risk", "Risk management"];
 
 export function Cdes(p: NewProps) {
-  const gapW = 46;
+  const gapW = 40;
   const fw = (CW - 4 * gapW) / 5;
   const funnel = [
     ["~40", "data fields inventoried"],
     ["8", "selection criteria"],
-    ["22 + 2", "standard selections plus owner overrides"],
+    ["22 + 2", "standard picks plus overrides"],
     ["24", "CDEs in ten groups"],
-    ["15 · 9", "Tier 1 and Tier 2"],
+    ["15 · 9", "Tier 1 · Tier 2"],
   ];
-  const cw = 420;
-  const rx = X0 + cw + 20;
-  const rw = CW - cw - 20;
+  const y1 = TOP + 82;
+  const lw = 352;
+  const rx = X0 + lw + 18;
+  const rw = CW - lw - 18;
   return (
     <Frame p={p}>
       {funnel.map(([big, t], i) => (
         <div key={big}>
-          <div style={{ ...abs(X0 + i * (fw + gapW), TOP, fw, 92), borderRadius: 12, boxSizing: "border-box", padding: "10px 14px", textAlign: "center", display: "flex", flexDirection: "column", justifyContent: "center", background: i === 4 ? T.ink : i === 3 ? T.peach : T.cream, color: i === 4 ? T.white : T.ink, borderTop: `4px solid ${T.orange}` }}>
-            <div className="font-serif" style={{ fontSize: 34, lineHeight: 1, color: i === 4 ? T.white : T.deep }}>{big}</div>
-            <div className={sans} style={{ fontSize: 13.5, lineHeight: 1.25, marginTop: 6 }}>{t}</div>
+          <div style={{ ...abs(X0 + i * (fw + gapW), TOP, fw, 66), borderRadius: 12, boxSizing: "border-box", padding: "6px 12px", textAlign: "center", display: "flex", flexDirection: "column", justifyContent: "center", background: i === 4 ? T.ink : i === 3 ? T.peach : T.cream, color: i === 4 ? T.white : T.ink, borderTop: `4px solid ${T.orange}` }}>
+            <div className="font-serif" style={{ fontSize: 28, lineHeight: 1, color: i === 4 ? T.white : T.deep }}>{big}</div>
+            <div className={sans} style={{ fontSize: 13, lineHeight: 1.2, marginTop: 4 }}>{t}</div>
           </div>
-          {i < 4 && <span className="font-serif" style={{ position: "absolute", left: X0 + i * (fw + gapW) + fw + 8, top: TOP + 30, fontSize: 30, lineHeight: 1, color: T.orange }}>→</span>}
+          {i < 4 && <span className="font-serif" style={{ position: "absolute", left: X0 + i * (fw + gapW) + fw + 8, top: TOP + 20, fontSize: 28, lineHeight: 1, color: T.orange }}>→</span>}
         </div>
       ))}
-      {/* the eight criteria */}
-      <Card tone="white" style={{ ...abs(X0, TOP + 114, cw, 332), padding: "14px 18px" }}>
+      {/* how a field becomes a CDE */}
+      <Card tone="white" style={{ ...abs(X0, y1, lw, 372), padding: "12px 16px" }}>
         <Label>The eight criteria</Label>
-        <div style={{ marginTop: 8 }}>
+        <div style={{ marginTop: 6 }}>
           {CRIT.map((c, i) => (
-            <div key={c} className={sans} style={{ display: "flex", alignItems: "center", gap: 12, height: 35, borderTop: i ? `1px solid ${T.line}` : undefined, fontSize: 15, fontWeight: 600 }}>
-              <span className="font-serif" style={{ fontSize: 20, color: T.orange, width: 20 }}>{i + 1}</span>
+            <div key={c} className={sans} style={{ display: "flex", alignItems: "center", gap: 10, height: 26, borderTop: i ? `1px solid ${T.line}` : undefined, fontSize: 14, fontWeight: 600 }}>
+              <span className="font-serif" style={{ fontSize: 17, color: T.orange, width: 18 }}>{i + 1}</span>
               {c}
             </div>
           ))}
         </div>
-      </Card>
-      {/* the two ways in */}
-      <Card tone="cream" style={{ ...abs(rx, TOP + 114, rw, 158), padding: "14px 22px", display: "flex", gap: 22, alignItems: "center" }}>
-        <div style={{ textAlign: "center", width: 150, flexShrink: 0 }}>
-          <div className="font-serif" style={{ fontSize: 40, lineHeight: 1, color: T.deep }}>≥ 3 of 8</div>
-          <div className={sans} style={{ fontSize: 13, color: T.muted, marginTop: 6 }}>gives <b style={{ color: T.ink }}>22 CDEs</b></div>
+        <div style={{ marginTop: 10, display: "flex", gap: 10, alignItems: "center", background: T.cream, borderRadius: 8, padding: "7px 10px" }}>
+          <span className="font-serif" style={{ fontSize: 22, color: T.deep, whiteSpace: "nowrap", width: 76 }}>≥ 3 of 8</span>
+          <span className={sans} style={{ fontSize: 12.5, lineHeight: 1.25 }}><b>Standard selection:</b> 22 CDEs, including regulatory, security/privacy or financial impact</span>
         </div>
-        <div>
-          <div className="font-serif" style={{ fontSize: 22 }}>Standard selection</div>
-          <div className={sans} style={{ fontSize: 15, lineHeight: 1.4, marginTop: 6 }}>At least three criteria, including regulatory data, information security/privacy, or financial impact.</div>
+        <div style={{ marginTop: 6, display: "flex", gap: 10, alignItems: "center", background: T.peach, borderRadius: 8, padding: "7px 10px" }}>
+          <span className="font-serif" style={{ fontSize: 17, color: T.deep, whiteSpace: "nowrap", width: 76, lineHeight: 1.05 }}>C10 + C14</span>
+          <span className={sans} style={{ fontSize: 12.5, lineHeight: 1.25 }}><b>Owner override:</b> adds 2 CDEs, approved by the DMO</span>
         </div>
       </Card>
-      <Card tone="peach" style={{ ...abs(rx, TOP + 288, rw, 158), padding: "14px 22px", display: "flex", gap: 22, alignItems: "center" }}>
-        <div style={{ textAlign: "center", width: 150, flexShrink: 0 }}>
-          <div className="font-serif" style={{ fontSize: 32, lineHeight: 1, color: T.deep, whiteSpace: "nowrap" }}>C10 + C14</div>
-          <div className={sans} style={{ fontSize: 13, color: T.muted, marginTop: 6 }}>adds <b style={{ color: T.ink }}>2 CDEs</b></div>
-        </div>
-        <div>
-          <div className="font-serif" style={{ fontSize: 22 }}>Data owner override</div>
-          <div className={sans} style={{ fontSize: 15, lineHeight: 1.4, marginTop: 6 }}>One material consequence is enough, such as losses above S$100,000 a year. The DMO approves and the rationale is documented.</div>
-        </div>
-      </Card>
-      <Txt x={X0} y={TOP + 464} w={CW} size={13.5} color={T.muted}>
-        <b style={{ color: T.ink }}>Regulatory data</b> is read broadly: it also covers data that supports compliance, such as consent and income.
-      </Txt>
-    </Frame>
-  );
-}
-
-/* ------------------------------------------------------------------ 12b · owners, golden sources and tiers (Table 5) */
-
-export function CdeOwners(p: NewProps) {
-  const tw = 700;
-  const rx = X0 + tw + 20;
-  const rw = CW - tw - 20;
-  return (
-    <Frame p={p}>
+      {/* owners and golden sources (Table 5) */}
       <Table
-        x={X0}
-        y={TOP}
-        w={tw}
-        cols={[{ h: "CDE group", w: 2.5 }, { h: "Accountable owner", w: 2.7 }, { h: "Golden source", w: 2.3 }]}
+        x={rx}
+        y={y1}
+        w={rw}
+        cols={[{ h: "CDE group", w: 2.3 }, { h: "Accountable owner", w: 2.7 }, { h: "Golden source", w: 2.2 }]}
         rows={OWNERS5}
-        fs={14.5}
-        headH={32}
-        pad="7px 12px"
+        fs={13}
+        headH={28}
+        pad="5px 10px"
         boldFirst
         rowStyle={(i) => ({ borderLeft: `5px solid ${i < 7 ? T.orange : "#9A8F86"}` })}
         rowBg={(i) => (i % 2 ? T.white : "#FFFAF6")}
       />
-      <div style={{ ...abs(rx, TOP, rw, 212), background: T.ink, color: T.white, borderRadius: 14, padding: "18px 22px", boxSizing: "border-box", borderLeft: `6px solid ${T.orange}` }}>
-        <div className="font-serif" style={{ fontSize: 26, lineHeight: 1 }}><span style={{ color: T.orange }}>Tier 1</span> <span className={sans} style={{ fontSize: 13, fontWeight: 700 }}>15 CDEs</span></div>
-        <div className={sans} style={{ fontSize: 14.5, lineHeight: 1.4, marginTop: 8 }}>A defect could directly compromise customer identity, eligibility, regulatory compliance, customer protection or decision traceability.</div>
-        <div className={sans} style={{ fontSize: 14, marginTop: 10, color: T.orange, fontWeight: 700 }}>Failures go to the owner the same day.</div>
-        <div className={sans} style={{ fontSize: 13.5, marginTop: 6, opacity: 0.85 }}>e.g. C23 prompt dispatch timestamp: it supports traceability of offer delivery.</div>
-      </div>
-      <div style={{ ...abs(rx, TOP + 224, rw, 212), background: T.cream, borderRadius: 14, padding: "18px 22px", boxSizing: "border-box", borderLeft: "6px solid #9A8F86", border: `1px solid ${T.line}` }}>
-        <div className="font-serif" style={{ fontSize: 26, lineHeight: 1 }}><span style={{ color: T.deep }}>Tier 2</span> <span className={sans} style={{ fontSize: 13, fontWeight: 700 }}>9 CDEs</span></div>
-        <div className={sans} style={{ fontSize: 14.5, lineHeight: 1.4, marginTop: 8 }}>Mainly support features, analytics and performance measurement.</div>
-        <div className={sans} style={{ fontSize: 14, marginTop: 10, color: T.deep, fontWeight: 700 }}>Monitored daily, reviewed weekly by data stewards.</div>
-        <div className={sans} style={{ fontSize: 13.5, marginTop: 6, color: T.muted }}>e.g. C24 response receipt timestamp: it supports campaign performance measurement. A defect in a shared mapping table gets Tier 1 treatment.</div>
-      </div>
-      <Txt x={X0} y={TOP + 32 + 10 * 39 + 20} w={tw} size={12} color={T.muted} italic>Groups are for presentation; ownership and golden sources apply to each CDE. Orange bar: Tier 1 group. Grey bar: Tier 2 group.</Txt>
+      <Txt x={rx} y={y1 + 338} w={rw} size={12} color={T.muted} italic style={{ textAlign: "right" }}>
+        Orange bar: Tier 1 (failures go to the owner the same day). Grey bar: Tier 2 (monitored daily, reviewed weekly).
+      </Txt>
     </Frame>
   );
 }
