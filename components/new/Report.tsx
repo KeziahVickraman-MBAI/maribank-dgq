@@ -152,7 +152,7 @@ const REQ = [
   ["How effective was the recommendation?", "Campaign ID, treatment/holdout assignment, response outcome and timestamps", "**Inaccurate campaign ROI** and unreliable feedback for model improvement"],
 ];
 /** **word** marks the key words in a cell. */
-const hl = (t: string) => <span>{t.split("**").map((part, i) => (i % 2 ? <b key={i} style={{ color: T.red.text }}>{part}</b> : part))}</span>;
+const hl = (t: string) => <span>{t.split("**").map((part, i) => (i % 2 ? <b key={i} style={{ color: T.ink, fontWeight: 700, background: "#FFE2CF", boxShadow: "inset 0 -2px 0 #FF6100", padding: "0 2px", borderRadius: 2, boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone" }}>{part}</b> : part))}</span>;
 
 export function Requirements(p: NewProps) {
   const gapW = 56;
@@ -160,7 +160,7 @@ export function Requirements(p: NewProps) {
   const chain = [
     ["Business objectives", "KPIs such as card expenditure, product uptake and campaign ROI, and the regulatory obligations that apply."],
     ["Customer use case", "Daniel holds no Mari Credit Card, but his debit card spend in JPY on airlines and hotels suggests it may suit him."],
-    ["Data the engine requires", "Spending behaviour, product holdings, eligibility, marketing consent and app usage, plus data to measure the offer’s effect."],
+    ["Data strategy required to power this", "Spending behaviour, product holdings, eligibility, marketing consent and app usage, plus data to measure the offer’s effect."],
   ];
   return (
     <Frame p={p}>
