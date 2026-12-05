@@ -302,7 +302,7 @@ function Mark({ src, label, h = 34 }: { src?: string; label: string; h?: number 
 
 const ACQ_VISUAL: { line: string; marks: { src?: string; label: string; h?: number }[]; steps: [string, string][] }[] = [
   { line: "Data owners are accountable, and defects are fixed at source.", marks: [{ src: "/slides/maribank-logo.png", label: "MariBank", h: 40 }], steps: [["user", "Data owners accountable"], ["check", "Entry validation, mandatory fields"], ["edit", "Maker-checker where needed"], ["db", "Remediation at source"]] },
-  { line: "Validated on receipt, with discrepancies escalated to the provider.", marks: [{ src: "/logos/myinfo.png", label: "Singpass MyInfo" }, { label: "Card schemes" }], steps: [["gates", "Validate at Gate 1"], ["eye", "Monitor scheme releases"], ["up", "Escalate to providers"]] },
+  { line: "Validated on receipt, discrepancies escalated to providers.", marks: [{ src: "/logos/myinfo.png", label: "Singpass MyInfo" }, { label: "Card schemes" }], steps: [["gates", "Validate at Gate 1"], ["eye", "Monitor scheme releases"], ["up", "Escalate to providers"]] },
   { line: "Contract first, then validate every delivery.", marks: [{ src: "/logos/cbs.png", label: "Credit Bureau Singapore" }], steps: [["doc", "Quality requirements and service levels"], ["check", "Validate on receipt"], ["user", "Head of Credit Risk accountable"]] },
   { line: "Consent and agreement first, then Shopee data.", marks: [{ src: "/slides/shopee-logo.png", label: "Shopee", h: 38 }], steps: [["check", "Purpose-specific consent"], ["link", "Data-sharing agreement"], ["doc", "Approved impact assessment"], ["shield", "DPO confirms scope"]] },
 ];
@@ -347,14 +347,13 @@ export function Acquisition(p: NewProps) {
                 <div className={sans} style={{ fontSize: 12, color: T.muted, marginTop: 4, lineHeight: 1.25 }}>{ex}</div>
               </div>
             </Card>
-            <Card tone="peach" dashed={cond} style={{ ...abs(X0 + aw + ar, y, bw, rh), padding: "9px 16px" }}>
-              <div className={sans} style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.2 }}>{v.line}</div>
-              <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
+            <Card tone="cream" dashed={cond} style={{ ...abs(X0 + aw + ar, y, bw, rh), padding: "10px 0 0", display: "flex", flexDirection: "column", border: cond ? undefined : `1px solid ${T.line}`, overflow: "hidden" }}>
+              <div className="font-serif" style={{ fontSize: 17, lineHeight: 1.15, padding: "0 18px" }}>{v.line}</div>
+              <div style={{ display: "flex", flex: 1, marginTop: 8, borderTop: `1px solid ${T.line}` }}>
                 {v.steps.map(([ic, label], k) => (
-                  <div key={label} style={{ flex: 1, display: "flex", alignItems: "center", gap: 8, background: T.white, borderRadius: 10, padding: "6px 8px", minWidth: 0 }}>
-                    <Icon kind={ic} size={30} />
-                    <span className={sans} style={{ fontSize: 12, lineHeight: 1.2, fontWeight: 600 }}>{label}</span>
-                    {k < v.steps.length - 1 && null}
+                  <div key={label} style={{ flex: 1, minWidth: 0, display: "flex", alignItems: "center", gap: 9, padding: "0 12px 0 14px", borderLeft: k ? `1px solid ${T.line}` : undefined }}>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={T.orange} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }} aria-hidden>{ICONS[ic]}</svg>
+                    <span className={sans} style={{ fontSize: 12.5, lineHeight: 1.22, fontWeight: 600 }}>{label}</span>
                   </div>
                 ))}
               </div>
