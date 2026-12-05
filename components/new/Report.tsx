@@ -225,7 +225,7 @@ export function Inventory(p: NewProps) {
         cols={[{ h: "Data domain", w: 2.4 }, { h: "Example elements", w: 3.6 }, { h: "Proposed golden source", w: 2.5 }, { h: "Used for", w: 2.2 }, { h: "Freshness", w: 1.6 }]}
         rows={INV.map((r) => [
           <span key="a">
-            <span className="font-serif" style={{ fontSize: 16, lineHeight: 1.15, display: "block" }}>{r.name}</span>
+            <span className="font-serif" style={{ fontSize: 16, lineHeight: 1.15, display: "block" }}>{r.name}{r.cond ? "*" : ""}</span>
 
           </span>,
           r.ex,
@@ -242,6 +242,9 @@ export function Inventory(p: NewProps) {
       />
       <Txt x={X0} y={TOP + 40 + 32 + 7 * 54 + 22} w={CW} size={12} color={T.muted} italic style={{ textAlign: "right" }}>
         Golden sources are proposed systems, not the actual system names used in MariBank. The existing Shopee payment link does not authorise the use of Shopee behavioural data.
+      </Txt>
+      <Txt x={X0} y={TOP + 40 + 32 + 7 * 54 + 42} w={CW} size={12} color={T.muted} italic style={{ textAlign: "right" }}>
+        * Used conditionally, subject to consent and data-sharing arrangements.
       </Txt>
     </Frame>
   );
