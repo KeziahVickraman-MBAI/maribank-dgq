@@ -281,8 +281,8 @@ export function Gaps(p: NewProps) {
         x={X0}
         y={TOP + 6}
         w={CW}
-        cols={[{ h: "Data or capability", w: 2.4 }, { h: "Assumed availability", w: 1.8 }, { h: "Key gap", w: 3 }, { h: "Proposed enhancement", w: 3.2 }]}
-        rows={GAPS3.map((g) => [<span key="i" className="font-serif" style={{ fontSize: 16, fontWeight: 400, lineHeight: 1.2 }}>{g.item}</span>, <div key="t" style={{ margin: "-8px -14px", padding: "8px 14px", flex: 1, display: "flex", alignItems: "center", background: AV_BG[avTone(g.av)].bg, color: AV_BG[avTone(g.av)].fg, fontWeight: 700, fontSize: 14.5, boxShadow: `inset 4px 0 0 ${AV_BG[avTone(g.av)].bar}` }}>{g.av}</div>, g.gap, g.fix])}
+        cols={[{ h: "Data or capability", w: 2.3 }, { h: "Assumed availability", w: 2.2 }, { h: "Key gap", w: 3 }, { h: "Proposed enhancement", w: 2.9 }]}
+        rows={GAPS3.map((g) => [<span key="i" className="font-serif" style={{ fontSize: 16, fontWeight: 400, lineHeight: 1.2 }}>{g.item}</span>, <div key="t" style={{ margin: "-4px -6px", padding: "0 12px", flex: 1, display: "flex", alignItems: "center", gap: 9, borderRadius: 8, background: AV_BG[avTone(g.av)].bg, color: AV_BG[avTone(g.av)].fg, fontWeight: 700, fontSize: 14.5 }}><span style={{ width: 9, height: 9, borderRadius: "50%", background: AV_BG[avTone(g.av)].bar, flexShrink: 0 }} />{g.av}</div>, g.gap, g.fix])}
         fs={14.5}
         headH={34}
         pad="8px 14px"
