@@ -149,7 +149,7 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-arch": {
     num: "04",
     label: "What data do I need?",
-    title: "Five layers and two control gates stand between source data and a customer prompt",
+    title: "Bad data is stopped twice: when it arrives, and again just before an offer is sent",
     notes: [
       "Report Section 06, Figure 2: five layers within Capture, Curate and Consume; Gate 1 validates incoming data quality; Gate 2 checks final eligibility and consent before dispatch; responses feed back to Capture; governance runs throughout. Golden sources must be validated before they are designated. The detailed diagram and the control point in each layer are in Appendix H.",
     ],

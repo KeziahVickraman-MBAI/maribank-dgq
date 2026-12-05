@@ -486,68 +486,70 @@ export function RefData(p: NewProps) {
 
 /* ------------------------------------------------------------------ 14 · architecture (Figure 2) */
 
+const LAYERS: [string, string, string, string][] = [
+  ["db", "Data sources", "Core banking, card platform, CIF with MyInfo, consent and app events", "Capture"],
+  ["check", "Data acquisition", "Format and valid-value checks, NRIC/FIN tokenised, bad records set aside", "Capture"],
+  ["link", "Integration", "Raw data cleansed, matched to one Customer ID, built into Customer 360 and features", "Curate"],
+  ["gates", "Decide", "The NBA engine applies approved rules, ranks offers and can hold one back", "Consume"],
+  ["up", "Deliver", "Offers sent, every decision and response logged, people review exceptions", "Consume"],
+];
+
 export function Architecture(p: NewProps) {
-  const gw = 34;
-  const gap = 8;
-  // column widths: 1, 2, gate, 3, 4, gate, 5
-  const u = (CW - 2 * gw - 6 * gap) / 8.4;
-  const w = [u, u, u * 2.1, u * 1.9, u * 1.4];
+  const gap = 12;
+  const gg = 76; // width of a gate marker
+  const cw = (CW - 6 * gap - 2 * gg) / 5;
+  // x of each card; a gate sits after card 2 and after card 4
+  const xs: number[] = [];
   let x = X0;
-  const pos: number[] = [];
-  const gatePos: number[] = [];
-  w.forEach((ww, i) => {
-    pos.push(x);
-    x += ww + gap;
-    if (i === 1 || i === 3) { gatePos.push(x); x += gw + gap; }
-  });
-  const top = TOP + 24;
-  const bh = 262;
-  const groups: [string, number, number][] = [["Capture", pos[0], pos[1] + w[1] - pos[0]], ["Curate", pos[2], w[2]], ["Consume", pos[3], pos[4] + w[4] - pos[3]]];
-  const layers = [
-    ["1 · Data sources", "Systems of record: core banking and deposit ledger, card platform, CIF with MyInfo, consent platform, app events, reference data"],
-    ["2 · Data acquisition", "Batch, APIs, event streaming and CDC; schema, mandatory-field and valid-value checks; NRIC/FIN tokenised; defective records quarantined"],
-    ["3 · Integration and preparation", ""],
-    ["4 · Decide", "Data services feed the NBA engine: preliminary eligibility screen; approved rules; propensity scoring and ranking; arbitration and frequency caps; may suppress an offer"],
-    ["5 · Deliver", "Personalised offers and insights; analytics and reports; decision, rule version and responses logged; human review of exceptions"],
-  ];
-  const curate: [string, string][] = [["Raw zone", "as received, secured"], ["Curation", "cleanse, standardise, match to one Customer ID"], ["Enterprise zone", "Customer 360"], ["Provisioning", "reference mappings, SGD, aggregation, features"], ["For-purpose zone", "NBA feature store"]];
+  for (let i = 0; i < 5; i++) {
+    xs.push(x);
+    x += cw + (i === 1 || i === 3 ? gap + gg + gap : gap);
+  }
+  const gateX = (after: number) => xs[after] + cw + gap;
+  const y0 = TOP + 2;
+  const ch = 178;
   return (
     <Frame p={p}>
-      {groups.map(([g, gx, gww]) => (
-        <div key={g} className={sans} style={{ ...abs(gx, TOP - 4, gww, 22), background: T.peach, borderRadius: 6, textAlign: "center", fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: T.deep, lineHeight: "22px" }}>{g}</div>
+      {/* the three stages */}
+      {[["Capture", 0, 1], ["Curate", 2, 2], ["Consume", 3, 4]].map(([t, a, b]) => (
+        <div key={t as string} className={sans} style={{ ...abs(xs[a as number], y0, xs[b as number] + cw - xs[a as number], 26), background: T.peach, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: T.deep }}>{t}</div>
       ))}
-      {layers.map(([h, t], i) => (
-        <Card key={h} tone="cream" style={{ ...abs(pos[i], top, w[i], bh), padding: "10px 10px" }}>
-          <div className={sans} style={{ fontSize: 13, fontWeight: 700, lineHeight: 1.15 }}>{h}</div>
-          {i === 2 ? (
-            <div className={sans} style={{ fontSize: 12, lineHeight: 1.28, marginTop: 6 }}>
-              {curate.map(([a, b]) => (
-                <div key={a} style={{ marginBottom: 3 }}><b style={{ color: T.deep }}>› {a}:</b> {b}</div>
-              ))}
-              <div style={{ color: T.muted, marginTop: 4, borderTop: `1px solid ${T.line}`, paddingTop: 4 }}>Reconciled to source; match exceptions to data stewards</div>
-            </div>
-          ) : (
-            <div className={sans} style={{ fontSize: 12, lineHeight: 1.3, marginTop: 6 }}>{t}</div>
-          )}
+      {LAYERS.map(([ic, h, t], i) => (
+        <Card key={h} tone="cream" style={{ ...abs(xs[i], y0 + 36, cw, ch), padding: "14px 14px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <Icon kind={ic} size={34} />
+            <div className="font-serif" style={{ fontSize: 17, lineHeight: 1.05 }}><span style={{ color: T.orange }}>{i + 1}</span> {h}</div>
+          </div>
+          <div className={sans} style={{ fontSize: 14.5, lineHeight: 1.35, marginTop: 12 }}>{t}</div>
         </Card>
       ))}
-      {[["Gate 1 · incoming data quality", gatePos[0]], ["Gate 2 · final eligibility and consent", gatePos[1]]].map(([t, gx]) => (
-        <div key={String(t)} style={{ ...abs(gx as number, top, gw, bh), background: T.orange, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <span className={sans} style={{ writingMode: "vertical-rl", transform: "rotate(180deg)", color: T.white, fontSize: 12, fontWeight: 700, whiteSpace: "nowrap" }}>{t as string}</span>
+      {/* the two gates */}
+      {[[1, "Incoming data quality"], [2, "Final eligibility and consent"]].map(([n, t]) => (
+        <div key={n as number} style={{ ...abs(gateX(n === 1 ? 1 : 3), y0 + 36, gg, ch), background: T.orange, borderRadius: 12, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, padding: "0 6px", boxSizing: "border-box", textAlign: "center" }}>
+          <span className="font-serif" style={{ fontSize: 13, color: T.white, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", fontFamily: "inherit" }}>Gate {n}</span>
+          <span className={sans} style={{ fontSize: 12.5, lineHeight: 1.2, fontWeight: 600, color: T.white }}>{t}</span>
         </div>
       ))}
-      <Txt x={X0} y={top + bh + 8} w={CW} size={12.5}>
-        <b style={{ color: T.deep }}>↺ Feedback.</b> Responses and performance data return to Capture for performance measurement; they are validated before any controlled model retraining.
+      <Txt x={X0} y={y0 + 36 + ch + 10} w={CW} size={13} color={T.muted}>
+        <b style={{ color: T.deep }}>↺ Feedback:</b> responses and results return to Capture, and are validated before any controlled model retraining.
       </Txt>
-      <div className={sans} style={{ ...abs(X0, top + bh + 34, CW, 36), border: `1.5px dashed ${T.orange}`, borderRadius: 10, display: "flex", alignItems: "center", gap: 14, padding: "0 14px", boxSizing: "border-box", fontSize: 12.5 }}>
-        <Label>Governed throughout</Label>
-        {["Data governance and management", "Metadata management", "Data quality controls", "Data security and authorised access", "Auditability and monitoring"].map((c) => <span key={c}>{c}</span>)}
+      {/* governed throughout */}
+      <div className={sans} style={{ ...abs(X0, y0 + 36 + ch + 40, CW, 42), border: `1.5px dashed ${T.muted}`, borderRadius: 10, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 18, padding: "0 18px", fontSize: 13.5 }}>
+        <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: T.deep, whiteSpace: "nowrap" }}>Governed throughout</span>
+        {["Data governance", "Metadata", "Quality controls", "Security and access", "Audit and monitoring"].map((g) => <span key={g}>{g}</span>)}
       </div>
-      <Txt x={X0} y={top + bh + 84} w={(CW - 20) / 2} size={12.5}>
-        <b>Two gates, two risks.</b> Gate 1 validates incoming data against quality rules before downstream use. Gate 2 repeats the eligibility and current-consent check immediately before dispatch, because data that passed Gate 1 may no longer be fit at the point of decision: a consent record becomes outdated once consent is withdrawn.
-      </Txt>
-      <Txt x={X0 + (CW + 20) / 2} y={top + bh + 84} w={(CW - 20) / 2} size={12.5}>
-        <b>Golden sources.</b> Before designating the proposed systems as golden sources, MariBank should validate their governance: business sign-off of documentation and testing, maintained source-to-target mappings, integrity checks, reconciliation of key data elements and, where end-user computing is involved, compliance with the EUC policy. A source system alone is not a golden source.
+      {/* why two gates */}
+      {[
+        ["Gate 1", "When data arrives", "Checks incoming data against the quality rules before anything downstream uses it."],
+        ["Gate 2", "Just before dispatch", "Repeats the eligibility and current-consent check, because data that passed Gate 1 may no longer be fit: consent can be withdrawn."],
+      ].map(([g, h, t], i) => (
+        <Card key={g} tone="white" style={{ ...abs(X0 + i * (CW / 2 + 8), y0 + 36 + ch + 100, CW / 2 - 8, 84), padding: "10px 16px", borderLeft: `5px solid ${T.orange}`, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+          <div className="font-serif" style={{ fontSize: 18, lineHeight: 1.1 }}><span style={{ color: T.orange }}>{g}</span> · {h}</div>
+          <div className={sans} style={{ fontSize: 13.5, lineHeight: 1.3, marginTop: 4 }}>{t}</div>
+        </Card>
+      ))}
+      <Txt x={X0} y={y0 + 36 + ch + 196} w={CW} size={12} color={T.muted} italic style={{ textAlign: "right" }}>
+        A source system becomes a golden source only once its governance is validated: sign-off, mapped lineage, integrity checks and reconciliation.
       </Txt>
     </Frame>
   );
