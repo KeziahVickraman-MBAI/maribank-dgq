@@ -5,9 +5,10 @@
  * order here: Section 03 (approach), 04 (requirements, inventory, gaps, acquisition), 05 (CDEs, documentation, reference
  * data, lifecycle) and 06 (architecture, flow, lineage, technology).
  */
+import type { ReactNode } from "react";
 import { useDeckNav } from "@/components/deck/Journey";
 import { Card, Chip, Frame, Label, T, X0, CW, abs, type NewProps } from "./ui";
-import { Arrow, GoChip, TOP, Table, Tag, Txt } from "./ReportUI";
+import { Arrow, TOP, Table, Tag, Txt } from "./ReportUI";
 
 const sans = "font-sans";
 
@@ -15,71 +16,60 @@ const sans = "font-sans";
 
 export function Approach(p: NewProps) {
   const { goId, numOf } = useDeckNav();
-  const go = (label: string, id: string) => <GoChip key={label} label={label} n={numOf(id)} onClick={() => goId(id)} />;
   const lw = 770;
+  /** A deliverable written as plain text; it is a link to its slide when `to` is given. */
+  const item = (label: string, to?: string) =>
+    to ? (
+      <button key={label} type="button" onClick={() => goId(to)} className={sans} style={{ all: "unset", cursor: "pointer", fontSize: 14.5, fontWeight: 600, color: T.ink, textDecoration: "underline", textDecorationColor: "#FFB48A", textUnderlineOffset: 3 }}>
+        {label}
+      </button>
+    ) : (
+      <span key={label} className={sans} style={{ fontSize: 14.5, fontWeight: 600 }}>{label}</span>
+    );
+  const list = (items: ReactNode[]) => (
+    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", columnGap: 10, rowGap: 4 }}>
+      {items.flatMap((it, i) => (i ? [<span key={`d${i}`} style={{ color: T.orange, fontWeight: 700 }}>·</span>, it] : [it]))}
+    </div>
+  );
+  const q = (n: number, y: number, h: number, title: string, desc: string, from: string, to: string, produces: string, items: ReactNode[]) => (
+    <Card tone="cream" style={{ ...abs(X0, y, lw, h), padding: "12px 18px" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <span className="font-serif" style={{ fontSize: 34, lineHeight: 1, color: T.orange }}>{n}</span>
+        <span className="font-serif" style={{ fontSize: 23, lineHeight: 1.1 }}>{title}</span>
+        <button type="button" onClick={() => goId(from)} className={sans} style={{ all: "unset", cursor: "pointer", marginLeft: "auto", fontSize: 12.5, fontWeight: 700, color: T.deep, whiteSpace: "nowrap" }}>
+          Slides {numOf(from)}–{numOf(to)} →
+        </button>
+      </div>
+      <div className={sans} style={{ fontSize: 14.5, lineHeight: 1.3, marginTop: 6 }}>{desc}</div>
+      <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep, marginTop: 10 }}>{produces}</div>
+      <div style={{ marginTop: 4 }}>{list(items)}</div>
+    </Card>
+  );
   return (
     <Frame p={p}>
-      {/* question 1 */}
-      <Card tone="cream" style={{ ...abs(X0, TOP, lw, 150), padding: "12px 16px" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <span className="font-serif" style={{ fontSize: 34, lineHeight: 1, color: T.orange }}>1</span>
-          <span className="font-serif" style={{ fontSize: 24, lineHeight: 1.1 }}>What data do I need?</span>
-        </div>
-        <div className={sans} style={{ fontSize: 12.5, color: T.muted, marginTop: 6 }}>Produces five deliverables, from the business questions to the lineage of the three key outputs</div>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 10 }}>
-          {go("Data inventory", "new-inventory")}
-          {go("Gap assessment", "new-gaps")}
-          {go("CDE register", "new-cde")}
-          {go("Data catalogue", "new-docs")}
-          {go("Data flow and lineage", "new-flow")}
-        </div>
-      </Card>
-      {/* question 2 */}
-      <Card tone="cream" style={{ ...abs(X0, TOP + 158, lw, 104), padding: "12px 16px" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <span className="font-serif" style={{ fontSize: 34, lineHeight: 1, color: T.orange }}>2</span>
-          <span className="font-serif" style={{ fontSize: 24, lineHeight: 1.1 }}>Is it good enough?</span>
-        </div>
-        <div className={sans} style={{ fontSize: 12.5, color: T.muted, marginTop: 6 }}>Data profiling, rules and thresholds, measurement and reporting, root cause analysis</div>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 10 }}>
-          {go("DQ dashboard", "new-results")}
-          {go("Remediation plan", "new-remediate")}
-        </div>
-      </Card>
-      <div className="font-serif" style={{ ...abs(X0 + 18, TOP + 272, 30, 20), color: T.orange, fontSize: 20, lineHeight: "20px" }}>↓</div>
-      {/* question 3 */}
-      <Card tone="cream" style={{ ...abs(X0, TOP + 270, lw, 168), padding: "12px 16px" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <span className="font-serif" style={{ fontSize: 34, lineHeight: 1, color: T.orange }}>3</span>
-          <span className="font-serif" style={{ fontSize: 22, lineHeight: 1.1 }}>How do I control it, and who performs the controls?</span>
-        </div>
-        <div style={{ position: "absolute", right: 16, top: 50 }}>{go("Owners, policies and culture", "new-stakeholders")}</div>
-        <div className={sans} style={{ fontSize: 12.5, color: T.muted, marginTop: 6 }}>Policies, culture, owners and lines of defence (Section 09)</div>
-        <div style={{ display: "flex", gap: 28, marginTop: 10, position: "relative" }}>
-          {[
-            ["How do I control it?", ["DCAM", "Data policies", "Data culture"]],
-            ["Who performs the controls?", ["Data Management Office (DMO)", "Data owners and stakeholders", "Three lines of defence"]],
-          ].map(([h, items]) => (
-            <div key={h as string} style={{ flex: 1 }}>
-              <div className={sans} style={{ fontSize: 13, fontWeight: 700, color: T.deep }}>{h as string}</div>
-              {(items as string[]).map((it) => (
-                <div key={it} className={sans} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14, lineHeight: "22px" }}>
-                  <span style={{ width: 6, height: 6, borderRadius: "50%", background: T.orange, flexShrink: 0 }} />
-                  {it}
-                </div>
-              ))}
-            </div>
-          ))}
-          
-        </div>
-      </Card>
-      {/* the governed-throughout layer */}
-      <div className={sans} style={{ ...abs(X0, TOP + 446, lw, 34), border: `1.5px dashed ${T.orange}`, borderRadius: 10, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 14, padding: "0 16px" }}>
+      {q(1, TOP, 128, "What data do I need?", "Understanding the business question and translating it into data requirements.", "new-req", "new-flow", "Produces", [
+        item("Data inventory", "new-inventory"),
+        item("Gap assessment", "new-gaps"),
+        item("CDE register", "new-cde"),
+        item("Data catalogue", "new-docs"),
+        item("Data flow and lineage", "new-flow"),
+      ])}
+      {q(2, TOP + 138, 122, "Is it good enough?", "Data quality, and the rules that test it.", "new-dqmethod", "new-remediate", "Produces", [item("DQ dashboard", "new-results"), item("Remediation plan", "new-remediate")])}
+      {/* the governed-throughout layer sits above question 3 */}
+      <div className={sans} style={{ ...abs(X0, TOP + 270, lw, 40), border: `1.5px dashed ${T.orange}`, borderRadius: 10, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 14, padding: "0 18px" }}>
         <Label>Governed throughout</Label>
-        <span style={{ fontSize: 13.5 }}>Section 09 applies to every step above, from the first requirement to the last remediation.</span>
+        <span style={{ fontSize: 14 }}>Section 09 applies to every step: questions 1 and 2 run under question 3.</span>
       </div>
+      {q(3, TOP + 320, 150, "How do I control it, and who performs the controls?", "Data policy, data culture and lines of defence.", "new-policies", "new-stakeholders", "Through", [
+        item("DCAM"),
+        item("Data policies", "new-policies"),
+        item("Data culture", "new-culture"),
+        item("Data Management Office"),
+        item("Data owners and stakeholders", "new-stakeholders"),
+        item("Three lines of defence", "new-stakeholders"),
+      ])}
       {/* Daniel */}
-      <div style={{ ...abs(X0 + lw + 22, TOP, CW - lw - 22, 480), background: T.orange, color: T.white, borderRadius: 14, padding: "20px 22px", boxSizing: "border-box" }}>
+      <div style={{ ...abs(X0 + lw + 22, TOP, CW - lw - 22, 470), background: T.orange, color: T.white, borderRadius: 14, padding: "20px 22px", boxSizing: "border-box" }}>
         <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" }}>Our running example</div>
         <div className="font-serif" style={{ fontSize: 44, lineHeight: 1.05, marginTop: 8 }}>
           Meet <span style={{ fontStyle: "italic" }}>Daniel</span>
