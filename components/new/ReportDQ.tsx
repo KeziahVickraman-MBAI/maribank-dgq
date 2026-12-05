@@ -230,7 +230,7 @@ export function Results(p: NewProps) {
   const tw = 790;
   const rx = X0 + tw + 20;
   const rw = CW - tw - 20;
-  const y0 = TOP + 82;
+  const y0 = TOP + 96;
   const tiles: [string, string, "ink" | "green" | "amber" | "red"][] = [
     [String(COUNTS.rules), "rules tested", "ink"],
     [String(COUNTS.green), "green", "green"],
@@ -243,19 +243,19 @@ export function Results(p: NewProps) {
       {tiles.map(([big, t, tone], i) => {
         const c = tone === "ink" ? { bg: T.ink, fg: T.white, edge: T.ink } : { bg: STATUS_STYLE[tone].bg, fg: STATUS_STYLE[tone].text, edge: STATUS_STYLE[tone].edge };
         return (
-          <div key={t} style={{ ...abs(X0 + i * 160, TOP - 4, 150, 64), background: c.bg, color: c.fg, border: `1.5px solid ${c.edge}`, borderRadius: 12, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", gap: 10 }}>
+          <div key={t} style={{ ...abs(X0 + i * 160, TOP + 4, 150, 64), background: c.bg, color: c.fg, border: `1.5px solid ${c.edge}`, borderRadius: 12, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", gap: 10 }}>
             <span className="font-serif" style={{ fontSize: 36, lineHeight: 1 }}>{big}</span>
             <span className={sans} style={{ fontSize: 14, fontWeight: 700 }}>{t}</span>
           </div>
         );
       })}
-      <div className={sans} style={{ ...abs(X0 + 4 * 160 + 12, TOP - 4, CW - 4 * 160 - 12, 64), display: "flex", flexDirection: "column", justifyContent: "center", fontSize: 14, lineHeight: 1.35 }}>
+      <div className={sans} style={{ ...abs(X0 + 4 * 160 + 12, TOP + 4, CW - 4 * 160 - 12, 64), display: "flex", flexDirection: "column", justifyContent: "center", fontSize: 14, lineHeight: 1.35 }}>
         <span><b>The six red rules form five issues</b>, because the two consent rules are one issue.</span>
         <span style={{ color: T.muted, fontSize: 12.5 }}>Simulated scenario, 1–30 November 2026, not MariBank data.</span>
       </div>
 
       {/* the five issues, in priority order */}
-      <Label style={{ position: "absolute", left: X0, top: TOP + 70 }}>The five priority issues</Label>
+      <Label style={{ position: "absolute", left: X0, top: TOP + 82 }}>The five priority issues</Label>
       <Table
         x={X0}
         y={y0 + 6}
