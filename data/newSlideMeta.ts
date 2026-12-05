@@ -193,7 +193,7 @@ export const NEW_META: Record<string, NewMeta> = {
     label: "Is it good enough?",
     title: "Six rules failed, and consent ranks first: seven prompts reached customers who had opted out",
     notes: [
-      "Report Section 07: Table 7 and the findings. The cell-by-cell dashboard (Figure 7) is not on this slide; every rule and its result is in the appendix (All 33 rules). Six red rules form five issues because R11 and R33 are one consent issue. The ranking by consequence is on the next slide. Priority follows severity, not failure count: R33 passes at 99.9995%, but seven prompts reached five customers after withdrawal. Contained or uncontained is the assumed November baseline (Table 8). Financial scale can be estimated reliably only through controlled measurement, so no monetary figures are shown. All figures are illustrative.",
+      "Report Section 07: Table 7 and the findings. The cell-by-cell dashboard (Figure 7) is not on this slide; every rule and its result is in the appendix (All 33 rules). Six red rules form five issues because R11 and R33 are one consent issue. Priority follows severity, not failure count: R33 passes at 99.9995%, but seven prompts reached five customers after withdrawal. Contained or uncontained is the assumed November baseline (Table 8). Financial scale can be estimated reliably only through controlled measurement, so no monetary figures are shown. All figures are illustrative.",
     ],
   },
   "new-have-gap": {
@@ -295,8 +295,8 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-app-rootcauses": {
-    num: "",
-    label: "Appendix: root causes of all 12 red and amber rules",
+    num: "05",
+    label: "Is it good enough?",
     title: "Root causes of all 12 red and amber rules",
     notes: [
       "Report Appendix J (Tables J10, J12 and J13). Six red rules and six amber rules, with the likely cause as a hypothesis. Categories are our mapping onto the five root-cause categories; causes are hypotheses until the owners confirm them. Counts are hypothetical. Contained means a decision control stops the effect reaching the customer; R11, R33 and R26 are not contained in the assumed November baseline.",

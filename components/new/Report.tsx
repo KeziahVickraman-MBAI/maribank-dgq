@@ -84,7 +84,7 @@ export function Approach(p: NewProps) {
         {item("Data profiling and DQ rules", "new-dqmethod")}
         {item("Thresholds and controls", "new-controls")}
         {item("DQ dashboard", "new-results")}
-        {item("Pitfalls and remediation", "new-fix")}
+        {item("Remediation plan", "new-remediate")}
       </Card>
       {/* question 3 is the foundation under both: governed throughout */}
       <div style={{ ...abs(X0, TOP + 268, lw, 204), border: `1.5px dashed ${T.orange}`, borderRadius: 12, background: T.cream, padding: "14px 18px", boxSizing: "border-box" }}>

@@ -55,10 +55,7 @@ export const ORDER: OrderEntry[] = [
   { id: "new-dqmethod", status: "new", kind: "new", after: 10 }, // 16: method
   { id: "new-controls", status: "new", kind: "new", after: 10, replaces: ["p10"] }, // 17: thresholds and controls
   { id: "new-results", status: "new", kind: "new", after: 11, replaces: ["p11"] }, // 18: results
-  { id: "new-pitfalls", status: "new", kind: "new", after: 11 }, // pitfalls ranked by consequence
-  { id: "new-rootcause", status: "new", kind: "new", after: 11 }, // root causes are hypotheses
-  { id: "new-fix", status: "new", kind: "new", after: 11 }, // remediation and prevention
-  // PARKED (replaced by new-fix): { id: "new-remediate" }
+  { id: "new-remediate", status: "new", kind: "new", after: 11 }, // 19
   // 06 How do I control it, and who performs the controls?
   { id: "new-culture", status: "new", kind: "new", after: 15 },
   { id: "new-gov-lead", status: "new", kind: "new", after: 15 }, // Head of Data, who decides what
@@ -84,7 +81,7 @@ export const ORDER: OrderEntry[] = [
   { id: "s-business-model", status: "old", kind: "scene", slug: "business-model", after: 19 }, // B
   { id: "p5", status: "old", kind: "pptx", n: 5, appendix: true }, // C: data journey, moved out of the presentation flow
   { id: "s-valuation", status: "old", kind: "scene", slug: "valuation", after: 19 }, // D: valuation workings, linked from the valuation slide
-  // PARKED (replaced by new-pitfalls and new-app-rootcauses): { id: "p20", status: "old", kind: "pptx", n: 20 }, // four failure scenarios
+  { id: "p20", status: "old", kind: "pptx", n: 20 }, // pitfalls and root causes
   { id: "p21", status: "old", kind: "pptx", n: 21 }, // controls and remediation
   { id: "p22", status: "old", kind: "pptx", n: 22 }, // CDE register (ten elements)
   { id: "p23", status: "old", kind: "pptx", n: 23 }, // all 14 DQ rules
@@ -100,7 +97,6 @@ export const ORDER: OrderEntry[] = [
   { id: "new-app-architecture", status: "new", kind: "new", after: 26, appendix: true }, // the five-layer view, moved off new-09
   { id: "new-app-rules", status: "new", kind: "new", after: 26, appendix: true, replaces: ["p23"] },
   // PARKED: { id: "new-app-costs" } // S$ estimates are not in the final report, which says financial scale needs controlled measurement
-  { id: "new-app-rootcauses", status: "new", kind: "new", after: 26, appendix: true }, // root causes of all 12 red and amber rules (report Appendix J)
   { id: "new-app-remediation", status: "new", kind: "new", after: 26, appendix: true, replaces: ["p21"] },
   { id: "new-app-remediation-amber", status: "new", kind: "new", after: 26, appendix: true },
   { id: "new-app-policies", status: "new", kind: "new", after: 26, appendix: true }, // the eight policy areas, moved from section 06
@@ -116,4 +112,9 @@ export const ORDER: OrderEntry[] = [
   { id: "new-13", status: "new", kind: "clone", src: 13, after: 26, appendix: true, replaces: ["p13"] },
   { id: "s-customer-experience", status: "old", kind: "scene", slug: "customer-experience", after: 26 },
   { id: "new-14", status: "new", kind: "clone", src: 14, after: 26, appendix: true, replaces: ["p14"] },
+  // ---- teammate slides on pitfalls, root causes and remediation, embedded at the end of the deck ----
+  { id: "new-pitfalls", status: "new", kind: "new", after: 11 },
+  { id: "new-rootcause", status: "new", kind: "new", after: 11 },
+  { id: "new-fix", status: "new", kind: "new", after: 11 },
+  { id: "new-app-rootcauses", status: "new", kind: "new", after: 11 }, // root causes of all 12 red and amber rules (report Appendix J)
 ];

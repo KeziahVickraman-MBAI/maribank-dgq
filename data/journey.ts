@@ -23,6 +23,12 @@ export const SEE_MORE: Record<string, Chip[]> = {
   "new-dqmethod": [{ id: "new-app-rules", label: "All 33 rules" }],
   "new-results": [
     { id: "new-app-rules", label: "All 33 rules" },
+    { id: "p20", label: "Failure scenarios" },
+  ],
+  "new-culture": [{ id: "new-app-policies", label: "Policy areas" }],
+  "new-gaps": [
+    { id: "new-app-gaps", label: "Detailed gap assessment" },
+    { id: "new-app-shopee", label: "Shopee design rules" },
   ],
   "new-pitfalls": [{ id: "new-app-rootcauses", label: "Root causes of all 12" }],
   "new-rootcause": [{ id: "new-app-rootcauses", label: "Root causes of all 12" }],
@@ -32,12 +38,12 @@ export const SEE_MORE: Record<string, Chip[]> = {
     { id: "new-app-rootcauses", label: "Root causes of all 12" },
     { id: "p21", label: "Controls and remediation" },
   ],
-  "new-culture": [{ id: "new-app-policies", label: "Policy areas" }],
-  "new-gaps": [
-    { id: "new-app-gaps", label: "Detailed gap assessment" },
-    { id: "new-app-shopee", label: "Shopee design rules" },
-  ],
   "new-gov-roles": [{ id: "p25", label: "RACI matrix" }],
+  "new-remediate": [
+    { id: "new-app-remediation", label: "Remediation, red rules" },
+    { id: "new-app-remediation-amber", label: "Remediation, amber rules" },
+    { id: "p21", label: "Controls and remediation" },
+  ],
 };
 
 /** Every appendix slide that a chip links to gets a "← Back to the presentation" chip. */

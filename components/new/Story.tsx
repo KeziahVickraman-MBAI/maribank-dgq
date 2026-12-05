@@ -401,7 +401,7 @@ const ANSWERS: { part: string; where: { id: string; label: string }[]; also?: st
   { part: "Examples of the data that supports the innovation, and its financial value", where: [{ id: "new-04", label: "The innovation" }, { id: "p6", label: "Data strategy" }, { id: "p7", label: "Financial value" }, { id: "new-inventory", label: "Data inventory" }, { id: "new-cde", label: "The 24 CDEs" }] },
   { part: "Roles and responsibilities to ensure data quality", where: [{ id: "new-culture", label: "Culture" }, { id: "new-gov-lead", label: "Governance" }, { id: "new-gov-owners", label: "Data owners" }, { id: "new-gov-roles", label: "Roles and defence lines" }] },
   { part: "Pitfalls of poor-quality data, and their causes", where: [{ id: "new-gaps", label: "Gaps" }, { id: "new-controls", label: "Controls" }, { id: "new-results", label: "What the test showed" }], also: "Failure scenarios in the appendix" },
-  { part: "How they should be remediated", where: [{ id: "new-fix", label: "Fix, then prevent" }], also: "Remediation tables in the appendix" },
+  { part: "How they should be remediated", where: [{ id: "new-remediate", label: "Fix, then prevent" }], also: "Remediation tables in the appendix" },
 ];
 export function Answer(p: NewProps) {
   const { goId, numOf } = useDeckNav();
