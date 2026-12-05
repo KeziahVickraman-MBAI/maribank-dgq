@@ -394,61 +394,103 @@ const OWNERS5 = [
 const CRIT = ["Regulatory data", "Information security / privacy", "Reporting level", "Reputational impact", "Financial impact", "Enterprise performance", "Operational risk", "Risk management"];
 
 export function Cdes(p: NewProps) {
-  const fw = (CW - 4 * 28) / 5;
+  const gapW = 46;
+  const fw = (CW - 4 * gapW) / 5;
   const funnel = [
-    ["~40", "candidate data elements identified in Section 04"],
-    ["8", "criteria and the proposed selection rule"],
-    ["22 + 2", "standard selections and owner overrides (C10, C14)"],
-    ["24", "CDEs organised into ten groups"],
-    ["15 · 9", "Tier 1 and Tier 2 CDEs"],
+    ["~40", "data fields inventoried"],
+    ["8", "selection criteria"],
+    ["22 + 2", "standard selections plus owner overrides"],
+    ["24", "CDEs in ten groups"],
+    ["15 · 9", "Tier 1 and Tier 2"],
   ];
-  const lw = 560;
-  const rx = X0 + lw + 20;
-  const rw = CW - lw - 20;
+  const cw = 420;
+  const rx = X0 + cw + 20;
+  const rw = CW - cw - 20;
   return (
     <Frame p={p}>
       {funnel.map(([big, t], i) => (
         <div key={big}>
-          <Card tone={i === 4 ? "dark" : "cream"} style={{ ...abs(X0 + i * (fw + 28), TOP - 6, fw, 64), padding: "4px 10px", textAlign: "center", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-            <div className="font-serif" style={{ fontSize: 24, lineHeight: 1, color: i === 4 ? T.white : T.deep }}>{big}</div>
-            <div className={sans} style={{ fontSize: 12, lineHeight: 1.2, marginTop: 2 }}>{t}</div>
-          </Card>
-          {i < 4 && <Arrow style={{ position: "absolute", left: X0 + i * (fw + 28) + fw + 5, top: TOP + 14 }} />}
+          <div style={{ ...abs(X0 + i * (fw + gapW), TOP, fw, 92), borderRadius: 12, boxSizing: "border-box", padding: "10px 14px", textAlign: "center", display: "flex", flexDirection: "column", justifyContent: "center", background: i === 4 ? T.ink : i === 3 ? T.peach : T.cream, color: i === 4 ? T.white : T.ink, borderTop: `4px solid ${T.orange}` }}>
+            <div className="font-serif" style={{ fontSize: 34, lineHeight: 1, color: i === 4 ? T.white : T.deep }}>{big}</div>
+            <div className={sans} style={{ fontSize: 13.5, lineHeight: 1.25, marginTop: 6 }}>{t}</div>
+          </div>
+          {i < 4 && <span className="font-serif" style={{ position: "absolute", left: X0 + i * (fw + gapW) + fw + 8, top: TOP + 30, fontSize: 30, lineHeight: 1, color: T.orange }}>→</span>}
         </div>
       ))}
-      {/* left: criteria, selection rules, tiers */}
-      <div style={{ ...abs(X0, TOP + 66, lw), display: "flex", flexWrap: "wrap", gap: 5 }}>
-        {CRIT.map((c, i) => (
-          <Chip key={c} tone="cde"><b>{i + 1}</b> {c}</Chip>
-        ))}
-      </div>
-      <Txt x={X0} y={TOP + 152} w={lw} size={12.5}>
-        <b>Standard selection:</b> a data element is a CDE if it meets at least three criteria, including at least one of regulatory data, information security/privacy, or financial impact.
-      </Txt>
-      <Txt x={X0} y={TOP + 194} w={lw} size={12.5}>
-        <b>Data owner override:</b> a data element may still qualify where a single consequence is sufficiently material (illustratively, losses above S$100,000 annually). The DMO approves, with the rationale documented. C10 consent timestamp and C14 eligibility rule version qualify this way.
-      </Txt>
-      <Card tone="dark" style={{ ...abs(X0, TOP + 266, lw, 100), padding: "8px 14px" }}>
-        <div className="font-serif" style={{ fontSize: 20, lineHeight: 1 }}><span style={{ color: T.orange }}>Tier 1</span> <span className={sans} style={{ fontSize: 12, fontWeight: 700 }}>15 CDEs</span></div>
-        <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.3, marginTop: 4 }}>Defects could directly compromise customer identity, mandatory eligibility, regulatory compliance, customer protection or decision traceability. Failures go to the accountable owner the same day. Example: C23 prompt dispatch timestamp supports traceability of offer delivery.</div>
+      {/* the eight criteria */}
+      <Card tone="white" style={{ ...abs(X0, TOP + 114, cw, 332), padding: "14px 18px" }}>
+        <Label>The eight criteria</Label>
+        <div style={{ marginTop: 8 }}>
+          {CRIT.map((c, i) => (
+            <div key={c} className={sans} style={{ display: "flex", alignItems: "center", gap: 12, height: 35, borderTop: i ? `1px solid ${T.line}` : undefined, fontSize: 15, fontWeight: 600 }}>
+              <span className="font-serif" style={{ fontSize: 20, color: T.orange, width: 20 }}>{i + 1}</span>
+              {c}
+            </div>
+          ))}
+        </div>
       </Card>
-      <Card tone="peach" style={{ ...abs(X0, TOP + 372, lw, 100), padding: "8px 14px" }}>
-        <div className="font-serif" style={{ fontSize: 20, lineHeight: 1 }}><span style={{ color: T.deep }}>Tier 2</span> <span className={sans} style={{ fontSize: 12, fontWeight: 700 }}>9 CDEs</span></div>
-        <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.3, marginTop: 4 }}>Mainly support features, analytics and performance measurement; monitored daily and reviewed weekly by data stewards. Example: C24 response receipt timestamp supports campaign performance measurement. A Tier 2 defect in a shared mapping table gets Tier 1 treatment.</div>
+      {/* the two ways in */}
+      <Card tone="cream" style={{ ...abs(rx, TOP + 114, rw, 158), padding: "14px 22px", display: "flex", gap: 22, alignItems: "center" }}>
+        <div style={{ textAlign: "center", width: 150, flexShrink: 0 }}>
+          <div className="font-serif" style={{ fontSize: 40, lineHeight: 1, color: T.deep }}>≥ 3 of 8</div>
+          <div className={sans} style={{ fontSize: 13, color: T.muted, marginTop: 6 }}>gives <b style={{ color: T.ink }}>22 CDEs</b></div>
+        </div>
+        <div>
+          <div className="font-serif" style={{ fontSize: 22 }}>Standard selection</div>
+          <div className={sans} style={{ fontSize: 15, lineHeight: 1.4, marginTop: 6 }}>At least three criteria, including regulatory data, information security/privacy, or financial impact.</div>
+        </div>
       </Card>
-      {/* right: Table 5 */}
+      <Card tone="peach" style={{ ...abs(rx, TOP + 288, rw, 158), padding: "14px 22px", display: "flex", gap: 22, alignItems: "center" }}>
+        <div style={{ textAlign: "center", width: 150, flexShrink: 0 }}>
+          <div className="font-serif" style={{ fontSize: 32, lineHeight: 1, color: T.deep, whiteSpace: "nowrap" }}>C10 + C14</div>
+          <div className={sans} style={{ fontSize: 13, color: T.muted, marginTop: 6 }}>adds <b style={{ color: T.ink }}>2 CDEs</b></div>
+        </div>
+        <div>
+          <div className="font-serif" style={{ fontSize: 22 }}>Data owner override</div>
+          <div className={sans} style={{ fontSize: 15, lineHeight: 1.4, marginTop: 6 }}>One material consequence is enough, such as losses above S$100,000 a year. The DMO approves and the rationale is documented.</div>
+        </div>
+      </Card>
+      <Txt x={X0} y={TOP + 464} w={CW} size={13.5} color={T.muted}>
+        <b style={{ color: T.ink }}>Regulatory data</b> is read broadly: it also covers data that supports compliance, such as consent and income.
+      </Txt>
+    </Frame>
+  );
+}
+
+/* ------------------------------------------------------------------ 12b · owners, golden sources and tiers (Table 5) */
+
+export function CdeOwners(p: NewProps) {
+  const tw = 700;
+  const rx = X0 + tw + 20;
+  const rw = CW - tw - 20;
+  return (
+    <Frame p={p}>
       <Table
-        x={rx}
-        y={TOP + 66}
-        w={rw}
-        cols={[{ h: "CDE group", w: 2.5 }, { h: "Proposed accountable owner", w: 3 }, { h: "Proposed golden source", w: 2.4 }]}
+        x={X0}
+        y={TOP}
+        w={tw}
+        cols={[{ h: "CDE group", w: 2.5 }, { h: "Accountable owner", w: 2.7 }, { h: "Golden source", w: 2.3 }]}
         rows={OWNERS5}
-        fs={12}
-        headH={28}
-        pad="4px 8px"
-        rowBg={(i) => (i < 7 ? "#FFFAF6" : T.white)}
+        fs={14.5}
+        headH={32}
+        pad="7px 12px"
+        boldFirst
+        rowStyle={(i) => ({ borderLeft: `5px solid ${i < 7 ? T.orange : "#9A8F86"}` })}
+        rowBg={(i) => (i % 2 ? T.white : "#FFFAF6")}
       />
-      <Txt x={rx} y={TOP + 66 + 28 + 10 * 30 + 12} w={rw} size={12} color={T.muted} italic>Groups are for presentation; ownership and golden sources apply to each individual CDE.</Txt>
+      <div style={{ ...abs(rx, TOP, rw, 212), background: T.ink, color: T.white, borderRadius: 14, padding: "18px 22px", boxSizing: "border-box", borderLeft: `6px solid ${T.orange}` }}>
+        <div className="font-serif" style={{ fontSize: 26, lineHeight: 1 }}><span style={{ color: T.orange }}>Tier 1</span> <span className={sans} style={{ fontSize: 13, fontWeight: 700 }}>15 CDEs</span></div>
+        <div className={sans} style={{ fontSize: 14.5, lineHeight: 1.4, marginTop: 8 }}>A defect could directly compromise customer identity, eligibility, regulatory compliance, customer protection or decision traceability.</div>
+        <div className={sans} style={{ fontSize: 14, marginTop: 10, color: T.orange, fontWeight: 700 }}>Failures go to the owner the same day.</div>
+        <div className={sans} style={{ fontSize: 13.5, marginTop: 6, opacity: 0.85 }}>e.g. C23 prompt dispatch timestamp: it supports traceability of offer delivery.</div>
+      </div>
+      <div style={{ ...abs(rx, TOP + 224, rw, 212), background: T.cream, borderRadius: 14, padding: "18px 22px", boxSizing: "border-box", borderLeft: "6px solid #9A8F86", border: `1px solid ${T.line}` }}>
+        <div className="font-serif" style={{ fontSize: 26, lineHeight: 1 }}><span style={{ color: T.deep }}>Tier 2</span> <span className={sans} style={{ fontSize: 13, fontWeight: 700 }}>9 CDEs</span></div>
+        <div className={sans} style={{ fontSize: 14.5, lineHeight: 1.4, marginTop: 8 }}>Mainly support features, analytics and performance measurement.</div>
+        <div className={sans} style={{ fontSize: 14, marginTop: 10, color: T.deep, fontWeight: 700 }}>Monitored daily, reviewed weekly by data stewards.</div>
+        <div className={sans} style={{ fontSize: 13.5, marginTop: 6, color: T.muted }}>e.g. C24 response receipt timestamp: it supports campaign performance measurement. A defect in a shared mapping table gets Tier 1 treatment.</div>
+      </div>
+      <Txt x={X0} y={TOP + 32 + 10 * 39 + 20} w={tw} size={12} color={T.muted} italic>Groups are for presentation; ownership and golden sources apply to each CDE. Orange bar: Tier 1 group. Grey bar: Tier 2 group.</Txt>
     </Frame>
   );
 }

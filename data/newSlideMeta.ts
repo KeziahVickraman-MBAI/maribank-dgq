@@ -133,9 +133,17 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-cde": {
     num: "04",
     label: "What data do I need?",
-    title: "Of about 40 data elements, 24 are critical, and each has an accountable owner and golden source",
+    title: "24 CDEs were identified based on 8 selection criteria from 40 inventoried data fields",
     notes: [
       "Report Section 05. Eight criteria (regulatory data, information security/privacy, reporting level, reputational impact, financial impact, enterprise performance, operational risk, risk management). Standard selection: at least three criteria, including regulatory data, information security/privacy or financial impact. Owner override: C10 consent timestamp and C14 eligibility rule version, approved by the DMO. About 40 candidates, 22 + 2 = 24 CDEs in ten groups, 15 Tier 1 and 9 Tier 2. Table 5 gives owners and golden sources; C23 (Tier 1) and C24 (Tier 2) illustrate the tiers. Scoring and register: Appendix F.",
+    ],
+  },
+  "new-cde-owners": {
+    num: "04",
+    label: "What data do I need?",
+    title: "Every CDE group has an accountable owner and golden source, and Tier 1 failures go to the owner the same day",
+    notes: [
+      "Report Section 05, Table 5 (groups, proposed accountable owners and golden sources) and the two-tier classification. Tier 1 (15 CDEs): defects could directly compromise customer identity, eligibility, regulatory compliance, customer protection or decision traceability; failures escalate to the accountable owner the same day. Tier 2 (9 CDEs): features, analytics and performance measurement; monitored daily and reviewed weekly by data stewards; a Tier 2 defect affecting a shared mapping table or a large population gets Tier 1 treatment. C23 (Tier 1) versus C24 (Tier 2) is the report's example. Scoring, register and the five escalation triggers: Appendix F.",
     ],
   },
   "new-docs": {
