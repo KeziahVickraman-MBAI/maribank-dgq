@@ -290,11 +290,11 @@ export function Gaps(p: NewProps) {
 /* ------------------------------------------------------------------ 10b · how data is acquired (Table 4) */
 
 /** A faded logo behind a source card. The image is optional (public/logos/); without it the name is shown as a plain wordmark. */
-function Mark({ src, label, h = 34 }: { src?: string; label: string; h?: number }) {
+function Mark({ src, label, h = 34, w = 118 }: { src?: string; label: string; h?: number; w?: number }) {
   const [ok, setOk] = useState(!!src);
   return ok && src ? (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt={label} onError={() => setOk(false)} style={{ height: h, width: "auto", maxWidth: 118, objectFit: "contain", opacity: 0.9 }} />
+    <img src={src} alt={label} onError={() => setOk(false)} style={{ height: h, width: "auto", maxWidth: w, objectFit: "contain" }} />
   ) : (
     <span className="font-sans" style={{ fontSize: 15, fontWeight: 800, letterSpacing: "-0.01em", color: "#B9AEA5", lineHeight: 1.05, textAlign: "right" }}>{label}</span>
   );
@@ -302,7 +302,7 @@ function Mark({ src, label, h = 34 }: { src?: string; label: string; h?: number 
 
 const ACQ_VISUAL: { line: string; marks: { src?: string; label: string; h?: number }[]; steps: [string, string][] }[] = [
   { line: "Data owners are accountable, and defects are fixed at source.", marks: [{ src: "/slides/maribank-logo.png", label: "MariBank", h: 40 }], steps: [["user", "Data owners accountable"], ["check", "Entry validation, mandatory fields"], ["edit", "Maker-checker where needed"], ["db", "Remediation at source"]] },
-  { line: "Validated on receipt, discrepancies escalated to providers.", marks: [{ src: "/logos/myinfo.png", label: "Singpass MyInfo" }, { label: "Card schemes" }], steps: [["gates", "Validate at Gate 1"], ["eye", "Monitor scheme releases"], ["up", "Escalate to providers"]] },
+  { line: "Validated on receipt, discrepancies escalated to providers.", marks: [{ src: "/logos/myinfo.png", label: "Singpass MyInfo" }], steps: [["gates", "Validate at Gate 1"], ["eye", "Monitor scheme releases"], ["up", "Escalate to providers"]] },
   { line: "Contract first, then validate every delivery.", marks: [{ src: "/logos/cbs.png", label: "Credit Bureau Singapore" }], steps: [["doc", "Quality requirements and service levels"], ["check", "Validate on receipt"], ["user", "Head of Credit Risk accountable"]] },
   { line: "Consent and agreement first, then Shopee data.", marks: [{ src: "/slides/shopee-logo.png", label: "Shopee", h: 38 }], steps: [["check", "Purpose-specific consent"], ["link", "Data-sharing agreement"], ["doc", "Approved impact assessment"], ["shield", "DPO confirms scope"]] },
 ];
@@ -339,12 +339,12 @@ export function Acquisition(p: NewProps) {
         return (
           <div key={m}>
             <Card tone={cond ? "cream" : "white"} dashed={cond} style={{ ...abs(X0, y, aw, rh), padding: "12px 14px", boxShadow: cond ? undefined : "0 1px 3px rgba(43,36,32,0.08)", overflow: "hidden" }}>
-              <div style={{ position: "absolute", right: 12, top: 10, bottom: 10, width: 120, display: "flex", flexDirection: "column", alignItems: "flex-end", justifyContent: "center", gap: 6, opacity: 0.55 }}>
-                {v.marks.map((mk) => <Mark key={mk.label} {...mk} />)}
+              <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", opacity: 0.12, pointerEvents: "none" }}>
+                {v.marks.map((mk) => <Mark key={mk.label} {...mk} h={rh - 26} w={aw - 40} />)}
               </div>
-              <div style={{ position: "relative", maxWidth: 178, height: "100%", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-                <div className="font-serif" style={{ fontSize: 18, lineHeight: 1.1 }}>{m}</div>
-                <div className={sans} style={{ fontSize: 12, color: T.muted, marginTop: 4, lineHeight: 1.25 }}>{ex}</div>
+              <div style={{ position: "relative", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", textShadow: "0 0 8px #fff, 0 0 8px #fff, 0 0 3px #fff" }}>
+                <div className="font-serif" style={{ fontSize: 21, lineHeight: 1.1 }}>{m}</div>
+                <div className={sans} style={{ fontSize: 13, fontWeight: 600, color: T.ink, marginTop: 5, lineHeight: 1.25 }}>e.g. {ex}</div>
               </div>
             </Card>
             <Card tone="cream" dashed={cond} style={{ ...abs(X0 + aw + ar, y, bw, rh), padding: "10px 0 0", display: "flex", flexDirection: "column", border: cond ? undefined : `1px solid ${T.line}`, overflow: "hidden" }}>
