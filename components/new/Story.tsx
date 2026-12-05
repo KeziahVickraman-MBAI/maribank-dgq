@@ -5,7 +5,8 @@ import { RULE, resultText, statusOf } from "@/data/dq";
 import { DATA_TYPE, REGISTER } from "@/data/foundation";
 import { fmtInt } from "@/data/config";
 import { useDeckNav } from "@/components/deck/Journey";
-import { DEFENCE, DICTIONARY_C07, EXTERNAL, GLOSSARY_C07, HAVE_MISSING, HAVE_NEEDS_WORK, HAVE_READY, HUMAN_IN_LOOP, LIFECYCLE_C07, OWNERS, PREVENT_DETECT_CORRECT, PROFILING, REMEDIATE, TYPE_COLUMNS } from "@/data/story";
+import { DEFENCE, DICTIONARY_C07, EXTERNAL, GLOSSARY_C07, HAVE_MISSING, HAVE_NEEDS_WORK, HAVE_READY, HUMAN_IN_LOOP, LIFECYCLE_C07, OWNERS, PROFILING, REMEDIATE, TYPE_COLUMNS } from "@/data/story";
+import { Table } from "./ReportUI";
 import { Card, Chip, Frame, InsightBar, Label, STATUS_STYLE, T, X0, CW, abs, type NewProps } from "./ui";
 
 const TOP = 168; // content starts here: a two-line title ends near y = 150
@@ -354,49 +355,42 @@ export function Classify(p: NewProps) {
 
 
 export function Remediate(p: NewProps) {
-  const lw = 806;
-  const rx = X0 + lw + 20;
-  const rw = X0 + CW - rx;
-  const cols = [150, 252, 196, 176];
-  const rowH = 88;
-  const head = ["Issue and owner", "Tactical fix", "Strategic fix", "Retest when"];
+  const own = (o: string) => {
+    const [main, ...rest] = o.split("; ");
+    return (
+      <div>
+        <div style={{ fontWeight: 700, fontSize: 14.5, lineHeight: 1.2 }}>{main}</div>
+        {rest.length > 0 && <div style={{ color: T.muted, fontSize: 13, marginTop: 2 }}>{rest.join("; ")}</div>}
+      </div>
+    );
+  };
+  const fix = (t: string, d: string) => (
+    <div>
+      <div>{t}</div>
+      <div style={{ fontWeight: 700, color: T.deep, marginTop: 3 }}>{d}</div>
+    </div>
+  );
   return (
     <Frame p={p}>
-      <Card tone="white" style={{ ...abs(X0, TOP, lw, 26 + 5 * rowH), padding: 0, overflow: "hidden" }}>
-        <div style={{ display: "flex", background: T.cream, height: 24, alignItems: "center", padding: "0 10px" }}>
-          {head.map((h, i) => (
-            <div key={h} className={sans} style={{ width: i === 0 ? cols[0] + 10 : cols[i], flexShrink: 0, fontSize: 12, fontWeight: 700, color: T.deep, textTransform: "uppercase", letterSpacing: "0.05em", paddingRight: 8 }}>{h}</div>
-          ))}
-        </div>
-        {REMEDIATE.map((r) => (
-          <div key={r.issue} style={{ display: "flex", height: rowH, padding: "6px 10px", borderTop: `1px solid ${T.line}`, boxSizing: "border-box" }}>
-            <div style={{ width: cols[0] + 10, flexShrink: 0, paddingRight: 8 }}>
-              <div className={sans} style={{ fontSize: 13, fontWeight: 700, lineHeight: 1.15 }}>{r.issue}</div>
-              <div style={{ marginTop: 2, display: "flex", gap: 3, flexWrap: "wrap" }}>{r.rules.map((x) => <Chip key={x} tone="rule" style={{ fontSize: 12 }}>{x}</Chip>)}</div>
-              <div className={sans} style={{ fontSize: 12, color: T.muted, lineHeight: 1.15, marginTop: 2 }}>{r.owner}</div>
-            </div>
-            {[[r.tactical, r.tDate], [r.strategic, r.sDate], [r.retest, ""]].map(([t, d], i) => (
-              <div key={i} className={sans} style={{ width: cols[i + 1], flexShrink: 0, fontSize: 12, lineHeight: 1.25, paddingRight: 8 }}>
-                {t}
-                {d && <div style={{ fontWeight: 700, color: T.deep, marginTop: 2 }}>{d}</div>}
-              </div>
-            ))}
-          </div>
-        ))}
-      </Card>
-      <div style={{ ...abs(rx, TOP, rw), display: "flex", flexDirection: "column", gap: 0 }}>
-        {PREVENT_DETECT_CORRECT.map((s, i) => (
-          <Fragment key={s.name}>
-            <Card tone={i === 0 ? "peach" : "cream"} style={{ padding: "10px 14px", height: 122, borderLeft: `4px solid ${T.orange}` }}>
-              <div className="font-serif" style={{ fontSize: 22, color: T.deep, lineHeight: 1.1 }}>{s.name}</div>
-              <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.3, marginTop: 4 }}>{s.text}</div>
-              <div className={sans} style={{ fontSize: 12, fontWeight: 700, color: T.deep, marginTop: 4 }}>Owner: {s.owner}</div>
-            </Card>
-            {i < 2 && <div className="font-serif" style={{ textAlign: "center", color: T.orange, fontSize: 22, lineHeight: "22px" }}>↓</div>}
-          </Fragment>
-        ))}
-      </div>
-      {foot("Proposed, not achieved. Owners follow Section 05; dates: Appendix J.", 380)}
+      <Table
+        x={X0}
+        y={TOP - 2}
+        w={CW}
+        cols={[{ h: "Issue", w: 1.45 }, { h: "Owner", w: 1.45 }, { h: "Tactical fix", w: 2.5 }, { h: "Strategic fix", w: 2.2 }, { h: "Retest when", w: 1.8 }]}
+        rows={REMEDIATE.map((r) => [
+          <span key="i" className="font-serif" style={{ fontSize: 17, lineHeight: 1.12, fontWeight: 400 }}>{r.issue}</span>,
+          own(r.owner),
+          fix(r.tactical, r.tDate),
+          fix(r.strategic, r.sDate),
+          r.retest,
+        ])}
+        fs={13.5}
+        headH={30}
+        pad="9px 12px"
+        boldFirst={false}
+        rowBg={(i) => (i % 2 ? T.white : "#FFFAF6")}
+      />
+      <div className={sans} style={{ ...abs(X0, TOP + 436, CW), textAlign: "right", fontSize: 12, fontStyle: "italic", color: T.muted }}>Proposed, not achieved. Owners follow the CDE owners; dates are in the appendix.</div>
     </Frame>
   );
 }

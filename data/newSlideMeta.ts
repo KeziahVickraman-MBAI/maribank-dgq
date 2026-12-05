@@ -264,7 +264,7 @@ export const NEW_META: Record<string, NewMeta> = {
     title: "All failures must undergo root-cause remediation by an assigned owner and pass mandatory retesting",
     notes: [
       "Left: the five red-rule issues (R11 and R33 are one consent-timing issue) with owner, tactical fix, strategic fix and the retest criterion, condensed from the remediation plan. Target dates are the report’s (Table J12), proposed rather than achieved; consent is first, by 4 December 2026, before the 7 December presentation.",
-      "Right: prevent, detect, correct, each with its owner, from the controls and remediation slide in the appendix.",
+      "Prevent, detect, correct, each with its owner, is on the controls and remediation slide in the appendix: prevent (Data Owners, with Technology), detect (Business Data Stewards, with the DMO), correct (the accountable Data Owner; the DMO tracks).",
     ],
   },
   "new-daniel": {
