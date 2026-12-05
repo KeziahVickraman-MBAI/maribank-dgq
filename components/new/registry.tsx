@@ -7,6 +7,7 @@ import { HowWeTest, WhatTestShowed } from "./Quality";
 import { Answer, Classify, Culture, GlossaryDict, HaveGap, Policies, Remediate } from "./Story";
 import { GovLead, GovOwners, GovRoles } from "./Governance";
 import { Conclusion, Rollout } from "./Closing";
+import { AppRootCauses, FixPrevent, Pitfalls, RootCauses } from "./Pitfalls";
 import { DanielSlide } from "@/components/slides/DanielSlide";
 import type { NewProps } from "./ui";
 import type { ReactElement } from "react";
@@ -26,6 +27,10 @@ export const NEW_COMPONENTS: Record<string, (p: NewProps) => ReactElement> = {
   "new-dqmethod": DqMethod,
   "new-controls": Controls,
   "new-results": Results,
+  "new-pitfalls": Pitfalls,
+  "new-rootcause": RootCauses,
+  "new-fix": FixPrevent,
+  "new-app-rootcauses": AppRootCauses,
   "new-daniel": DanielSlide,
   "new-have-gap": HaveGap,
   "new-rollout": Rollout,
