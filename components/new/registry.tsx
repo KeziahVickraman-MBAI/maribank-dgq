@@ -1,7 +1,7 @@
 import { AppArchitecture, AppCosts, AppLineage, AppLineageA2, AppLineageA3, AppRefData, AppRegister, AppRemediation, AppRemediationAmber, AppRules, AppScoring, AppShopee } from "./Appendix";
 import { DataSources, WhichData } from "./Foundation";
 import { HowDataFlows } from "./Flow";
-import { Approach, Architecture, Cdes, Documentation, Gaps, Inventory, RefData, Requirements } from "./Report";
+import { Approach, Architecture, Cdes, Documentation, Gaps, GapsDetail, Inventory, RefData, Requirements } from "./Report";
 import { Controls, DqMethod, Results } from "./ReportDQ";
 import { HowWeTest, WhatTestShowed } from "./Quality";
 import { Answer, Classify, Culture, GlossaryDict, HaveGap, Policies, Remediate } from "./Story";
@@ -20,6 +20,7 @@ export const NEW_COMPONENTS: Record<string, (p: NewProps) => ReactElement> = {
   "new-gaps": Gaps,
   "new-cde": Cdes,
   "new-app-docs": Documentation,
+  "new-app-gaps": GapsDetail,
   "new-app-crd": RefData,
   "new-arch": Architecture,
   "new-dqmethod": DqMethod,

@@ -26,7 +26,10 @@ export const SEE_MORE: Record<string, Chip[]> = {
     { id: "p20", label: "Failure scenarios" },
   ],
   "new-culture": [{ id: "new-app-policies", label: "Policy areas" }],
-  "new-gaps": [{ id: "new-app-shopee", label: "Shopee design rules" }],
+  "new-gaps": [
+    { id: "new-app-gaps", label: "Detailed gap assessment" },
+    { id: "new-app-shopee", label: "Shopee design rules" },
+  ],
   "new-gov-roles": [{ id: "p25", label: "RACI matrix" }],
   "new-remediate": [
     { id: "new-app-remediation", label: "Remediation, red rules" },

@@ -100,6 +100,7 @@ export const ORDER: OrderEntry[] = [
   { id: "new-app-remediation", status: "new", kind: "new", after: 26, appendix: true, replaces: ["p21"] },
   { id: "new-app-remediation-amber", status: "new", kind: "new", after: 26, appendix: true },
   { id: "new-app-policies", status: "new", kind: "new", after: 26, appendix: true }, // the eight policy areas, moved from section 06
+  { id: "new-app-gaps", status: "new", kind: "new", after: 26, appendix: true }, // the full gap assessment (report Table 3, Appendix E)
   { id: "new-app-docs", status: "new", kind: "new", after: 26, appendix: true }, // glossary, dictionary, register and lifecycle, moved from section 04
   { id: "new-app-crd", status: "new", kind: "new", after: 26, appendix: true }, // the four reference tables RD01 to RD04, moved from section 04
   { id: "new-app-refdata", status: "new", kind: "new", after: 26, appendix: true },

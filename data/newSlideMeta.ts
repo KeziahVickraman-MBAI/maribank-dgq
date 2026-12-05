@@ -117,9 +117,10 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-gaps": {
     num: "04",
     label: "What data do I need?",
-    title: "MariBank holds most of the data it needs; the gaps are in integration, consent, income, reference data and decision tracking",
+    title: "Most of the data is already there; the gaps are in a few capabilities, and every source has a named fixer",
     notes: [
-      "Report Section 04, Table 3 (assumed availability, key gap, proposed enhancement). The strip underneath is Table 4 (data acquisition methods and who fixes source defects): collected by MariBank (data owner, at source), received from external sources (validated on receipt, escalated to the provider), purchased (Credit Bureau Singapore, contractual service levels, Head of Credit Risk accountable) and intra-group (Shopee, conditional on consent, a sharing agreement and an impact assessment; the DPO confirms scope). MariBank stays accountable for fitness for use. The current-state assessment is illustrative and subject to validation with MariBank; the detailed version is Appendix E. Data quality rule results are not gaps: they belong to the data quality section.",
+      "Report Section 04, Table 3 (assumed availability, key gap, proposed enhancement), shown as four status columns; click a card for its key gap. The strip underneath is Table 4 (data acquisition methods and who fixes source defects): collected by MariBank (data owner, at source), received from external sources (validated on receipt, escalated to the provider), purchased (Credit Bureau Singapore, contractual service levels, Head of Credit Risk accountable) and intra-group (Shopee, conditional on consent, a sharing agreement and an impact assessment; the DPO confirms scope). MariBank stays accountable for fitness for use. The full table is in the appendix (Detailed gap assessment, Appendix E). The current-state assessment is illustrative and subject to validation with MariBank.",
+      "Four of these gaps come back as red rules in the DQ test: consent (R11, R33, R12), income (R8), reference data (R19), campaign measurement (R26).",
     ],
   },
   "new-cde": {
@@ -129,6 +130,12 @@ export const NEW_META: Record<string, NewMeta> = {
     notes: [
       "Report Section 05. Eight criteria (regulatory data, information security/privacy, reporting level, reputational impact, financial impact, enterprise performance, operational risk, risk management). Standard selection: at least three criteria, including regulatory data, information security/privacy or financial impact. Owner override: C10 consent timestamp and C14 eligibility rule version, approved by the DMO. About 40 candidates, 22 + 2 = 24 CDEs in ten groups, 15 Tier 1 and 9 Tier 2. Table 5 (right) gives the proposed accountable owner and golden source for each group; orange bars are Tier 1 groups (a defect could directly compromise customer identity, eligibility, regulatory compliance, customer protection or decision traceability; failures go to the owner the same day), grey bars are Tier 2 (features, analytics and performance measurement; monitored daily, reviewed weekly by data stewards; a defect in a shared mapping table gets Tier 1 treatment). C23 (Tier 1) versus C24 (Tier 2) is the report's example. Scoring, register and the five escalation triggers: Appendix F.",
     ],
+  },
+  "new-app-gaps": {
+    num: "",
+    label: "Appendix: detailed gap assessment",
+    title: "Detailed gap assessment: what is available, where the gaps are and what we propose",
+    notes: ["Report Appendix E and Table 3: all four columns for each row. The current-state assessment is illustrative and subject to validation with MariBank."],
   },
   "new-app-docs": {
     num: "",
