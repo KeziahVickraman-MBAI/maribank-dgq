@@ -284,20 +284,49 @@ export function Gaps(p: NewProps) {
 /* ------------------------------------------------------------------ 10b · how data is acquired (Table 4) */
 
 export function Acquisition(p: NewProps) {
-  const ch = 94;
+  const y0 = TOP + 6;
+  const rh = 108;
+  const gap = 10;
+  const aw = 290;
+  const ar = 56; // arrow length
+  const bw = 520;
+  const cx = X0 + aw + ar + bw + ar;
+  const cw = X0 + CW - cx;
+  const total = 4 * rh + 3 * gap;
+  const arrow = (x1: number, x2: number, y: number, dashed: boolean) => (
+    <g key={`${x1}-${y}`}>
+      <line x1={x1} y1={y} x2={x2 - 6} y2={y} stroke="#FFE0CE" strokeWidth="14" strokeLinecap="round" />
+      <line x1={x1} y1={y} x2={x2 - 8} y2={y} stroke={T.orange} strokeWidth="3.5" strokeLinecap="round" strokeDasharray={dashed ? "2 9" : "9 7"} />
+      <polygon points={`${x2 - 10},${y - 8} ${x2},${y} ${x2 - 10},${y + 8}`} fill={T.orange} />
+    </g>
+  );
   return (
     <Frame p={p}>
-      {ACQ.map(([m, ex, resp], i) => (
-        <Card key={m} tone={i === 3 ? "cream" : "peach"} dashed={i === 3} style={{ ...abs(X0, TOP + 4 + i * (ch + 8), CW, ch), padding: "12px 20px", display: "flex", gap: 28, alignItems: "center" }}>
-          <div style={{ width: 300, flexShrink: 0 }}>
-            <div className="font-serif" style={{ fontSize: 21, lineHeight: 1.1 }}>{m}</div>
-            <div className={sans} style={{ fontSize: 13, color: T.muted, marginTop: 4 }}>e.g. {ex}</div>
+      <svg width={1280} height={720} style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none" }} aria-hidden>
+        {ACQ.map((_, i) => {
+          const y = y0 + i * (rh + gap) + rh / 2;
+          return [arrow(X0 + aw + 6, X0 + aw + ar - 2, y, i === 3), arrow(X0 + aw + ar + bw + 6, cx - 2, y, i === 3)];
+        })}
+      </svg>
+      {ACQ.map(([m, ex, resp], i) => {
+        const y = y0 + i * (rh + gap);
+        const cond = i === 3;
+        return (
+          <div key={m}>
+            <Card tone={cond ? "cream" : "white"} dashed={cond} style={{ ...abs(X0, y, aw, rh), padding: "12px 16px", display: "flex", flexDirection: "column", justifyContent: "center", boxShadow: cond ? undefined : "0 1px 3px rgba(43,36,32,0.08)" }}>
+              <div className="font-serif" style={{ fontSize: 20, lineHeight: 1.1 }}>{m}</div>
+              <div className={sans} style={{ fontSize: 13, color: T.muted, marginTop: 5, lineHeight: 1.3 }}>e.g. {ex}</div>
+            </Card>
+            <Card tone="peach" dashed={cond} style={{ ...abs(X0 + aw + ar, y, bw, rh), padding: "10px 18px", display: "flex", alignItems: "center" }}>
+              <div className={sans} style={{ fontSize: 14.5, lineHeight: 1.38, fontStyle: cond ? "italic" : "normal" }}>{resp}</div>
+            </Card>
           </div>
-          <div className={sans} style={{ fontSize: 15, lineHeight: 1.35, fontStyle: i === 3 ? "italic" : "normal" }}>{resp}</div>
-        </Card>
-      ))}
-      <div className={sans} style={{ ...abs(X0, TOP + 4 + 4 * (ch + 8) + 4, CW, 50), background: T.ink, color: T.white, borderRadius: 10, display: "flex", alignItems: "center", padding: "0 22px", boxSizing: "border-box", fontSize: 16, fontStyle: "italic" }}>
-        <span className="font-serif">External providers fix source-related defects, but MariBank remains accountable for ensuring externally obtained data is fit for its intended use.</span>
+        );
+      })}
+      <div style={{ ...abs(cx, y0, cw, total), background: T.ink, color: T.white, borderRadius: 14, padding: "22px 22px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+        <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: T.orange }}>Whoever supplies it</div>
+        <div className="font-serif" style={{ fontSize: 28, lineHeight: 1.1, marginTop: 8 }}>Data fit for its intended use</div>
+        <div className={sans} style={{ fontSize: 14, lineHeight: 1.4, marginTop: 12, opacity: 0.9 }}>External providers fix source-related defects, but MariBank remains accountable.</div>
       </div>
     </Frame>
   );
