@@ -152,7 +152,7 @@ const REQ = [
   ["How effective was the recommendation?", "Campaign ID, treatment/holdout assignment, response outcome and timestamps", "**Inaccurate campaign ROI** and unreliable feedback for model improvement"],
 ];
 /** **word** marks the key words in a cell. */
-const hl = (t: string) => <span>{t.split("**").map((part, i) => (i % 2 ? <b key={i} style={{ color: T.ink, fontWeight: 700, background: "#FFE2CF", boxShadow: "inset 0 -2px 0 #FF6100", padding: "0 2px", borderRadius: 2, boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone" }}>{part}</b> : part))}</span>;
+const hl = (t: string) => <span>{t.split("**").map((part, i) => (i % 2 ? <b key={i} style={{ color: T.white, fontWeight: 700, background: T.ink, padding: "1px 6px", borderRadius: 4, boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone" }}>{part}</b> : part))}</span>;
 
 export function Requirements(p: NewProps) {
   const gapW = 56;
@@ -166,19 +166,19 @@ export function Requirements(p: NewProps) {
     <Frame p={p}>
       {chain.map(([h, t], i) => (
         <div key={h}>
-          <div style={{ ...abs(X0 + i * (bw + gapW), TOP + 14, bw, 134), borderRadius: 12, padding: "16px 20px", boxSizing: "border-box", background: i === 2 ? T.ink : T.cream, color: i === 2 ? T.white : T.ink, borderTop: `4px solid ${T.orange}` }}>
+          <div style={{ ...abs(X0 + i * (bw + gapW), TOP + 8, bw, 142), borderRadius: 12, padding: "14px 20px", boxSizing: "border-box", background: i === 2 ? T.ink : T.cream, color: i === 2 ? T.white : T.ink, borderTop: `4px solid ${T.orange}` }}>
             <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
               <span className="font-serif" style={{ fontSize: 26, lineHeight: 1, color: T.orange }}>{i + 1}</span>
-              <span className="font-serif" style={{ fontSize: 20, lineHeight: 1.1 }}>{h}</span>
+              <span className="font-serif" style={{ fontSize: 19, lineHeight: 1.1 }}>{h}</span>
             </div>
-            <div className={sans} style={{ fontSize: 14.5, lineHeight: 1.4, marginTop: 10 }}>{t}</div>
+            <div className={sans} style={{ fontSize: 14, lineHeight: 1.38, marginTop: 8 }}>{t}</div>
           </div>
-          {i < 2 && <span className="font-serif" style={{ position: "absolute", left: X0 + i * (bw + gapW) + bw + 10, top: TOP + 62, fontSize: 34, lineHeight: 1, color: T.orange }}>→</span>}
+          {i < 2 && <span className="font-serif" style={{ position: "absolute", left: X0 + i * (bw + gapW) + bw + 10, top: TOP + 66, fontSize: 34, lineHeight: 1, color: T.orange }}>→</span>}
         </div>
       ))}
       <Table
         x={X0}
-        y={TOP + 166}
+        y={TOP + 162}
         w={CW}
         cols={[{ h: "Illustrative business question", w: 2.3 }, { h: "Required data elements", w: 3 }, { h: "Potential impact of poor data quality", w: 3.4 }]}
         rows={REQ.map(([q, d, i]) => [<span key="q" className="font-serif" style={{ fontSize: 16, fontWeight: 400, lineHeight: 1.2 }}>{q}</span>, d, hl(i)])}
