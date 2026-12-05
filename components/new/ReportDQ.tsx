@@ -115,24 +115,27 @@ export function Controls(p: NewProps) {
   const r12 = RULE("R12");
   const s = p.step; // 0 start, 1 record travels and is blocked, 2 gauge fills and turns red
   const half = (CW - 16) / 2;
-  const py = TOP + 60;
+  const py = TOP + 86;
   const ph = 200;
   const track = { x: 30, w: 330 };
   const ty = 98;
   return (
     <Frame p={p}>
+      {[0, 1].map((i) => (
+        <div key={i} style={{ ...abs(X0 + i * (half + 16), TOP + 4, half, 292), border: `1.5px dashed ${T.muted}`, borderRadius: 14, boxSizing: "border-box" }} />
+      ))}
       {[
         ["Data control", "stops the bad record", "A preventive control at Gate 2: if consent isn’t confirmed, no offer is sent."],
         ["DQ threshold", "shows whether the data is fit for use", "Measured against a threshold agreed with the data owner; red goes on the dashboard and triggers remediation."],
       ].map(([a, b2, c], i) => (
-        <div key={a} style={{ ...abs(X0 + i * (half + 16), TOP - 6, half, 58) }}>
+        <div key={a + "t"} style={{ ...abs(X0 + i * (half + 16) + 18, TOP + 14, half - 36, 68) }}>
           <div className="font-serif" style={{ fontSize: 22, lineHeight: 1.1 }}><span style={{ color: T.orange }}>{a}</span> {b2}</div>
           <div className={sans} style={{ fontSize: 14, lineHeight: 1.3, marginTop: 5, color: T.muted }}>{c}</div>
         </div>
       ))}
 
       {/* left: record-level control */}
-      <Card tone="white" style={{ ...abs(X0, py, half, ph), padding: "10px 16px", overflow: "hidden" }}>
+      <Card tone="white" style={{ ...abs(X0 + 12, py, half - 24, ph), padding: "10px 16px", overflow: "hidden" }}>
         <Label>Data control · preventive</Label>
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 8 }}>
           <Card tone="cream" style={{ padding: "4px 10px", flex: 1 }}>
@@ -165,7 +168,7 @@ export function Controls(p: NewProps) {
       </Card>
 
       {/* right: population threshold; R12's green and red lines are both 100% */}
-      <Card tone="white" style={{ ...abs(X0 + half + 16, py, half, ph), padding: "10px 16px", overflow: "hidden" }}>
+      <Card tone="white" style={{ ...abs(X0 + half + 16 + 12, py, half - 24, ph), padding: "10px 16px", overflow: "hidden" }}>
         <Label>DQ threshold · detective</Label>
         <div className={sans} style={{ fontSize: 12.5, color: T.muted, marginTop: 3 }}>R12 · the feature store’s consent equals the consent platform</div>
         <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginTop: 6 }}>
@@ -185,14 +188,14 @@ export function Controls(p: NewProps) {
       </Card>
 
       {/* a worked example: how an opt-out can still be missed */}
-      <Card tone="cream" style={{ ...abs(X0, py + ph + 12, CW, 186), padding: "10px 20px" }}>
+      <Card tone="cream" style={{ ...abs(X0, py + ph + 22, CW, 172), padding: "10px 20px" }}>
         <Label>A worked example: how an opt-out can still be missed</Label>
-        <div style={{ display: "flex", alignItems: "stretch", gap: 10, marginTop: 10, height: 128 }}>
+        <div style={{ display: "flex", alignItems: "stretch", gap: 10, marginTop: 8, height: 118 }}>
           {[
             ["1", "Customer opts out", "Unsubscribes reach the consent platform in a nightly batch.", null],
             ["2", "Engine still shows opt-in", "Its copy of consent is refreshed only once a day.", "R11 checks the copy is updated within 24 hours"],
             ["3", "A prompt is sent anyway", "The engine acts on the old copy before it changes.", "R33 catches any prompt sent after the opt-out"],
-          ].map(([n, h, t, rule], i) => (
+          ].map(([n, h, t, rule]) => (
             <div key={n} style={{ display: "contents" }}>
               <div style={{ flex: 1, background: T.white, border: `1px solid ${T.line}`, borderRadius: 10, padding: "10px 14px", display: "flex", flexDirection: "column" }}>
                 <div className="font-serif" style={{ fontSize: 17, lineHeight: 1.1 }}><span style={{ color: T.orange }}>{n}</span> {h}</div>
