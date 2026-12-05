@@ -308,8 +308,8 @@ const ACQ_VISUAL: { line: string; marks: { src?: string; label: string; h?: numb
 ];
 
 export function Acquisition(p: NewProps) {
-  const y0 = TOP + 6;
-  const rh = 108;
+  const y0 = TOP + 4;
+  const rh = 104;
   const gap = 8;
   const aw = 336;
   const ar = 42; // arrow length
@@ -343,8 +343,8 @@ export function Acquisition(p: NewProps) {
                 {v.marks.map((mk) => <Mark key={mk.label} {...mk} h={rh - 44} w={110} />)}
               </div>
               <div style={{ position: "relative", height: "100%", maxWidth: 176, display: "flex", flexDirection: "column", justifyContent: "center" }}>
-                <div className="font-serif" style={{ fontSize: 20, lineHeight: 1.1 }}>{m}</div>
-                <div className={sans} style={{ fontSize: 12.5, color: T.muted, marginTop: 5, lineHeight: 1.25 }}>e.g. {ex}</div>
+                <div className="font-serif" style={{ fontSize: 19, lineHeight: 1.08 }}>{m}</div>
+                <div className={sans} style={{ fontSize: 12.5, color: T.muted, marginTop: 4, lineHeight: 1.22 }}>e.g. {ex}</div>
               </div>
             </Card>
             <Card tone="cream" dashed={cond} style={{ ...abs(X0 + aw + ar, y, bw, rh), padding: "10px 0 0", display: "flex", flexDirection: "column", border: cond ? undefined : `1px solid ${T.line}`, overflow: "hidden" }}>
@@ -361,10 +361,17 @@ export function Acquisition(p: NewProps) {
           </div>
         );
       })}
-      <div style={{ ...abs(cx, y0, cw, total), background: T.ink, color: T.white, borderRadius: 14, padding: "22px 20px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-        <Icon kind="shield" size={52} dark />
-        <div className="font-serif" style={{ fontSize: 28, lineHeight: 1.1, marginTop: 16 }}>MariBank stays accountable</div>
-        <div className={sans} style={{ fontSize: 14, lineHeight: 1.4, marginTop: 12, opacity: 0.9 }}>Data must be fit for its intended use, whoever supplies it and whoever fixes the source defects.</div>
+      <div style={{ ...abs(cx, y0, cw, total), background: T.ink, borderRadius: 14 }} />
+      {[["Data owner", "at source"], ["Data provider", "after MariBank escalates"], ["Credit bureau", "to the contracted service levels"], ["Shopee", "under the sharing agreement"]].map(([who, how], i) => (
+        <div key={who} style={{ ...abs(cx, y0 + i * (rh + gap), cw, rh), color: T.white, padding: "0 20px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center", borderTop: i ? "1px solid rgba(255,255,255,0.16)" : undefined, marginTop: i ? -4 : 0 }}>
+          <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: T.orange }}>Defects fixed by</div>
+          <div className="font-serif" style={{ fontSize: 24, lineHeight: 1.1, marginTop: 4 }}>{who}</div>
+          <div className={sans} style={{ fontSize: 13.5, lineHeight: 1.3, marginTop: 3, opacity: 0.9 }}>{how}</div>
+        </div>
+      ))}
+      <div className={sans} style={{ ...abs(X0, y0 + total + 12, CW, 44), border: `1.5px solid ${T.orange}`, borderRadius: 10, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 12, padding: "0 18px", fontSize: 15 }}>
+        <Icon kind="shield" size={30} />
+        <span><b>MariBank stays accountable</b> for ensuring all data is fit for its intended use, whoever supplies it and whoever fixes the source defects.</span>
       </div>
     </Frame>
   );
