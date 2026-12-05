@@ -276,14 +276,13 @@ const SOURCES: [string, string, string, string][] = [
   ["Intra-group sharing (conditional: Shopee)", "Shopee, under the agreement", "Consent, sharing agreement and impact assessment; DPO confirms scope", "/slides/shopee-logo.png"],
 ];
 
-/** One gap card: what is missing, then what we propose. */
+/** One gap card: the item and its key gap (the proposed enhancements are in the appendix table). */
 function GapCard({ g }: { g: (typeof GAP_ITEMS)[number] }) {
   const c = AV_BG[avKey(g.av)];
   return (
-    <div className="font-sans" style={{ boxSizing: "border-box", background: T.white, border: `1px solid ${T.line}`, borderRadius: 10, padding: "8px 12px", color: T.ink }}>
-      <div style={{ fontSize: 14.5, fontWeight: 700, lineHeight: 1.22 }}>{g.item}</div>
-      <div style={{ fontSize: 12.5, lineHeight: 1.28, marginTop: 4, color: T.muted }}><b style={{ color: T.ink }}>Key gap:</b> {g.gapShort}</div>
-      <div style={{ fontSize: 13.5, lineHeight: 1.28, marginTop: 3 }}><span style={{ color: c.bar, fontWeight: 700 }}>→</span> {g.short}</div>
+    <div className="font-sans" style={{ boxSizing: "border-box", background: T.white, border: `1px solid ${T.line}`, borderLeft: `5px solid ${c.bar}`, borderRadius: 10, padding: "9px 12px", color: T.ink }}>
+      <div style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.22 }}>{g.item}</div>
+      <div style={{ fontSize: 13.5, lineHeight: 1.28, marginTop: 3 }}>{g.gapShort}</div>
     </div>
   );
 }
@@ -292,34 +291,25 @@ export function Gaps(p: NewProps) {
   const gw = 14;
   const cw = (CW - 3 * gw) / 4;
   const y0 = TOP + 6;
-  const colH = 312;
-  const y2 = y0 + colH + 10;
+  const colH = 320;
+  const y2 = y0 + colH + 12;
   return (
     <Frame p={p}>
-      {(() => {
-        const ws = [0.2, 0.36, 0.27, 0.17];
-        const avail = CW - 3 * gw;
-        let x = X0;
-        return AV_COLS.map((av, i) => {
-          const c = AV_BG[avKey(av)];
-          const w = avail * ws[i];
-          const x0 = x;
-          x += w + gw;
-          const head = { green: { bg: T.green.edge, fg: T.white }, amber: { bg: T.amber.edge, fg: T.ink }, red: { bg: T.red.edge, fg: T.white }, sand: { bg: T.muted, fg: T.white } }[avKey(av)];
-          return (
-            <div key={av} style={{ ...abs(x0, y0, w, colH), background: c.bg, borderRadius: 12, overflow: "hidden", display: "flex", flexDirection: "column" }}>
-              <div className="font-sans" style={{ background: head.bg, color: head.fg, padding: "0 16px", height: 38, flexShrink: 0, display: "flex", alignItems: "center", fontSize: 15, fontWeight: 700, letterSpacing: "0.02em" }}>{av}</div>
-              <div style={{ padding: 9, display: "flex", flexDirection: "column", gap: 7 }}>
-                {GAP_ITEMS.filter((g) => g.av === av).map((g) => <GapCard key={g.item} g={g} />)}
-              </div>
+      {AV_COLS.map((av, i) => {
+        const c = AV_BG[avKey(av)];
+        return (
+          <div key={av} style={{ ...abs(X0 + i * (cw + gw), y0, cw, colH), background: T.cream, borderRadius: 12, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+            <div className="font-sans" style={{ background: c.bg, color: c.fg, borderBottom: `3px solid ${c.bar}`, padding: "0 16px", height: 38, flexShrink: 0, display: "flex", alignItems: "center", fontSize: 15, fontWeight: 700 }}>{av}</div>
+            <div style={{ padding: 10, display: "flex", flexDirection: "column", gap: 8 }}>
+              {GAP_ITEMS.filter((g) => g.av === av).map((g) => <GapCard key={g.item} g={g} />)}
             </div>
-          );
-        });
-      })()}
+          </div>
+        );
+      })}
       <Label style={{ position: "absolute", left: X0, top: y2 }}>Who fixes the defects at each source</Label>
       <Txt x={X0 + 420} y={y2 - 1} w={CW - 420} size={13} color={T.muted} style={{ textAlign: "right" }}>MariBank stays accountable for fitness for use, whoever supplies the data.</Txt>
       {SOURCES.map(([src, who, how, logo], i) => (
-        <Card key={src} tone="white" style={{ ...abs(X0 + i * (cw + gw), y2 + 26, cw, 106), padding: "7px 14px 8px", borderTop: `4px solid ${i === 3 ? T.muted : T.orange}`, ...(i === 3 ? { background: T.sand, border: `1px solid ${T.sand}`, borderTopWidth: 4 } : {}), display: "flex", flexDirection: "column" }}>
+        <Card key={src} tone="white" style={{ ...abs(X0 + i * (cw + gw), y2 + 26, cw, 100), padding: "7px 14px 8px", borderTop: `4px solid ${i === 3 ? T.muted : T.orange}`, ...(i === 3 ? { background: T.sand, border: `1px solid ${T.sand}`, borderTopWidth: 4 } : {}), display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, minHeight: 30 }}>
             <div className={sans} style={{ fontSize: 12, fontWeight: 700, color: T.muted, lineHeight: 1.2, maxWidth: 182 }}>{src}</div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -329,7 +319,7 @@ export function Gaps(p: NewProps) {
           <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.25, marginTop: 3 }}>{how}</div>
         </Card>
       ))}
-      <Txt x={X0} y={y2 + 26 + 106 + 4} w={CW} size={12} color={T.muted} italic>Assessment is illustrative, subject to validation with MariBank.</Txt>
+      <Txt x={X0} y={y2 + 26 + 100 + 4} w={CW} size={12} color={T.muted} italic>Assessment is illustrative, subject to validation with MariBank.</Txt>
     </Frame>
   );
 }
