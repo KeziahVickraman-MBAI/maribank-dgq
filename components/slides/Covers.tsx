@@ -323,8 +323,10 @@ export function AgendaSlide({ slide, appendix, nav, rows }: { slide: DeckSlide; 
             >
               {it.label}
             </span>
-            <span style={abs(100, rowH / 2 - 22, { fontSize: 17, fontWeight: 600, color: C.ink, whiteSpace: "nowrap" })}>{it.title}</span>
-            <span style={abs(100, rowH / 2 + 1, { fontSize: 14, color: C.muted, whiteSpace: "nowrap" })}>{it.sub}</span>
+            <span style={{ position: "absolute", left: 100, top: 0, width: 292, height: rowH, display: "flex", flexDirection: "column", justifyContent: "center", gap: 3 }}>
+              <span style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.2, color: C.ink }}>{it.title}</span>
+              <span style={{ fontSize: 14, lineHeight: 1.25, color: C.muted }}>{it.sub}</span>
+            </span>
           </button>
         );
       })}
