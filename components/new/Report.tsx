@@ -293,7 +293,7 @@ export function Gaps(p: NewProps) {
         rowBg={(i) => (i % 2 ? T.white : "#FFFAF6")}
       />
       <Label style={{ position: "absolute", left: X0, top: y2 }}>Who fixes the defects at each source</Label>
-      <Txt x={X0 + 330} y={y2 - 1} w={CW - 330} size={12.5} color={T.muted} italic style={{ textAlign: "right" }}>MariBank stays accountable for fitness for use, whoever supplies the data. Current-state assessment is illustrative.</Txt>
+      <Txt x={X0 + 330} y={42} w={CW - 330} size={12.5} color={T.muted} italic style={{ textAlign: "right" }}>MariBank stays accountable for fitness for use, whoever supplies the data. Current-state assessment is illustrative.</Txt>
       {SOURCES.map(([src, who, how, logo], i) => (
         <Card key={src} tone={i === 3 ? "cream" : "white"} dashed={i === 3} style={{ ...abs(X0 + i * (cw + gw), y2 + 22, cw, 108), padding: i === 3 ? "12px 14px 10px" : "8px 14px 10px", borderTop: i === 3 ? undefined : `4px solid ${T.orange}`, display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, height: 32 }}>
