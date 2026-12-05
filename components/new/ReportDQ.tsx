@@ -8,7 +8,7 @@
 import { COUNTS, DIMENSIONS, RULE, RULES, passRate, resultText, statusOf } from "@/data/dq";
 import { POPULATION, fmtInt, fmtMillions } from "@/data/config";
 import { Card, Frame, Gate, Label, STATUS_STYLE, StatusTag, T, X0, CW, abs, type NewProps } from "./ui";
-import { Arrow, TOP, Table, Tag } from "./ReportUI";
+import { Arrow, TOP, Table } from "./ReportUI";
 
 const sans = "font-sans";
 
@@ -217,38 +217,6 @@ export function Controls(p: NewProps) {
 
 /* ------------------------------------------------------------------ 18 · results */
 
-/** Figure 7 of the report, cell by cell: each row lists its rule ids by dimension. */
-type Row = [string, Partial<Record<(typeof DIMENSIONS)[number], string>>];
-const LEFT: Row[] = [
-  ["C01 Customer ID", { Completeness: "R2", Consistency: "R3", Uniqueness: "R1" }],
-  ["C02 NRIC/FIN token", { Accuracy: "R5", Conformity: "R4" }],
-  ["C03 Date of birth", { Accuracy: "R6", Conformity: "R7" }],
-  ["C04 Annual income", { Accuracy: "R28", Completeness: "R8" }],
-  ["C05 Income verified date", { Timeliness: "R9" }],
-  ["C06 Days past due", { Accuracy: "R22", Timeliness: "R23" }],
-  ["C07 Consent value", { Consistency: "R12" }],
-  ["C07–C09 Consent fields", { Completeness: "R10" }],
-  ["C08–C09 Channel, purpose", { Accuracy: "R30" }],
-  ["C10 Consent effective time", { Timeliness: "R11" }],
-  ["C10+C23 Sent after opt-out", { Consistency: "R33" }],
-  ["C11–C12 Product, status", { Accuracy: "R13" }],
-];
-const RIGHT: Row[] = [
-  ["C12 Account status", { Consistency: "R14" }],
-  ["C13 Eligibility flag", { Accuracy: "R24" }],
-  ["C14 Rule version", { Completeness: "R25" }],
-  ["C15 Transaction ID", { Completeness: "R17", Uniqueness: "R29" }],
-  ["C16–C17 Amount, currency", { Accuracy: "R16" }],
-  ["C17 Currency code", { Conformity: "R15" }],
-  ["C18 MCC", { Conformity: "R18", Coverage: "R19" }],
-  ["C19 EOD balance", { Accuracy: "R20", Timeliness: "R21" }],
-  ["C20 Event ID", { Uniqueness: "R26" }],
-  ["C21–C22 Offer ID, outcome", { Accuracy: "R27" }],
-  ["C23 Prompt dispatch time", { Accuracy: "R31" }],
-  ["C24 Response receipt time", { Consistency: "R32" }],
-];
-const ABBR: Record<string, string> = { Accuracy: "Acc", Completeness: "Com", Conformity: "Conf", Consistency: "Cons", Coverage: "Cov", Timeliness: "Time", Uniqueness: "Uniq" };
-
 /** The five priority issues, in the report's order (Tables 7 and 8). */
 const ISSUES: { n: number; issue: string; rules: string; failed: string; pass: string; contained: boolean; impact: string }[] = [
   { n: 1, issue: "Consent withdrawal", rules: "R11 with R33", failed: "18 delayed requests; 7 prompts to 5 customers", pass: "99.40% · 99.9995%", contained: false, impact: "Outdated consent used; potentially unauthorised outreach" },
@@ -259,59 +227,74 @@ const ISSUES: { n: number; issue: string; rules: string; failed: string; pass: s
 ];
 
 export function Results(p: NewProps) {
-  const labelW = 170;
-  const colW = 34;
-  const panelW = labelW + 7 * colW;
-  const rh = 20;
-  const top = TOP + 24;
-  const rx = X0 + 2 * panelW + 26;
-  const rw = X0 + CW - rx;
-  const panel = (rows: Row[], x: number) => (
-    <div>
-      {DIMENSIONS.map((d, i) => (
-        <div key={d} className={sans} style={{ ...abs(x + labelW + i * colW, top, colW, 18), textAlign: "center", fontSize: 12, fontWeight: 700, color: T.muted }}>{ABBR[d]}</div>
-      ))}
-      {rows.map(([label, cells], ri) => (
-        <div key={label}>
-          <div className={sans} style={{ ...abs(x, top + 20 + ri * rh, labelW, rh), fontSize: 12, lineHeight: `${rh}px`, whiteSpace: "nowrap", overflow: "hidden" }}>{label}</div>
-          {DIMENSIONS.map((d, ci) => {
-            const id = cells[d];
-            if (!id) return <div key={d} style={{ ...abs(x + labelW + ci * colW + 2, top + 22 + ri * rh, colW - 4, rh - 4), background: "#FBF9F7", borderRadius: 4 }} />;
-            const c = STATUS_STYLE[statusOf(RULE(id))];
-            return (
-              <div key={d} className={sans} title={`${id} ${resultText(RULE(id))}`} style={{ ...abs(x + labelW + ci * colW + 1, top + 21 + ri * rh, colW - 2, rh - 2), background: c.bg, border: `1px solid ${c.edge}`, color: c.text, borderRadius: 4, fontSize: 12, fontWeight: 700, lineHeight: `${rh - 4}px`, textAlign: "center", boxSizing: "border-box" }}>{id}</div>
-            );
-          })}
-        </div>
-      ))}
-    </div>
-  );
+  const tw = 790;
+  const rx = X0 + tw + 20;
+  const rw = CW - tw - 20;
+  const y0 = TOP + 82;
+  const tiles: [string, string, "ink" | "green" | "amber" | "red"][] = [
+    [String(COUNTS.rules), "rules tested", "ink"],
+    [String(COUNTS.green), "green", "green"],
+    [String(COUNTS.amber), "amber", "amber"],
+    [String(COUNTS.red), "red", "red"],
+  ];
   return (
     <Frame p={p}>
-      <div className={sans} style={{ ...abs(X0, TOP - 6, 2 * panelW + 10, 24), display: "flex", alignItems: "baseline", gap: 10, fontSize: 14, fontWeight: 700 }}>
-        {COUNTS.rules} proposed rules:
-        <span style={{ color: T.green.text }}>{COUNTS.green} green</span>·<span style={{ color: T.amber.text }}>{COUNTS.amber} amber</span>·<span style={{ color: T.red.text }}>{COUNTS.red} red</span>
-        <span style={{ fontSize: 12, fontWeight: 400, color: T.muted }}>illustrative scenario, 1–30 November 2026</span>
+      {/* the dashboard in four numbers */}
+      {tiles.map(([big, t, tone], i) => {
+        const c = tone === "ink" ? { bg: T.ink, fg: T.white, edge: T.ink } : { bg: STATUS_STYLE[tone].bg, fg: STATUS_STYLE[tone].text, edge: STATUS_STYLE[tone].edge };
+        return (
+          <div key={t} style={{ ...abs(X0 + i * 160, TOP - 4, 150, 64), background: c.bg, color: c.fg, border: `1.5px solid ${c.edge}`, borderRadius: 12, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", gap: 10 }}>
+            <span className="font-serif" style={{ fontSize: 36, lineHeight: 1 }}>{big}</span>
+            <span className={sans} style={{ fontSize: 14, fontWeight: 700 }}>{t}</span>
+          </div>
+        );
+      })}
+      <div className={sans} style={{ ...abs(X0 + 4 * 160 + 12, TOP - 4, CW - 4 * 160 - 12, 64), display: "flex", flexDirection: "column", justifyContent: "center", fontSize: 14, lineHeight: 1.35 }}>
+        <span><b>The six red rules form five issues</b>, because the two consent rules are one issue.</span>
+        <span style={{ color: T.muted, fontSize: 12.5 }}>Simulated scenario, 1–30 November 2026, not MariBank data.</span>
       </div>
-      {panel(LEFT, X0)}
-      {panel(RIGHT, X0 + panelW + 10)}
-      {/* findings */}
-      <div className={sans} style={{ ...abs(rx, TOP - 6, rw), fontSize: 12.5, lineHeight: 1.32 }}>
-        <Label>Findings</Label>
-        <div style={{ marginTop: 4 }}>Six red rules form five issues, because R11 and R33 are one consent issue.</div>
-        <div style={{ marginTop: 6 }}><b>Significance cannot be judged by failure rate alone.</b> R33 passes at 99.9995%, yet seven prompts reached five customers after withdrawal, so consent ranks first.</div>
-        <div style={{ marginTop: 6 }}>R26 and R19 fail more often but less severely. Their financial scale could be estimated reliably only through controlled measurement.</div>
-      </div>
+
+      {/* the five issues, in priority order */}
+      <Label style={{ position: "absolute", left: X0, top: TOP + 70 }}>The five priority issues</Label>
       <Table
         x={X0}
-        y={top + 20 + 12 * rh + 12}
-        w={CW}
-        cols={[{ h: "Priority issue", w: 2.1 }, { h: "Rules", w: 1.1 }, { h: "Failed", w: 2.6 }, { h: "Pass rate", w: 1.5 }, { h: "Assumed baseline", w: 1.3 }, { h: "Business implication", w: 3 }]}
-        rows={ISSUES.map((i) => [`${i.n}  ${i.issue}`, i.rules, i.failed, i.pass, <Tag key="t" tone={i.contained ? "green" : "red"}>{i.contained ? "Contained" : "Uncontained"}</Tag>, i.impact])}
-        fs={12}
-        headH={24}
-        pad="3px 10px"
+        y={y0 + 6}
+        w={tw}
+        cols={[{ h: "Issue and what it causes", w: 3.1 }, { h: "What failed", w: 2.3 }, { h: "Pass rate", w: 1.3 }, { h: "In November", w: 1.4 }]}
+        rows={ISSUES.map((i) => [
+          <div key="i" style={{ display: "flex", gap: 10, alignItems: "baseline" }}>
+            <span className="font-serif" style={{ fontSize: 22, lineHeight: 1, color: T.orange }}>{i.n}</span>
+            <span>
+              <span className="font-serif" style={{ fontSize: 17, lineHeight: 1.1, fontWeight: 400 }}>{i.issue}</span>
+              <br />
+              <span style={{ fontSize: 13, color: T.muted }}>{i.impact}</span>
+            </span>
+          </div>,
+          i.failed,
+          i.pass,
+          <div key="c" style={{ display: "flex", alignItems: "center", gap: 7, fontWeight: 700, color: i.contained ? T.green.text : T.red.text }}>
+            <span style={{ width: 9, height: 9, borderRadius: "50%", background: i.contained ? T.green.edge : T.red.edge, flexShrink: 0 }} />
+            {i.contained ? "Contained" : "Not contained"}
+          </div>,
+        ])}
+        fs={14}
+        headH={30}
+        pad="9px 12px"
+        boldFirst={false}
+        rowBg={(i) => (i % 2 ? T.white : "#FFFAF6")}
       />
+
+      {/* why consent ranks first */}
+      <div style={{ ...abs(rx, y0 + 6, rw, 355), background: T.ink, color: T.white, borderRadius: 14, padding: "20px 22px", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
+        <Label color={T.orange}>Why consent ranks first</Label>
+        <div className="font-serif" style={{ fontSize: 46, lineHeight: 1, marginTop: 12 }}>99.9995%</div>
+        <div className={sans} style={{ fontSize: 14, opacity: 0.85, marginTop: 4 }}>pass rate of the opt-out send check</div>
+        <div className={sans} style={{ fontSize: 15, marginTop: 18, color: T.orange, fontWeight: 700 }}>and yet</div>
+        <div className="font-serif" style={{ fontSize: 22, lineHeight: 1.2, marginTop: 4 }}>7 prompts reached 5 customers who had already opted out.</div>
+        <div className={sans} style={{ fontSize: 14, lineHeight: 1.35, marginTop: "auto", paddingTop: 12, borderTop: "1px solid rgba(255,255,255,0.2)", opacity: 0.9 }}>
+          A failure rate alone cannot tell us how much a failure matters. Duplicate events and unmapped MCCs fail more often, but less severely.
+        </div>
+      </div>
     </Frame>
   );
 }
