@@ -5,7 +5,7 @@
  * order here: Section 03 (approach), 04 (requirements, inventory, gaps, acquisition), 05 (CDEs, documentation, reference
  * data, lifecycle) and 06 (architecture, flow, lineage, technology).
  */
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { useDeckNav } from "@/components/deck/Journey";
 import { Card, Chip, Frame, Label, T, X0, CW, abs, type NewProps } from "./ui";
 import { Arrow, TOP, Table, Tag, Txt } from "./ReportUI";
@@ -21,6 +21,12 @@ const ICONS: Record<string, ReactNode> = {
   card: (<><rect x="2.5" y="5" width="19" height="14" rx="2.5" /><path d="M2.5 10h19" /><path d="M6 15h4" /></>),
   gates: (<><path d="M4 5h16l-6 7v6l-4 2v-8z" /></>),
   tag: (<><path d="M3 12V4h8l10 10-8 8z" /><circle cx="7.5" cy="8.5" r="1.2" /></>),
+  user: (<><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></>),
+  doc: (<><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v4h4" /><path d="M9 13h6M9 17h6" /></>),
+  eye: (<><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></>),
+  up: (<><path d="M12 20V6" /><path d="M6 12l6-6 6 6" /></>),
+  link: (<><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></>),
+  edit: (<><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="M13 7l4 4" /></>),
 };
 function Icon({ kind, size = 44, dark = false }: { kind: string; size?: number; dark?: boolean }) {
   return (
@@ -283,13 +289,31 @@ export function Gaps(p: NewProps) {
 
 /* ------------------------------------------------------------------ 10b · how data is acquired (Table 4) */
 
+/** A faded logo behind a source card. The image is optional (public/logos/); without it the name is shown as a plain wordmark. */
+function Mark({ src, label, h = 34 }: { src?: string; label: string; h?: number }) {
+  const [ok, setOk] = useState(!!src);
+  return ok && src ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} alt={label} onError={() => setOk(false)} style={{ height: h, width: "auto", maxWidth: 118, objectFit: "contain", opacity: 0.9 }} />
+  ) : (
+    <span className="font-sans" style={{ fontSize: 15, fontWeight: 800, letterSpacing: "-0.01em", color: "#B9AEA5", lineHeight: 1.05, textAlign: "right" }}>{label}</span>
+  );
+}
+
+const ACQ_VISUAL: { line: string; marks: { src?: string; label: string; h?: number }[]; steps: [string, string][] }[] = [
+  { line: "Data owners are accountable, and defects are fixed at source.", marks: [{ src: "/slides/maribank-logo.png", label: "MariBank", h: 40 }], steps: [["user", "Data owners accountable"], ["check", "Entry validation, mandatory fields"], ["edit", "Maker-checker where needed"], ["db", "Remediation at source"]] },
+  { line: "Validated on receipt, with discrepancies escalated to the provider.", marks: [{ src: "/logos/myinfo.png", label: "Singpass MyInfo" }, { label: "Card schemes" }], steps: [["gates", "Validate at Gate 1"], ["eye", "Monitor scheme releases"], ["up", "Escalate to providers"]] },
+  { line: "Contract first, then validate every delivery.", marks: [{ src: "/logos/cbs.png", label: "Credit Bureau Singapore" }], steps: [["doc", "Quality requirements and service levels"], ["check", "Validate on receipt"], ["user", "Head of Credit Risk accountable"]] },
+  { line: "Consent and agreement first, then Shopee data.", marks: [{ src: "/slides/shopee-logo.png", label: "Shopee", h: 38 }], steps: [["check", "Purpose-specific consent"], ["link", "Data-sharing agreement"], ["doc", "Approved impact assessment"], ["shield", "DPO confirms scope"]] },
+];
+
 export function Acquisition(p: NewProps) {
   const y0 = TOP + 6;
   const rh = 108;
-  const gap = 10;
-  const aw = 290;
-  const ar = 56; // arrow length
-  const bw = 520;
+  const gap = 8;
+  const aw = 336;
+  const ar = 42; // arrow length
+  const bw = 530;
   const cx = X0 + aw + ar + bw + ar;
   const cw = X0 + CW - cx;
   const total = 4 * rh + 3 * gap;
@@ -308,25 +332,40 @@ export function Acquisition(p: NewProps) {
           return [arrow(X0 + aw + 6, X0 + aw + ar - 2, y, i === 3), arrow(X0 + aw + ar + bw + 6, cx - 2, y, i === 3)];
         })}
       </svg>
-      {ACQ.map(([m, ex, resp], i) => {
+      {ACQ.map(([m, ex], i) => {
         const y = y0 + i * (rh + gap);
         const cond = i === 3;
+        const v = ACQ_VISUAL[i];
         return (
           <div key={m}>
-            <Card tone={cond ? "cream" : "white"} dashed={cond} style={{ ...abs(X0, y, aw, rh), padding: "12px 16px", display: "flex", flexDirection: "column", justifyContent: "center", boxShadow: cond ? undefined : "0 1px 3px rgba(43,36,32,0.08)" }}>
-              <div className="font-serif" style={{ fontSize: 20, lineHeight: 1.1 }}>{m}</div>
-              <div className={sans} style={{ fontSize: 13, color: T.muted, marginTop: 5, lineHeight: 1.3 }}>e.g. {ex}</div>
+            <Card tone={cond ? "cream" : "white"} dashed={cond} style={{ ...abs(X0, y, aw, rh), padding: "12px 14px", boxShadow: cond ? undefined : "0 1px 3px rgba(43,36,32,0.08)", overflow: "hidden" }}>
+              <div style={{ position: "absolute", right: 12, top: 10, bottom: 10, width: 120, display: "flex", flexDirection: "column", alignItems: "flex-end", justifyContent: "center", gap: 6, opacity: 0.55 }}>
+                {v.marks.map((mk) => <Mark key={mk.label} {...mk} />)}
+              </div>
+              <div style={{ position: "relative", maxWidth: 178, height: "100%", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+                <div className="font-serif" style={{ fontSize: 18, lineHeight: 1.1 }}>{m}</div>
+                <div className={sans} style={{ fontSize: 12, color: T.muted, marginTop: 4, lineHeight: 1.25 }}>{ex}</div>
+              </div>
             </Card>
-            <Card tone="peach" dashed={cond} style={{ ...abs(X0 + aw + ar, y, bw, rh), padding: "10px 18px", display: "flex", alignItems: "center" }}>
-              <div className={sans} style={{ fontSize: 14.5, lineHeight: 1.38, fontStyle: cond ? "italic" : "normal" }}>{resp}</div>
+            <Card tone="peach" dashed={cond} style={{ ...abs(X0 + aw + ar, y, bw, rh), padding: "9px 16px" }}>
+              <div className={sans} style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.2 }}>{v.line}</div>
+              <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
+                {v.steps.map(([ic, label], k) => (
+                  <div key={label} style={{ flex: 1, display: "flex", alignItems: "center", gap: 8, background: T.white, borderRadius: 10, padding: "6px 8px", minWidth: 0 }}>
+                    <Icon kind={ic} size={30} />
+                    <span className={sans} style={{ fontSize: 12, lineHeight: 1.2, fontWeight: 600 }}>{label}</span>
+                    {k < v.steps.length - 1 && null}
+                  </div>
+                ))}
+              </div>
             </Card>
           </div>
         );
       })}
-      <div style={{ ...abs(cx, y0, cw, total), background: T.ink, color: T.white, borderRadius: 14, padding: "22px 22px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+      <div style={{ ...abs(cx, y0, cw, total), background: T.ink, color: T.white, borderRadius: 14, padding: "22px 20px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
         <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: T.orange }}>Whoever supplies it</div>
-        <div className="font-serif" style={{ fontSize: 28, lineHeight: 1.1, marginTop: 8 }}>Data fit for its intended use</div>
-        <div className={sans} style={{ fontSize: 14, lineHeight: 1.4, marginTop: 12, opacity: 0.9 }}>External providers fix source-related defects, but MariBank remains accountable.</div>
+        <div className="font-serif" style={{ fontSize: 26, lineHeight: 1.1, marginTop: 8 }}>Data fit for its intended use</div>
+        <div className={sans} style={{ fontSize: 13.5, lineHeight: 1.4, marginTop: 12, opacity: 0.9 }}>MariBank remains accountable, even where providers fix source defects.</div>
       </div>
     </Frame>
   );
