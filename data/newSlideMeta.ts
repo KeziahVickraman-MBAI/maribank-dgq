@@ -244,7 +244,7 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-gov-roles": {
     num: "06",
     label: "Data Governance and Stakeholder Responsibilities",
-    title: "Nine roles, checked by three lines of defence",
+    title: "Owners answer for the data, stewards and system owners run the controls, and three lines of defence check them",
     notes: [
       "Report Section 09, Figure 12 and Table 10 (adapted from the IIA, 2020); the detailed RACI is Appendix K. External providers are not accountable roles; MariBank owners stay accountable through agreements and validation. First line: data owners, NBA product owner, stewards, Operations, data engineering, Technology. Second line: the DMO in its oversight capacity, independent Risk, Compliance and the DPO. Third line: Internal Audit, reporting to the Audit Committee. In the consent withdrawal case, Marketing is accountable for consent data; Operations and Technology run the consent record, suppression and send-time checks; the DMO, Risk, Compliance and the DPO challenge; Internal Audit provides assurance.",
     ],

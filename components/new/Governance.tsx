@@ -168,29 +168,30 @@ export function GovRoles(p: NewProps) {
   const rh = 94;
   const rx = X0 + lw + 40;
   const rw = X0 + CW - rx;
-  const lh = 138;
+  const lh = 134;
+  const t0 = TOP + 16; // two-line title
   return (
     <Frame p={p}>
-      <Label style={{ position: "absolute", left: X0, top: TOP }}>Proposed data stakeholder roles</Label>
+      <Label style={{ position: "absolute", left: X0, top: t0 }}>Proposed data stakeholder roles</Label>
       {ROLES.map(([k, v, tone], i) => {
         const bgc = { dark: T.ink, orange: T.orange, peach: T.peach, sand: T.sand, white: T.white, dashed: T.cream }[tone];
         const dark = tone === "dark" || tone === "orange";
         return (
-          <div key={k} style={{ ...abs(X0 + (i % 3) * (cw + gap), TOP + 24 + Math.floor(i / 3) * (rh + gap), cw, rh), background: bgc, color: dark ? T.white : T.ink, borderRadius: 12, border: tone === "white" ? `1px solid ${T.line}` : tone === "dashed" ? `1.5px dashed ${T.muted}` : "none", padding: "0 16px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+          <div key={k} style={{ ...abs(X0 + (i % 3) * (cw + gap), t0 + 24 + Math.floor(i / 3) * (rh + gap), cw, rh), background: bgc, color: dark ? T.white : T.ink, borderRadius: 12, border: tone === "white" ? `1px solid ${T.line}` : tone === "dashed" ? `1.5px dashed ${T.muted}` : "none", padding: "0 16px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
             <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: tone === "orange" ? T.ink : tone === "dark" ? T.orange : T.deep }}>{k}</div>
             <div className="font-serif" style={{ fontSize: 19, lineHeight: 1.12, marginTop: 4 }}>{v}</div>
           </div>
         );
       })}
-      <div className={sans} style={{ ...abs(X0, TOP + 24 + 3 * (rh + gap) + 6, lw, 70), background: T.cream, borderLeft: `5px solid ${T.orange}`, borderRadius: 10, padding: "0 18px", boxSizing: "border-box", display: "flex", alignItems: "center", fontSize: 14.5, lineHeight: 1.35 }}>
+      <div className={sans} style={{ ...abs(X0, t0 + 24 + 3 * (rh + gap) + 6, lw, 70), background: T.cream, borderLeft: `5px solid ${T.orange}`, borderRadius: 10, padding: "0 18px", boxSizing: "border-box", display: "flex", alignItems: "center", fontSize: 14.5, lineHeight: 1.35 }}>
         External providers (MyInfo, card schemes, Credit Bureau Singapore, Shopee if approved) are not accountable roles. MariBank owners stay accountable through agreements and validation.
       </div>
 
-      <Label style={{ position: "absolute", left: rx, top: TOP }}>Three lines of defence</Label>
+      <Label style={{ position: "absolute", left: rx, top: t0 }}>Three lines of defence</Label>
       {LINES.map((l, i) => {
         const dark = l.tone === "dark";
         return (
-          <div key={l.n} style={{ ...abs(rx, TOP + 24 + i * (lh + 10), rw, lh), background: dark ? T.ink : l.tone === "peach" ? T.peach : T.sand, color: dark ? T.white : T.ink, borderRadius: 12, padding: "12px 18px", boxSizing: "border-box", display: "flex", gap: 16 }}>
+          <div key={l.n} style={{ ...abs(rx, t0 + 24 + i * (lh + 10), rw, lh), background: dark ? T.ink : l.tone === "peach" ? T.peach : T.sand, color: dark ? T.white : T.ink, borderRadius: 12, padding: "12px 18px", boxSizing: "border-box", display: "flex", gap: 16 }}>
             <span className="font-serif" style={{ fontSize: 34, lineHeight: 1, color: T.orange, width: 56, flexShrink: 0 }}>{l.n}</span>
             <div>
               <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: dark ? T.orange : T.deep }}>{l.head}</div>
