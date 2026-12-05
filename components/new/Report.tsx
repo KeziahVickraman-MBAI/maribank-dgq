@@ -260,6 +260,13 @@ const GAPS3: { item: string; av: "Available" | "Partially available" | "Potentia
 ];
 const avTone = (a: string) => (a === "Available" ? "green" : a === "Partially available" ? "amber" : a === "Conditional" ? "sand" : "red") as "green" | "amber" | "sand" | "red";
 
+const AV_BG = {
+  green: { bg: T.green.bg, fg: T.green.text, bar: T.green.edge },
+  amber: { bg: T.amber.bg, fg: T.amber.text, bar: T.amber.edge },
+  red: { bg: T.red.bg, fg: T.red.text, bar: T.red.edge },
+  sand: { bg: T.sand, fg: T.ink, bar: T.muted },
+};
+
 const ACQ = [
   ["Collected by MariBank", "Customer ID, consent, balances, campaign responses", "Data owners are accountable for data quality, supported by business process owners and technology custodians in implementing entry validation, mandatory fields, maker-checker controls where appropriate, and remediation at source."],
   ["Received from external sources", "Identity data from MyInfo, merchant codes from card schemes", "Validate data upon receipt at Gate 1, monitor card scheme releases and escalate discrepancies to the relevant data providers."],
@@ -275,7 +282,7 @@ export function Gaps(p: NewProps) {
         y={TOP + 6}
         w={CW}
         cols={[{ h: "Data or capability", w: 2.4 }, { h: "Assumed availability", w: 1.8 }, { h: "Key gap", w: 3 }, { h: "Proposed enhancement", w: 3.2 }]}
-        rows={GAPS3.map((g) => [<span key="i" className="font-serif" style={{ fontSize: 16, fontWeight: 400, lineHeight: 1.2 }}>{g.item}</span>, <Tag key="t" tone={avTone(g.av)} style={{ fontSize: 13 }}>{g.av}</Tag>, g.gap, g.fix])}
+        rows={GAPS3.map((g) => [<span key="i" className="font-serif" style={{ fontSize: 16, fontWeight: 400, lineHeight: 1.2 }}>{g.item}</span>, <div key="t" style={{ margin: "-8px -14px", padding: "8px 14px", flex: 1, display: "flex", alignItems: "center", background: AV_BG[avTone(g.av)].bg, color: AV_BG[avTone(g.av)].fg, fontWeight: 700, fontSize: 14.5, boxShadow: `inset 4px 0 0 ${AV_BG[avTone(g.av)].bar}` }}>{g.av}</div>, g.gap, g.fix])}
         fs={14.5}
         headH={34}
         pad="8px 14px"
