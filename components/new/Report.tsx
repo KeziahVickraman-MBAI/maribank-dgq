@@ -14,60 +14,96 @@ const sans = "font-sans";
 
 /* ------------------------------------------------------------------ 7 · approach + Daniel */
 
+const ICONS: Record<string, ReactNode> = {
+  db: (<><ellipse cx="12" cy="6" rx="7" ry="3" /><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6" /><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" /></>),
+  check: (<><circle cx="12" cy="12" r="9" /><path d="M7.5 12.5l3 3 6-6.5" /></>),
+  shield: (<><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></>),
+  card: (<><rect x="2.5" y="5" width="19" height="14" rx="2.5" /><path d="M2.5 10h19" /><path d="M6 15h4" /></>),
+  gates: (<><path d="M4 5h16l-6 7v6l-4 2v-8z" /></>),
+  tag: (<><path d="M3 12V4h8l10 10-8 8z" /><circle cx="7.5" cy="8.5" r="1.2" /></>),
+};
+function Icon({ kind, size = 44, dark = false }: { kind: string; size?: number; dark?: boolean }) {
+  return (
+    <span style={{ width: size, height: size, borderRadius: "50%", background: dark ? "rgba(255,255,255,0.18)" : T.peach, display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+      <svg width={size * 0.55} height={size * 0.55} viewBox="0 0 24 24" fill="none" stroke={dark ? T.white : T.deep} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        {ICONS[kind]}
+      </svg>
+    </span>
+  );
+}
+
 export function Approach(p: NewProps) {
-  const { goId, numOf } = useDeckNav();
+  const { goId } = useDeckNav();
   const lw = 770;
-  /** A deliverable written as plain text; it is a link to its slide when `to` is given. */
-  const item = (label: string, to?: string) =>
-    to ? (
-      <button key={label} type="button" onClick={() => goId(to)} className={sans} style={{ all: "unset", cursor: "pointer", fontSize: 14.5, fontWeight: 600, color: T.ink, textDecoration: "underline", textDecorationColor: "#FFB48A", textUnderlineOffset: 3 }}>
+  const cw = (lw - 14) / 2;
+  const item = (label: string, to?: string) => {
+    const inner = (
+      <>
+        <span style={{ width: 7, height: 7, borderRadius: "50%", background: T.orange, flexShrink: 0 }} />
         {label}
-      </button>
-    ) : (
-      <span key={label} className={sans} style={{ fontSize: 14.5, fontWeight: 600 }}>{label}</span>
+      </>
     );
-  const list = (items: ReactNode[]) => (
-    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", columnGap: 10, rowGap: 4 }}>
-      {items.flatMap((it, i) => (i ? [<span key={`d${i}`} style={{ color: T.orange, fontWeight: 700 }}>·</span>, it] : [it]))}
-    </div>
-  );
-  const q = (n: number, y: number, h: number, title: string, desc: string, from: string, to: string, produces: string, items: ReactNode[]) => (
-    <Card tone="cream" style={{ ...abs(X0, y, lw, h), padding: "12px 18px" }}>
+    const st = { display: "flex", alignItems: "center", gap: 10, fontSize: 15, lineHeight: "23px", fontWeight: 600, color: T.ink } as const;
+    return to ? (
+      <button key={label} type="button" onClick={() => goId(to)} className={sans} style={{ all: "unset", cursor: "pointer", ...st }}>{inner}</button>
+    ) : (
+      <div key={label} className={sans} style={st}>{inner}</div>
+    );
+  };
+  const head = (icon: string, n: number, title: string, desc: string) => (
+    <>
       <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-        <span className="font-serif" style={{ fontSize: 34, lineHeight: 1, color: T.orange }}>{n}</span>
-        <span className="font-serif" style={{ fontSize: 23, lineHeight: 1.1 }}>{title}</span>
-        <button type="button" onClick={() => goId(from)} className={sans} style={{ all: "unset", cursor: "pointer", marginLeft: "auto", fontSize: 12.5, fontWeight: 700, color: T.deep, whiteSpace: "nowrap" }}>
-          Slides {numOf(from)}–{numOf(to)} →
-        </button>
+        <Icon kind={icon} />
+        <div>
+          <div className="font-serif" style={{ fontSize: 22, lineHeight: 1.1 }}><span style={{ color: T.orange }}>{n}</span>  {title}</div>
+        </div>
       </div>
-      <div className={sans} style={{ fontSize: 14.5, lineHeight: 1.3, marginTop: 6 }}>{desc}</div>
-      <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep, marginTop: 10 }}>{produces}</div>
-      <div style={{ marginTop: 4 }}>{list(items)}</div>
-    </Card>
+      <div className={sans} style={{ fontSize: 14.5, lineHeight: 1.35, marginTop: 10 }}>{desc}</div>
+    </>
   );
+  const kc = (t: string) => <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep, margin: "12px 0 4px", paddingTop: 10, borderTop: `1px solid ${T.line}` }}>{t}</div>;
   return (
     <Frame p={p}>
-      {q(1, TOP, 128, "What data do I need?", "Understanding the business question and translating it into data requirements.", "new-req", "new-flow", "Produces", [
-        item("Data inventory", "new-inventory"),
-        item("Gap assessment", "new-gaps"),
-        item("CDE register", "new-cde"),
-        item("Data catalogue", "new-docs"),
-        item("Data flow and lineage", "new-flow"),
-      ])}
-      {q(2, TOP + 138, 122, "Is it good enough?", "Data quality, and the rules that test it.", "new-dqmethod", "new-remediate", "Produces", [item("DQ dashboard", "new-results"), item("Remediation plan", "new-remediate")])}
-      {/* the governed-throughout layer sits above question 3 */}
-      <div className={sans} style={{ ...abs(X0, TOP + 270, lw, 40), border: `1.5px dashed ${T.orange}`, borderRadius: 10, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 14, padding: "0 18px" }}>
-        <Label>Governed throughout</Label>
-        <span style={{ fontSize: 14 }}>Section 09 applies to every step: questions 1 and 2 run under question 3.</span>
+      <Card tone="cream" style={{ ...abs(X0, TOP, cw, 250), padding: "16px 18px" }}>
+        {head("db", 1, "What data do I need?", "Understanding the business question and translating it into data requirements.")}
+        <div style={{ height: 10, borderTop: `1px solid ${T.line}`, marginTop: 10 }} />
+        {item("Data inventory", "new-inventory")}
+        {item("Gap assessment", "new-gaps")}
+        {item("CDE register", "new-cde")}
+        {item("Data catalogue", "new-docs")}
+        {item("Data flow and lineage", "new-flow")}
+      </Card>
+      <Card tone="cream" style={{ ...abs(X0 + cw + 14, TOP, cw, 250), padding: "16px 18px" }}>
+        {head("check", 2, "Is it good enough?", "Data quality, and the rules that test it.")}
+        <div style={{ height: 10, borderTop: `1px solid ${T.line}`, marginTop: 10 }} />
+        {item("Data profiling and DQ rules", "new-dqmethod")}
+        {item("Thresholds and controls", "new-controls")}
+        {item("DQ dashboard", "new-results")}
+        {item("Remediation plan", "new-remediate")}
+      </Card>
+      {/* question 3 is the foundation under both: governed throughout */}
+      <div style={{ ...abs(X0, TOP + 268, lw, 204), border: `1.5px dashed ${T.orange}`, borderRadius: 12, background: T.cream, padding: "14px 18px", boxSizing: "border-box" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <Icon kind="shield" />
+          <div className="font-serif" style={{ fontSize: 22, lineHeight: 1.1 }}><span style={{ color: T.orange }}>3</span>  How do I control it, and who performs the controls?</div>
+        </div>
+        <div className={sans} style={{ position: "absolute", left: 18, top: -9, background: T.white, padding: "0 8px", fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep }}>Governed throughout</div>
+        <div className={sans} style={{ fontSize: 14.5, lineHeight: 1.35, marginTop: 10 }}>Data policy, data culture and lines of defence, underneath questions 1 and 2.</div>
+        <div style={{ display: "flex", gap: 24, marginTop: 8, borderTop: `1px solid ${T.line}`, paddingTop: 8 }}>
+          <div style={{ flex: 1 }}>
+            <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep }}>How do I control it?</div>
+            {item("DCAM")}
+            {item("Data policies", "new-policies")}
+            {item("Data culture", "new-culture")}
+          </div>
+          <div style={{ flex: 1 }}>
+            <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep }}>Who performs the controls?</div>
+            {item("Data Management Office")}
+            {item("Data owners and stakeholders", "new-stakeholders")}
+            {item("Three lines of defence", "new-stakeholders")}
+          </div>
+        </div>
       </div>
-      {q(3, TOP + 320, 150, "How do I control it, and who performs the controls?", "Data policy, data culture and lines of defence.", "new-policies", "new-stakeholders", "Through", [
-        item("DCAM"),
-        item("Data policies", "new-policies"),
-        item("Data culture", "new-culture"),
-        item("Data Management Office"),
-        item("Data owners and stakeholders", "new-stakeholders"),
-        item("Three lines of defence", "new-stakeholders"),
-      ])}
       {/* Daniel */}
       <div style={{ ...abs(X0 + lw + 22, TOP, CW - lw - 22, 470), background: T.orange, color: T.white, borderRadius: 14, padding: "20px 22px", boxSizing: "border-box" }}>
         <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" }}>Our running example</div>
@@ -78,14 +114,17 @@ export function Approach(p: NewProps) {
           A Mari Savings customer who does not hold a Mari Credit Card. His debit card spend in JPY at MCC 4511 (airlines) suggests he may benefit from the Mari Credit Card, which has charged no FX fees since 1 January 2026.
         </div>
         {[
-          ["His payment", "Mari Debit Card, JPY, MCC 4511"],
-          ["His data", "Checked at two gates"],
-          ["His offer", "Mari Credit Card, no FX fee"],
-        ].map(([a, b], i) => (
+          ["card", "His payment", "Mari Debit Card, JPY, MCC 4511"],
+          ["gates", "His data", "Checked at two gates"],
+          ["tag", "His offer", "Mari Credit Card, no FX fee"],
+        ].map(([ic, a, b], i) => (
           <div key={a}>
-            <div className={sans} style={{ marginTop: i ? 0 : 16, background: i === 2 ? T.ink : T.white, color: i === 2 ? T.white : T.ink, borderRadius: 10, padding: "8px 12px" }}>
-              <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: i === 2 ? T.orange : T.deep }}>{a}</div>
-              <div style={{ fontSize: 14, fontWeight: 600, marginTop: 2 }}>{b}</div>
+            <div className={sans} style={{ marginTop: i ? 0 : 16, background: i === 2 ? T.ink : T.white, color: i === 2 ? T.white : T.ink, borderRadius: 10, padding: "8px 12px", display: "flex", alignItems: "center", gap: 12 }}>
+              <Icon kind={ic} size={36} dark={i === 2} />
+              <div>
+                <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: i === 2 ? T.orange : T.deep }}>{a}</div>
+                <div style={{ fontSize: 14, fontWeight: 600, marginTop: 2 }}>{b}</div>
+              </div>
             </div>
             {i < 2 && <div className="font-serif" style={{ textAlign: "center", fontSize: 18, lineHeight: "20px" }}>↓</div>}
           </div>
