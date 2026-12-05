@@ -131,8 +131,8 @@ export const RED_TABLE: { rules: string[]; cde: string; cdeName: string; type: s
 export const GAPS = [
   { n: 1, title: "Consent", line: "Fewest failures, but nothing contained it: each late prompt is a potential PDPA breach.", tag: "Uncontained" },
   { n: 2, title: "Duplicate response events", line: "Campaign ROI reported at 72.8% against 58.4% corrected.", tag: "Uncontained" },
-  { n: 3, title: "Unmapped MCCs", line: "About S$20,400 a year of missed contribution.", tag: "Contained" },
-  { n: 4, title: "Missing income", line: "About S$4,100 a year of missed contribution.", tag: "Contained" },
+  { n: 3, title: "Unmapped MCCs", line: "Missed cross-selling; the financial scale needs controlled measurement.", tag: "Contained" },
+  { n: 4, title: "Missing income", line: "Eligible customers excluded; the financial scale needs controlled measurement.", tag: "Contained" },
 ];
 
 /** Appendix: what the red rules cost (v16 Tables D8-D10). TODO: confirm the population-dependent counts with the teammate. */
@@ -168,8 +168,8 @@ export const COMPONENT_COPY = {
   crossSell: {
     // TODO: "Credit bureau grade (bought)" has no equivalent CDE in the teammate's work; kept from the old slide.
     // TODO: "Wrong offer terms: S$50 shown, not S$5" (and the offer-table EUC root cause and fix) has no equivalent in her work; kept from the old slide.
-    dataUsed: ["Account status", "Transaction amount", "Savings end-of-day balance", "Income and verified date", "Consent and effective time", "Flag and rule version", "Credit bureau grade (bought)"],
-    wrong: "**1,200 credit-offer customers have no income on file.** The savings snapshot ran late **once in 30 runs**, and an offer showed **S$50 instead of S$5**.",
+    dataUsed: ["Account status", "Transaction amount", "Savings end-of-day balance", "Income and verified date", "Consent and effective time", "Flag and rule version", "Credit bureau grade (bought) ~~illustrative~~"],
+    wrong: "**1,200 credit-offer customers have no income on file.** The savings snapshot ran late **once in 30 runs**, and an offer showed **S$50 instead of S$5** ~~illustrative~~.",
     root: "Root cause (hypothesis): savings-only onboarding does not ask for income; one batch overrun; EUC (offer table in a spreadsheet)",
     fix: ["Tactical: **Leave missing-income customers out of credit offers.** Use the previous savings snapshot; pause invest prompts if it is over 24 hours old.", "Strategic: **Ask for MyInfo income before a card invite.** Alert on batch overruns; move the offer table into a controlled system."],
     control: ["**Tier 1, blocked at once.** Income present: **red** (97.60%). Income under 12 months old: **amber** (96.40%). No posting after account closure: **amber** (99.70%).", "**Tier 2.** Savings snapshot ready by 06:00: **amber** (96.67%)."],

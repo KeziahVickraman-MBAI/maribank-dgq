@@ -1,6 +1,6 @@
 "use client";
 
-import { crossSellSpacing, retitle, rolloutSpacing } from "@/data/layoutTweaks";
+import { conclusionText, crossSellSpacing, relabel, retitle, rolloutSpacing, rolloutText, slide7Body } from "@/data/layoutTweaks";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import deckData from "@/data/deck.json";
 import type { DeckData, DeckSlide } from "./types";
@@ -17,7 +17,9 @@ import { BirthdayScene } from "@/components/scene/BirthdayScene";
 import { TargetingScene } from "@/components/scene/TargetingScene";
 import { useSteps } from "@/components/scene/useSteps";
 import { SCENE_META, type SceneSlug } from "@/components/scene/meta";
-import { AgendaSlide, AppendixSlide, C, ThankYouSlide, TitleSlide, type AppendixRow, type CoverNav } from "@/components/slides/Covers";
+import { AgendaSlide, AppendixSlide, C, ThankYouSlide, TitleSlide, type AgendaRow, type AppendixRow, type CoverNav } from "@/components/slides/Covers";
+import { BackChip, DeckNav, SeeMore, SlideNote } from "./Journey";
+import { FIRST_SOURCE, LINKED, NOTE, SEE_MORE } from "@/data/journey";
 import { IntroSlide } from "@/components/slides/IntroSlide";
 import { StrategySlide, ValueSlide } from "@/components/slides/StrategySlides";
 import { ORDER, type OrderEntry } from "@/data/slideOrder";
@@ -113,7 +115,13 @@ const withHeader = (s: DeckSlide, letter: string, label?: string): DeckSlide => 
 });
 
 /** Section numbers after the three component sections (06 to 08) moved to the appendix: governance 09 → 06, implementation 10 → 07. */
-const SECTION_NUM: Record<number, string> = { 15: "06", 16: "07", 17: "07" };
+const SECTION_NUM: Record<number, string> = {};
+/** Edits to kept PowerPoint slides in the story deck: slide 7's body, and the rollout and conclusion slides (header "09 Implementation and Conclusion"). */
+const KEPT_EDITS: Record<number, (s: DeckSlide) => DeckSlide> = {
+  8: slide7Body,
+  16: (s) => relabel(rolloutText(s), "Implementation and Conclusion", "07"),
+  17: (s) => relabel(conclusionText(s), "Implementation and Conclusion", "07"),
+};
 
 function entryOf(o: OrderEntry): Entry {
   if (o.kind === "pptx") {
@@ -121,7 +129,8 @@ function entryOf(o: OrderEntry): Entry {
     if (!s) throw new Error(`slideOrder: no PowerPoint slide ${o.n}`);
     const fixed = revalue(retitle(o.n === 16 ? rolloutSpacing(s) : o.n === 12 ? crossSellSpacing(s) : s));
     const moved = o.appendix ? MOVED_LABEL[o.n] : undefined;
-    const base = moved ? withHeader(fixed, "?", moved.label) : SECTION_NUM[o.n] ? withHeader(fixed, SECTION_NUM[o.n]) : fixed;
+    const base0 = moved ? withHeader(fixed, "?", moved.label) : SECTION_NUM[o.n] ? withHeader(fixed, SECTION_NUM[o.n]) : fixed;
+    const base = !o.appendix && KEPT_EDITS[o.n] ? KEPT_EDITS[o.n](base0) : base0;
     return { ...base, notes: NOTES[o.n] ?? base.notes, id: o.id, isNew: false, orig: o.n, appendix: o.appendix };
   }
   if (o.kind === "scene") return { n: 0, id: o.id, isNew: false, orig: null, scene: o.slug, after: o.after, layout: "scene", bg: "#FFFFFF", title: SCENE_META[o.slug].title, elements: [], notes: [], hidden: false };
@@ -231,7 +240,7 @@ const edgeKey = (e: Entry) => e.edge ?? (e.scene ? `s:${e.scene}` : e.newId ? `n
  */
 type Edges = { top: Edge; bottom: Edge; left: Edge; right: Edge };
 const WHITE = { top: "#FFFFFF", bottom: "#FFFFFF", left: "#FFFFFF", right: "#FFFFFF" };
-const EDGE_OVERRIDES: Record<string, Edges> = { p1: WHITE, p18: WHITE, p19: WHITE };
+const EDGE_OVERRIDES: Record<string, Edges> = { p1: WHITE, p18: WHITE, p19: WHITE, "n:new-daniel": WHITE };
 const edgesOf = (e: Entry) => EDGE_OVERRIDES[edgeKey(e)] ?? (EDGES as Record<string, Edges>)[edgeKey(e)];
 /**
  * In full screen the title slide fills the whole screen: orange, with the photo (person, card and its cream curved
@@ -359,9 +368,14 @@ export function DeckApp() {
   }, []);
 
   // --- navigation ------------------------------------------------------------
+  const curRef = useRef(0);
+  curRef.current = cur;
+  /** Where a "See more" chip was clicked from, so the linked appendix slide's Back chip returns there. */
+  const cameFrom = useRef<{ from: string; to: string } | null>(null);
   const show = useCallback(
     (i: number, fromEnd = false) => {
       const n = Math.max(0, Math.min(SLIDES.length - 1, i));
+      if (cameFrom.current && SLIDES[n].id !== cameFrom.current.to) cameFrom.current = null;
       setCur(n);
       setVisit((v) => v + 1);
       setBankView(fromEnd);
@@ -370,6 +384,24 @@ export function DeckApp() {
       if (typeof window !== "undefined" && window.location.hash !== `#${n + 1}`) history.replaceState(null, "", `#${n + 1}`);
     },
     [revealAll, SLIDES],
+  );
+  const goId = useCallback(
+    (id: string, via = false) => {
+      const sl = slidesRef.current;
+      const i = sl.findIndex((x) => x.id === id);
+      if (i < 0) return;
+      if (via) cameFrom.current = { from: sl[Math.min(curRef.current, sl.length - 1)].id, to: id };
+      show(i);
+    },
+    [show],
+  );
+  const numOf = useCallback((id: string) => SLIDES.find((x) => x.id === id)?.n ?? 0, [SLIDES]);
+  const goBack = useCallback(
+    (id: string) => {
+      const t = cameFrom.current?.to === id ? cameFrom.current.from : FIRST_SOURCE[id];
+      if (t) goId(t);
+    },
+    [goId],
   );
   const total = blocks[cur]?.length ?? 0;
   const innerMax = slide.steps ?? 0;
@@ -569,6 +601,21 @@ export function DeckApp() {
     return e ? { n: e.n, letter: appendixLetterAt(SLIDES, SLIDES.indexOf(e)) } : undefined;
   }, [SLIDES]);
   const nav: CoverNav = { webRange, go: (n: number) => show(n - 1) };
+  // agenda rows follow the story: slide numbers are looked up by id, so they stay right whenever the order changes
+  const agendaRows = useMemo<AgendaRow[]>(() => {
+    const nOf = (id: string) => SLIDES.find((x) => x.id === id)?.n ?? NaN;
+    const row = (a: string, b: string, title: string, sub: string): AgendaRow => ({ from: nOf(a), to: nOf(b), title, sub });
+    return [
+      row("p3", "p3", "Introduction to MariBank", "Value proposition, objectives and scope"),
+      row("new-04", "new-04", "Our innovation", "Three components and our data journey"),
+      row("p6", "p7", "Data strategy and financial value", "Current to target state, and what it is worth"),
+      row("new-approach", "new-approach", "Our data management approach", "Three questions, and our running example, Daniel"),
+      row("new-req", "new-arch", "What data do I need?", "Requirements, inventory, gaps, CDEs, architecture"),
+      row("new-dqmethod", "new-remediate", "Is it good enough?", "Method, thresholds, results, remediation"),
+      row("new-culture", "new-gov-roles", "Data governance and stakeholder responsibilities", "Culture, governance, owners, lines of defence"),
+      row("new-rollout", "new-conclusion", "Implementation and conclusion", "Rollout, recommendation"),
+    ].filter((r) => Number.isFinite(r.from));
+  }, [SLIDES]);
   const introLinks = useMemo(() => introLinksIn(SLIDES), [SLIDES]);
   const appendixRows = useMemo(() => appendixRowsIn(SLIDES), [SLIDES]);
   const renderSlide = (s: Entry, i: number) => {
@@ -587,7 +634,7 @@ export function DeckApp() {
     if (s.orig === COVER.strategy) return <StrategySlide slide={s} />;
     if (s.orig === COVER.value) return <ValueSlide slide={s} workings={workings} go={nav.go} />;
     if (s.orig === COVER.title) return <TitleSlide slide={s} />;
-    if (s.orig === COVER.agenda) return <AgendaSlide slide={s} appendix={DECK.slides[COVER.appendix - 1]} nav={nav} />;
+    if (s.orig === COVER.agenda) return <AgendaSlide slide={s} appendix={DECK.slides[COVER.appendix - 1]} nav={nav} rows={agendaRows} />;
     if (s.orig === COVER.intro) return <IntroSlide slide={s} next={nextOfIn(SLIDES, i)} go={nav.go} factLinks={introLinks} />;
     if (s.orig === COVER.thanks) return <ThankYouSlide slide={s} />;
     if (s.orig === COVER.appendix) return <AppendixSlide slide={s} deck={DECK.slides} nav={nav} extra={appendixRows} />;
@@ -600,6 +647,7 @@ export function DeckApp() {
         <div ref={stageRef} className="deck-stage">
           {full && slide.orig === COVER.title ? <TitleFill stage={stage} scale={scale} /> : full && slide.orig === COVER.thanks ? <ThanksFill stage={stage} scale={scale} /> : full && slide.orig === COVER.appendix ? <AppendixFill stage={stage} scale={scale} /> : <Bands edges={edgesOf(slide)} stage={stage} scale={scale} />}
           <div className="deck-scaler" style={{ width: 1280 * scale, height: 720 * scale }}>
+            <DeckNav.Provider value={{ goId, numOf }}>
             <div className="deck-slides" style={{ transform: `scale(${scale})` }}>
               {SLIDES.map((s, i) => (
                 <section
@@ -618,14 +666,13 @@ export function DeckApp() {
                   }
                 >
                   {renderSlide(s, i)}
-                  {s.isNew && s.id !== "new-04" && !present && (
-                    <span className="new-pill" aria-label="New slide">
-                      New
-                    </span>
-                  )}
+                  {SEE_MORE[s.id] && <SeeMore chips={SEE_MORE[s.id]} go={(id) => goId(id, true)} />}
+                  {NOTE[s.id] && <SlideNote>{NOTE[s.id]}</SlideNote>}
+                  {LINKED.has(s.id) && <BackChip onClick={() => goBack(s.id)} />}
                 </section>
               ))}
             </div>
+            </DeckNav.Provider>
           </div>
         </div>
       </div>
@@ -670,7 +717,6 @@ export function DeckApp() {
           Speaker notes · slide {slide.n}
           {slide.orig != null && slide.orig !== slide.n ? ` (PowerPoint slide ${slide.orig})` : ""}
           {slide.scene ? " · mockup" : ""}
-          {slide.isNew ? " · NEW" : ""}
         </h6>
         {slide.notes.length ? slide.notes.map((p, i) => <p key={i}>{p}</p>) : <p className="empty">No notes for this slide.</p>}
       </aside>

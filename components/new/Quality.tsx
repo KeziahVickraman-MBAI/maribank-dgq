@@ -1,14 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { COUNTS, DIMENSIONS, GAPS, HEAT_ROWS, RED_TABLE, RULE, passRate, resultText, statusOf, thresholdText, type Dimension, type Status } from "@/data/dq";
+import { COUNTS, DIMENSIONS, GAPS, HEAT_ROWS, RED_TABLE, RULE, RULES, passRate, resultText, statusOf, thresholdText, type Dimension, type Status } from "@/data/dq";
 import { METHOD, TEST_INSIGHT } from "@/data/foundation";
 import { POPULATION, fmtInt, fmtMillions } from "@/data/config";
 import { Card, Chip, Frame, Gate, InsightBar, Label, STATUS_STYLE, StatusTag, T, X0, CW, abs, type NewProps } from "./ui";
 
 /** new-10: the four-step method, then the two controls on every rule. */
+/** Lecture 7 standard band: 95% and up is "Very good". The line is only shown while it is true of every rule. */
+const VERY_GOOD = 95;
 export function HowWeTest(p: NewProps) {
   const r12 = RULE("R12");
+  const lowest = Math.min(...RULES.map(passRate));
+  const allVeryGood = lowest >= VERY_GOOD;
   const s = p.step; // 0 start, 1 record travels and is blocked, 2 gauge fills and turns red
   const panelY = 322;
   const panelH = 282;
@@ -19,7 +23,7 @@ export function HowWeTest(p: NewProps) {
   return (
     <Frame p={p}>
       {METHOD.map((m, i) => (
-        <Card key={m.n} tone="cream" style={{ ...abs(X0 + i * (cardW + 14), 150, cardW, 96), padding: "10px 14px", display: "flex", gap: 12 }}>
+        <Card key={m.n} tone="cream" style={{ ...abs(X0 + i * (cardW + 14), 128, cardW, 96), padding: "10px 14px", display: "flex", gap: 12 }}>
           <span className="font-serif" style={{ fontSize: 30, lineHeight: 1, color: T.orange }}>{m.n}</span>
           <div>
             <div className="font-sans" style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.15 }}>{m.name}</div>
@@ -28,7 +32,7 @@ export function HowWeTest(p: NewProps) {
         </Card>
       ))}
       {/* the headline numbers */}
-      <div style={{ ...abs(X0, 258, CW, 52), display: "flex", alignItems: "center", gap: 14 }}>
+      <div style={{ ...abs(X0, 232, CW, 52), display: "flex", alignItems: "center", gap: 14 }}>
         {[
           [String(COUNTS.rules), "rules"],
           [String(COUNTS.zeroTolerance), "at 100%"],
@@ -41,6 +45,11 @@ export function HowWeTest(p: NewProps) {
         ))}
         <span className="font-sans" style={{ fontSize: 15, fontWeight: 600 }}>each failing Tier 1 record blocked at once</span>
       </div>
+      {allVeryGood && (
+        <div className="font-sans" style={{ ...abs(X0, 288, CW), fontSize: 15, lineHeight: 1.3, color: T.ink }}>
+          All {COUNTS.rules} rules would score <b>“Very good”</b> on the Lecture 7 standard band ({VERY_GOOD}% and up; the lowest is {lowest.toFixed(2)}%), yet <b style={{ color: T.red.text }}>{COUNTS.red} are red</b>.
+        </div>
+      )}
 
       {/* left: record-level control */}
       <Card tone="white" style={{ ...abs(X0, panelY, panelW, panelH), padding: "12px 18px", overflow: "hidden" }}>

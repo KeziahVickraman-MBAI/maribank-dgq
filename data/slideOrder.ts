@@ -36,29 +36,43 @@ export const ORDER: OrderEntry[] = [
   // ---- 03 data strategy and financial value ----------------------------------------------------------------
   { id: "p6", status: "old", kind: "pptx", n: 6 },
   { id: "p7", status: "old", kind: "pptx", n: 7 },
+  // PARKED: { id: "p8", status: "old", kind: "pptx", n: 8 }, // data sourcing breakdown (replaced by new-inventory and new-gaps)
 
-  // ---- 04 the shared data foundation -----------------------------------------------------------------------
-  { id: "p8", status: "old", kind: "pptx", n: 8 }, // six groups of data, ten critical elements
-  // CUT: { id: "new-08b", status: "new", kind: "new", after: 8, replaces: ["p8"] }, // data sources: six domains
-  { id: "new-08", status: "new", kind: "new", after: 8, replaces: ["p8"] }, // which data matters: 24 CDEs in ten groups
-  { id: "p9", status: "old", kind: "pptx", n: 9 }, // data flow, four stages
-  { id: "new-09", status: "new", kind: "new", after: 9, replaces: ["p9"] }, // how the data flows: seven stages, two gates
+  // ---- report-aligned story from slide 7: three questions (final report, 5 Dec) ----------------------------
+  { id: "new-approach", status: "new", kind: "new", after: 8 }, // 7: our data management approach, with Daniel
+  // 04 What data do I need?
+  { id: "new-req", status: "new", kind: "new", after: 8 }, // 8: Table 1
+  { id: "new-inventory", status: "new", kind: "new", after: 8, replaces: ["p8"] }, // 9: Table 2
+  { id: "new-gaps", status: "new", kind: "new", after: 8 }, // 10: Table 3
+  // MERGED into new-gaps: { id: "new-acq" } // Table 4, how data is acquired
+  { id: "new-cde", status: "new", kind: "new", after: 8 }, // 11: CDE method, owners, golden sources, tiers (Table 5)
+  // MERGED into new-cde: { id: "new-cde-owners" }
+  // MOVED to the appendix (new-app-docs): glossary, dictionary, register (C18), lifecycle
+  // MOVED to the appendix (new-app-crd): critical reference data and computed fields
+  { id: "new-arch", status: "new", kind: "new", after: 9, replaces: ["p9"] }, // 14: five layers, two gates
+  // PARKED: { id: "new-flow" } // Daniel's four stages, lineage and technology; the lineage chips now sit on new-arch
+  // 05 Is it good enough?
+  { id: "new-dqmethod", status: "new", kind: "new", after: 10 }, // 16: method
+  { id: "new-controls", status: "new", kind: "new", after: 10, replaces: ["p10"] }, // 17: thresholds and controls
+  { id: "new-results", status: "new", kind: "new", after: 11, replaces: ["p11"] }, // 18: results
+  { id: "new-remediate", status: "new", kind: "new", after: 11 }, // 19
+  // 06 How do I control it, and who performs the controls?
+  { id: "new-culture", status: "new", kind: "new", after: 15 },
+  { id: "new-gov-lead", status: "new", kind: "new", after: 15 }, // Head of Data, who decides what
+  { id: "new-gov-owners", status: "new", kind: "new", after: 15 }, // data owners and how they are chosen
+  { id: "new-gov-roles", status: "new", kind: "new", after: 15, replaces: ["p15"] }, // nine roles, three lines of defence
+  // MOVED to the appendix (new-app-policies): the eight policy areas. PARKED: new-stakeholders (replaced by the three new-gov slides)
+  // PARKED (replaced by the report-aligned slides above): new-daniel, new-have-gap, new-08, new-glossary, new-09, new-classify, new-10, new-11
 
-  // ---- 05 data quality assessment --------------------------------------------------------------------------
-  { id: "p10", status: "old", kind: "pptx", n: 10 }, // thresholds by risk tier
-  { id: "new-10", status: "new", kind: "new", after: 10, replaces: ["p10"] }, // how we test: 33 rules, two controls
-  { id: "p11", status: "old", kind: "pptx", n: 11 }, // "very good" was not good enough
-  { id: "new-11", status: "new", kind: "new", after: 11, replaces: ["p11"] }, // what the test showed: dashboard
-
-  // ---- 06 to 08 the three components: the summary slides (CDE-aligned copies new-12 to new-14) now sit at the end of the appendix; the demos moved with them ----
+  // ---- the three components: the summary slides (CDE-aligned copies new-12 to new-14) now sit at the end of the appendix; the demos moved with them ----
   // CUT: { id: "p12", status: "old", kind: "pptx", n: 12 }, // cross-sell
   // CUT: { id: "p13", status: "old", kind: "pptx", n: 13 }, // targeting
   // CUT: { id: "p14", status: "old", kind: "pptx", n: 14 }, // customer experience
 
-  // ---- 09 to 10 governance, rollout, conclusion ------------------------------------------------------------
-  { id: "p15", status: "old", kind: "pptx", n: 15 },
-  { id: "p16", status: "old", kind: "pptx", n: 16 },
-  { id: "p17", status: "old", kind: "pptx", n: 17 },
+  // ---- rollout, conclusion, thank you ------------------------------------------------------------------------
+  { id: "new-rollout", status: "new", kind: "new", after: 17, replaces: ["p16"] }, // phases and success criteria
+  { id: "new-conclusion", status: "new", kind: "new", after: 17, replaces: ["p17"] }, // conclusion and recommendation
+  // PARKED: { id: "new-answer" } // how the proposal answers project question 2; { id: "p16" }, { id: "p17" } replaced by the two slides above
   { id: "p18", status: "old", kind: "pptx", n: 18 }, // thank you
 
   // ---- appendix ---------------------------------------------------------------------------------------------
@@ -82,9 +96,13 @@ export const ORDER: OrderEntry[] = [
   { id: "new-app-lineage-a3", status: "new", kind: "new", after: 26, appendix: true },
   { id: "new-app-architecture", status: "new", kind: "new", after: 26, appendix: true }, // the five-layer view, moved off new-09
   { id: "new-app-rules", status: "new", kind: "new", after: 26, appendix: true, replaces: ["p23"] },
-  { id: "new-app-costs", status: "new", kind: "new", after: 26, appendix: true },
+  // PARKED: { id: "new-app-costs" } // S$ estimates are not in the final report, which says financial scale needs controlled measurement
   { id: "new-app-remediation", status: "new", kind: "new", after: 26, appendix: true, replaces: ["p21"] },
   { id: "new-app-remediation-amber", status: "new", kind: "new", after: 26, appendix: true },
+  { id: "new-app-policies", status: "new", kind: "new", after: 26, appendix: true }, // the eight policy areas, moved from section 06
+  { id: "new-app-gaps", status: "new", kind: "new", after: 26, appendix: true }, // the full gap assessment (report Table 3, Appendix E)
+  { id: "new-app-docs", status: "new", kind: "new", after: 26, appendix: true }, // glossary, dictionary, register and lifecycle, moved from section 04
+  { id: "new-app-crd", status: "new", kind: "new", after: 26, appendix: true }, // the four reference tables RD01 to RD04, moved from section 04
   { id: "new-app-refdata", status: "new", kind: "new", after: 26, appendix: true },
   { id: "new-app-shopee", status: "new", kind: "new", after: 26, appendix: true, replaces: ["p26"] },
   // the three components, moved here from sections 06 to 08: each demo (unchanged) then its summary slide (CDE-aligned copy)
