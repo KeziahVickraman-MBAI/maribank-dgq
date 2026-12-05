@@ -121,28 +121,28 @@ export function Requirements(p: NewProps) {
     <Frame p={p}>
       {chain.map(([h, t], i) => (
         <div key={h}>
-          <div style={{ ...abs(X0 + i * (bw + gapW), TOP - 4, bw, 118), borderRadius: 12, padding: "14px 18px", boxSizing: "border-box", background: i === 2 ? T.ink : T.cream, color: i === 2 ? T.white : T.ink, borderTop: `4px solid ${T.orange}` }}>
+          <div style={{ ...abs(X0 + i * (bw + gapW), TOP + 14, bw, 134), borderRadius: 12, padding: "16px 20px", boxSizing: "border-box", background: i === 2 ? T.ink : T.cream, color: i === 2 ? T.white : T.ink, borderTop: `4px solid ${T.orange}` }}>
             <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
               <span className="font-serif" style={{ fontSize: 26, lineHeight: 1, color: T.orange }}>{i + 1}</span>
               <span className="font-serif" style={{ fontSize: 20, lineHeight: 1.1 }}>{h}</span>
             </div>
-            <div className={sans} style={{ fontSize: 13.5, lineHeight: 1.35, marginTop: 8 }}>{t}</div>
+            <div className={sans} style={{ fontSize: 14.5, lineHeight: 1.4, marginTop: 10 }}>{t}</div>
           </div>
-          {i < 2 && <span className="font-serif" style={{ position: "absolute", left: X0 + i * (bw + gapW) + bw + 10, top: TOP + 38, fontSize: 34, lineHeight: 1, color: T.orange }}>→</span>}
+          {i < 2 && <span className="font-serif" style={{ position: "absolute", left: X0 + i * (bw + gapW) + bw + 10, top: TOP + 62, fontSize: 34, lineHeight: 1, color: T.orange }}>→</span>}
         </div>
       ))}
       <Table
         x={X0}
-        y={TOP + 134}
+        y={TOP + 166}
         w={CW}
         cols={[{ h: "Illustrative business question", w: 2.3 }, { h: "Required data elements", w: 3 }, { h: "Potential impact of poor data quality", w: 3.4 }]}
         rows={REQ.map(([q, d, i]) => [<span key="q" className="font-serif" style={{ fontSize: 16, fontWeight: 400, lineHeight: 1.2 }}>{q}</span>, d, hl(i)])}
         fs={13.5}
         rowBg={(i) => (i % 2 ? T.white : "#FFFAF6")}
-        pad="7px 12px"
+        pad="5px 12px"
         boldFirst={false}
       />
-      <Txt x={X0} y={TOP + 134 + 28 + 6 * 48 + 14} w={CW} size={12} color={T.muted} italic>
+      <Txt x={X0} y={TOP + 166 + 28 + 6 * 42 + 14} w={CW} size={12} color={T.muted} italic style={{ textAlign: "right" }}>
         Eligibility means meeting the criteria for an invitation to apply, not formal credit approval.
       </Txt>
     </Frame>
