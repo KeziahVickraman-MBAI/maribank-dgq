@@ -362,9 +362,9 @@ export function Acquisition(p: NewProps) {
         );
       })}
       <div style={{ ...abs(cx, y0, cw, total), background: T.ink, color: T.white, borderRadius: 14, padding: "22px 20px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-        <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: T.orange }}>Whoever supplies it</div>
-        <div className="font-serif" style={{ fontSize: 26, lineHeight: 1.1, marginTop: 8 }}>Data fit for its intended use</div>
-        <div className={sans} style={{ fontSize: 13.5, lineHeight: 1.4, marginTop: 12, opacity: 0.9 }}>MariBank remains accountable, even where providers fix source defects.</div>
+        <Icon kind="shield" size={52} dark />
+        <div className="font-serif" style={{ fontSize: 28, lineHeight: 1.1, marginTop: 16 }}>MariBank stays accountable</div>
+        <div className={sans} style={{ fontSize: 14, lineHeight: 1.4, marginTop: 12, opacity: 0.9 }}>Data must be fit for its intended use, whoever supplies it and whoever fixes the source defects.</div>
       </div>
     </Frame>
   );
