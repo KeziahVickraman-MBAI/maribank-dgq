@@ -262,38 +262,43 @@ const ACQ = [
 ];
 
 export function Gaps(p: NewProps) {
-  const lw = 640;
-  const rx = X0 + lw + 22;
-  const rw = CW - lw - 22;
-  const ch = 96;
   return (
     <Frame p={p}>
-      <Label style={{ position: "absolute", left: X0, top: TOP - 6 }}>Existing data and capabilities (illustrative)</Label>
       <Table
         x={X0}
-        y={TOP + 16}
-        w={lw}
-        cols={[{ h: "Data or capability", w: 2.1 }, { h: "Key gap", w: 2.5 }, { h: "Proposed enhancement", w: 2.6 }]}
-        rows={GAPS3.map((g) => [
-          <span key="i">{g.item}</span>,
-          g.gap,
-          g.fix,
-        ].map((c, i) => (i === 0 ? <div key="w" style={{ display: "flex", flexDirection: "column", gap: 4 }}>{c}<Tag tone={avTone(g.av)}>{g.av}</Tag></div> : c)))}
-        fs={12.5}
-        headH={30}
-        pad="4px 10px"
+        y={TOP + 6}
+        w={CW}
+        cols={[{ h: "Data or capability", w: 2.4 }, { h: "Assumed availability", w: 1.8 }, { h: "Key gap", w: 3 }, { h: "Proposed enhancement", w: 3.2 }]}
+        rows={GAPS3.map((g) => [<span key="i" className="font-serif" style={{ fontSize: 16, fontWeight: 400, lineHeight: 1.2 }}>{g.item}</span>, <Tag key="t" tone={avTone(g.av)} style={{ fontSize: 13 }}>{g.av}</Tag>, g.gap, g.fix])}
+        fs={14.5}
+        headH={34}
+        pad="8px 14px"
+        boldFirst={false}
+        rowBg={(i) => (i % 2 ? T.white : "#FFFAF6")}
       />
-      <Label style={{ position: "absolute", left: rx, top: TOP - 6 }}>How data is acquired decides who controls its quality</Label>
+      <Txt x={X0} y={TOP + 6 + 34 + 7 * 56 + 16} w={CW} size={12} color={T.muted} italic style={{ textAlign: "right" }}>The current-state assessment is illustrative and subject to validation with MariBank.</Txt>
+    </Frame>
+  );
+}
+
+/* ------------------------------------------------------------------ 10b · how data is acquired (Table 4) */
+
+export function Acquisition(p: NewProps) {
+  const ch = 94;
+  return (
+    <Frame p={p}>
       {ACQ.map(([m, ex, resp], i) => (
-        <Card key={m} tone={i === 3 ? "cream" : "peach"} dashed={i === 3} style={{ ...abs(rx, TOP + 16 + i * (ch + 6), rw, ch), padding: "8px 14px" }}>
-          <div className={sans} style={{ fontSize: 14.5, fontWeight: 700 }}>{m}</div>
-          <div className={sans} style={{ fontSize: 12, color: T.muted }}>e.g. {ex}</div>
-          <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.3, marginTop: 3, fontStyle: i === 3 ? "italic" : "normal" }}>{resp}</div>
+        <Card key={m} tone={i === 3 ? "cream" : "peach"} dashed={i === 3} style={{ ...abs(X0, TOP + 4 + i * (ch + 8), CW, ch), padding: "12px 20px", display: "flex", gap: 28, alignItems: "center" }}>
+          <div style={{ width: 300, flexShrink: 0 }}>
+            <div className="font-serif" style={{ fontSize: 21, lineHeight: 1.1 }}>{m}</div>
+            <div className={sans} style={{ fontSize: 13, color: T.muted, marginTop: 4 }}>e.g. {ex}</div>
+          </div>
+          <div className={sans} style={{ fontSize: 15, lineHeight: 1.35, fontStyle: i === 3 ? "italic" : "normal" }}>{resp}</div>
         </Card>
       ))}
-      <Txt x={rx} y={TOP + 16 + 4 * (ch + 6) + 2} w={rw} size={12} color={T.muted} italic>
-        External providers fix source-related defects, but MariBank remains accountable for ensuring externally obtained data is fit for its intended use.
-      </Txt>
+      <div className={sans} style={{ ...abs(X0, TOP + 4 + 4 * (ch + 8) + 4, CW, 50), background: T.ink, color: T.white, borderRadius: 10, display: "flex", alignItems: "center", padding: "0 22px", boxSizing: "border-box", fontSize: 16, fontStyle: "italic" }}>
+        <span className="font-serif">External providers fix source-related defects, but MariBank remains accountable for ensuring externally obtained data is fit for its intended use.</span>
+      </div>
     </Frame>
   );
 }

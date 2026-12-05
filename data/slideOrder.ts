@@ -43,7 +43,8 @@ export const ORDER: OrderEntry[] = [
   // 04 What data do I need?
   { id: "new-req", status: "new", kind: "new", after: 8 }, // 8: Table 1
   { id: "new-inventory", status: "new", kind: "new", after: 8, replaces: ["p8"] }, // 9: Table 2
-  { id: "new-gaps", status: "new", kind: "new", after: 8 }, // 10: Tables 3 and 4
+  { id: "new-gaps", status: "new", kind: "new", after: 8 }, // 10: Table 3
+  { id: "new-acq", status: "new", kind: "new", after: 8 }, // 11: Table 4, how data is acquired
   { id: "new-cde", status: "new", kind: "new", after: 8 }, // 11: CDE method, owners, tiers
   { id: "new-docs", status: "new", kind: "new", after: 8 }, // 12: glossary, dictionary, register (C18), lifecycle
   { id: "new-crd", status: "new", kind: "new", after: 8 }, // 13: critical reference data and computed fields

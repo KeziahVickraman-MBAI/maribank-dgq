@@ -117,9 +117,17 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-gaps": {
     num: "04",
     label: "What data do I need?",
-    title: "Six gaps need closing, and how data is acquired decides who is responsible for its quality",
+    title: "Six gaps in integration, consent, income, reference data, decision traceability and quality monitoring need closing",
     notes: [
-      "Report Section 04, Table 3 (assumed availability, key gap, proposed enhancement) and Table 4 (data acquisition methods and their data quality responsibilities). The current-state assessment is illustrative and subject to validation with MariBank; the detailed version is Appendix E. Data quality rule results are not gaps: they belong to the data quality section.",
+      "Report Section 04, Table 3 (assumed availability, key gap, proposed enhancement). The next slide covers Table 4, data acquisition methods and their data quality responsibilities. The current-state assessment is illustrative and subject to validation with MariBank; the detailed version is Appendix E. Data quality rule results are not gaps: they belong to the data quality section.",
+    ],
+  },
+  "new-acq": {
+    num: "04",
+    label: "What data do I need?",
+    title: "Internal data is fixed at source, while external data is validated on receipt and escalated to its provider",
+    notes: [
+      "Report Section 04, Table 4: collected by MariBank, received from external sources, purchased, and intra-group shared (conditional, Shopee). Internally generated data is controlled and remediated at source; externally obtained data needs validation upon receipt, escalation to data providers and contractual or data-sharing arrangements. MariBank stays accountable for fitness for use.",
     ],
   },
   "new-cde": {

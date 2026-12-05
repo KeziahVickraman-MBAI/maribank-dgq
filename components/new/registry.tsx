@@ -1,7 +1,7 @@
 import { AppArchitecture, AppCosts, AppLineage, AppLineageA2, AppLineageA3, AppRefData, AppRegister, AppRemediation, AppRemediationAmber, AppRules, AppScoring, AppShopee } from "./Appendix";
 import { DataSources, WhichData } from "./Foundation";
 import { HowDataFlows } from "./Flow";
-import { Approach, Architecture, Cdes, Documentation, Flow as EndToEnd, Gaps, Inventory, RefData, Requirements } from "./Report";
+import { Acquisition, Approach, Architecture, Cdes, Documentation, Flow as EndToEnd, Gaps, Inventory, RefData, Requirements } from "./Report";
 import { Controls, DqMethod, Results } from "./ReportDQ";
 import { HowWeTest, WhatTestShowed } from "./Quality";
 import { Answer, Classify, Culture, GlossaryDict, HaveGap, Policies, Remediate, Stakeholders } from "./Story";
@@ -16,6 +16,7 @@ export const NEW_COMPONENTS: Record<string, (p: NewProps) => ReactElement> = {
   "new-req": Requirements,
   "new-inventory": Inventory,
   "new-gaps": Gaps,
+  "new-acq": Acquisition,
   "new-cde": Cdes,
   "new-docs": Documentation,
   "new-crd": RefData,
