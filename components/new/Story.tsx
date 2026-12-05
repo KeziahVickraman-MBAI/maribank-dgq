@@ -399,10 +399,10 @@ export function Remediate(p: NewProps) {
 
 /** Section 09 · slide 21: where the deck answers each part of project question 2. Slide numbers come from the deck order. */
 const ANSWERS: { part: string; where: { id: string; label: string }[]; also?: string }[] = [
-  { part: "Why good-quality data matters for innovation", where: [{ id: "new-04", label: "The innovation" }, { id: "new-10", label: "A dry run of 33 checks" }, { id: "new-11", label: "What the test showed" }] },
-  { part: "Examples of the data that supports the innovation, and its financial value", where: [{ id: "new-04", label: "The innovation" }, { id: "p6", label: "Data strategy" }, { id: "p7", label: "Financial value" }, { id: "p8", label: "Data sourcing" }, { id: "new-08", label: "The 24 CDEs" }] },
+  { part: "Why good-quality data matters for innovation", where: [{ id: "new-04", label: "The innovation" }, { id: "new-dqmethod", label: "How we test" }, { id: "new-results", label: "What the test showed" }] },
+  { part: "Examples of the data that supports the innovation, and its financial value", where: [{ id: "new-04", label: "The innovation" }, { id: "p6", label: "Data strategy" }, { id: "p7", label: "Financial value" }, { id: "new-inventory", label: "Data inventory" }, { id: "new-cde", label: "The 24 CDEs" }] },
   { part: "Roles and responsibilities to ensure data quality", where: [{ id: "new-culture", label: "Culture" }, { id: "new-stakeholders", label: "Owners and defence lines" }] },
-  { part: "Pitfalls of poor-quality data, and their causes", where: [{ id: "new-have-gap", label: "Five gaps" }, { id: "new-10", label: "A dry run of 33 checks" }, { id: "new-11", label: "What the test showed" }], also: "Failure scenarios in the appendix" },
+  { part: "Pitfalls of poor-quality data, and their causes", where: [{ id: "new-gaps", label: "Gaps" }, { id: "new-controls", label: "Controls" }, { id: "new-results", label: "What the test showed" }], also: "Failure scenarios in the appendix" },
   { part: "How they should be remediated", where: [{ id: "new-remediate", label: "Fix, then prevent" }], also: "Remediation tables in the appendix" },
 ];
 export function Answer(p: NewProps) {

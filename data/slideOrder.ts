@@ -36,31 +36,29 @@ export const ORDER: OrderEntry[] = [
   // ---- 03 data strategy and financial value ----------------------------------------------------------------
   { id: "p6", status: "old", kind: "pptx", n: 6 },
   { id: "p7", status: "old", kind: "pptx", n: 7 },
-  { id: "p8", status: "old", kind: "pptx", n: 8 }, // data sourcing breakdown (slide 7); body updated to the 24 CDEs
+  // PARKED: { id: "p8", status: "old", kind: "pptx", n: 8 }, // data sourcing breakdown (replaced by new-inventory and new-gaps)
 
-  // ---- the story from slide 8 (data/journey.ts has the See more chips) ----------
-  // Daniel, our running example, then what MariBank has and doesn't
-  { id: "new-daniel", status: "new", kind: "new", after: 8 },
-  { id: "new-have-gap", status: "new", kind: "new", after: 8 },
-  // define the data
-  { id: "new-08", status: "new", kind: "new", after: 8, replaces: ["p8"] }, // which data matters: 24 CDEs in ten groups
-  { id: "new-glossary", status: "new", kind: "new", after: 8 }, // glossary, dictionary and lifecycle
-  // PARKED: { id: "p9", status: "old", kind: "pptx", n: 9 }, // data flow, four stages (replaced by new-09)
-  { id: "new-09", status: "new", kind: "new", after: 9, replaces: ["p9"] }, // how the data flows: seven stages, two gates
-  // policies, culture
+  // ---- report-aligned story from slide 7: three questions (final report, 5 Dec) ----------------------------
+  { id: "new-approach", status: "new", kind: "new", after: 8 }, // 7: our data management approach, with Daniel
+  // 04 What data do I need?
+  { id: "new-req", status: "new", kind: "new", after: 8 }, // 8: Table 1
+  { id: "new-inventory", status: "new", kind: "new", after: 8, replaces: ["p8"] }, // 9: Table 2
+  { id: "new-gaps", status: "new", kind: "new", after: 8 }, // 10: Tables 3 and 4
+  { id: "new-cde", status: "new", kind: "new", after: 8 }, // 11: CDE method, owners, tiers
+  { id: "new-docs", status: "new", kind: "new", after: 8 }, // 12: glossary, dictionary, register (C18), lifecycle
+  { id: "new-crd", status: "new", kind: "new", after: 8 }, // 13: critical reference data and computed fields
+  { id: "new-arch", status: "new", kind: "new", after: 9, replaces: ["p9"] }, // 14: five layers, two gates
+  { id: "new-flow", status: "new", kind: "new", after: 9 }, // 15: flow, lineage, technology
+  // 05 Is it good enough?
+  { id: "new-dqmethod", status: "new", kind: "new", after: 10 }, // 16: method
+  { id: "new-controls", status: "new", kind: "new", after: 10, replaces: ["p10"] }, // 17: thresholds and controls
+  { id: "new-results", status: "new", kind: "new", after: 11, replaces: ["p11"] }, // 18: results
+  { id: "new-remediate", status: "new", kind: "new", after: 11 }, // 19
+  // 06 How do I control it, and who performs the controls?
   { id: "new-policies", status: "new", kind: "new", after: 15 },
   { id: "new-culture", status: "new", kind: "new", after: 15 },
-  // stakeholders (the old governance slide p15, reworked)
-  // PARKED: { id: "p15", status: "old", kind: "pptx", n: 15 }, // governance and stakeholders, ten-CDE version (reworked as new-stakeholders)
   { id: "new-stakeholders", status: "new", kind: "new", after: 15, replaces: ["p15"] },
-  // data quality
-  { id: "new-classify", status: "new", kind: "new", after: 10 },
-  // PARKED: { id: "p10", status: "old", kind: "pptx", n: 10 }, // thresholds by risk tier, 14 rules (replaced by new-10)
-  { id: "new-10", status: "new", kind: "new", after: 10, replaces: ["p10"] }, // how we test: 33 rules, two controls
-  // PARKED: { id: "p11", status: "old", kind: "pptx", n: 11 }, // "very good" was not good enough, 9 of 14 (replaced by new-11)
-  { id: "new-11", status: "new", kind: "new", after: 11, replaces: ["p11"] }, // what the test showed: dashboard
-  // remediate and prevent
-  { id: "new-remediate", status: "new", kind: "new", after: 11 },
+  // PARKED (replaced by the report-aligned slides above): new-daniel, new-have-gap, new-08, new-glossary, new-09, new-classify, new-10, new-11
 
   // ---- the three components: the summary slides (CDE-aligned copies new-12 to new-14) now sit at the end of the appendix; the demos moved with them ----
   // CUT: { id: "p12", status: "old", kind: "pptx", n: 12 }, // cross-sell
@@ -94,7 +92,7 @@ export const ORDER: OrderEntry[] = [
   { id: "new-app-lineage-a3", status: "new", kind: "new", after: 26, appendix: true },
   { id: "new-app-architecture", status: "new", kind: "new", after: 26, appendix: true }, // the five-layer view, moved off new-09
   { id: "new-app-rules", status: "new", kind: "new", after: 26, appendix: true, replaces: ["p23"] },
-  { id: "new-app-costs", status: "new", kind: "new", after: 26, appendix: true },
+  // PARKED: { id: "new-app-costs" } // S$ estimates are not in the final report, which says financial scale needs controlled measurement
   { id: "new-app-remediation", status: "new", kind: "new", after: 26, appendix: true, replaces: ["p21"] },
   { id: "new-app-remediation-amber", status: "new", kind: "new", after: 26, appendix: true },
   { id: "new-app-refdata", status: "new", kind: "new", after: 26, appendix: true },

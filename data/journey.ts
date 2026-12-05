@@ -7,21 +7,25 @@ export interface Chip {
 }
 /** "See more →" chips (bottom right): appendix slides, by id. */
 export const SEE_MORE: Record<string, Chip[]> = {
-  "new-have-gap": [
+  "new-inventory": [{ id: "new-app-shopee", label: "Shopee design rules" }],
+  "new-gaps": [
     { id: "p26", label: "Shopee data sharing checklist" },
     { id: "new-app-shopee", label: "Shopee design rules" },
   ],
-  "new-08": [
+  "new-cde": [
     { id: "new-app-register", label: "CDE register" },
     { id: "new-app-scoring", label: "CDE scoring" },
   ],
-  "new-glossary": [{ id: "new-app-register", label: "CDE register" }],
-  "new-09": [
+  "new-docs": [{ id: "new-app-register", label: "CDE register" }],
+  "new-crd": [{ id: "new-app-refdata", label: "Reference data" }],
+  "new-arch": [{ id: "new-app-architecture", label: "Architecture" }],
+  "new-flow": [
     { id: "new-app-lineage", label: "Lineage A1" },
     { id: "new-app-lineage-a2", label: "A2" },
     { id: "new-app-lineage-a3", label: "A3" },
-    { id: "new-app-architecture", label: "Architecture" },
   ],
+  "new-dqmethod": [{ id: "new-app-rules", label: "All 33 rules" }],
+  "new-results": [{ id: "new-app-rules", label: "All 33 rules" }],
   "new-policies": [
     { id: "p21", label: "Controls and remediation" },
     { id: "new-app-shopee", label: "Shopee design rules" },
@@ -31,10 +35,6 @@ export const SEE_MORE: Record<string, Chip[]> = {
     { id: "p20", label: "Failure scenarios" },
     { id: "new-app-remediation", label: "Remediation, red rules" },
     { id: "new-app-remediation-amber", label: "Remediation, amber rules" },
-  ],
-  "new-11": [
-    { id: "new-app-rules", label: "All 33 rules" },
-    { id: "new-app-costs", label: "Cost of the red rules" },
   ],
   "new-remediate": [
     { id: "new-app-remediation", label: "Remediation, red rules" },
@@ -50,6 +50,4 @@ export const FIRST_SOURCE: Record<string, string> = {};
 for (const [src, cs] of Object.entries(SEE_MORE)) for (const c of cs) if (!FIRST_SOURCE[c.id]) FIRST_SOURCE[c.id] = src;
 
 /** Small notes placed bottom left of a kept slide. */
-export const NOTE: Record<string, string> = {
-  "new-08": "Grouped by business domain for ownership (this slide); classified by data type to design quality rules (Data Quality Assessment).",
-};
+export const NOTE: Record<string, string> = {};

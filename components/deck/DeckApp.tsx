@@ -119,8 +119,8 @@ const SECTION_NUM: Record<number, string> = {};
 /** Edits to kept PowerPoint slides in the story deck: slide 7's body, and the rollout and conclusion slides (header "09 Implementation and Conclusion"). */
 const KEPT_EDITS: Record<number, (s: DeckSlide) => DeckSlide> = {
   8: slide7Body,
-  16: (s) => relabel(rolloutText(s), "Implementation and Conclusion", "09"),
-  17: (s) => relabel(conclusionText(s), "Implementation and Conclusion", "09"),
+  16: (s) => relabel(rolloutText(s), "Implementation and Conclusion", "07"),
+  17: (s) => relabel(conclusionText(s), "Implementation and Conclusion", "07"),
 };
 
 function entryOf(o: OrderEntry): Entry {
@@ -609,11 +609,10 @@ export function DeckApp() {
       row("p3", "p3", "Introduction to MariBank", "Value proposition, objectives and scope"),
       row("new-04", "new-04", "Our innovation", "Three components and our data journey"),
       row("p6", "p7", "Data strategy and financial value", "Current to target state, and what it is worth"),
-      row("p8", "new-09", "The shared data foundation", "What we hold, which data matters, how it flows"),
-      row("new-policies", "new-culture", "Data policies and culture", "Six policy changes, nine culture actions"),
-      row("new-stakeholders", "new-stakeholders", "Governance and responsibilities", "Owners, lines of defence, regulators"),
-      row("new-classify", "new-11", "Data quality assessment", "Classify, test and read the results"),
-      row("new-remediate", "new-remediate", "Remediation and prevention", "Fix at the source, then prevent"),
+      row("new-approach", "new-approach", "Our data management approach", "Three questions, and our running example, Daniel"),
+      row("new-req", "new-flow", "What data do I need?", "Requirements, inventory, gaps, CDEs, architecture, lineage"),
+      row("new-dqmethod", "new-remediate", "Is it good enough?", "Method, thresholds, results, remediation"),
+      row("new-policies", "new-stakeholders", "How do I control it, and who performs the controls?", "Policies, culture, owners, lines of defence"),
       row("p16", "new-answer", "Implementation and conclusion", "Rollout, how we answer the question, recommendation"),
     ].filter((r) => Number.isFinite(r.from));
   }, [SLIDES]);

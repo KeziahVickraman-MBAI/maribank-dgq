@@ -131,8 +131,8 @@ export const RED_TABLE: { rules: string[]; cde: string; cdeName: string; type: s
 export const GAPS = [
   { n: 1, title: "Consent", line: "Fewest failures, but nothing contained it: each late prompt is a potential PDPA breach.", tag: "Uncontained" },
   { n: 2, title: "Duplicate response events", line: "Campaign ROI reported at 72.8% against 58.4% corrected.", tag: "Uncontained" },
-  { n: 3, title: "Unmapped MCCs", line: "About S$20,400 a year of missed contribution.", tag: "Contained" },
-  { n: 4, title: "Missing income", line: "About S$4,100 a year of missed contribution.", tag: "Contained" },
+  { n: 3, title: "Unmapped MCCs", line: "Missed cross-selling; the financial scale needs controlled measurement.", tag: "Contained" },
+  { n: 4, title: "Missing income", line: "Eligible customers excluded; the financial scale needs controlled measurement.", tag: "Contained" },
 ];
 
 /** Appendix: what the red rules cost (v16 Tables D8-D10). TODO: confirm the population-dependent counts with the teammate. */
