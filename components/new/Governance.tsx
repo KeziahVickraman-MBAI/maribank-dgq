@@ -112,32 +112,32 @@ export function GovOwners(p: NewProps) {
   const gap = 14;
   const ow = (CW - 3 * gap) / 4;
   const pw = (CW - 5 * gap) / 6;
-  const t0 = TOP + 16; // two-line title
-  const py = t0 + 140;
+  const t0 = TOP + 24; // two-line title
+  const py = t0 + 166;
   return (
     <Frame p={p}>
       <Label style={{ position: "absolute", left: X0, top: t0 }}>Proposed owners, matched to the CDE register</Label>
       {OWNER_CARDS.map(([h, t], i) => {
         const dark = i === 3;
         return (
-          <div key={h} style={{ ...abs(X0 + i * (ow + gap), t0 + 24, ow, 84), background: dark ? T.ink : T.peach, color: dark ? T.white : T.ink, borderRadius: 12, borderLeft: `5px solid ${T.orange}`, padding: "0 18px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+          <div key={h} style={{ ...abs(X0 + i * (ow + gap), t0 + 36, ow, 84), background: dark ? T.ink : T.peach, color: dark ? T.white : T.ink, borderRadius: 12, borderLeft: `5px solid ${T.orange}`, padding: "0 18px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
             <div className="font-serif" style={{ fontSize: 20, lineHeight: 1.1 }}>{h}</div>
             <div className={sans} style={{ fontSize: 14.5, lineHeight: 1.3, marginTop: 5, color: dark ? "rgba(255,255,255,0.9)" : T.deep }}>{t}</div>
           </div>
         );
       })}
       <Label style={{ position: "absolute", left: X0, top: py }}>Six principles for choosing a data owner</Label>
-      <div style={{ ...abs(X0 + pw / 2, py + 52, CW - pw, 2), background: T.orange, opacity: 0.45 }} />
+      <div style={{ ...abs(X0 + pw / 2, py + 62, CW - pw, 2), background: T.orange, opacity: 0.45 }} />
       {PRINCIPLES.map(([h, t], i) => (
         <div key={h}>
-          <span className="font-serif" style={{ ...abs(X0 + i * (pw + gap) + pw / 2 - 22, py + 30, 44, 44), borderRadius: "50%", background: T.orange, color: T.white, border: `4px solid ${T.white}`, boxSizing: "content-box", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, boxShadow: "0 0 0 1px rgba(255,97,0,0.2)" }}>{i + 1}</span>
-          <Card tone="white" style={{ ...abs(X0 + i * (pw + gap), py + 96, pw, 140), padding: "14px 14px" }}>
+          <span className="font-serif" style={{ ...abs(X0 + i * (pw + gap) + pw / 2 - 22, py + 40, 44, 44), borderRadius: "50%", background: T.orange, color: T.white, border: `4px solid ${T.white}`, boxSizing: "content-box", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, boxShadow: "0 0 0 1px rgba(255,97,0,0.2)" }}>{i + 1}</span>
+          <Card tone="white" style={{ ...abs(X0 + i * (pw + gap), py + 112, pw, 136), padding: "14px 14px" }}>
             <div className="font-serif" style={{ fontSize: 18, lineHeight: 1.12 }}>{h}</div>
             <div className={sans} style={{ fontSize: 14, lineHeight: 1.35, marginTop: 8, color: T.deep }}>{t}</div>
           </Card>
         </div>
       ))}
-      {foot(py + 96 + 140 + 16, "Proposals, not current appointments. Owners set requirements and acceptable quality; stewards apply standards and run checks.")}
+      {foot(py + 112 + 136 + 16, "Proposals, not current appointments. Owners set requirements and acceptable quality; stewards apply standards and run checks.")}
     </Frame>
   );
 }
