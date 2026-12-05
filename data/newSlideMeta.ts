@@ -109,7 +109,7 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-inventory": {
     num: "04",
     label: "What data do I need?",
-    title: "Proposed data domains and their golden sources",
+    title: "Five internal domains feed the engine, from daily profiles to live responses, and Shopee data stays conditional",
     notes: [
       "Report Section 04, Table 2 (continued overleaf). Golden sources are system roles, subject to confirmation with MariBank. The Shopee row is conditional: the existing payment link does not authorise use of Shopee behavioural data. Acquisition methods (collected, received, purchased, intra-group shared) are on the next slide, from Table 4. The earlier Collected / Received / Bought / Shared counts (17 / 7 / 0 / 0) were removed.",
     ],
