@@ -7,7 +7,6 @@ export interface Chip {
 }
 /** "See more →" chips (bottom right): appendix slides, by id. */
 export const SEE_MORE: Record<string, Chip[]> = {
-  "new-inventory": [{ id: "new-app-shopee", label: "Shopee design rules" }],
   "new-gaps": [
     { id: "p26", label: "Shopee data sharing checklist" },
     { id: "new-app-shopee", label: "Shopee design rules" },
