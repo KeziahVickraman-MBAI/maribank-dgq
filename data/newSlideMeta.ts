@@ -212,18 +212,17 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-policies": {
     num: "06",
     label: "How do I control it, and who performs the controls?",
-    title: "We are introducing six policy changes to make these controls mandatory, not optional",
+    title: "Eight policy areas make these controls mandatory, and every one has a named owner",
     notes: [
-      "Everything on this slide is proposed. Four existing policies are amended (Data Management, Data Sharing, Consent and Marketing (PDPA) procedures, Information Lifecycle / Retention) and two are new (Data Quality, AI and Model Risk).",
-      "Each clause is mapped to one component of a data management policy from Lecture 5: purpose and governance; applicable laws and regulations; key definitions (glossary); data governance; data culture; data architecture; information lifecycle management.",
+      "Report Section 09, Table 11: eight proposed policy areas, each with its responsible owner. Everything on this slide is proposed, subject to a gap assessment. MariBank’s policy inventory is unverified, and many requirements may need only an amendment or a supplementary standard, not a separate document. Personal Data Protection carries the opt-out controls: authoritative consent, a shared suppression list and a send-time check; the 24-hour propagation target is a proposed internal service level, not a statutory deadline.",
     ],
   },
   "new-culture": {
     num: "06",
     label: "How do I control it, and who performs the controls?",
-    title: "Sustaining these controls requires people-driven ownership through 9 targeted culture actions",
+    title: "A sustainable data culture starts at the top and is built into daily work, tools and recognition",
     notes: [
-      "The nine building blocks of data culture are from Lecture 4. Each has one MariBank action, all proposed. Communications and decision making are our suggestions; so are long term sustainability and data-enabled processes.",
+      "Report Section 09, Figure 13: twelve culture-building blocks in four groups, each with an owner. Tone at the top (CEO; Head of Data), Embedding into operations (business heads; stewards), Enabling employees (DMO; CTO) and Long-term sustainability (Head of Data, with HR). Incentives should not reward pass rates alone, which could discourage defect reporting or narrow assessment populations. Every issue enters the DMO’s register, is assigned to its owner and prioritised by consequence; the Data Governance Committee reviews material issues monthly.",
     ],
   },
   "new-stakeholders": {

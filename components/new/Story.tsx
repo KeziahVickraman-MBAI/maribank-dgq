@@ -5,7 +5,7 @@ import { RULE, resultText, statusOf } from "@/data/dq";
 import { DATA_TYPE, REGISTER } from "@/data/foundation";
 import { fmtInt } from "@/data/config";
 import { useDeckNav } from "@/components/deck/Journey";
-import { CULTURE, DEFENCE, DICTIONARY_C07, EXTERNAL, GLOSSARY_C07, HAVE_MISSING, HAVE_NEEDS_WORK, HAVE_READY, HUMAN_IN_LOOP, LIFECYCLE_C07, OWNERS, POLICIES, PREVENT_DETECT_CORRECT, PROFILING, REMEDIATE, TYPE_COLUMNS } from "@/data/story";
+import { DEFENCE, DICTIONARY_C07, EXTERNAL, GLOSSARY_C07, HAVE_MISSING, HAVE_NEEDS_WORK, HAVE_READY, HUMAN_IN_LOOP, LIFECYCLE_C07, OWNERS, PREVENT_DETECT_CORRECT, PROFILING, REMEDIATE, TYPE_COLUMNS } from "@/data/story";
 import { Card, Chip, Frame, InsightBar, Label, STATUS_STYLE, T, X0, CW, abs, type NewProps } from "./ui";
 
 const TOP = 168; // content starts here: a two-line title ends near y = 150
@@ -159,88 +159,89 @@ export function GlossaryDict(p: NewProps) {
 }
 
 
+/** The eight policy areas of the report's Table 11: name, who is responsible, and one line of what it requires. */
+const POLICY_AREAS: { name: string; owner: string; text: string; key?: boolean }[] = [
+  { name: "Data Management", owner: "Head of Data; DMO", text: "One owner and one golden source for each CDE, with a glossary, dictionary and lineage." },
+  { name: "Data Quality", owner: "DMO; data owners", text: "Rules, thresholds and escalation, with fixes closed only on evidence that the control works." },
+  { name: "Data Sharing", owner: "DPO; Legal", text: "Approved purposes and agreements; Shopee data only within the agreed scope." },
+  { name: "Personal Data Protection", owner: "DPO; Head of Marketing", text: "Authoritative consent, a shared suppression list and a send-time check.", key: true },
+  { name: "Marketing Communications", owner: "Head of Marketing", text: "Approved offers, frequency caps, customer preferences and reason codes." },
+  { name: "Credit Eligibility and Underwriting", owner: "Designated Credit Risk authority", text: "Income verified only where a credit offer needs it; marketing eligibility is not credit approval." },
+  { name: "Model Risk and AI Governance", owner: "CRO; NBA product owner", text: "AI inventory, approved rule versions, fairness testing and human oversight." },
+  { name: "Access and Retention", owner: "CTO; data owners", text: "Authorised access, security, retention and controlled disposal of data." },
+];
+
 export function Policies(p: NewProps) {
-  const w = (CW - 2 * 14) / 3;
-  const h = 232;
+  const gap = 14;
+  const w = (CW - 3 * gap) / 4;
+  const h = 220;
   return (
     <Frame p={p}>
-      {POLICIES.map((pol, i) => {
-        const isNew = pol.kind === "NEW";
+      {POLICY_AREAS.map((pol, i) => (
+        <Card key={pol.name} tone={pol.key ? "peach" : "white"} style={{ ...abs(X0 + (i % 4) * (w + gap), TOP + Math.floor(i / 4) * (h + gap), w, h), padding: "16px 18px", borderTop: `4px solid ${pol.key ? T.orange : T.sand}`, display: "flex", flexDirection: "column" }}>
+          <div className="font-serif" style={{ fontSize: 20, lineHeight: 1.12, minHeight: 46 }}>{pol.name}</div>
+          <div style={{ marginTop: 8, paddingTop: 8, borderTop: `1px solid ${pol.key ? "#FFD2B8" : T.line}` }}>
+            <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep }}>Owner</div>
+            <div className={sans} style={{ fontSize: 14.5, fontWeight: 700, lineHeight: 1.25, marginTop: 2 }}>{pol.owner}</div>
+          </div>
+          <div className={sans} style={{ fontSize: 14, lineHeight: 1.35, marginTop: 10 }}>{pol.text}</div>
+          {pol.key && <div className={sans} style={{ fontSize: 13, fontWeight: 700, color: T.deep, marginTop: "auto" }}>The policy behind the opt-out controls</div>}
+        </Card>
+      ))}
+      <div className={sans} style={{ ...abs(X0, TOP + 2 * h + gap + 10, CW), textAlign: "right", fontSize: 12, fontStyle: "italic", color: T.muted }}>
+        Proposed. MariBank’s policy inventory is unverified; many requirements may need only an amendment or a supplementary standard.
+      </div>
+    </Frame>
+  );
+}
+
+/** Data culture: the report's Figure 13, four groups of building blocks, each with an owner and two actions. */
+const CULTURE_GROUPS: { name: string; owner: string; blocks: string; actions: string[] }[] = [
+  { name: "Tone at the top", owner: "CEO; Head of Data", blocks: "KPIs and rewards, corporate values, senior communications", actions: ["Leaders champion trusted data, and heads answer for their CDEs", "Data quality is tied to commercial and customer outcomes"] },
+  { name: "Embedding into operations", owner: "Business heads; stewards", blocks: "Decision-making, data-enabled processes, capability building", actions: ["Data readiness checks in product and campaign planning", "Stewards in each function, role-specific data literacy, quality designed in"] },
+  { name: "Enabling employees", owner: "DMO; CTO", blocks: "Frameworks, policies, procedures, better tools", actions: ["Common definitions, formal issue management and escalation", "Shared catalogue, governed self-service, automated monitoring"] },
+  { name: "Long-term sustainability", owner: "Head of Data, with HR", blocks: "Success stories, worker empowerment", actions: ["Share remediation successes and encourage defect reporting", "Stewards empowered to improve; sustained results recognised"] },
+];
+
+export function Culture(p: NewProps) {
+  const gap = 14;
+  const w = (CW - 3 * gap) / 4;
+  const h = 330;
+  return (
+    <Frame p={p}>
+      {CULTURE_GROUPS.map((g, i) => {
+        const last = i === 3;
         return (
-          <Card key={pol.name} tone={isNew ? "peach" : "white"} style={{ ...abs(X0 + (i % 3) * (w + 14), TOP + Math.floor(i / 3) * (h + 10), w, h), padding: "12px 16px", borderTop: `4px solid ${isNew ? T.orange : T.sand}`, overflow: "hidden" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <span className={sans} style={{ fontSize: 12, fontWeight: 800, letterSpacing: "0.08em", padding: "0 8px", lineHeight: "20px", borderRadius: 999, background: isNew ? T.orange : T.ink, color: T.white }}>{pol.kind}</span>
-              <span className={sans} style={{ fontSize: 15.5, fontWeight: 700, lineHeight: 1.15 }}>{pol.name}</span>
+          <div key={g.name}>
+            <div style={{ ...abs(X0 + i * (w + gap), TOP, w, h), background: last ? T.orange : i === 0 ? T.ink : T.cream, color: last || i === 0 ? T.white : T.ink, borderRadius: 12, padding: "18px 18px", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
+              <div className="font-serif" style={{ fontSize: 24, lineHeight: 1.1, minHeight: 54 }}>{g.name}</div>
+              <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: last ? T.ink : T.orange, marginTop: 6 }}>Owner</div>
+              <div className={sans} style={{ fontSize: 15, fontWeight: 700, marginTop: 2 }}>{g.owner}</div>
+              <div className={sans} style={{ fontSize: 13, lineHeight: 1.3, marginTop: 8, opacity: 0.85 }}>Covers: {g.blocks}</div>
+              <div style={{ marginTop: "auto", paddingTop: 12, borderTop: "1px solid rgba(127,127,127,0.35)", display: "flex", flexDirection: "column", gap: 8 }}>
+                {g.actions.map((a) => (
+                  <div key={a} className={sans} style={{ fontSize: 14, lineHeight: 1.3, display: "flex", gap: 8 }}>
+                    <span style={{ color: last ? T.ink : T.orange, fontWeight: 700 }}>›</span>
+                    <span>{a}</span>
+                  </div>
+                ))}
+              </div>
             </div>
-            <div style={{ marginTop: 9, display: "flex", flexDirection: "column", gap: 7 }}>
-              {pol.clauses.map(([text, comp]) => (
-                <div key={text}>
-                  <div className={sans} style={{ fontSize: 13, lineHeight: 1.25 }}>{text}</div>
-                  <div className={sans} style={{ fontSize: 12, color: T.deep, lineHeight: 1.2, marginTop: 1 }}>↳ {comp}</div>
-                </div>
-              ))}
-            </div>
-          </Card>
+            {i < 3 && <span className="font-serif" style={{ position: "absolute", left: X0 + i * (w + gap) + w - 2, top: TOP + h / 2 - 14, fontSize: 24, lineHeight: 1, color: T.orange, zIndex: 2 }}>›</span>}
+          </div>
         );
       })}
-      {foot("Proposed. Each clause is mapped to a component of the data management policy (Lecture 5).")}
-    </Frame>
-  );
-}
-
-/**
- * Data culture. Laid out like the Lecture 4 "lego blocks" of data culture: a dark head tile starts each row
- * (tone at the top; embedding into operations), three block tiles follow, and both rows build to long term sustainability.
- */
-export function Culture(p: NewProps) {
-  const act = (name: string) => CULTURE.find((c) => c.block === name)!;
-  const rows = [
-    { tone: "peach", cap: "Set from the top", names: ["Tone at the top", "KPIs and rewards structure", "Corporate values", "Senior communications"] },
-    { tone: "sand", cap: "Built into daily work", names: ["Embedding into operations", "Decision making", "Data-enabled processes", "Capability building"] },
-  ] as const;
-  const leftW = 884;
-  const headW = 232;
-  const gap = 12;
-  const tileW = (leftW - headW - 3 * gap) / 3;
-  const rowH = 206;
-  const y0 = TOP + 20;
-  const rightX = X0 + leftW + 50;
-  const rightW = X0 + CW - rightX;
-  const lst = act("Long term sustainability");
-  return (
-    <Frame p={p}>
-      <div className={sans} style={{ ...abs(X0, TOP - 4), fontSize: 14, fontStyle: "italic", color: T.muted }}>The starting “lego blocks” of data culture, each with one MariBank action</div>
-      {rows.map((r, ri) => (
-        <div key={r.cap}>
-          {r.names.map((n, i) => {
-            const head = i === 0;
-            const x = X0 + (head ? 0 : headW + gap + (i - 1) * (tileW + gap));
-            const w = head ? headW : tileW;
-            const c = act(n);
-            return (
-              <div key={n} style={{ ...abs(x, y0 + ri * (rowH + 14), w, rowH), background: head ? T.ink : r.tone === "peach" ? T.peach : T.sand, color: head ? T.white : T.ink, borderRadius: 10, padding: "16px 18px", boxSizing: "border-box" }}>
-                <div className={sans} style={{ fontSize: head ? 21 : 16, fontWeight: 700, lineHeight: 1.15, color: head ? T.white : T.ink }}>{c.block}</div>
-                {head && <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.orange, marginTop: 6 }}>{r.cap}</div>}
-                <div className={sans} style={{ fontSize: head ? 14.5 : 14, lineHeight: 1.32, marginTop: head ? 10 : 8, color: head ? "#F3ECE6" : T.ink }}>{c.action}</div>
-              </div>
-            );
-          })}
-        </div>
-      ))}
-      {/* the arrow both rows build along, into long term sustainability */}
-      <svg width={44} height={2 * rowH + 14} style={abs(X0 + leftW + 3, y0)} aria-hidden>
-        <path d={`M4 ${rowH - 70} L40 ${rowH + 7} L4 ${rowH + 84} Z`} fill={T.orange} opacity={0.85} />
-      </svg>
-      <div style={{ ...abs(rightX, y0, rightW, 2 * rowH + 14), background: T.orange, color: T.white, borderRadius: 10, padding: "20px 20px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-        <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.ink }}>The result</div>
-        <div className="font-serif" style={{ fontSize: 28, lineHeight: 1.12, marginTop: 8 }}>{lst.block}</div>
-        <div className={sans} style={{ fontSize: 15, lineHeight: 1.35, marginTop: 14 }}>{lst.action}</div>
+      <div style={{ ...abs(X0, TOP + h + 16, (CW - gap) / 2, 96), border: `1.5px solid ${T.orange}`, borderRadius: 12, padding: "14px 20px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+        <div className="font-serif" style={{ fontSize: 19, lineHeight: 1.1, color: T.deep }}>Reward ownership, not just pass rates</div>
+        <div className={sans} style={{ fontSize: 14, lineHeight: 1.35, marginTop: 5 }}>Pass rates alone could discourage reporting defects. Incentives recognise ownership, open reporting, timely fixes and controls that keep working.</div>
       </div>
-      {foot("Proposed. The nine building blocks are from Lecture 4; the actions are ours. Not included here: “Enabled by” (frameworks, policies, procedures; policies have their own slide) and the outcome tiles.", CW)}
+      <div style={{ ...abs(X0 + (CW - gap) / 2 + gap, TOP + h + 16, (CW - gap) / 2, 96), border: `1.5px solid ${T.orange}`, borderRadius: 12, padding: "14px 20px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+        <div className="font-serif" style={{ fontSize: 19, lineHeight: 1.1, color: T.deep }}>Every issue has a home</div>
+        <div className={sans} style={{ fontSize: 14, lineHeight: 1.35, marginTop: 5 }}>Each issue enters the DMO’s register, goes to its owner and is ranked by consequence. The Data Governance Committee reviews material issues monthly.</div>
+      </div>
     </Frame>
   );
 }
-
 
 export function Stakeholders(p: NewProps) {
   const lw = 740;
