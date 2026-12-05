@@ -201,27 +201,33 @@ const INV: { name: string; kind: string; ex: string; src: string; use: string; f
 ];
 
 export function Inventory(p: NewProps) {
+  const fast = (f: string) => f === "Real time" || f === "Near real time";
   return (
     <Frame p={p}>
       <Table
         x={X0}
         y={TOP}
         w={CW}
-        cols={[{ h: "Data domain / category", w: 2.1 }, { h: "Example elements", w: 3.4 }, { h: "Proposed golden source", w: 2.4 }, { h: "Used for", w: 2.2 }, { h: "Data freshness", w: 1.5 }]}
+        cols={[{ h: "Data domain", w: 2.4 }, { h: "Example elements", w: 3.6 }, { h: "Proposed golden source", w: 2.5 }, { h: "Used for", w: 2.2 }, { h: "Freshness", w: 1.6 }]}
         rows={INV.map((r) => [
-          <span key="a"><b>{r.name}</b><span style={{ display: "block", fontWeight: 400, fontSize: 12, color: T.muted }}>{r.kind}</span></span>,
+          <span key="a">
+            <span className="font-serif" style={{ fontSize: 16, lineHeight: 1.15, display: "block" }}>{r.name}</span>
+            <span style={{ fontWeight: 400, fontSize: 12, color: r.cond ? T.deep : T.muted }}>{r.kind}</span>
+          </span>,
           r.ex,
-          r.src,
+          <span key="s" style={{ fontWeight: 600 }}>{r.src}</span>,
           r.use,
-          r.fresh,
+          <Tag key="f" tone={fast(r.fresh) ? "peach" : "sand"} style={{ whiteSpace: "normal", lineHeight: "17px", borderRadius: 10, padding: "1px 9px" }}>{r.fresh}</Tag>,
         ])}
+        fs={13.5}
+        headH={32}
         rowBg={(i) => (INV[i].cond ? T.cream : i % 2 ? T.white : "#FFFAF6")}
         rowStyle={(i) => (INV[i].cond ? { fontStyle: "italic" } : undefined)}
-        pad="5px 10px"
+        pad="5px 12px"
         boldFirst={false}
       />
-      <Txt x={X0} y={TOP + 28 + 7 * 52 + 12} w={CW} size={12} color={T.muted} italic>
-        Note 1: proposed golden sources are system roles, subject to confirmation of system names with MariBank, as this information is not disclosed. Note 2: the Shopee link already exists for payments, but this does not automatically authorise the use of Shopee behavioural data for hyperpersonalisation.
+      <Txt x={X0} y={TOP + 32 + 7 * 59 + 16} w={CW} size={12} color={T.muted} italic>
+        Golden sources are proposed system roles, subject to confirmation of system names with MariBank. The existing Shopee payment link does not authorise the use of Shopee behavioural data.
       </Txt>
     </Frame>
   );
@@ -248,36 +254,37 @@ const ACQ = [
 ];
 
 export function Gaps(p: NewProps) {
-  const lw = 660;
-  const rx = X0 + lw + 16;
-  const rw = CW - lw - 16;
+  const lw = 640;
+  const rx = X0 + lw + 22;
+  const rw = CW - lw - 22;
+  const ch = 96;
   return (
     <Frame p={p}>
-      <Label style={{ position: "absolute", left: X0, top: TOP - 4 }}>Existing data and capabilities against what the engine needs (illustrative)</Label>
+      <Label style={{ position: "absolute", left: X0, top: TOP - 6 }}>Existing data and capabilities (illustrative)</Label>
       <Table
         x={X0}
-        y={TOP + 18}
+        y={TOP + 16}
         w={lw}
-        cols={[{ h: "Data or capability", w: 2 }, { h: "Assumed availability", w: 1.75 }, { h: "Key gap", w: 2.4 }, { h: "Proposed enhancement", w: 2.5 }]}
-        rows={GAPS3.map((g) => [g.item, <Tag key="t" tone={avTone(g.av)}>{g.av}</Tag>, g.gap, g.fix])}
-        fs={12}
-        headH={36}
-        pad="5px 8px"
+        cols={[{ h: "Data or capability", w: 2.1 }, { h: "Key gap", w: 2.5 }, { h: "Proposed enhancement", w: 2.6 }]}
+        rows={GAPS3.map((g) => [
+          <span key="i">{g.item}</span>,
+          g.gap,
+          g.fix,
+        ].map((c, i) => (i === 0 ? <div key="w" style={{ display: "flex", flexDirection: "column", gap: 4 }}>{c}<Tag tone={avTone(g.av)}>{g.av}</Tag></div> : c)))}
+        fs={12.5}
+        headH={30}
+        pad="4px 10px"
       />
-      <Label style={{ position: "absolute", left: rx, top: TOP - 4 }}>How data is acquired decides who controls its quality</Label>
-      <Table
-        x={rx}
-        y={TOP + 18}
-        w={rw}
-        cols={[{ h: "Acquisition method", w: 1.8 }, { h: "Examples", w: 1.7 }, { h: "Data quality responsibilities", w: 3.6 }]}
-        rows={ACQ}
-        fs={12}
-        headH={36}
-        pad="6px 8px"
-        rowStyle={(i) => (i === 3 ? { fontStyle: "italic", background: T.cream } : undefined)}
-      />
-      <Txt x={rx} y={TOP + 18 + 36 + 4 * 92 + 22} w={rw} size={12} color={T.muted} italic>
-        While external data providers are responsible for remediating source-related defects, MariBank remains accountable for ensuring that externally obtained data is fit for its intended use.
+      <Label style={{ position: "absolute", left: rx, top: TOP - 6 }}>How data is acquired decides who controls its quality</Label>
+      {ACQ.map(([m, ex, resp], i) => (
+        <Card key={m} tone={i === 3 ? "cream" : "peach"} dashed={i === 3} style={{ ...abs(rx, TOP + 16 + i * (ch + 6), rw, ch), padding: "8px 14px" }}>
+          <div className={sans} style={{ fontSize: 14.5, fontWeight: 700 }}>{m}</div>
+          <div className={sans} style={{ fontSize: 12, color: T.muted }}>e.g. {ex}</div>
+          <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.3, marginTop: 3, fontStyle: i === 3 ? "italic" : "normal" }}>{resp}</div>
+        </Card>
+      ))}
+      <Txt x={rx} y={TOP + 16 + 4 * (ch + 6) + 2} w={rw} size={12} color={T.muted} italic>
+        External providers fix source-related defects, but MariBank remains accountable for ensuring externally obtained data is fit for its intended use.
       </Txt>
     </Frame>
   );
