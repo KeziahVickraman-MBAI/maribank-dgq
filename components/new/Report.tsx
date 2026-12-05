@@ -225,7 +225,7 @@ export function Inventory(p: NewProps) {
           r.ex,
           <span key="s" style={{ fontWeight: 600 }}>{r.src}</span>,
           r.use,
-          r.fresh,
+          <span key="f" style={{ fontSize: r.fresh.length > 16 ? 13 : 15, fontWeight: r.fresh.length > 16 ? 600 : 700, lineHeight: 1.25, color: r.fresh === "Real time" || r.fresh === "Near real time" ? T.deep : T.ink }}>{r.fresh}</span>,
         ])}
         fs={13.5}
         headH={32}
@@ -234,7 +234,7 @@ export function Inventory(p: NewProps) {
         pad="5px 12px"
         boldFirst={false}
       />
-      <Txt x={X0} y={TOP + 40 + 32 + 7 * 54 + 10} w={CW} size={12} color={T.muted} italic style={{ textAlign: "right" }}>
+      <Txt x={X0} y={TOP + 40 + 32 + 7 * 54 + 22} w={CW} size={12} color={T.muted} italic style={{ textAlign: "right" }}>
         Golden sources are proposed systems, not the actual system names used in MariBank. The existing Shopee payment link does not authorise the use of Shopee behavioural data.
       </Txt>
     </Frame>
