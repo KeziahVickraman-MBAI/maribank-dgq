@@ -473,7 +473,6 @@ const LIFE: [string, string, string, string][] = [
 ];
 
 export function Documentation(p: NewProps) {
-  const on = p.step >= 1; // the three artefacts, then the lifecycle, appear once
   const tw = 232; // the data element
   const ag = 46; // arrow gap
   const cg = 12;
@@ -483,7 +482,6 @@ export function Documentation(p: NewProps) {
   const ch = 222;
   const ly = y1 + ch + 16; // lifecycle label
   const lw = (CW - 5 * 6) / 6;
-  const fade = (i: number, base = 0): CSSProperties => ({ opacity: on ? 1 : 0, transform: `translateY(${on ? 0 : 6}px)`, transition: `opacity .45s ${base + i * 0.18}s, transform .45s ${base + i * 0.18}s` });
   const head = (icon: string, title: string, kicker: string) => (
     <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
       <Icon kind={icon} size={36} />
@@ -507,7 +505,7 @@ export function Documentation(p: NewProps) {
       ))}
     </span>
   );
-  const cardStyle = (i: number): CSSProperties => ({ ...abs(cx + i * (cw + cg), y1, cw, ch), padding: "12px 16px 9px", display: "flex", flexDirection: "column", borderTop: `4px solid ${T.orange}`, ...fade(i, 0.2) });
+  const cardStyle = (i: number): CSSProperties => ({ ...abs(cx + i * (cw + cg), y1, cw, ch), padding: "12px 16px 9px", display: "flex", flexDirection: "column", borderTop: `4px solid ${T.orange}` });
   return (
     <Frame p={p}>
       <Label style={{ position: "absolute", left: X0, top: TOP + 4 }}>One data element</Label>
@@ -521,7 +519,7 @@ export function Documentation(p: NewProps) {
         <div className="font-serif" style={{ fontSize: 17, lineHeight: 1.15, marginTop: 14, whiteSpace: "nowrap" }}>Merchant Category Code</div>
         <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.3, marginTop: 4, opacity: 0.9 }}>CDE C18: sorts spending into travel, dining and household.</div>
       </div>
-      <span className="font-serif" style={{ position: "absolute", left: X0 + tw, width: ag, top: y1 + ch / 2 - 22, fontSize: 40, lineHeight: "44px", textAlign: "center", color: T.orange, fontWeight: 700, opacity: on ? 1 : 0, transition: "opacity .4s .1s" }}>→</span>
+      <span className="font-serif" style={{ position: "absolute", left: X0 + tw, width: ag, top: y1 + ch / 2 - 22, fontSize: 40, lineHeight: "44px", textAlign: "center", color: T.orange, fontWeight: 700 }}>→</span>
 
       {/* 1 · business glossary: what it means */}
       <Card tone="white" style={cardStyle(0)}>
@@ -571,7 +569,7 @@ export function Documentation(p: NewProps) {
       {/* lifecycle */}
       <Label style={{ position: "absolute", left: X0, top: ly }}>Proposed lifecycle controls</Label>
       {LIFE.map(([ic, h, k, t], i) => (
-        <div key={h} style={{ ...abs(X0 + i * (lw + 6), ly + 22, lw), ...fade(i, 0.9) }}>
+        <div key={h} style={abs(X0 + i * (lw + 6), ly + 22, lw)}>
           <div className={sans} style={{ background: i === 5 ? T.ink : T.orange, color: T.white, fontWeight: 700, fontSize: 14.5, height: 38, display: "flex", alignItems: "center", gap: 8, paddingLeft: 10, boxSizing: "border-box", borderRadius: 4, clipPath: "polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%)" }}>
             <Icon kind={ic} size={26} dark />
             {h}
