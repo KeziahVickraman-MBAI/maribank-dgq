@@ -452,21 +452,36 @@ export function AppendixSlide({ slide, deck, nav, extra = [] }: { slide: DeckSli
           title={Number.isFinite(r.web) ? `Go to slide ${r.web}` : undefined}
           style={{ all: "unset", position: "absolute", left: 640, top: top + i * rowH, width: 576, height: rowH, borderBottom: `1px solid ${C.rule}`, cursor: nav.go ? "pointer" : "default" }}
         >
-          <span className="font-serif" style={compact ? abs(0, rowH / 2 - 13, { fontSize: 24, lineHeight: 1, fontWeight: 300, color: C.orange }) : abs(0, rowH / 2 - 22, { fontSize: 36, lineHeight: 1, fontWeight: 300, color: C.orange })}>
-            {r.letter}
-          </span>
-          <span className="font-serif" style={compact ? abs(48, rowH / 2 - 10, { fontSize: 16, lineHeight: 1.1, color: C.ink, whiteSpace: "nowrap" }) : abs(80, rowH / 2 - (r.topic ? 22 : 12), { fontSize: 21, lineHeight: 1.1, color: C.ink, whiteSpace: "nowrap" })}>
-            {r.name}
-          </span>
-          {r.topic && !compact && (
-            <span className="font-sans" style={abs(80, rowH / 2 + 4, { fontSize: 13.5, fontWeight: 600, color: C.deep, whiteSpace: "nowrap" })}>
-              {r.topic}
+          {compact ? (
+            // one line per row: letter, name and slide number centred on one line in the row
+            <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center" }}>
+              <span style={{ display: "flex", alignItems: "center", width: "100%" }}>
+                <span className="font-serif" style={{ width: 48, flexShrink: 0, fontSize: 20, lineHeight: 1, fontWeight: 300, color: C.orange }}>{r.letter}</span>
+                <span className="font-serif" style={{ flex: 1, fontSize: 16, lineHeight: 1, color: C.ink, whiteSpace: "nowrap" }}>{r.name}</span>
+                {Number.isFinite(r.web) && (
+                  <span className="font-sans" style={{ fontSize: 14, lineHeight: 1, fontWeight: 700, color: C.ink, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap", position: "relative", top: 1 }}>Slide {r.web}</span>
+                )}
+              </span>
             </span>
-          )}
-          {Number.isFinite(r.web) && (
-            <span className="font-sans" style={abs(456, rowH / 2 - (compact ? 9 : 11), { width: 120, textAlign: "right", fontSize: compact ? 14 : 16, fontWeight: 700, color: C.ink })}>
-              Slide {r.web}
-            </span>
+          ) : (
+            <>
+              <span className="font-serif" style={abs(0, rowH / 2 - 22, { fontSize: 36, lineHeight: 1, fontWeight: 300, color: C.orange })}>
+                {r.letter}
+              </span>
+              <span className="font-serif" style={abs(80, rowH / 2 - (r.topic ? 22 : 12), { fontSize: 21, lineHeight: 1.1, color: C.ink, whiteSpace: "nowrap" })}>
+                {r.name}
+              </span>
+              {r.topic && (
+                <span className="font-sans" style={abs(80, rowH / 2 + 4, { fontSize: 13.5, fontWeight: 600, color: C.deep, whiteSpace: "nowrap" })}>
+                  {r.topic}
+                </span>
+              )}
+              {Number.isFinite(r.web) && (
+                <span className="font-sans" style={abs(456, rowH / 2 - 11, { width: 120, textAlign: "right", fontSize: 16, fontWeight: 700, color: C.ink, fontVariantNumeric: "tabular-nums" })}>
+                  Slide {r.web}
+                </span>
+              )}
+            </>
           )}
         </button>
       ))}

@@ -49,7 +49,7 @@ export function BackChip({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="font-sans"
+      className="font-sans no-print"
       style={{ all: "unset", cursor: "pointer", position: "absolute", right: 57.6, top: 30, zIndex: 30, boxSizing: "border-box", fontSize: 12, fontWeight: 700, lineHeight: "22px", padding: "0 12px", borderRadius: 999, border: `1.5px solid ${ORANGE}`, color: DEEP, background: "#fff", whiteSpace: "nowrap" }}
     >
       ← Back to the presentation

@@ -8,7 +8,7 @@
 import type { ReactNode } from "react";
 import { ArrowLeftRight, Building2, CreditCard, Database, Lock, PieChart, PiggyBank, Plane, Share2, ShoppingCart, Sparkles, Target, TrendingUp, Users, Wrench, type LucideIcon } from "lucide-react";
 import { useDeckNav } from "@/components/deck/Journey";
-import { Frame, Label, T, X0, CW, abs, type NewProps } from "./ui";
+import { Frame, T, X0, CW, abs, type NewProps } from "./ui";
 import { TOP } from "./ReportUI";
 
 const sans = "font-sans";
@@ -17,12 +17,11 @@ const RIGHT = X0 + CW;
 const FLOW = "#B3A69B"; // ordinary connector colour
 const px = Math.round;
 
-/** A column heading with an orange rule underneath. */
-function Head({ x, y, w, children, right }: { x: number; y: number; w: number; children: ReactNode; right?: ReactNode }) {
+/** A column heading, centred over its column, with an orange rule underneath. */
+function Head({ x, y, w, children }: { x: number; y: number; w: number; children: ReactNode }) {
   return (
-    <div className={sans} style={{ ...abs(x, y, w, 26), borderBottom: `2px solid ${T.orange}`, display: "flex", alignItems: "center", gap: 10, boxSizing: "border-box" }}>
+    <div className={sans} style={{ ...abs(x, y, w, 26), borderBottom: `2px solid ${T.orange}`, display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box" }}>
       <span style={{ fontSize: 16, fontWeight: 700, color: T.ink, whiteSpace: "nowrap" }}>{children}</span>
-      {right ? <span style={{ marginLeft: "auto" }}>{right}</span> : null}
     </div>
   );
 }
@@ -137,7 +136,7 @@ export function S07(p: NewProps) {
 
       {/* two foundation layers beneath every step: the label sits in step 1's column, the items share the rest */}
       {[
-        { label: "Data controls throughout", bg: "#FFF3EA", items: CONTROLS.map((c) => ({ key: c.name, name: c.name, id: c.id })) },
+        { label: "Data Controls", bg: "#FFF3EA", items: CONTROLS.map((c) => ({ key: c.name, name: c.name, id: c.id })) },
         { label: "Data governance throughout", bg: T.cream, items: GOVERN.map((gv) => ({ key: gv.name, name: gv.name, id: gv.id })) },
       ].map((layer, r) => {
         const y = ly + r * (lh + lg);
@@ -269,7 +268,7 @@ export function S08(p: NewProps) {
       <Head x={X0} y={hy} w={ow}>Business objectives</Head>
       <Head x={xd} y={hy} w={dw}>Meet Daniel</Head>
       <Head x={xq} y={hy} w={rw}>Six business questions → the data each needs</Head>
-      <Head x={xi} y={hy} w={iw} right={<Label color={T.muted}>Deliverable</Label>}>Data inventory</Head>
+      <Head x={xi} y={hy} w={iw}>Data inventory</Head>
 
       {/* one path, left to right: objectives → Daniel → questions → inventory */}
       <Arrows color={T.orange} items={[{ x1: X0 + ow + 6, x2: xd - 6, y: mid }, { x1: xd + dw + 6, x2: xq - 6, y: mid }, { x1: xq + rw + 6, x2: xi - 6, y: mid }]} />

@@ -166,10 +166,10 @@ function Lever({ x, y, w, h, lever, tone }: { x: number; y: number; w: number; h
         ))}
       </div>
       {/* what it is worth */}
-      <div style={{ position: "absolute", left: 22, right: 22, bottom: 14, display: "flex", alignItems: "center", gap: 10, paddingTop: 11, borderTop: `1px solid ${tone === "orange" ? "#FFD9C4" : LINE}` }}>
-        <span style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: MUTED }}>Financial value</span>
-        <ArrowRight size={16} strokeWidth={2.25} color={tone === "orange" ? ORANGE : INK} />
-        <span style={{ fontSize: 16.5, fontWeight: 700, color: tone === "orange" ? DEEP : INK }}>{lever.value}</span>
+      <div style={{ position: "absolute", left: 22, right: 22, bottom: 14, display: "flex", alignItems: "baseline", gap: 10, paddingTop: 11, borderTop: `1px solid ${tone === "orange" ? "#FFD9C4" : LINE}` }}>
+        <span style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: MUTED, lineHeight: 1 }}>Financial value</span>
+        <ArrowRight size={16} strokeWidth={2.25} color={tone === "orange" ? ORANGE : INK} style={{ flexShrink: 0, position: "relative", top: 3 }} />
+        <span style={{ fontSize: 16.5, fontWeight: 700, lineHeight: 1, color: tone === "orange" ? DEEP : INK }}>{lever.value}</span>
       </div>
     </div>
   );

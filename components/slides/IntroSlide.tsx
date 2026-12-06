@@ -11,7 +11,7 @@ import { C, Footer, Frame, abs, bySize, run0, shapes, textOf } from "./Covers";
 
 /** Wording that is on this slide only (not in the .pptx). */
 const INTRO = {
-  title: "MariBank’s business model and objectives are a natural fit for data-driven hyperpersonalisation",
+  title: "MariBank’s business model and objectives are a natural fit for data-driven initiatives",
   facts: [
     { icon: "link", text: "Digital bank under Sea Group, with ecosystem ties to Shopee, Garena and Monee." },
     { icon: "smile", text: "Focused on simple, accessible and rewarding financial services products." },

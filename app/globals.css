@@ -101,6 +101,8 @@ body {
   .deck-slide:last-child { break-after: auto; page-break-after: auto; }
   .deck-el[data-hidden] { opacity: 1 !important; }
   .deck-toolbar, .deck-notes, .deck-toast, .deck-band { display: none !important; }
+  /* on-screen controls that do nothing in a PDF: the appendix Back chip and the rules filter */
+  .no-print { display: none !important; }
   /* Chrome's PDF output can clip a scaled phone part-way down: in print, size it with zoom instead of a transform */
   [data-phone] { transform: none !important; zoom: var(--phone-scale, 1); }
   /* a scrolling list (the "All 33 rules" appendix) prints whole: rows get shorter and the text smaller so all of

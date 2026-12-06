@@ -208,7 +208,8 @@ export function AppRules(p: NewProps) {
   );
   return (
     <Frame p={p}>
-      <div className="font-sans" style={{ ...abs(X0, 122, CW, 28), display: "flex", alignItems: "center", gap: 10, fontSize: 13 }}>
+      {/* the filter and its "click a heading" hint only work on screen, so they do not print */}
+      <div className="font-sans no-print" style={{ ...abs(X0, 122, CW, 28), display: "flex", alignItems: "center", gap: 10, fontSize: 13 }}>
         <label style={{ fontWeight: 700 }}>
           CDE group{" "}
           <select value={group} onChange={(e) => setGroup(e.target.value)} style={{ font: "inherit", padding: "3px 8px", borderRadius: 8, border: `1px solid ${T.line}`, background: T.white }}>
