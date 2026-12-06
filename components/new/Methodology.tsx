@@ -84,6 +84,7 @@ export function MethodSteps(p: NewProps) {
             <div style={{ marginTop: "auto", paddingTop: 8, borderTop: `1px solid ${dq ? "#FFD2B8" : T.line}` }}>
               <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.muted }}>Deliverable</div>
               <div style={{ marginTop: 2, fontSize: 13.5, fontWeight: 700, color: T.deep, lineHeight: 1.2 }}>{s.out}</div>
+              <div style={{ marginTop: 3, fontSize: 12, color: T.muted }}>{s.n < 7 ? `→ input to step ${s.n + 1}` : "→ governance"}</div>
             </div>
           </div>
         );
@@ -115,7 +116,7 @@ export function MethodSteps(p: NewProps) {
       <div className={sans} style={{ ...abs(X0, dy, CW, 44), borderRadius: 10, background: T.cream, boxSizing: "border-box", padding: "0 16px", display: "flex", alignItems: "center", gap: 14, fontSize: 13.5, lineHeight: 1.3 }}>
         <Label style={{ whiteSpace: "nowrap" }}>Running example</Label>
         <span>
-          <b>Daniel</b>, a Mari Savings customer with no credit card, pays an airline in JPY with his Mari Debit Card (MCC 4511). Each step asks what his no-FX-fee Mari Credit Card offer needs from the data.
+          The <b>Next Best Action (NBA) engine</b> is the AI that chooses each customer’s most relevant offer. <b>Daniel</b>, a Mari Savings customer with no credit card, pays an airline in JPY by debit card: could it invite him to the no-FX-fee Mari Credit Card?
         </span>
       </div>
     </Frame>

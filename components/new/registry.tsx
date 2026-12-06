@@ -1,25 +1,28 @@
 import { AppArchitecture, AppCosts, AppLineage, AppLineageA2, AppLineageA3, AppRefData, AppRegister, AppRemediation, AppRemediationAmber, AppRules, AppScoring, AppShopee } from "./Appendix";
 import { DataSources, WhichData } from "./Foundation";
 import { HowDataFlows } from "./Flow";
-import { Architecture, Cdes, Documentation, Gaps, GapsDetail, Inventory, RefData, Requirements } from "./Report";
+import { Documentation, GapsDetail, Inventory, RefData, Requirements } from "./Report";
 import { Controls, DqMethod } from "./ReportDQ";
 import { HowWeTest, WhatTestShowed } from "./Quality";
 import { Answer, Classify, Culture, GlossaryDict, HaveGap, Policies, Remediate } from "./Story";
-import { GovLead, GovOwners, GovRoles } from "./Governance";
+import { GovOwners, GovRoles } from "./Governance";
 import { Rollout } from "./Closing";
-import { AppRootCauses, FixPrevent, Pitfalls, RootCauses } from "./Pitfalls";
-import { OwnersLines, ReqDomains } from "./Flow2";
+import { AppRootCauses, Pitfalls } from "./Pitfalls";
 import { DanielSlide } from "@/components/slides/DanielSlide";
-import { DqDashboard, DqLifecycle, MethodSteps, PolicyCulture, ValueBack } from "./Methodology";
+import { S07, S08, S09 } from "./V1";
+import { S10, S11 } from "./V2";
+import { S12, S13 } from "./V3";
+import { S14, S15, S16 } from "./V4";
+import { S17, S18, S19, S20 } from "./V5";
 import type { NewProps } from "./ui";
 import type { ReactElement } from "react";
 
 /** NEW slide id (data/slideOrder.ts) -> its component. new-04 (overview copy) and new-12..14 (component copies) are drawn by DeckApp. */
 export const NEW_COMPONENTS: Record<string, (p: NewProps) => ReactElement> = {
-  "new-reqdom": ReqDomains,
-  "new-docs": Documentation,
-  "new-test": DqLifecycle,
-  "new-owners-lines": OwnersLines,
+  "new-reqdom": S08,
+  "new-docs": S11,
+  "new-test": S13,
+  "new-owners-lines": S18,
   "new-policies": Policies,
   "new-app-inventory": Inventory,
   "new-app-req": Requirements,
@@ -27,31 +30,31 @@ export const NEW_COMPONENTS: Record<string, (p: NewProps) => ReactElement> = {
   "new-app-controls": Controls,
   "new-app-pitfalls": Pitfalls,
   "new-08b": DataSources,
-  "new-approach": MethodSteps,
+  "new-approach": S07,
   "new-req": Requirements,
   "new-inventory": Inventory,
-  "new-gaps": Gaps,
-  "new-cde": Cdes,
+  "new-gaps": S09,
+  "new-cde": S10,
   "new-app-docs": Documentation,
   "new-app-gaps": GapsDetail,
   "new-app-crd": RefData,
-  "new-arch": Architecture,
+  "new-arch": S12,
   "new-dqmethod": DqMethod,
   "new-controls": Controls,
-  "new-results": DqDashboard,
+  "new-results": S14,
   "new-pitfalls": Pitfalls,
-  "new-rootcause": RootCauses,
-  "new-fix": FixPrevent,
+  "new-rootcause": S15,
+  "new-fix": S16,
   "new-app-rootcauses": AppRootCauses,
   "new-daniel": DanielSlide,
   "new-have-gap": HaveGap,
   "new-rollout": Rollout,
-  "new-conclusion": ValueBack,
-  "new-policy-culture": PolicyCulture,
+  "new-conclusion": S20,
+  "new-policy-culture": S19,
   "new-glossary": GlossaryDict,
   "new-app-policies": Policies,
   "new-culture": Culture,
-  "new-gov-lead": GovLead,
+  "new-gov-lead": S17,
   "new-gov-owners": GovOwners,
   "new-gov-roles": GovRoles,
   "new-classify": Classify,

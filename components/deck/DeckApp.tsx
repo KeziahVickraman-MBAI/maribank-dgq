@@ -608,12 +608,12 @@ export function DeckApp() {
     const row = (a: string, b: string, title: string, sub: string): AgendaRow => ({ from: nOf(a), to: nOf(b), title, sub });
     return [
       row("p3", "p3", "Introduction to MariBank", "Value proposition, objectives and scope"),
-      row("new-04", "new-04", "Our innovation", "Three components and our data journey"),
+      row("new-04", "new-04", "Our innovation", "Three hyperpersonalisation use cases"),
       row("p6", "p7", "Data strategy and financial value", "Current to target state, and what it is worth"),
       row("new-approach", "new-approach", "Our data management approach", "Seven steps under three questions"),
-      row("new-reqdom", "new-arch", "What data do I need?", "Requirements, gaps, CDEs, architecture"),
-      row("new-test", "new-fix", "Is it good enough?", "DQ lifecycle, dashboard, root causes, fixes"),
-      row("new-gov-lead", "new-policy-culture", "How do I control it, and who performs the controls?", "Data office, ownership, policies, culture"),
+      row("new-reqdom", "new-arch", "What data do we need, and how do we prepare it?", "Requirements, gaps, CDEs, documentation and architecture"),
+      row("new-test", "new-fix", "How do we ensure the data is fit for purpose?", "DQ lifecycle, dashboard, root causes, fixes"),
+      row("new-gov-lead", "new-policy-culture", "How do we control the data, and who is responsible?", "Data office, ownership, policies, culture"),
       row("new-conclusion", "new-conclusion", "Conclusion", "Back to the use cases and their value"),
     ].filter((r) => Number.isFinite(r.from));
   }, [SLIDES]);

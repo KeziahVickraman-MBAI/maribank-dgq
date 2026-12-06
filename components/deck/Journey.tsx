@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext } from "react";
+import { createContext, useContext, useState } from "react";
 import type { Chip } from "@/data/journey";
 
 /** Navigation by slide id, provided by DeckApp. `via` records where a chip was clicked from, for the Back chip. */
@@ -10,21 +10,35 @@ export const useDeckNav = () => useContext(DeckNav);
 const ORANGE = "#FF6100";
 const DEEP = "#C74400";
 
-/** "See more →" chips, bottom right: small, orange outline. */
+/** One "See more" button, bottom right: a single link opens directly; several open a short list of appendix slides. */
 export function SeeMore({ chips, go }: { chips: Chip[]; go: (id: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const btn = { all: "unset", cursor: "pointer", boxSizing: "border-box", fontSize: 12, fontWeight: 600, lineHeight: "20px", padding: "0 10px", borderRadius: 999, border: `1px solid #FFD2B8`, color: DEEP, background: "#fff", whiteSpace: "nowrap" } as const;
+  const single = chips.length === 1;
   return (
-    <div style={{ position: "absolute", right: 57.6, top: 650, display: "flex", gap: 8, zIndex: 30 }}>
-      {chips.map((c) => (
-        <button
-          key={c.id + c.label}
-          type="button"
-          onClick={() => go(c.id)}
-          className="font-sans"
-          style={{ all: "unset", cursor: "pointer", boxSizing: "border-box", fontSize: 12, fontWeight: 600, lineHeight: "20px", padding: "0 10px", borderRadius: 999, border: `1.5px solid ${ORANGE}`, color: DEEP, background: "#fff", whiteSpace: "nowrap" }}
-        >
-          See more → {c.label}
-        </button>
-      ))}
+    <div data-seemore style={{ position: "absolute", right: 57.6, top: 650, zIndex: 30 }}>
+      {open && !single && (
+        <div className="font-sans" style={{ position: "absolute", right: 0, bottom: 26, minWidth: 220, background: "#fff", border: "1px solid #EADFD6", borderRadius: 10, boxShadow: "0 8px 24px rgba(43,36,32,0.14)", padding: 6 }}>
+          {chips.map((c) => (
+            <button
+              key={c.id + c.label}
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                go(c.id);
+              }}
+              style={{ all: "unset", cursor: "pointer", display: "block", boxSizing: "border-box", width: "100%", padding: "6px 10px", borderRadius: 6, fontSize: 13, color: "#2B2420", whiteSpace: "nowrap" }}
+              onMouseEnter={(e) => (e.currentTarget.style.background = "#FFF4EC")}
+              onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
+            >
+              {c.label} <span style={{ color: ORANGE }}>→</span>
+            </button>
+          ))}
+        </div>
+      )}
+      <button type="button" className="font-sans" style={btn} onClick={() => (single ? go(chips[0].id) : setOpen((v) => !v))}>
+        {single ? `See more → ${chips[0].label}` : `See more in the appendix (${chips.length}) ${open ? "▾" : "▴"}`}
+      </button>
     </div>
   );
 }

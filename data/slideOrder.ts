@@ -72,39 +72,48 @@ export const ORDER: OrderEntry[] = [
   // REMOVED (appendix trim): { id: "s-ecosystem", status: "old", kind: "scene", slug: "ecosystem", after: 19 }, // ecosystem bank: slide 3 covers it; its title clashed with the data strategy slide
   // REMOVED (appendix trim): { id: "s-business-model", status: "old", kind: "scene", slug: "business-model", after: 19 }, // business model: slide 3 covers it; product rates not in the report
   // REMOVED (appendix trim): { id: "p5", status: "old", kind: "pptx", n: 5, appendix: true }, // old data journey: lists sections that no longer exist
+  // appendix pages follow the presentation: each group sits in the order of the slide that first links to it (data/journey.ts).
+  // `after: 19` (the divider) counts them in the appendix, so the divider's RACI row (PowerPoint slide 25) resolves to that slide alone
+  // valuation slide (6)
   { id: "s-valuation", status: "old", kind: "scene", slug: "valuation", after: 19 }, // D: valuation workings, linked from the valuation slide
+  // slide 8, requirements
+  { id: "new-app-inventory", status: "new", kind: "new", after: 19, appendix: true }, // full data inventory with golden sources (Table 2)
+  { id: "new-app-req", status: "new", kind: "new", after: 19, appendix: true }, // requirements table with the impact of poor data quality (Table 1)
+  // slide 9, gaps and acquisition
+  { id: "new-app-gaps", status: "new", kind: "new", after: 19, appendix: true }, // the full gap assessment (report Table 3, Appendix E)
+  { id: "new-app-shopee", status: "new", kind: "new", after: 19, appendix: true, replaces: ["p26"] },
+  // slide 10, CDEs
+  { id: "new-app-register", status: "new", kind: "new", after: 19, appendix: true, replaces: ["p22"] },
+  { id: "new-app-scoring", status: "new", kind: "new", after: 19, appendix: true },
+  { id: "new-app-crd", status: "new", kind: "new", after: 19, appendix: true }, // the four reference tables RD01 to RD04, moved from section 04
+  { id: "new-app-refdata", status: "new", kind: "new", after: 19, appendix: true },
+  // slide 12, architecture
+  { id: "new-app-architecture", status: "new", kind: "new", after: 19, appendix: true }, // the five-layer view, moved off new-09
+  { id: "new-app-lineage", status: "new", kind: "new", after: 19, appendix: true },
+  { id: "new-app-lineage-a2", status: "new", kind: "new", after: 19, appendix: true },
+  { id: "new-app-lineage-a3", status: "new", kind: "new", after: 19, appendix: true },
+  // slide 13, DQ lifecycle
+  { id: "new-app-method", status: "new", kind: "new", after: 19, appendix: true }, // one rule (consent timing) through the six steps
+  { id: "new-app-controls", status: "new", kind: "new", after: 19, appendix: true }, // opt-out worked example: control vs threshold
+  { id: "new-app-rules", status: "new", kind: "new", after: 19, appendix: true, replaces: ["p23"] },
+  // slide 14, monitoring
+  { id: "new-app-pitfalls", status: "new", kind: "new", after: 19, appendix: true }, // the five pitfall cards
+  // slide 15, root causes
+  { id: "new-app-rootcauses", status: "new", kind: "new", after: 19, appendix: true }, // root causes of all 12 red and amber rules (report Appendix J)
+  // slide 16, remediation
+  { id: "new-app-remediation", status: "new", kind: "new", after: 19, appendix: true, replaces: ["p21"] },
+  { id: "new-app-remediation-amber", status: "new", kind: "new", after: 19, appendix: true },
+  // slide 18, ownership
+  { id: "p25", status: "old", kind: "pptx", n: 25 }, // governance RACI
   // PARKED: { id: "p20", status: "old", kind: "pptx", n: 20 }, // four failure scenarios (old figures), superseded by the findings and root-cause slides
   // PARKED: { id: "p21", status: "old", kind: "pptx", n: 21 }, // old controls and remediation, superseded by the fix slide and the remediation appendix
   // PARKED: { id: "p22", status: "old", kind: "pptx", n: 22 }, // CDE register of ten elements (the 24-CDE register replaces it)
   // PARKED: { id: "p23", status: "old", kind: "pptx", n: 23 }, // all 14 data quality rules (the 33-rule appendix replaces it)
   // CUT: { id: "p24", status: "old", kind: "pptx", n: 24 }, // "Financial assumptions behind the S$2.8m a year": old figures with no basis
-  { id: "p25", status: "old", kind: "pptx", n: 25 }, // governance RACI
   // REMOVED (appendix trim): { id: "p26", status: "old", kind: "pptx", n: 26 }, // Shopee data sharing checklist: repeats the Shopee design rules (new-app-shopee)
-  // full versions of the slides merged in the main flow. `after: 25` (the RACI slide, the last PowerPoint appendix slide still in the deck)
-  // keeps the appendix divider from listing a removed PowerPoint slide in their place
-  { id: "new-app-inventory", status: "new", kind: "new", after: 25, appendix: true }, // full data inventory with golden sources (Table 2)
-  { id: "new-app-req", status: "new", kind: "new", after: 25, appendix: true }, // requirements table with the impact of poor data quality (Table 1)
-  { id: "new-app-method", status: "new", kind: "new", after: 25, appendix: true }, // one rule (consent timing) through the six steps
-  { id: "new-app-controls", status: "new", kind: "new", after: 25, appendix: true }, // opt-out worked example: control vs threshold
-  { id: "new-app-pitfalls", status: "new", kind: "new", after: 25, appendix: true }, // the five pitfall cards
-  // ---- NEW appendix slides (lettered after the existing ones) -------------------------------------------------
-  { id: "new-app-register", status: "new", kind: "new", after: 25, appendix: true, replaces: ["p22"] },
-  { id: "new-app-scoring", status: "new", kind: "new", after: 25, appendix: true },
-  { id: "new-app-lineage", status: "new", kind: "new", after: 25, appendix: true },
-  { id: "new-app-lineage-a2", status: "new", kind: "new", after: 25, appendix: true },
-  { id: "new-app-lineage-a3", status: "new", kind: "new", after: 25, appendix: true },
-  { id: "new-app-architecture", status: "new", kind: "new", after: 25, appendix: true }, // the five-layer view, moved off new-09
-  { id: "new-app-rules", status: "new", kind: "new", after: 25, appendix: true, replaces: ["p23"] },
   // PARKED: { id: "new-app-costs" } // S$ estimates are not in the final report, which says financial scale needs controlled measurement
-  { id: "new-app-rootcauses", status: "new", kind: "new", after: 25, appendix: true }, // root causes of all 12 red and amber rules (report Appendix J)
-  { id: "new-app-remediation", status: "new", kind: "new", after: 25, appendix: true, replaces: ["p21"] },
-  { id: "new-app-remediation-amber", status: "new", kind: "new", after: 25, appendix: true },
   // MOVED to the main flow (new-policies): the eight policy areas
-  { id: "new-app-gaps", status: "new", kind: "new", after: 25, appendix: true }, // the full gap assessment (report Table 3, Appendix E)
   // MOVED to the main flow (new-docs): glossary, dictionary, register and lifecycle
-  { id: "new-app-crd", status: "new", kind: "new", after: 25, appendix: true }, // the four reference tables RD01 to RD04, moved from section 04
-  { id: "new-app-refdata", status: "new", kind: "new", after: 25, appendix: true },
-  { id: "new-app-shopee", status: "new", kind: "new", after: 25, appendix: true, replaces: ["p26"] },
   // the three components, moved here from sections 06 to 08: each demo (unchanged) then its summary slide (CDE-aligned copy)
   // REMOVED (appendix trim): { id: "s-cross-sell", status: "old", kind: "scene", slug: "cross-sell", after: 26 }, // cross-sell demo: mockup already on the innovation slide; owner clashed with governance
   // REMOVED (appendix trim): { id: "new-12", status: "new", kind: "clone", src: 12, after: 26, appendix: true, replaces: ["p12"] }, // cross-sell summary: nothing links to it; owner clashed with governance
