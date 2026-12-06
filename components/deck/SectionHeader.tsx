@@ -33,10 +33,11 @@ export function titleCase(text: string): string {
     .join("");
 }
 
-export function SectionHeader({ num, label }: { num?: string; label: string }) {
+export function SectionHeader({ num, label, concept }: { num?: string; label: string; concept?: string }) {
   return (
+    <>
     <div
-      style={{ position: "absolute", left: 0.6 * IN, top: 0.32 * IN, width: 9 * IN, height: 0.36 * IN, display: "flex", alignItems: "center", color: HEADER_ORANGE, lineHeight: 1.2 }}
+      style={{ position: "absolute", left: 0.6 * IN, top: (concept ? 0.32 * IN - 11 : 0.32 * IN), width: 9 * IN, height: 0.36 * IN, display: "flex", alignItems: "center", color: HEADER_ORANGE, lineHeight: 1.2 }}
     >
       <div style={{ display: "flex", alignItems: "baseline", gap: 12, whiteSpace: "pre" }}>
         {num && (
@@ -49,5 +50,11 @@ export function SectionHeader({ num, label }: { num?: string; label: string }) {
         </span>
       </div>
     </div>
+    {concept && (
+      <div className="font-sans" style={{ position: "absolute", left: 0.6 * IN, top: 0.32 * IN + 21, width: 11 * IN, fontSize: 12.5, fontWeight: 500, lineHeight: 1.2, color: "#6F665F", whiteSpace: "nowrap" }}>
+        {concept}
+      </div>
+    )}
+    </>
   );
 }

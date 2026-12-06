@@ -8,6 +8,7 @@ import { Answer, Classify, Culture, GlossaryDict, HaveGap, Policies, Remediate }
 import { GovLead, GovOwners, GovRoles } from "./Governance";
 import { Conclusion, Rollout } from "./Closing";
 import { AppRootCauses, FixPrevent, Pitfalls, RootCauses } from "./Pitfalls";
+import { CoverageMap, JourneyApproach, PitfallsRoot, Profiling, ReqDomains, RulesThresholds, Stakeholders, ThreeLines } from "./Course";
 import { DanielSlide } from "@/components/slides/DanielSlide";
 import type { NewProps } from "./ui";
 import type { ReactElement } from "react";
@@ -15,7 +16,19 @@ import type { ReactElement } from "react";
 /** NEW slide id (data/slideOrder.ts) -> its component. new-04 (overview copy) and new-12..14 (component copies) are drawn by DeckApp. */
 export const NEW_COMPONENTS: Record<string, (p: NewProps) => ReactElement> = {
   "new-08b": DataSources,
-  "new-approach": Approach,
+  "new-approach": JourneyApproach,
+  "new-reqdom": ReqDomains,
+  "new-rules": RulesThresholds,
+  "new-issues": PitfallsRoot,
+  "new-map": CoverageMap,
+  "new-owners-roles": Stakeholders,
+  "new-lines": ThreeLines,
+  "new-app-inventory": Inventory,
+  "new-app-req": Requirements,
+  "new-app-method": DqMethod,
+  "new-app-controls": Controls,
+  "new-app-pitfalls": Pitfalls,
+  "new-app-walkback": RootCauses,
   "new-req": Requirements,
   "new-inventory": Inventory,
   "new-gaps": Gaps,
@@ -24,7 +37,7 @@ export const NEW_COMPONENTS: Record<string, (p: NewProps) => ReactElement> = {
   "new-app-gaps": GapsDetail,
   "new-app-crd": RefData,
   "new-arch": Architecture,
-  "new-dqmethod": DqMethod,
+  "new-dqmethod": Profiling,
   "new-controls": Controls,
   "new-results": Results,
   "new-pitfalls": Pitfalls,

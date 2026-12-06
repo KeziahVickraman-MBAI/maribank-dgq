@@ -610,12 +610,14 @@ export function DeckApp() {
       row("p3", "p3", "Introduction to MariBank", "Value proposition, objectives and scope"),
       row("new-04", "new-04", "Our innovation", "Three components and our data journey"),
       row("p6", "p7", "Data strategy and financial value", "Current to target state, and what it is worth"),
-      row("new-approach", "new-approach", "Our data management approach", "Three questions, and our running example, Daniel"),
-      row("new-req", "new-arch", "What data do I need?", "Requirements, inventory, gaps, CDEs, architecture"),
-      row("new-dqmethod", "new-results", "Is it good enough?", "Method, thresholds, results"),
-      row("new-pitfalls", "new-fix", "Remediation and prevention", "Pitfalls, root causes, fixes and controls"),
-      row("new-culture", "new-gov-roles", "Data governance and stakeholder responsibilities", "Culture, governance, owners, lines of defence"),
-      row("new-rollout", "new-conclusion", "Implementation and conclusion", "Rollout, recommendation"),
+      row("new-approach", "new-approach", "Our data management approach", "The data journey, governed throughout"),
+      row("new-reqdom", "new-gaps", "Data requirements and gap assessment", "What data do I need? Requirements, domains, gaps"),
+      row("new-cde", "new-app-docs", "Critical data identification and documentation", "CDEs, definitions and lifecycle"),
+      row("new-arch", "new-arch", "Data architecture, flow and lineage", "Five layers, two control gates"),
+      row("new-dqmethod", "new-rules", "Data quality assessment", "Is it good enough? Profiling, rules, thresholds"),
+      row("new-issues", "new-fix", "Pitfalls, root causes and remediation", "Issues by consequence, causes, fixes"),
+      row("new-map", "new-lines", "Policies, data culture and governance", "How do I control it? Who performs the controls?"),
+      row("new-rollout", "new-conclusion", "Conclusion and critical evaluation", "Roadmap, management decisions, recommendation"),
     ].filter((r) => Number.isFinite(r.from));
   }, [SLIDES]);
   const introLinks = useMemo(() => introLinksIn(SLIDES), [SLIDES]);
@@ -631,7 +633,7 @@ export function DeckApp() {
     if (s.newId && NEW_COMPONENTS[s.newId]) {
       const Slide = NEW_COMPONENTS[s.newId];
       const meta = NEW_META[s.newId];
-      return <Slide key={i === cur ? `live-${visit}-${runN}` : "idle"} n={s.n} num={s.appendix ? appendixLetterAt(SLIDES, i) : meta.num} label={meta.label} title={meta.title} step={i === cur ? inner : (s.steps ?? 0)} run={runN} active={i === cur} setStep={setInner} />;
+      return <Slide key={i === cur ? `live-${visit}-${runN}` : "idle"} n={s.n} num={s.appendix ? appendixLetterAt(SLIDES, i) : meta.num} label={meta.label} concept={s.appendix ? undefined : meta.concept} title={meta.title} step={i === cur ? inner : (s.steps ?? 0)} run={runN} active={i === cur} setStep={setInner} />;
     }
     if (s.orig === COVER.strategy) return <StrategySlide slide={s} />;
     if (s.orig === COVER.value) return <ValueSlide slide={s} workings={workings} go={nav.go} />;

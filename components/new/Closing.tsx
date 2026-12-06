@@ -23,39 +23,60 @@ const CRITERIA: [string, string][] = [
   ["AI", "Human oversight working, with no fairness finding from the second line."],
 ];
 
+const DECISIONS: [string, string][] = [
+  ["Fund Phase 1", "before any model is built: the foundations come first."],
+  ["Give the Head of Data the mandate", "and a lean Data Management Office to use it."],
+  ["Appoint owners for the 24 CDEs", "each with one named accountable owner."],
+  ["Agree the success criteria", "before scaling, so the pilot has a pass mark."],
+];
+
 export function Rollout(p: NewProps) {
   const gap = 34;
   const w = (CW - 3 * gap) / 4;
-  const y0 = TOP + 22;
-  const ph = 206;
-  const cy = y0 + ph + 44;
-  const cg = 14;
-  const cw = (CW - 2 * cg) / 3;
+  const y0 = TOP + 6;
+  const ph = 168;
+  const by = y0 + ph + 16;
+  const lw = 640;
+  const rx = X0 + lw + 20;
+  const rw = CW - lw - 20;
+  const dg = 10;
+  const dw = (lw - dg) / 2;
   return (
     <Frame p={p}>
       {PHASES.map((ph_, i) => (
         <div key={ph_.n}>
           <div style={{ ...abs(X0 + i * (w + gap), y0, w, ph), borderRadius: 12, overflow: "hidden", border: `1px solid ${T.line}`, background: T.cream, display: "flex", flexDirection: "column", boxSizing: "border-box" }}>
-            <div style={{ padding: "14px 16px 0", flex: 1 }}>
+            <div style={{ padding: "10px 16px 0", flex: 1 }}>
               <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: T.deep }}>{ph_.n}</div>
-              <div className="font-serif" style={{ fontSize: 24, lineHeight: 1.1, marginTop: 4 }}>{ph_.name}</div>
-              <div className={sans} style={{ fontSize: 14, lineHeight: 1.35, marginTop: 8 }}>{ph_.text}</div>
+              <div className="font-serif" style={{ fontSize: 22, lineHeight: 1.1, marginTop: 2 }}>{ph_.name}</div>
+              <div className={sans} style={{ fontSize: 13.5, lineHeight: 1.32, marginTop: 5 }}>{ph_.text}</div>
             </div>
-            <div className={sans} style={{ background: i === 0 ? T.orange : T.peach, color: i === 0 ? T.white : T.deep, fontSize: 13.5, fontWeight: 700, lineHeight: 1.25, padding: "10px 16px" }}>{ph_.fact}</div>
+            <div className={sans} style={{ background: i === 0 ? T.orange : T.peach, color: i === 0 ? T.white : T.deep, fontSize: 13, fontWeight: 700, lineHeight: 1.25, padding: "8px 16px" }}>{ph_.fact}</div>
           </div>
           {i < 3 && <span className="font-serif" style={{ position: "absolute", left: X0 + i * (w + gap) + w + 6, top: y0 + ph / 2 - 16, fontSize: 28, lineHeight: 1, color: T.orange }}>→</span>}
         </div>
       ))}
-      <div style={{ ...abs(X0, cy - 14, CW, 148), border: `1.5px dashed ${T.muted}`, borderRadius: 14, boxSizing: "border-box" }} />
-      <Label style={{ position: "absolute", left: X0 + 18, top: cy - 3 }}>Success criteria before we scale</Label>
+
+      {/* decisions for management */}
+      <Label style={{ position: "absolute", left: X0, top: by }}>Decisions we need from management</Label>
+      {DECISIONS.map(([h, t], i) => (
+        <div key={h} style={{ ...abs(X0 + (i % 2) * (dw + dg), by + 24 + Math.floor(i / 2) * (108 + dg), dw, 108), background: i === 0 ? T.ink : T.peach, color: i === 0 ? T.white : T.ink, borderRadius: 12, padding: "12px 16px", boxSizing: "border-box", borderLeft: `5px solid ${T.orange}` }}>
+          <div className="font-serif" style={{ fontSize: 26, lineHeight: 1, color: T.orange }}>{i + 1}</div>
+          <div className="font-serif" style={{ fontSize: 17, lineHeight: 1.12, marginTop: 4 }}>{h}</div>
+          <div className={sans} style={{ fontSize: 13.5, lineHeight: 1.3, marginTop: 3 }}>{t}</div>
+        </div>
+      ))}
+
+      {/* success criteria */}
+      <Label style={{ position: "absolute", left: rx, top: by }}>Success criteria before we scale</Label>
       {CRITERIA.map(([h, t], i) => (
-        <Card key={h} tone="white" style={{ ...abs(X0 + 12 + i * ((CW - 24 - 2 * cg) / 3 + cg), cy + 22, (CW - 24 - 2 * cg) / 3, 100), padding: "12px 16px", borderLeft: `5px solid ${T.orange}` }}>
-          <div className="font-serif" style={{ fontSize: 20, lineHeight: 1.1, color: T.deep }}>{h}</div>
-          <div className={sans} style={{ fontSize: 14, lineHeight: 1.35, marginTop: 6 }}>{t}</div>
+        <Card key={h} tone="white" style={{ ...abs(rx, by + 24 + i * (64 + 8), rw, 64), padding: "7px 14px", borderLeft: `5px solid ${T.orange}`, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+          <div className="font-serif" style={{ fontSize: 16, lineHeight: 1.1, color: T.deep }}>{h}</div>
+          <div className={sans} style={{ fontSize: 13, lineHeight: 1.28, marginTop: 2 }}>{t}</div>
         </Card>
       ))}
-      <div className={sans} style={{ ...abs(X0, cy + 144, CW), textAlign: "right", fontSize: 12, fontStyle: "italic", color: T.muted }}>
-        Proposed. Benefits are judged with the holdout group, not our assumptions; the dates are the remediation dates in the appendix.
+      <div className={sans} style={{ ...abs(X0, by + 24 + 2 * 118 + 6, CW), textAlign: "right", fontSize: 12, fontStyle: "italic", color: T.muted }}>
+        Phases and decisions are our proposal; the report has no rollout section. Benefits are judged with the holdout group, not our assumptions; remediation dates are in the appendix.
       </div>
     </Frame>
   );

@@ -452,6 +452,7 @@ const LIFE = [
 ];
 
 export function Documentation(p: NewProps) {
+  const { goId } = useDeckNav();
   const cw = (CW - 2 * 16) / 3;
   const lw = (CW - 5 * 6) / 6;
   return (
@@ -474,7 +475,11 @@ export function Documentation(p: NewProps) {
           <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.32, marginTop: 8 }}>{t}</div>
         </div>
       ))}
-      <Txt x={X0} y={TOP + 262 + 170} w={CW} size={12.5}>
+      <div className={sans} style={{ ...abs(X0, TOP + 414, CW, 38), background: T.ink, color: T.white, borderRadius: 8, padding: "0 16px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 12, fontSize: 13.5, lineHeight: 1.25 }}>
+        <span style={{ flex: 1 }}>Four critical reference tables are governed like CDEs: RD01 MCC-to-category mapping, RD02 foreign exchange rates, RD03 cashback rates and RD04 eligibility rule parameters.</span>
+        <button type="button" onClick={() => goId("new-app-crd", true)} className={sans} style={{ all: "unset", cursor: "pointer", fontSize: 12, fontWeight: 700, lineHeight: "22px", padding: "0 12px", borderRadius: 999, background: T.orange, color: T.white, whiteSpace: "nowrap" }}>Reference data tables →</button>
+      </div>
+      <Txt x={X0} y={TOP + 460} w={CW} size={12.5}>
         Each CDE is then built into the data flow documentation, with its lineage, quality rules and monitoring thresholds.
       </Txt>
     </Frame>

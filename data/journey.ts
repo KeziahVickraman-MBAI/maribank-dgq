@@ -7,10 +7,15 @@ export interface Chip {
 }
 /** "See more →" chips (bottom right): appendix slides, by id. */
 export const SEE_MORE: Record<string, Chip[]> = {
+  "new-reqdom": [
+    { id: "new-app-inventory", label: "Full data inventory" },
+    { id: "new-app-req", label: "Requirements table" },
+  ],
   "new-cde": [
     { id: "new-app-register", label: "CDE register" },
     { id: "new-app-scoring", label: "CDE scoring" },
-    { id: "new-app-docs", label: "Glossary and lifecycle" },
+  ],
+  "new-app-docs": [
     { id: "new-app-crd", label: "Reference data tables" },
     { id: "new-app-refdata", label: "Escalation triggers" },
   ],
@@ -20,25 +25,29 @@ export const SEE_MORE: Record<string, Chip[]> = {
     { id: "new-app-lineage-a2", label: "A2" },
     { id: "new-app-lineage-a3", label: "A3" },
   ],
-  "new-dqmethod": [{ id: "new-app-rules", label: "All 33 rules" }],
-  "new-results": [
+  "new-dqmethod": [
+    { id: "new-app-method", label: "One rule, six steps" },
     { id: "new-app-rules", label: "All 33 rules" },
-    { id: "p20", label: "Failure scenarios" },
   ],
-  "new-culture": [{ id: "new-app-policies", label: "Policy areas" }],
+  "new-rules": [
+    { id: "new-app-controls", label: "Control vs threshold example" },
+    { id: "new-app-rules", label: "All 33 rules" },
+  ],
+  "new-issues": [
+    { id: "new-app-pitfalls", label: "Pitfall cards" },
+    { id: "new-app-walkback", label: "Evidence walk-back" },
+    { id: "new-app-rootcauses", label: "Root causes of all 12" },
+  ],
   "new-gaps": [
     { id: "new-app-gaps", label: "Detailed gap assessment" },
     { id: "new-app-shopee", label: "Shopee design rules" },
   ],
-  "new-pitfalls": [{ id: "new-app-rootcauses", label: "Root causes of all 12" }],
-  "new-rootcause": [{ id: "new-app-rootcauses", label: "Root causes of all 12" }],
   "new-fix": [
     { id: "new-app-remediation", label: "Remediation, red rules" },
     { id: "new-app-remediation-amber", label: "Remediation, amber rules" },
     { id: "new-app-rootcauses", label: "Root causes of all 12" },
-    { id: "p21", label: "Controls and remediation" },
   ],
-  "new-gov-roles": [{ id: "p25", label: "RACI matrix" }],
+  "new-owners-roles": [{ id: "p25", label: "RACI matrix" }],
 };
 
 /** Every appendix slide that a chip links to gets a "← Back to the presentation" chip. */
