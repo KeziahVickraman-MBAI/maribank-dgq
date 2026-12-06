@@ -7,6 +7,8 @@ export interface NewMeta {
   /** Section number shown in the header (appendix slides take their letter from the deck order). */
   num: string;
   label: string;
+  /** Course concepts applied on this slide (main slides only): shown small, top right. */
+  concept?: string;
   title: string;
   /** In-slide steps: states 0..steps. Right arrow or a click moves on; R replays. */
   steps?: number;
@@ -92,10 +94,13 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-approach": {
     num: "",
     label: "Our data management approach",
-    title: "Three questions structure our data management approach, from the data we need to who controls it",
+    concept: "The data journey · Data as an asset",
+    title: "The S$213k is only real if the engine can trust its data, and three questions decide that",
     notes: [
-      "Report Section 01 (Our data journey) and Section 03 (Figure 1). Question 1, What data do I need?, produces the data inventory, gap assessment, CDE register, data catalogue, and data flow and lineage. Question 2, Is it good enough?, produces the DQ dashboard and the remediation plan. Question 3, How do I control it, and who performs the controls?, runs throughout (Section 09): DCAM, policies and culture, and the DMO, data owners and three lines of defence. Each chip goes to the slide that produces it.",
-      "Daniel is our name for the customer in Section 04 of the report, which leaves him unnamed: a Mari Savings customer with no Mari Credit Card whose debit card spend in JPY at MCC 4511 (airlines) suggests the Mari Credit Card, which has charged no FX fees since 1 January 2026. The Jack and Priya demos in the appendix are unchanged.",
+      "The valuation gave us an indicative S$213,000 a year. That figure is only earned if every offer rests on data the bank can trust: wrong data means missed offers, lost customer trust and results we cannot measure. So the rest of the presentation answers three questions. What data do I need? Is it good enough? How do I control it, and who performs the controls? The third question runs underneath the other two, which is why it is drawn as the base.",
+      "To keep this concrete we follow one customer, Daniel: a Mari Savings customer with no Mari Credit Card, whose debit card spend in yen at an airline suggests the card may suit him. He comes back at each step.",
+      "Next: so, first question. What data does Daniel’s offer actually need?",
+      "Source: report Section 01 (Our data journey), Section 02 (Income Approach: S$288,000 annual benefits less S$75,000 additional operating costs) and Section 10 (value depends on data that is of good quality and fit for its purpose). Daniel is our name for the customer in the report’s Section 06 illustration, which leaves him unnamed. Each line on the slide goes to the slide that covers it.",
     ],
   },
   "new-req": {
@@ -117,18 +122,25 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-gaps": {
     num: "04",
     label: "What data do I need?",
-    title: "The foundation of the data is already built; remaining capability gaps are narrow, and every data source has an accountable owner",
+    concept: "Gap assessment · Data acquisition",
+    title: "Core data is assumed available; the gaps are consent, income, reference data, decision tracing and measurement",
     notes: [
-      "Report Section 04, Table 3 (assumed availability, key gap, proposed enhancement), shown as four status columns, each card with its key gap; the proposed enhancements are in the appendix table. The strip underneath is Table 4 (data acquisition methods and who fixes source defects): collected by MariBank (data owner, at source), received from external sources (validated on receipt, escalated to the provider), purchased (Credit Bureau Singapore, contractual service levels, Head of Credit Risk accountable) and intra-group (Shopee, conditional on consent, a sharing agreement and an impact assessment; the DPO confirms scope). MariBank stays accountable for fitness for use. The full table is in the appendix (Detailed gap assessment, Appendix E). The current-state assessment is illustrative and subject to validation with MariBank.",
-      "Four of these gaps come back as red rules in the DQ test: consent (R11, R33, R12), income (R8), reference data (R19), campaign measurement (R26).",
+      "We now know what data is needed, so the next step is a gap assessment: do we have it, and is it usable? We assume the core customer, transaction and behavioural data is available. Three items are only partly available: marketing consent, income and credit standing, and reference data. Two are capability gaps: tracing and reproducing past decisions, and campaign measurement with data quality monitoring. Shopee data is conditional and not needed to launch.",
+      "The strip underneath is how each kind of data is acquired and who fixes a defect at source: collected by MariBank, received from external sources, purchased from the credit bureau, or shared within the group. Whoever supplies the data, MariBank stays accountable for its fitness for use.",
+      "Next: we cannot control every field equally, so which ones matter most?",
+      "Source: report Section 04, Table 3 (assumed availability, key gap, proposed enhancement) and Table 4 (acquisition methods). The assessment is illustrative and subject to validation with MariBank; the full table is in the appendix. Several of these gaps come back as red rules in the data quality test: consent, income, reference data and campaign measurement.",
     ],
   },
   "new-cde": {
     num: "04",
     label: "What data do I need?",
-    title: "24 CDEs were identified based on 8 selection criteria from 40 inventoried data fields",
+    concept: "Critical data elements · Tiering · Data ownership · Golden sources",
+    title: "We focus control on 24 critical data elements, 15 of them Tier 1, each with one owner and one golden source",
     notes: [
-      "Report Section 05. Eight criteria (regulatory data, information security/privacy, reporting level, reputational impact, financial impact, enterprise performance, operational risk, risk management). Standard selection: at least three criteria, including regulatory data, information security/privacy or financial impact. Owner override: C10 consent timestamp and C14 eligibility rule version, approved by the DMO. About 40 candidates, 22 + 2 = 24 CDEs in ten groups, 15 Tier 1 and 9 Tier 2. Table 5 (right) gives the proposed accountable owner and golden source for each group; orange bars are Tier 1 groups (a defect could directly compromise customer identity, eligibility, regulatory compliance, customer protection or decision traceability; failures go to the owner the same day), grey bars are Tier 2 (features, analytics and performance measurement; monitored daily, reviewed weekly by data stewards; a defect in a shared mapping table gets Tier 1 treatment). C23 (Tier 1) versus C24 (Tier 2) is the report's example. Scoring, register and the five escalation triggers: Appendix F.",
+      "Control effort is limited, so we focus it. From about 40 inventoried fields we applied eight selection criteria. A field is critical if it meets at least three, including regulatory data, information security and privacy, or financial impact. That gave 22, and two more entered by owner override: the consent timestamp and the eligibility rule version. The result is 24 critical data elements in ten groups.",
+      "Fifteen are Tier 1: a defect could directly compromise customer identity, eligibility, regulatory compliance, customer protection or decision traceability, so a failure goes to the owner the same day. Nine are Tier 2: monitored daily and reviewed weekly. On the right, each group has one proposed accountable owner and one golden source. This is the only slide that lists them.",
+      "Next: naming a critical data element is not enough. Everyone has to mean the same thing by it.",
+      "Source: report Section 05 and Table 5. Scoring, the register, the four reference data tables and the escalation triggers are in the appendix. Owners are proposals, not current appointments.",
     ],
   },
   "new-app-gaps": {
@@ -156,9 +168,13 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-arch": {
     num: "04",
     label: "What data do I need?",
-    title: "2 layers of defence stop bad data: upon entry and immediately before an offer is dispatched",
+    concept: "Data architecture · Data flow and lineage · Control points",
+    title: "Two gates protect the customer: one when data arrives, one just before an offer is sent",
     notes: [
-      "Report Section 06, Figure 2: five layers within Capture, Curate and Consume; Gate 1 validates incoming data quality; Gate 2 checks final eligibility and consent before dispatch; responses feed back to Capture; governance runs throughout. Golden sources must be validated before they are designated. The detailed diagram and the control point in each layer are in Appendix H.",
+      "This is the proposed architecture: five layers within capture, curate and consume. Follow Daniel along the bottom of each layer. He pays an airline in yen. The merchant code and currency are checked against the standard code lists. The payment is linked to his customer ID, converted to Singapore dollars and classed as travel. The engine weighs the card against other offers under approved rules. He then sees the offer, and his response is logged and fed back.",
+      "Two gates sit in that flow. Gate 1 checks incoming data quality before anything downstream uses it. Gate 2 repeats the eligibility and current-consent check just before dispatch, because consent can be withdrawn after Gate 1. One point matters for what follows: in the baseline we test, Gate 2 reads a daily copy of consent. The proposed design checks the authoritative record at send time.",
+      "Next: that completes the first question. We know what data we need and how it flows. Second question: is it good enough?",
+      "Source: report Section 06, Figure 2 and the illustrative end-to-end flow; Section 07 for the assumed baseline. A source becomes a golden source only once its governance is validated. Lineage of the three key outputs and the detailed diagram are in the appendix.",
     ],
   },
   "new-flow": {
@@ -191,9 +207,13 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-results": {
     num: "05",
     label: "Is it good enough?",
-    title: "Consent tops the list of 6 rule failures, as 7 prompts were mistakenly delivered to opted-out customers.",
+    concept: "DQ measurement and reporting · Prioritising by consequence",
+    title: "In a simulated month, consent ranks first: 7 prompts reached customers who had opted out",
     notes: [
-      "Report Section 07: Table 7 and the findings. The cell-by-cell dashboard (Figure 7) is not on this slide; every rule and its result is in the appendix (All 33 rules). Six red rules form five issues because R11 and R33 are one consent issue. Priority follows severity, not failure count: R33 passes at 99.9995%, but seven prompts reached five customers after withdrawal. Contained or uncontained is the assumed November baseline (Table 8). Financial scale can be estimated reliably only through controlled measurement, so no monetary figures are shown. All figures are illustrative.",
+      "Of 33 rules, 21 are green, 6 amber and 6 red. The six red rules form five issues, because the two consent rules are one issue. We rank them by consequence, not by failure rate. The opt-out send check passes at 99.9995%, and yet seven prompts reached five customers who had already opted out. That reaches real customers and is a potential regulatory breach, so it comes first. Duplicate events and unmapped merchant codes fail more often, but less severely.",
+      "Two issues were not contained: consent withdrawal and duplicate response events. Three were contained by the decision controls, but contained is not harmless: appropriate offers are suppressed.",
+      "Next: a dashboard tells us what failed. It does not tell us why.",
+      "Source: report Section 07, Table 7 and the findings; Section 08, Table 8 for contained or not contained. Simulated scenario, not MariBank data, so the results do not estimate actual defect rates. Financial scale can be estimated reliably only through controlled measurement, so no monetary figures are shown. This is the only slide with the issue counts.",
     ],
   },
   "new-have-gap": {
@@ -225,19 +245,27 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-culture": {
-    num: "07",
-    label: "Data Governance and Stakeholder Responsibilities",
-    title: "A sustainable data culture starts at the top and is built into daily work, tools and recognition",
+    num: "06",
+    label: "How do I control it, and who performs the controls?",
+    concept: "Data culture",
+    title: "Culture makes the controls last: it starts at the top and is built into daily work, tools and recognition",
     notes: [
-      "Report Section 09, Figure 13: twelve culture-building blocks in four groups, each with an owner. Tone at the top (CEO; Head of Data), Embedding into operations (business heads; stewards), Enabling employees (DMO; CTO) and Long-term sustainability (Head of Data, with HR). Incentives should not reward pass rates alone, which could discourage defect reporting or narrow assessment populations. Every issue enters the DMO’s register, is assigned to its owner and prioritised by consequence; the Data Governance Committee reviews material issues monthly.",
+      "Culture is built in four groups, each with an owner. Tone at the top: the CEO and Head of Data champion trusted data, and heads answer for their critical data elements. Embedding into operations: data readiness checks in product and campaign planning. Enabling employees: common definitions, a shared catalogue and formal issue management. Long-term sustainability: sharing remediation successes and encouraging people to report defects.",
+      "Two design points. Incentives should not reward pass rates alone, because that could discourage reporting defects. And every issue has a home: a register, an owner, a rank by consequence and a monthly review of material issues.",
+      "Next: that is the full answer to the three questions. What do we ask management to do about it?",
+      "Source: report Section 09, Figure 13: twelve culture-building blocks in four groups.",
     ],
   },
   "new-gov-lead": {
-    num: "07",
-    label: "Data Governance and Stakeholder Responsibilities",
-    title: "Led by the Head of Data under direct CEO oversight.",
+    num: "06",
+    label: "How do I control it, and who performs the controls?",
+    concept: "Data governance operating model · DCAM · Centralised vs federated",
+    title: "A Head of Data reporting to the CEO leads a lean data office, centralised first and federated as maturity grows",
     notes: [
-      "Report Section 09, Figure 10 and the governance arrangements. The Head of Data reports to the CEO because the role is coordinating and needs risk oversight; the report notes that a CRO line might cast data as a control, a CTO line might frame quality as a technology issue and a CFO line might narrow the focus to financial reporting. These are tendencies, not certainties (Appendix K). Start centralised for the pilot, then federate only once maturity has progressed: established ownership, maintained documentation, capable stewards, sustained data quality (for example, two quarters within threshold), effective remediation, enough resources and clear decision rights, assessed periodically against DCAM. Federation is a preferred direction, not an obligatory end state. The Board approves material data policies; the Data Governance Committee coordinates priorities and resolves ownership disputes; the Head of Data approves standards; a lean DMO coordinates without becoming a bottleneck; Business and Technology keep accountability for their data, systems and controls. Human in the loop: the engine recommends but people remain accountable. Marketing, Credit Risk and Compliance approve the offers, eligibility rules and frequency caps; the NBA product owner answers for the engine; Risk validates and challenges it independently.",
+      "We propose a Head of Data who reports to the CEO, because the role coordinates across functions and needs risk oversight. Under a CRO, data tends to be cast as a control; under a CTO, quality tends to be framed as a technology issue; under a CFO, the focus tends to narrow to financial reporting. On the right is who decides what: the Board approves material data policies, the Data Governance Committee sets priorities and resolves ownership disputes, the Head of Data approves standards, a lean Data Management Office coordinates, and Business and Technology stay accountable for their own data, systems and controls.",
+      "We start centralised for the pilot and federate only once maturity is shown: ownership, documentation, capable stewards and sustained data quality, for example two quarters within threshold. We would assess that periodically against DCAM, the EDM Association’s capability model, without presuming a score.",
+      "Next: the office coordinates. Who actually owns the data and runs the controls?",
+      "Source: report Section 09, Figure 10 and the governance arrangements. Reporting-line effects are tendencies, not certainties. Federation is a preferred direction, not an obligatory end state.",
     ],
   },
   "new-gov-owners": {
@@ -275,21 +303,27 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-rootcause": {
-    num: "06",
-    label: "Remediation and prevention",
-    title: "A root cause is only a hypothesis until the data proves it",
+    num: "05",
+    label: "Is it good enough?",
+    concept: "Root cause analysis · Five root-cause categories · Lineage",
+    title: "Most root causes sit in program logic and data operations, and each stays a hypothesis until evidence confirms it",
     notes: [
-      "About 40 seconds. When a rule goes red, we do not guess the cause, we test it. We gather four kinds of evidence: the source records, the system logs, the lineage, and a reconciliation of source against target. Then we walk backwards from the symptom. Here the symptom is the merchant code rule turning red. The profile is missing travel spend, because the category map does not know the new code. The card platform passed the code on, and the card scheme issued a valid code. So the break is the hop in between: the map was never updated. Across all five issues, most causes are program logic and data operations.",
-      "Report Section 08, Root Cause Analysis, and Appendix J (Table J10). Five categories: manual entry, external parties, program logic or transformation, data operations, end-user computing. Only R7 reflects manual entry. Valid new scheme codes are not an external-party error unless the supplied data proves defective. Consent copies (R12) are program logic and operations in the report: the feature store copies consent once a day, so intraday changes lag. Missing income is a fitness-for-purpose gap, not a faulty savings journey. No issue traces to end-user computing, but spreadsheets holding critical data would still need access, version and validation controls. Causes are hypotheses until owners confirm them. Numbers in brackets are the pitfalls on the previous slide.",
+      "When a rule goes red we do not guess the cause, we test it. We use four kinds of evidence: source records, system logs, lineage, and a reconciliation of source against target. Then we walk back from the symptom. Here the merchant code rule is red. The spending profile is missing travel spend, because the category map does not know the new code. The card platform passed the code on, and the card scheme issued a valid code. So the break is the hop in between: the map was not updated.",
+      "For Daniel this is concrete. If his airline carried a newly issued code, his flight would not be classed as travel, the card would never be ranked for him, and a good offer would be missed. Across the five issues, most causes are program logic and data operations. None is an external-party error, and only one amber rule reflects manual entry.",
+      "Next: once the cause is confirmed, how do we fix it and stop it coming back?",
+      "Source: report Section 08, Root Cause Analysis, and Appendix J. Five categories: manual data entry, external parties, program logic or transformation, data operations, end-user computing. Missing income is a fitness-for-purpose gap, not a faulty savings journey. Causes are hypotheses until owners confirm them. The Daniel line is our illustration of the report’s chain from defect to business consequence.",
     ],
   },
   "new-fix": {
-    num: "06",
-    label: "Remediation and prevention",
-    title: "All failures must undergo root-cause remediation by an assigned owner and pass mandatory retesting",
+    num: "05",
+    label: "Is it good enough?",
+    concept: "Remediation · Preventive, detective and corrective controls",
+    title: "Every issue gets a quick fix, a lasting fix, a named owner and a retest before it is closed",
     notes: [
-      "About 40 seconds. The rule is simple: every failure gets root-cause remediation by an assigned owner, and it must pass a mandatory retest. Every issue gets two fixes. The tactical fix puts the damage right now, for example suppressing outreach and adding a send-time check for consent. The strategic fix removes the weakness for good, for example one real-time consent service. Each has a named owner and a retest, and we close an issue only when the cause is validated and the control is tested. Underneath, three kinds of control keep the problem from coming back: preventive controls stop bad data entering, detective controls spot it quickly, and corrective controls put it right. AI can help with all three, but it suggests and owners approve.",
-      "Report Section 08, Table 9 and Figure 9; owners follow the CDE owners. Proposed, not achieved. Dates and supporting roles for the red and amber rules are in Appendix J (Tables J12 and J13). Retest criteria are the report’s, shortened: duplicates at or below 0.1% for two consecutive weeks (with no duplicate outcomes reported); at least 99.5% for three weekly runs (with mapping verified); at least 99.5% for a month on a stable population. A sustained pass rate counts only where the population includes the relevant events, so seeded tests supplement monitoring.",
+      "Every issue gets two fixes. The tactical fix puts the damage right now, for example suppressing outreach and adding a send-time check for consent. The strategic fix removes the weakness for good, for example one real-time consent service. Each has a named owner and a retest, and an issue is closed only when the cause is validated and the control is tested.",
+      "Underneath are the three kinds of control that keep it from coming back: preventive controls stop bad data entering, detective controls spot it quickly, and corrective controls put it right. AI can help with all three, but it suggests and owners approve.",
+      "Next: that answers the second question. But fixes only last if someone is accountable for them. Third question: how do we control it, and who performs the controls?",
+      "Source: report Section 08, Table 9 and Figure 9; owners follow the CDE owners. Proposed, not achieved. Dates and supporting roles are in the appendix. A sustained pass rate counts only where the population includes the relevant events, so seeded tests supplement monitoring.",
     ],
   },
   "new-app-rootcauses": {
@@ -319,19 +353,27 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-rollout": {
-    num: "08",
+    num: "07",
     label: "Implementation and conclusion",
-    title: "We fix the data foundations first, pilot with a holdout group, and scale only when the controls hold",
+    concept: "Implementation roadmap · Success criteria",
+    title: "Fix the foundations first, pilot with a holdout group, and scale only when the controls hold",
     notes: [
-      "Four phases, proposed. Phase 1 builds the foundations (CDE register, owners, dictionary, rules, thresholds, consent gate); the red-rule fixes carry the report’s dates, from 4 December 2026 for consent to 31 March 2027 for income (Appendix J). Phase 2 integrates Customer 360 on bank data only; the pilot needs no Shopee data. Phase 3 is the pilot with a randomised holdout; the lean DMO coordinates, starting with the NBA pilot. Phase 4 evaluates and scales: federation follows demonstrated maturity (for example, two quarters within threshold), and Shopee data only once consent, authorisation and value are proven. Success criteria before scaling: Tier 1 rules green and the eleven zero-tolerance rules at 100% with no consent incident; uplift against the holdout judged against build, running and promotional costs; human oversight working with no fairness finding. Month ranges and numeric targets from the earlier draft are not in the report and are not shown.",
+      "Four phases, all proposed. First the foundations: the CDE register, owners, dictionary, rules, thresholds and the consent gate. Then integrate on bank data only. Then a pilot with a randomised holdout, so benefits are measured and not assumed. Then evaluate and scale, adding Shopee data only if consent, authorisation and value are proven.",
+      "So we ask management for four decisions. Appoint a Head of Data reporting to the CEO, with a lean data office and a governance committee. Confirm one accountable owner for each of the 24 critical data elements. Fix consent before any prompt is sent. And approve a controlled pilot on bank data only, with agreed success criteria.",
+      "Next: let us close with what this does, and does not, guarantee.",
+      "Source: the phases, success criteria and decisions are our proposal, built from the report’s governance model (Section 09), remediation priorities and dates (Section 08, Appendix J) and recommendation (Section 10). The report has no separate roadmap section.",
     ],
   },
   "new-conclusion": {
-    num: "08",
+    num: "07",
     label: "Implementation and conclusion",
+    concept: "Critical evaluation",
     title: "Good-quality data makes AI-driven hyperpersonalisation reliable, but it is necessary, not sufficient",
     notes: [
-      "Report Section 10. Value depends on data that is of good quality and fit for its purpose: unmapped merchant codes mean missed opportunities, outdated consent compromises customer trust, and duplicate response events distort campaign measurement. Critical data elements direct limited resources to where errors matter most; lineage shows how a defect at source reaches a customer decision; quality assessment and remediation turn failures into lasting controls, which endure when business owners are accountable, governance clarifies decision rights and a culture of shared responsibility reduces reactive remediation. Good data is necessary but insufficient: model effectiveness, customer receptiveness, responsible data use and execution also matter. The illustrative assessments need validation with MariBank’s own data, and Shopee data remains conditional. Recommendation: adopt a controlled pilot and scale only when data quality, customer outcomes and financial returns justify it.",
+      "Value depends on data that is good enough for its purpose. Critical data elements point limited effort where errors matter most, lineage shows how a defect reaches a customer, and owners, governance and culture turn fixes into lasting controls. But good data is necessary, not sufficient: model quality, customer receptiveness, responsible data use and execution also decide the result. Our assessments are illustrative and need validating on MariBank’s own data.",
+      "What is it worth? For Daniel, one offer that is relevant, permitted and measurable. For MariBank, an indicative S$213,000 a year from this first use, on a foundation that later products can reuse. Our recommendation is a controlled pilot, scaled only when data quality, customer outcomes and financial returns justify it.",
+      "If asked why build this much for S$213,000 a year: the figure is the first return, not the only one. The same owners, definitions and controls are reused by later products and innovations, which is why the report calls data management a strategic enabler.",
+      "Source: report Section 10.",
     ],
   },
   "new-answer": {
@@ -340,6 +382,112 @@ export const NEW_META: Record<string, NewMeta> = {
     title: "How our proposal answers the project question",
     notes: [
       "Each part of project question 2, and the slides that answer it. Slide numbers are looked up from the deck order, so the chips always go to the right slide. The appendix chips open the failure scenarios and the remediation tables, and Back returns here.",
+    ],
+  },
+  "new-docs": {
+    num: "04",
+    label: "What data do I need?",
+    concept: "Business glossary · Data dictionary · CDE register · Data lifecycle",
+    title: "Each critical data element is defined once and controlled from creation to disposal",
+    notes: [
+      "Take one element: the merchant category code, the 4511 on Daniel’s airline payment. It is documented three ways. The business glossary gives its business meaning. The data dictionary gives its technical specification: where it comes from, its format, its standard and how it is mapped. The CDE register records why it is controlled: its tier, the criteria it met, and the rules and thresholds that test it. One definition, agreed once, with a named approver.",
+      "Underneath is the data lifecycle, from create to dispose, with the control we propose at each stage. For example, withdrawing consent stops marketing use, but records may be kept where retention obligations remain.",
+      "Next: now that the data is defined, how does it actually move from the source to Daniel’s offer?",
+      "Source: report Section 05 (documentation of C18 and the lifecycle). The full register is in the appendix.",
+    ],
+  },
+  "new-policies": {
+    num: "06",
+    label: "How do I control it, and who performs the controls?",
+    concept: "Data policies",
+    title: "Eight policy areas make the controls mandatory, and every one has a named owner",
+    notes: [
+      "Owners and controls only bind if policy makes them mandatory. We propose eight policy areas, each with a responsible owner. Personal Data Protection is the one behind the opt-out controls: an authoritative consent record, a shared suppression list and a send-time check. The 24-hour propagation target is a proposed internal service level, not a statutory deadline.",
+      "We have not seen MariBank’s policy inventory, so many of these may need only an amendment or a supplementary standard, not a new document.",
+      "Next: policy makes the controls mandatory. Culture is what makes them last.",
+      "Source: report Section 09, Table 11. Everything on this slide is proposed, subject to a gap assessment.",
+    ],
+  },
+  "new-reqdom": {
+    num: "04",
+    label: "What data do I need?",
+    concept: "Data requirements · Data domains",
+    title: "To make Daniel one good offer, the engine must answer six questions, drawing on six data domains",
+    notes: [
+      "We work backwards from the business objective to the data. The objectives are card spend, product uptake and campaign ROI, within the regulatory obligations. The use case is Daniel: no Mari Credit Card, but debit card spend in yen on airlines and hotels. To make that offer well, the engine has to answer six questions, from who the customer is to how effective the recommendation was, and each question needs specific data.",
+      "On the right are the six data domains that supply it, plus reference data. The numbers link each question to its domain. Five domains are MariBank’s own; Shopee data is conditional and not needed to launch.",
+      "Next: that is the data we need. Do we actually have it?",
+      "Source: report Section 04, Tables 1 and 2. The link from each question to its domains is our own reading of the two tables. The impact of poor data quality for each question and the full inventory with golden sources are in the appendix. Eligibility means meeting the criteria for an invitation to apply, not formal credit approval.",
+    ],
+  },
+  "new-test": {
+    num: "05",
+    label: "Is it good enough?",
+    concept: "Data profiling · DQ dimensions · DQ rules · Controls vs thresholds",
+    title: "We test with 33 rules: a data control stops a bad record, and a DQ threshold shows when the data falls short",
+    steps: 2,
+    auto: { 0: 700, 1: 2400 },
+    notes: [
+      "We had no access to MariBank’s data, so we simulated one month to show the method: 200,000 customers, 120,000 cards, 1.2 million card transactions and 1.5 million prompts. The assessment has six steps, from profiling to reporting, and produces 33 rules across seven data quality dimensions, covering all 24 critical data elements.",
+      "The distinction that matters most is on the right. A data control is preventive and works on one record: a customer with no income on file is held back from a credit offer. A data quality threshold is detective and works on the whole population: it tells the owner when the share of customers with income on file falls below the agreed line. The first asks whether this record is safe to use. The second asks whether the data is good enough.",
+      "The two small visuals play by themselves: first one record is stopped at Gate 2, then the population share settles below the red line. Press R to replay.",
+      "Next: so what did the test find?",
+      "Source: report Section 07, Figure 6 and Table 6. No actual MariBank data or record-level synthetic datasets were assessed. Eleven rules are zero tolerance. One rule followed through all six steps, the opt-out worked example and all 33 rules are in the appendix.",
+    ],
+  },
+  "new-owners-lines": {
+    num: "06",
+    label: "How do I control it, and who performs the controls?",
+    concept: "Data ownership · Stakeholder roles · Three lines of defence",
+    title: "Business owners are accountable, stewards run the controls, and three lines of defence provide oversight",
+    notes: [
+      "Six principles decide who owns a critical data element: identify the element, look at who is closest to its capture, who has authority to change it, where it is materially transformed, resolve ambiguity through the CDO function, and document the hand-over. The role strip shows who leads, coordinates, is accountable, is responsible, owns systems, implements, supplies and uses the data.",
+      "Three lines of defence give oversight. Take the consent case from our test. First line: Marketing is accountable for consent data, and Operations and Technology run the consent record, suppression and send-time checks. Second line: the DMO, Risk, Compliance and the DPO challenge. Third line: Internal Audit provides assurance.",
+      "Next: owners and lines of defence need rules to work to. That is policy.",
+      "Source: report Section 09, Figures 11 and 12 and Table 10. Proposals, not current appointments. External providers are not accountable roles; MariBank owners stay accountable. The detailed RACI is in the appendix.",
+    ],
+  },
+  "new-app-inventory": {
+    num: "",
+    label: "Appendix: full data inventory",
+    title: "Full data inventory: example elements, golden source, use and freshness for each domain",
+    notes: [
+      "Report Section 04, Table 2. Golden sources are system roles, subject to confirmation with MariBank. The Shopee row is conditional: the existing payment link does not authorise use of Shopee behavioural data.",
+    ],
+  },
+  "new-app-req": {
+    num: "",
+    label: "Appendix: requirements from business objectives",
+    title: "Working backwards from business objectives, six business questions define the data the engine needs",
+    notes: [
+      "Report Section 04, Table 1. We work backwards from business objectives and customer use cases to the data required, and name the impact if that data is poor. Eligibility here means meeting the criteria for an invitation to apply, not formal credit approval. Because the engine uses AI, requirements must also consider sensitivity, representativeness, accuracy, completeness, accessibility and coverage.",
+    ],
+  },
+  "new-app-method": {
+    num: "",
+    label: "Appendix: one rule through the six steps",
+    title: "Following one rule, consent timing, through the six assessment steps",
+    steps: 0,
+    notes: [
+      "Report Section 07, Figure 6 (six steps) and Table 6. The scenario is hypothetical: 200,000 customers, 120,000 cards, 1.2 million transactions and 1.5 million prompts in November 2026. No actual MariBank data or record-level synthetic datasets were assessed. The 33 rules span accuracy, completeness, consistency, conformity, timeliness, uniqueness and coverage.",
+    ],
+  },
+  "new-app-controls": {
+    num: "",
+    label: "Appendix: opt-out worked example",
+    title: "Data controls stop a bad record reaching the customer; DQ thresholds show when the data falls short",
+    steps: 2,
+    auto: { 0: 700, 1: 2600 },
+    notes: [
+      "Report Section 07. Record- and process-level controls act on single records (Tier 1 fail-closed); population-level thresholds trigger remediation (green, amber, red; eleven rules set both lines at 100%). Consent timing: one rule measures propagation against a proposed 24-hour internal service level, the other compares each prompt with the authoritative withdrawal time.",
+    ],
+  },
+  "new-app-pitfalls": {
+    num: "",
+    label: "Appendix: the five pitfalls",
+    title: "Rank data quality issues by consequence, not by count: contained is not harmless",
+    notes: [
+      "Report Section 08, Table 8 and Figure 8. Six rules failed, forming five issues. Counts are hypothetical, in each rule’s own unit. Consent copies and unmapped codes are contained by the decision controls, yet appropriate offers are still suppressed. Financial scale could be estimated only through controlled measurement, so no money figures are shown.",
     ],
   },
   "new-app-register": { num: "", label: "Appendix: CDE register", title: "The CDE register: 24 CDEs, each with one owner", notes: ["All 24 CDEs with their group, tier, golden source and accountable owner. C10 and C14 are CDEs by owner override. Full register, scoring and data dictionary: Appendix E.", "Definitions are condensed to one line from the full register (v16 Table C2); each CDE has one glossary definition and one data-dictionary entry in the data catalogue, signed off by its owner."] },
