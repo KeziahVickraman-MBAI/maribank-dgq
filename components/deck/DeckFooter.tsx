@@ -5,7 +5,7 @@
  */
 import { FONT_SCALE } from "./PptxSlide";
 
-export const FOOTER_TEXT = "Banking on good data  ·  Group G  ·  ACCT673";
+export const FOOTER_TEXT = "Banking on Good Data  ·  Group G  ·  ACCT673";
 
 const IN = 96;
 const size = 10 * (4 / 3) * FONT_SCALE.sans;

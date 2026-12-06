@@ -101,12 +101,12 @@ const Eyebrow = ({ children, style }: { children: ReactNode; style?: CSSProperti
 // ---------- 1 · title -----------------------------------------------------------
 export function TitleSlide({ slide }: { slide: DeckSlide }) {
   const pic = picOf(slide);
-  const eyebrow = textOf(bySize(slide, 13));
   const line1 = textOf(bySize(slide, 72, false));
   const line2 = textOf(bySize(slide, 72, true));
   const sub = textOf(bySize(slide, 24, true)).split("\n");
   const desc = textOf(shapes(slide).find((e) => run0(e)?.sz === 15 && !textOf(e).includes("·")));
-  const label = textOf(bySize(slide, 12));
+  // the course line over the title is dropped; the course code sits with the group name instead
+  const label = `ACCT673 - ${textOf(bySize(slide, 12)) || "Group G"}`;
   return (
     <Frame bg={C.orange} className="title-frame">
       {/* the photo's cream backdrop: a circle (centre 1405, 360; radius 705), drawn behind the photo so its edges can fade into it in full screen */}
@@ -115,25 +115,22 @@ export function TitleSlide({ slide }: { slide: DeckSlide }) {
         // eslint-disable-next-line @next/next/no-img-element
         <img className="title-photo" src={pic.src} alt={pic.alt || ""} draggable={false} style={abs(pic.x * IN, 0, { width: pic.w * IN, height: 720 })} />
       )}
-      <div className="font-sans text-white" style={abs(64, 34, { fontSize: 13, fontWeight: 600, opacity: 0.9, letterSpacing: "0.02em" })}>
-        {eyebrow}
-      </div>
-      <div className="font-serif text-white" style={abs(58, 66, { fontSize: 123, lineHeight: 1, letterSpacing: "-0.01em" })}>
+      <div className="font-serif text-white" style={abs(58, 74, { fontSize: 123, lineHeight: 1, letterSpacing: "-0.01em" })}>
         {line1}
       </div>
-      <div className="font-serif text-white" style={abs(58, 184, { fontSize: 123, lineHeight: 1, fontStyle: "italic", letterSpacing: "-0.01em" })}>
+      <div className="font-serif text-white" style={abs(58, 192, { fontSize: 123, lineHeight: 1, fontStyle: "italic", letterSpacing: "-0.01em" })}>
         {line2}
       </div>
-      <Swoosh left={54} top={286} width={480} tail="start" />
-      <div className="font-serif text-white" style={abs(64, 360, { fontSize: 32, lineHeight: 1.15, fontStyle: "italic", fontWeight: 300 })}>
+      <Swoosh left={54} top={294} width={480} tail="start" />
+      <div className="font-serif text-white" style={abs(64, 378, { fontSize: 32, lineHeight: 1.15, fontStyle: "italic", fontWeight: 300 })}>
         {sub.map((l) => (
           <div key={l}>{l}</div>
         ))}
       </div>
-      <div className="font-sans text-white" style={abs(64, 446, { width: 500, fontSize: 17, lineHeight: 1.45 })}>
+      <div className="font-sans text-white" style={abs(64, 478, { width: 500, fontSize: 17, lineHeight: 1.45 })}>
         {desc}
       </div>
-      <Names list={names(slide)} top={590} label={label} />
+      <Names list={names(slide)} top={580} label={label} />
     </Frame>
   );
 }
