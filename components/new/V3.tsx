@@ -109,10 +109,13 @@ export function S12(p: NewProps) {
           <div style={{ fontSize: 13.5, fontWeight: 700, color: T.deep }}>Illustrative customer journey</div>
           <div style={{ fontSize: 12.5, color: T.muted }}>From Daniel’s transaction to his personalised recommendation</div>
         </div>
-        <svg width="40" height="12" aria-hidden style={{ marginLeft: 6, flexShrink: 0 }}>
-          <line x1="0" y1="6" x2="31" y2="6" stroke={T.orange} strokeWidth="2.5" />
-          <path d="M31 1.5 L40 6 L31 10.5 Z" fill={T.orange} />
-        </svg>
+        <span style={{ marginLeft: 14, display: "inline-flex", alignItems: "center", gap: 7, fontSize: 12, color: T.muted, whiteSpace: "nowrap", borderLeft: "1px solid #EADDD2", paddingLeft: 14 }}>
+          <svg width="34" height="12" aria-hidden style={{ flexShrink: 0 }}>
+            <line x1="0" y1="6" x2="25" y2="6" stroke={T.orange} strokeWidth="2.5" />
+            <path d="M25 1.5 L34 6 L25 10.5 Z" fill={T.orange} />
+          </svg>
+          follow the orange path below
+        </span>
       </div>
       <div className={sans} style={{ ...abs(R - 360, yIntro + 10, 360, 16), textAlign: "right", fontSize: 12.5, color: T.muted }}>Conceptual architecture, illustrative application</div>
 

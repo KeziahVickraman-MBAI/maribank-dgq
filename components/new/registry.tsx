@@ -1,4 +1,4 @@
-import { AppArchitecture, AppCosts, AppLineage, AppLineageA2, AppLineageA3, AppRefData, AppRegister, AppRemediation, AppRemediationAmber, AppRules, AppScoring, AppShopee } from "./Appendix";
+import { AppArchitecture, AppCosts, AppLineage, AppLineageA2, AppLineageA3, AppRefData, AppRegister, AppRemediationAmber, AppRules, AppScoring, AppShopee } from "./Appendix";
 import { DataSources, WhichData } from "./Foundation";
 import { HowDataFlows } from "./Flow";
 import { Documentation, GapsDetail, Inventory, RefData, Requirements } from "./Report";
@@ -7,7 +7,8 @@ import { HowWeTest, WhatTestShowed } from "./Quality";
 import { Answer, Classify, Culture, GlossaryDict, HaveGap, Policies, Remediate } from "./Story";
 import { GovOwners, GovRoles } from "./Governance";
 import { Rollout } from "./Closing";
-import { AppRootCauses, Pitfalls } from "./Pitfalls";
+import { Pitfalls } from "./Pitfalls";
+import { AppRemediationWK, AppRootCausesWK } from "./AppendixWK";
 import { DanielSlide } from "@/components/slides/DanielSlide";
 import { S07, S08, S09 } from "./V1";
 import { S10, S11 } from "./V2";
@@ -45,7 +46,7 @@ export const NEW_COMPONENTS: Record<string, (p: NewProps) => ReactElement> = {
   "new-pitfalls": Pitfalls,
   "new-rootcause": S15,
   "new-fix": S16,
-  "new-app-rootcauses": AppRootCauses,
+  "new-app-rootcauses": AppRootCausesWK,
   "new-daniel": DanielSlide,
   "new-have-gap": HaveGap,
   "new-rollout": Rollout,
@@ -71,7 +72,7 @@ export const NEW_COMPONENTS: Record<string, (p: NewProps) => ReactElement> = {
   "new-app-architecture": AppArchitecture,
   "new-app-rules": AppRules,
   "new-app-costs": AppCosts,
-  "new-app-remediation": AppRemediation,
+  "new-app-remediation": AppRemediationWK,
   "new-app-remediation-amber": AppRemediationAmber,
   "new-app-refdata": AppRefData,
   "new-app-shopee": AppShopee,

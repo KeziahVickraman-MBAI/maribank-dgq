@@ -5,7 +5,7 @@
  */
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowRight, Ban, TrendingUp } from "lucide-react";
-import { PptxSlide } from "@/components/deck/PptxSlide";
+import { PptxSlide, FONT_SCALE } from "@/components/deck/PptxSlide";
 import type { DeckElement, DeckSlide } from "@/components/deck/types";
 
 const ORANGE = "#FF6100";
@@ -19,7 +19,7 @@ const X = 57.6; // the deck's left margin, px
 const W = 1164.8; // 0.6" to 12.733"
 
 /** The slide's header, title (with new text) and footer from the .pptx; everything else is drawn here. */
-function chrome(slide: DeckSlide, title: string): DeckSlide {
+function chrome(slide: DeckSlide, title: string, standardSize = true): DeckSlide {
   const keep = (e: DeckElement) => e.y >= 6.95 || (e.t === "shape" && !!e.text && e.y < 0.75);
   return {
     ...slide,
@@ -27,7 +27,8 @@ function chrome(slide: DeckSlide, title: string): DeckSlide {
       if (e.t !== "shape" || !e.text || Math.abs(e.y - 0.72) > 0.02) return e;
       const [p0] = e.text.paras;
       const r0 = p0.runs[0];
-      return { ...e, text: { ...e.text, paras: [{ ...p0, runs: [{ ...r0, text: title }] }] } };
+      // PptxSlide draws serif text at FONT_SCALE.serif of its size; this lands the title at 37.3 px, the headline size on every other content slide
+      return { ...e, text: { ...e.text, paras: [{ ...p0, runs: [{ ...r0, sz: standardSize ? 28 / FONT_SCALE.serif : r0.sz, text: title }] }] } };
     }),
   };
 }
@@ -317,7 +318,7 @@ function ValueBridge({ slide, workings, go }: { slide: DeckSlide; workings?: { n
   const fill = (kind: string) => (kind === "net" ? ORANGE : kind === "total" ? INK : kind === "down" ? "#D9CFC7" : "#FFB98F");
 
   return (
-    <PptxSlide slide={chrome(slide, V.title)}>
+    <PptxSlide slide={chrome(slide, V.title, false)}>
       <div className="font-sans" style={{ position: "absolute", inset: 0, color: INK }}>
         {/* one picture: products → annual benefits → less costs → net */}
         <div style={abs(X, top, { width: leftW, height: h, borderRadius: 16, background: "#FFFFFF", border: `1px solid ${LINE}`, boxSizing: "border-box" })}>
@@ -481,7 +482,7 @@ export const WORKINGS = {
     ["Net annual benefit", "S$213,000", "S$70,800"],
   ],
   notes: [
-    "Hypothetical figures, not MariBank’s performance.",
+    "Estimated figures to serve as a proxy to demonstrate income-approach financial valuation. Not based on MariBank’s real data.",
     "*Mari Invest: costs are netted off in a 0.3% net fee margin.",
   ],
 };

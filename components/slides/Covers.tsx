@@ -247,20 +247,23 @@ function AgendaIllustration() {
     </g>
   );
   return (
-    <svg style={abs(904, 195)} width={306} height={396} viewBox="0 0 680 880" aria-hidden>
-      <ellipse cx={334} cy={818} rx={300} ry={38} fill={C.peach} />
-      <ellipse cx={334} cy={818} rx={195} ry={22} fill="#FFD7C2" />
-      {card(330, 182, 8.7, C.ink, "#FFC53A", "#6E625B", ["#6E625B", "#E9B43C"], [180, 112])}
-      {card(410, 622, 6.7, C.peach, C.orange, "#F5CDB7", ["#F5CDB7", "#FF6B1A"])}
-      {card(237, 410, -11.8, C.orange, C.peach, "#FFFFFF", ["#FFE9DD", "rgba(255,233,221,0.85)"], [176, 112])}
-      <circle cx={52} cy={358} r={9} fill={C.orange} />
-      <circle cx={514} cy={733} r={11} fill="#FFC53A" />
-      <circle cx={595} cy={284} r={13} fill="#FFD7C2" />
-      {coin(127, 172, 58, true)}
-      {coin(547, 434, 50, true)}
-      {coin(150, 668, 45, false)}
-      {star(540, 152, 40, C.orange)}
-      {star(75, 545, 28, "#FFC53A")}
+    <svg style={abs(904, 195)} width={306} height={396} viewBox="0 0 680 880" aria-hidden className="agenda-art">
+      {/* gentle motion: each piece floats on its own rhythm (app/globals.css, .agenda-art) */}
+      <g className="ag-shadow">
+        <ellipse cx={334} cy={818} rx={300} ry={38} fill={C.peach} />
+        <ellipse cx={334} cy={818} rx={195} ry={22} fill="#FFD7C2" />
+      </g>
+      <g className="ag-float" style={{ animationDuration: "6s", animationDelay: "-1s" }}>{card(330, 182, 8.7, C.ink, "#FFC53A", "#6E625B", ["#6E625B", "#E9B43C"], [180, 112])}</g>
+      <g className="ag-float" style={{ animationDuration: "6.8s", animationDelay: "-3s" }}>{card(410, 622, 6.7, C.peach, C.orange, "#F5CDB7", ["#F5CDB7", "#FF6B1A"])}</g>
+      <g className="ag-float" style={{ animationDuration: "5.6s", animationDelay: "-2s" }}>{card(237, 410, -11.8, C.orange, C.peach, "#FFFFFF", ["#FFE9DD", "rgba(255,233,221,0.85)"], [176, 112])}</g>
+      <g className="ag-twinkle" style={{ animationDelay: "-0.4s" }}><circle cx={52} cy={358} r={9} fill={C.orange} /></g>
+      <g className="ag-twinkle" style={{ animationDelay: "-1.6s" }}><circle cx={514} cy={733} r={11} fill="#FFC53A" /></g>
+      <g className="ag-twinkle" style={{ animationDelay: "-2.4s" }}><circle cx={595} cy={284} r={13} fill="#FFD7C2" /></g>
+      <g className="ag-bob" style={{ animationDuration: "3.6s", animationDelay: "-0.5s" }}>{coin(127, 172, 58, true)}</g>
+      <g className="ag-bob" style={{ animationDuration: "4.2s", animationDelay: "-2s" }}>{coin(547, 434, 50, true)}</g>
+      <g className="ag-bob" style={{ animationDuration: "3.9s", animationDelay: "-1.2s" }}>{coin(150, 668, 45, false)}</g>
+      <g className="ag-spin" style={{ animationDuration: "7s" }}>{star(540, 152, 40, C.orange)}</g>
+      <g className="ag-spin" style={{ animationDuration: "9s", animationDelay: "-3s" }}>{star(75, 545, 28, "#FFC53A")}</g>
     </svg>
   );
 }
@@ -322,7 +325,6 @@ export function AgendaSlide({ slide, appendix, nav, rows }: { slide: DeckSlide; 
             </span>
             <span style={{ position: "absolute", left: 100, top: 0, width: 292, height: rowH, display: "flex", flexDirection: "column", justifyContent: "center", gap: 3 }}>
               <span style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.2, color: C.ink }}>{it.title}</span>
-              <span style={{ fontSize: 14, lineHeight: 1.25, color: C.muted }}>{it.sub}</span>
             </span>
           </button>
         );
@@ -334,17 +336,50 @@ export function AgendaSlide({ slide, appendix, nav, rows }: { slide: DeckSlide; 
 }
 
 // ---------- 22 · thank you ------------------------------------------------------
+/**
+ * The birthday cake on the thank-you phone, lifted out of the photo so it can bounce while confetti rises. Coordinates are the
+ * photo's own (640 x 720 at slide scale): a patch of the card's orange hides the static cake, and the cut-out sits on top.
+ */
+const CONFETTI: { x: number; y: number; dx: number; rot: number; d: number; c: string; w: number; h: number; r: number }[] = [
+  { x: 404, y: 206, dx: -18, rot: 220, d: 0.0, c: "#FFFFFF", w: 6, h: 6, r: 3 },
+  { x: 420, y: 214, dx: -8, rot: -180, d: 0.5, c: "#FFC93C", w: 4, h: 10, r: 1 },
+  { x: 438, y: 210, dx: 6, rot: 260, d: 1.1, c: "#FFD3B5", w: 7, h: 7, r: 4 },
+  { x: 456, y: 216, dx: -4, rot: -240, d: 0.3, c: "#2B2420", w: 3, h: 9, r: 1 },
+  { x: 470, y: 208, dx: 12, rot: 200, d: 0.8, c: "#FFFFFF", w: 5, h: 5, r: 3 },
+  { x: 486, y: 212, dx: 20, rot: -200, d: 1.4, c: "#FFC93C", w: 6, h: 6, r: 3 },
+  { x: 496, y: 200, dx: 16, rot: 300, d: 1.8, c: "#FFFFFF", w: 3, h: 10, r: 1 },
+  { x: 412, y: 196, dx: -14, rot: -280, d: 2.0, c: "#FFD3B5", w: 4, h: 9, r: 1 },
+];
+export function CakeOverlay() {
+  return (
+    <>
+      <div style={abs(407, 131, { width: 88, height: 92, background: "#FF6000" })} />
+      <div className="cake-shadow" style={abs(424, 209, { width: 60, height: 10, borderRadius: "50%", background: "#E65300", transform: "rotate(-8deg)" })} />
+      {CONFETTI.map((p, i) => (
+        <span key={i} className="cake-confetti" style={{ ...abs(p.x, p.y, { width: p.w, height: p.h, borderRadius: p.r, background: p.c }), animationDelay: `${p.d}s`, ["--dx" as string]: `${p.dx}px`, ["--rot" as string]: `${p.rot}deg` } as CSSProperties} />
+      ))}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="cake-bounce" src="/deck-media/thanks-cake.png" alt="" draggable={false} style={abs(410, 128, { width: 85, height: 94 })} />
+    </>
+  );
+}
+
 export function ThankYouSlide({ slide }: { slide: DeckSlide }) {
   const pic = picOf(slide);
   const title = textOf(bySize(slide, 80)) || "Thank you";
   const cut = title.lastIndexOf(" ");
-  const sub = textOf(bySize(slide, 24, true));
+  const sub = textOf(bySize(slide, 24, true)).replace(/^Questions and discussion$/i, "Questions and Discussions");
   const ask = textOf(bySize(slide, 16));
   return (
     <Frame bg={C.orange} className="thanks-frame">
       {pic && (
         // eslint-disable-next-line @next/next/no-img-element
         <img className="thanks-photo" src={pic.src} alt={pic.alt || ""} draggable={false} style={abs(pic.x * IN, 0, { width: pic.w * IN, height: 720 })} />
+      )}
+      {pic && (
+        <div className="thanks-photo" aria-hidden style={abs(pic.x * IN, 0, { width: 640, height: 720, transform: `scale(${(pic.w * IN) / 640})`, transformOrigin: "0 0" })}>
+          <CakeOverlay />
+        </div>
       )}
       <div className="font-serif text-white" style={abs(58, 220, { fontSize: 123, lineHeight: 1, letterSpacing: "-0.01em", whiteSpace: "nowrap" })}>
         {cut > 0 ? title.slice(0, cut) : title} {cut > 0 && <span style={{ fontStyle: "italic" }}>{title.slice(cut + 1)}</span>}
@@ -356,7 +391,6 @@ export function ThankYouSlide({ slide }: { slide: DeckSlide }) {
       <div className="font-sans text-white" style={abs(64, 462, { width: 600, fontSize: 18, lineHeight: 1.45 })}>
         {ask}
       </div>
-      <Names list={names(slide)} top={636} />
     </Frame>
   );
 }

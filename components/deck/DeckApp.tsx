@@ -17,7 +17,7 @@ import { BirthdayScene } from "@/components/scene/BirthdayScene";
 import { TargetingScene } from "@/components/scene/TargetingScene";
 import { useSteps } from "@/components/scene/useSteps";
 import { SCENE_META, type SceneSlug } from "@/components/scene/meta";
-import { AgendaSlide, AppendixSlide, C, ThankYouSlide, TitleSlide, type AgendaRow, type AppendixRow, type CoverNav } from "@/components/slides/Covers";
+import { AgendaSlide, AppendixSlide, C, ThankYouSlide, TitleSlide, type AgendaRow, type AppendixRow, type CoverNav, CakeOverlay } from "@/components/slides/Covers";
 import { BackChip, DeckNav, SeeMore, SlideNote } from "./Journey";
 import { FIRST_SOURCE, LINKED, NOTE, SEE_MORE } from "@/data/journey";
 import { IntroSlide } from "@/components/slides/IntroSlide";
@@ -81,17 +81,7 @@ const revalue = (s: DeckSlide): DeckSlide => {
 };
 
 /** Speaker notes for slides rebuilt on the web (the .pptx notes describe the old content). */
-const NOTES: Record<number, string[]> = {
-  6: [
-    "KEZIAH (0:25). Data flows in from the left: MariBank’s own customer data and aggregated Shopee insights. It feeds a trusted data foundation and a data culture embedded across the firm. AI-driven hyperpersonalisation is the tool that puts that data to work, and the result is higher profitability.",
-    "We monetise the data in two ways, using MIT’s framework. We Improve our business processes and decisions: cross-selling brings higher conversion and contribution per customer with less manual campaign work, and segment targeting means better-informed decisions, less marketing wastage and more productive teams. And we Wrap our products in a personalised dashboard and experience: spending insights, birthday greetings and personalised rewards. We are not pursuing Sell at this moment.",
-  ],
-  7: [
-    "KEZIAH (0:25). What is the data worth to MariBank? On an illustrative basis, about 213,000 dollars a year in net benefit: 288,000 dollars of incremental net contribution, less 75,000 dollars of additional operating costs.",
-    "Under Incremental Revenue, hyperpersonalisation lifts conversions and contribution, led by the Mari Credit Card at 192,000 dollars, then Mari Instant Loan and Mari Invest. Reduced Cost, from less marketing wastage, data preparation and manual campaign work, is a complementary view of about 71,000 dollars net after the same additional operating costs; we do not add the two together.",
-    "We adopted the Income Approach because the data’s value lies in the economic benefits it enables, not its replacement cost or market price, neither of which is visible for this project. We favour Incremental Revenue over Reduced Cost because revenue growth is the key outcome of hyperpersonalisation and directly supports MariBank’s objective of sustainable profitability. These figures cover only this project’s use cases, so there is room to scale as hyperpersonalisation reaches more products and journeys. The full workings are in Appendix D.",
-  ],
-};
+const NOTES: Record<number, string[]> = {};
 
 /**
  * A PowerPoint slide moved out of the presentation flow into the appendix (`appendix: true` in data/slideOrder.ts):
@@ -132,7 +122,7 @@ function entryOf(o: OrderEntry): Entry {
     const moved = o.appendix ? MOVED_LABEL[o.n] : undefined;
     const base0 = moved ? withHeader(fixed, "?", moved.label) : SECTION_NUM[o.n] ? withHeader(fixed, SECTION_NUM[o.n]) : fixed;
     const base = !o.appendix && KEPT_EDITS[o.n] ? KEPT_EDITS[o.n](base0) : base0;
-    return { ...base, notes: NOTES[o.n] ?? base.notes, id: o.id, isNew: false, orig: o.n, appendix: o.appendix };
+    return { ...base, notes: NOTES[o.n] ?? [], id: o.id, isNew: false, orig: o.n, appendix: o.appendix }; // no speaker notes: the .pptx notes are not shown
   }
   if (o.kind === "scene") return { n: 0, id: o.id, isNew: false, orig: null, scene: o.slug, after: o.after, layout: "scene", bg: "#FFFFFF", title: SCENE_META[o.slug].title, elements: [], notes: [], hidden: false };
   const meta = NEW_META[o.id];
@@ -284,6 +274,9 @@ function ThanksFill({ stage, scale }: { stage: { w: number; h: number }; scale: 
     <div className="deck-band" aria-hidden style={{ position: "absolute", inset: 0, zIndex: 0, overflow: "hidden", background: C.orange }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={THANKS_PIC.src} alt="" draggable={false} style={{ position: "absolute", left, top: 0, width: w, height: h }} />
+      <div style={{ position: "absolute", left, top: 0, width: 640, height: 720, transform: `scale(${w / 640})`, transformOrigin: "0 0" }}>
+        <CakeOverlay />
+      </div>
     </div>
   );
 }
@@ -607,14 +600,14 @@ export function DeckApp() {
     const nOf = (id: string) => SLIDES.find((x) => x.id === id)?.n ?? NaN;
     const row = (a: string, b: string, title: string, sub: string): AgendaRow => ({ from: nOf(a), to: nOf(b), title, sub });
     return [
-      row("p3", "p3", "Introduction to MariBank", "Value proposition, objectives and scope"),
-      row("new-04", "new-04", "Our innovation", "Three hyperpersonalisation use cases"),
-      row("p6", "p7", "Data strategy and financial value", "Current to target state, and what it is worth"),
-      row("new-approach", "new-approach", "Our data management approach", "Seven steps under three questions"),
-      row("new-reqdom", "new-arch", "What data do we need, and how do we prepare it?", "Requirements, gaps, CDEs, documentation and architecture"),
-      row("new-test", "new-fix", "How do we ensure the data is fit for purpose?", "DQ lifecycle, dashboard, root causes, fixes"),
-      row("new-gov-lead", "new-policy-culture", "How do we control the data, and who is responsible?", "Data office, ownership, policies, culture"),
-      row("new-conclusion", "new-conclusion", "Conclusion", "Back to the use cases and their value"),
+      row("p3", "p3", "Introduction to MariBank", ""),
+      row("new-04", "new-04", "Our Innovation", ""),
+      row("p6", "p7", "Data Strategy and Financial Value", ""),
+      row("new-approach", "new-approach", "Our Data Management Approach", ""),
+      row("new-reqdom", "new-arch", "What data do we need, and how do we prepare it?", ""),
+      row("new-test", "new-fix", "How do we ensure the data is fit for purpose?", ""),
+      row("new-gov-lead", "new-policy-culture", "How do we control the data, and who is responsible?", ""),
+      row("new-conclusion", "new-conclusion", "Conclusion", ""),
     ].filter((r) => Number.isFinite(r.from));
   }, [SLIDES]);
   const introLinks = useMemo(() => introLinksIn(SLIDES), [SLIDES]);

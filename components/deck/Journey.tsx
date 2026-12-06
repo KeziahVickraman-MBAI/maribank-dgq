@@ -14,10 +14,9 @@ const DEEP = "#C74400";
 export function SeeMore({ chips, go }: { chips: Chip[]; go: (id: string) => void }) {
   const [open, setOpen] = useState(false);
   const btn = { all: "unset", cursor: "pointer", boxSizing: "border-box", fontSize: 12, fontWeight: 600, lineHeight: "20px", padding: "0 10px", borderRadius: 999, border: `1px solid #FFD2B8`, color: DEEP, background: "#fff", whiteSpace: "nowrap" } as const;
-  const single = chips.length === 1;
   return (
     <div data-seemore style={{ position: "absolute", right: 57.6, top: 650, zIndex: 30 }}>
-      {open && !single && (
+      {open && (
         <div className="font-sans" style={{ position: "absolute", right: 0, bottom: 26, minWidth: 220, background: "#fff", border: "1px solid #EADFD6", borderRadius: 10, boxShadow: "0 8px 24px rgba(43,36,32,0.14)", padding: 6 }}>
           {chips.map((c) => (
             <button
@@ -36,8 +35,8 @@ export function SeeMore({ chips, go }: { chips: Chip[]; go: (id: string) => void
           ))}
         </div>
       )}
-      <button type="button" className="font-sans" style={btn} onClick={() => (single ? go(chips[0].id) : setOpen((v) => !v))}>
-        {single ? `See more → ${chips[0].label}` : `See more in the appendix (${chips.length}) ${open ? "▾" : "▴"}`}
+      <button type="button" className="font-sans" style={btn} onClick={() => setOpen((v) => !v)}>
+        {`See more in the appendix (${chips.length}) ${open ? "▾" : "▴"}`}
       </button>
     </div>
   );

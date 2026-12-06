@@ -443,7 +443,7 @@ export function S16(p: NewProps) {
             </div>
           </div>
           {EXAMPLES.map((e, i) => (
-            <div key={e.title} className={sans} style={{ ...abs(exX(i), l.y, exW, l.h), borderRadius: 12, boxSizing: "border-box", padding: "8px 14px", display: "flex", flexDirection: "column", justifyContent: "center", fontSize: 12.5, lineHeight: 1.32, color: T.ink, background: T.white, border: `1px solid ${l.key === "strategic" ? T.orange : "#EFE6DE"}` }}>
+            <div key={e.title} className={sans} style={{ ...abs(exX(i), l.y, exW, l.h), borderRadius: 12, boxSizing: "border-box", padding: "8px 14px", display: "flex", flexDirection: "column", justifyContent: "center", fontSize: 12.5, lineHeight: 1.32, color: T.ink, background: T.white, border: "1px solid #EFE6DE" }}>
               {l.key === "verify" ? (
                 <>
                   <div style={{ fontWeight: 700, color: T.deep }}>{e.owner}</div>

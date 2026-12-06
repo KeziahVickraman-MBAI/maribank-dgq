@@ -46,12 +46,12 @@ export const SCENE_META: Record<
   valuation: {
     num: "D",
     label: "Appendix: financial value",
-    title: "Income Approach: the valuation workings behind S$213,000 a year",
+    title: "Income Approach estimates the data-driven hyperpersonalisation to generate S$213,000 a year in incremental revenue",
     page: 0,
     steps: 1,
     exportName: "00-valuation",
-    short: "Valuation workings",
-    appendix: "Valuation workings",
+    short: "Financial value calculations",
+    appendix: "Financial value calculations",
   },
   overview: {
     num: "02",

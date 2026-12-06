@@ -7,40 +7,18 @@
  * committees, policies and the platform are proposals.
  */
 import type { CSSProperties, ReactNode } from "react";
-import { Activity, ArrowRight, BadgeCheck, CheckCircle2, Flag, GraduationCap, Handshake, Landmark, Layers, Megaphone, Sparkles, Target, Trophy, Users, Workflow, X as Cross, type LucideIcon } from "lucide-react";
+import { Activity, ArrowRight, BadgeCheck, CheckCircle2, Database, Flag, GraduationCap, Handshake, Landmark, Layers, Lightbulb, Megaphone, Sparkles, Target, TrendingUp, Trophy, Users, Workflow, X as Cross, type LucideIcon } from "lucide-react";
 import { Frame, Label, T, X0, CW, abs, type NewProps } from "./ui";
 import { TOP } from "./ReportUI";
 
 const sans = "font-sans";
 const serif = "font-serif";
 const center: CSSProperties = { display: "flex", alignItems: "center", justifyContent: "center" };
-const colCenter: CSSProperties = { display: "flex", flexDirection: "column", justifyContent: "center" };
 
 /* One connector style for all four slides: straight 2 px lines on whole pixels, neutral for ordinary flow, orange for
    the one emphasised path, and a crisp triangular arrowhead whose tip sits exactly on the target edge. */
-const LINK = "#B3A69B";
 const L0 = Math.round(X0); // 58: content edges snapped to whole pixels
 const R0 = Math.round(X0 + CW); // 1222
-
-function HLink({ x1, x2, y, color = LINK, head = true }: { x1: number; x2: number; y: number; color?: string; head?: boolean }) {
-  const len = x2 - x1;
-  return (
-    <svg aria-hidden width={len} height={12} viewBox={`0 0 ${len} 12`} style={{ ...abs(x1, y - 6, len, 12), display: "block", overflow: "visible" }}>
-      <line x1={0} y1={6} x2={head ? len - 8 : len} y2={6} stroke={color} strokeWidth={2} />
-      {head ? <path d={`M${len - 9} 1 L${len} 6 L${len - 9} 11 Z`} fill={color} /> : null}
-    </svg>
-  );
-}
-
-function VLink({ x, y1, y2, color = LINK, head = true }: { x: number; y1: number; y2: number; color?: string; head?: boolean }) {
-  const len = y2 - y1;
-  return (
-    <svg aria-hidden width={12} height={len} viewBox={`0 0 12 ${len}`} style={{ ...abs(x - 6, y1, 12, len), display: "block", overflow: "visible" }}>
-      <line x1={6} y1={0} x2={6} y2={head ? len - 8 : len} stroke={color} strokeWidth={2} />
-      {head ? <path d={`M1 ${len - 9} L6 ${len} L11 ${len - 9} Z`} fill={color} /> : null}
-    </svg>
-  );
-}
 
 /* ================================================================== 17 · governance operating model (from → to) */
 
@@ -285,7 +263,6 @@ export function S18(p: NewProps) {
       {/* section headings */}
       <div className={sans} style={{ ...abs(L0, hy, lw, 20), display: "flex", alignItems: "baseline", gap: 14 }}>
         <span style={caps}>Accountability for our proposed data controls</span>
-        <span style={{ marginLeft: "auto", fontSize: 12, color: T.muted, whiteSpace: "nowrap" }}>Proposed arrangements</span>
       </div>
       <div className={sans} style={{ ...abs(sx, hy, sw, 20), ...caps }}>Supporting responsibilities</div>
       <div style={{ ...abs(dx, hy, 1.5, yEnd - hy), background: "#FFC7A6" }} />
@@ -575,164 +552,196 @@ export function S19(p: NewProps) {
 
       {/* overall takeaway, across both sections, leading into the platform on the final slide */}
       <div className={sans} style={{ ...abs(L0, 600, R0 - L0, 40), background: T.peach, borderRadius: 12, boxSizing: "border-box", padding: "0 20px", display: "flex", alignItems: "center", justifyContent: "center", gap: 12 }}>
-        <span className={serif} style={{ fontSize: 19, lineHeight: 1, color: T.deep }}>From a single data-driven innovation</span>
-        <ArrowRight size={18} strokeWidth={2.2} color={T.orange} />
-        <span className={serif} style={{ fontSize: 19, lineHeight: 1, color: T.deep }}>towards a sustainable data-driven organisation</span>
+        <span className={serif} style={{ fontSize: 19, lineHeight: 1.2, color: T.deep, whiteSpace: "nowrap" }}>These data foundations will bring MariBank one step closer towards being a sustainable data-driven organisation</span>
       </div>
     </Frame>
   );
 }
 
-/* ================================================================== 20 · conclusion: proposed target-state platform */
+/* ================================================================== 20 · conclusion: beyond hyperpersonalisation */
 
-/** Adapted and simplified from the ACCT673 "A data driven platform" diagram. on = strengthened or introduced by our seven steps. */
-type Cap = { t: ReactNode; on?: boolean };
-
-const STAGES: { name: string; caps: Cap[] }[] = [
-  { name: "Capture", caps: [{ t: "Data sources" }, { t: "Governed acquisition", on: true }, { t: <>Gate 1: incoming quality validation</>, on: true }] },
-  { name: "Curate", caps: [{ t: "Cleanse, match, standardise" }, { t: "Customer 360", on: true }, { t: "Versioned business rules", on: true }, { t: "Reference mappings", on: true }, { t: "Feature generation", on: true }] },
-  { name: "Consume", caps: [{ t: "AI Next Best Action" }, { t: "Gate 2 before dispatch", on: true }, { t: "Consumer segment analytics" }, { t: "Personalised customer insights" }] },
+const OPPS: { t: string; s: string; icon: LucideIcon }[] = [
+  { t: "Scalable hyperpersonalisation", s: "More products, customers and use cases", icon: Sparkles },
+  { t: "Data-driven operations", s: "Better decisions and data-enabled processes", icon: Activity },
+  { t: "Future innovation", s: "Responsible use of internal, external and ecosystem data", icon: Target },
 ];
 
-/** Metadata carries Lecture 8's metadata management framework: understand, trust and use the data. */
-const FOUNDATION: { name: string; w: number; items: ReactNode }[] = [
-  { name: "Data management", w: 0.3, items: "CDEs · data quality · lineage · master and reference data" },
-  { name: "Metadata", w: 0.36, items: <>Understand, trust and use the data<span style={{ display: "block", fontWeight: 500, color: T.ink }}>Catalogue · glossary · dictionary</span></> },
-  { name: "Governance", w: 0.34, items: "Ownership · stewardship · policies · data culture · three lines of defence" },
-];
-
-const SERVICES: Cap[] = [{ t: "Consent", on: true }, { t: "Privacy" }, { t: "Authorised access" }, { t: "Lifecycle management", on: true }, { t: "Audit and monitoring", on: true }];
-
-const USES: { icon: ReactNode; name: string; text: string }[] = [
-  { icon: <Sparkles size={17} color={T.white} />, name: "Cross-selling", text: "e.g. Daniel’s card invitation" },
-  { icon: <Target size={17} color={T.white} />, name: "Consumer targeting", text: "Right customers, less wastage" },
-  { icon: <Layers size={17} color={T.white} />, name: "Customer experience", text: "Spending insights, timely treats" },
-];
-
-function Dot({ on }: { on?: boolean }) {
-  return <span style={{ width: 9, height: 9, borderRadius: 2, flexShrink: 0, marginTop: 6, background: on ? T.orange : "transparent", border: on ? "none" : `1.5px solid #B9AEA6` }} />;
-}
-
-function CapLine({ c }: { c: Cap }) {
+/** A cute Singapore skyline on the slide's white background; MariBank's orange tower stands out in front. */
+function SkylineArtBody() {
+  const win = (x: number, y: number, cols: number, rows: number, dx: number, dy: number, c: string) =>
+    Array.from({ length: cols * rows }, (_, k) => <rect key={k} x={x + (k % cols) * dx} y={y + Math.floor(k / cols) * dy} width={dx * 0.5} height={dy * 0.45} rx={2} fill={c} />);
+  const bld = (x: number, w: number, top: number, fill: string, r = 10) => <rect x={x} y={top} width={w} height={384 - top} rx={r} fill={fill} />;
+  const cloud = (x: number, y: number, s: number) => (
+    <g transform={`translate(${x} ${y}) scale(${s})`} fill="#FFFFFF" stroke="#F3E3D7" strokeWidth={1.5}>
+      <path d="M 0 20 Q 0 6 14 6 Q 18 -6 32 -2 Q 44 -10 54 2 Q 68 2 68 16 Q 68 26 56 26 L 10 26 Q 0 26 0 20 Z" />
+    </g>
+  );
   return (
-    <div className={sans} style={{ display: "flex", gap: 9, fontSize: 15, lineHeight: 1.3, fontWeight: c.on ? 700 : 500, color: c.on ? T.ink : T.muted }}>
-      <Dot on={c.on} />
-      <span>{c.t}</span>
-    </div>
+    <>
+      {/* sun and clouds on white */}
+      <circle cx={392} cy={70} r={30} fill="#FFE3CF" />
+      <circle cx={392} cy={70} r={42} fill="none" stroke="#FFEFE4" strokeWidth={6} />
+      {cloud(36, 54, 1)}
+      {cloud(262, 30, 0.75)}
+      {cloud(330, 120, 0.6)}
+      {/* back row */}
+      <g>
+        {bld(8, 40, 236, "#F7ECE4")}
+        {bld(318, 34, 226, "#F7ECE4")}
+        {bld(420, 40, 250, "#F7ECE4")}
+      </g>
+      {/* observation wheel */}
+      <g stroke="#EBD2C2" strokeWidth={2.5} fill="none">
+        <circle cx={66} cy={276} r={46} />
+        {Array.from({ length: 8 }, (_, k) => {
+          const a = (k * Math.PI) / 4;
+          return <line key={k} x1={66} y1={276} x2={66 + 46 * Math.cos(a)} y2={276 + 46 * Math.sin(a)} />;
+        })}
+        <path d="M 52 384 L 66 276 L 80 384" />
+      </g>
+      {Array.from({ length: 10 }, (_, k) => {
+        const a = (k * Math.PI) / 5;
+        return <circle key={k} cx={66 + 46 * Math.cos(a)} cy={276 + 46 * Math.sin(a)} r={4.5} fill="#FFD7C2" />;
+      })}
+      {/* friendly towers either side */}
+      {bld(118, 46, 196, "#F0DCCF", 14)}
+      {win(127, 212, 3, 8, 11, 20, "#FFFFFF")}
+      {bld(168, 34, 240, "#EAD2C3", 12)}
+      {win(175, 254, 2, 6, 12, 20, "#FFFFFF")}
+      {bld(298, 38, 224, "#EAD2C3", 12)}
+      {win(305, 238, 2, 7, 13, 20, "#FFFFFF")}
+      {/* three-tower hotel with its sky deck */}
+      <g fill="#E6CBBA">
+        <path d="M 344 384 L 349 262 L 366 262 L 369 384 Z" />
+        <path d="M 376 384 L 381 262 L 398 262 L 401 384 Z" />
+        <path d="M 408 384 L 413 262 L 430 262 L 433 384 Z" />
+        <path d="M 338 256 Q 386 246 440 252 L 440 262 Q 386 256 338 264 Z" fill="#DDBBA6" />
+      </g>
+      {/* waterfront domes */}
+      <g fill="#F2DED1">
+        <path d="M 96 384 Q 120 344 144 384 Z" />
+        <path d="M 138 384 Q 158 352 178 384 Z" />
+      </g>
+      {/* MariBank: the orange tower in front, taller than the rest */}
+      <ellipse cx={246} cy={240} rx={82} ry={150} fill="#FF6100" opacity={0.07} />
+      <rect x={244} y={64} width={5} height={30} rx={2.5} fill="#F25A00" />
+      <circle cx={246.5} cy={60} r={7} fill="#FFFFFF" stroke="#FF6100" strokeWidth={3} />
+      <path d="M 206 384 L 206 122 Q 206 92 246 82 Q 286 92 286 122 L 286 384 Z" fill="#FF6100" />
+      <path d="M 206 384 L 206 122 Q 206 92 246 82 L 246 384 Z" fill="#FF7A26" />
+      {/* its sign */}
+      <rect x={196} y={124} width={100} height={26} rx={8} fill="#FFFFFF" />
+      <text x={246} y={142} textAnchor="middle" fontSize={15} fontWeight={800} fill="#F25A00" fontFamily="var(--font-sans), sans-serif">MariBank</text>
+      {/* a friendly face */}
+      <circle cx={234} cy={172} r={3.2} fill="#2B2420" />
+      <circle cx={258} cy={172} r={3.2} fill="#2B2420" />
+      <ellipse cx={226} cy={180} rx={4.5} ry={3} fill="#FFB98F" />
+      <ellipse cx={266} cy={180} rx={4.5} ry={3} fill="#FFB98F" />
+      <path d="M 239 179 Q 246 186 253 179" fill="none" stroke="#2B2420" strokeWidth={2.4} strokeLinecap="round" />
+      {win(220, 204, 3, 8, 18, 20, "rgba(255,255,255,0.8)")}
+      <rect x={234} y={360} width={24} height={24} rx={5} fill="#FFFFFF" opacity={0.85} />
+      {/* sparkles */}
+      <g fill="#FF8A45">
+        <path d="M 304 96 l 3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z" />
+        <path d="M 184 132 l 2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z" />
+        <path d="M 302 168 l 2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z" />
+      </g>
+      {/* trees and the ground */}
+      <g fill="#D8EBD2">
+        <circle cx={190} cy={374} r={11} />
+        <circle cx={292} cy={374} r={11} />
+        <circle cx={106} cy={376} r={9} />
+        <circle cx={450} cy={375} r={10} />
+      </g>
+      <rect x={0} y={383} width={470} height={3} rx={1.5} fill="#FFD7C2" />
+      <ellipse cx={246} cy={398} rx={190} ry={9} fill="#FFF1E7" />
+    </>
   );
 }
 
 export function S20(p: NewProps) {
-  const pw = 770; // the platform, 58 to 828
-  const sw = 250; // stage width: three identical stages, even 10 px gaps
-  const sg = 10;
-  const d = 14; // chevron point depth, identical for all three
-  const y0 = 162; // below a two-line headline
-  const cy = 188; // stage chevrons
-  const chH = 32;
-  const sy = cy + chH + 10; // stage bodies
-  const sh = 140;
-  const fy = sy + sh + 12; // governance and management
-  const fh = 132;
-  const vy = fy + fh + 10; // security and platform services
-  const vh = 56;
-  const ox = L0 + pw + 44; // outcomes, 872
-  const ow = R0 - ox;
-  let fxx = L0 + 16;
-  const fInner = pw - 32 - 2 * 20;
-  const foundX = FOUNDATION.map((f) => {
-    const w = Math.round(f.w * fInner);
-    const x = fxx;
-    fxx += w + 20;
-    return { x, w };
-  });
-  const uh = 68; // use cases: the middle card is centred on the stage bodies, so the arrow runs straight
-  const ug = 14;
-  const linkY = sy + sh / 2;
-  const uy = linkY - uh / 2 - ug - uh;
-  const ub = uy + 3 * uh + 2 * ug; // bottom of the use cases
-  const py = ub + 30; // profitability
+  // the illustration and the progression share one band, from under the headline to above the closing statement
+  const top = 176;
+  const artH = 448; // 470 x 430 artwork; its ground line lands level with the last stage
+  const artW = Math.round((artH * 470) / 430);
+  const rx = 560; // the progression
+  const tx = rx + 56; // text column, right of the markers
+  const tw = R0 - tx;
+  // the four stages: each block starts on its marker; the gaps between blocks are equal
+  const S = [
+    { y: top + 2, h: 62 },
+    { y: top + 84, h: 62 },
+    { y: top + 166, h: 132 },
+    { y: top + 316, h: 86 },
+  ];
+  const label = { fontSize: 11.5, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: T.deep, whiteSpace: "nowrap" as const, lineHeight: "16px" };
+  const icons: LucideIcon[] = [Database, Layers, Lightbulb, TrendingUp];
+  const chip = (t: string, i: number) => (
+    <span key={t} style={{ fontSize: 13.5, fontWeight: 600, color: T.ink, background: ["#F6F0EA", "#FFF1E7", "#FFE6D6"][i % 3], borderRadius: 999, padding: "5px 13px", whiteSpace: "nowrap" }}>{t}</span>
+  );
+  const cardW = (tw - 2 * 12) / 3;
   return (
     <Frame p={p}>
-      {/* status and legend */}
-      <div className={sans} style={{ ...abs(L0, y0, pw, 22), display: "flex", alignItems: "center", gap: 10, fontSize: 13, whiteSpace: "nowrap" }}>
-        <span style={{ fontWeight: 700, color: T.white, background: T.ink, borderRadius: 999, padding: "1px 10px" }}>Proposed target state</span>
-        <span style={{ color: T.muted }}>not implemented or validated</span>
-        <span style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 6, fontWeight: 700 }}>
-          <span style={{ width: 11, height: 11, borderRadius: 2, background: T.orange }} />
-          Strengthened or introduced by our seven steps
-        </span>
-        <span style={{ display: "inline-flex", alignItems: "center", gap: 6, color: T.muted, marginLeft: 8 }}>
-          <span style={{ width: 11, height: 11, borderRadius: 2, border: "1.5px solid #B9AEA6", boxSizing: "border-box" }} />
-          Underlying
-        </span>
+      {/* the skyline, on the slide's own white */}
+      <div style={abs(L0 - 14, top + 6, artW, artH)}>
+        <svg width={artW} height={artH} viewBox="0 0 470 430" aria-hidden style={{ display: "block", overflow: "visible" }}>
+          <SkylineArtBody />
+        </svg>
       </div>
 
-      {/* Capture, Curate, Consume: identical chevrons; each flat top edge matches the body below; parallel 10 px gaps */}
-      {STAGES.map((s, i) => {
-        const x = L0 + i * (sw + sg);
+      {/* the pathway joining the four markers */}
+      <div style={{ ...abs(rx + 19, S[0].y + 40, 2, S[3].y - S[0].y - 40), background: "linear-gradient(180deg, #FFD9C2, #FF6100)", borderRadius: 1 }} />
+      {S.map((st, i) => {
+        const Icon = icons[i];
+        const last = i === 3;
         return (
-          <div key={s.name}>
-            <div className={sans} style={{ ...abs(x, cy, sw + d, chH), ...center, background: T.ink, color: T.white, fontSize: 14, fontWeight: 800, letterSpacing: "0.14em", textTransform: "uppercase", clipPath: `polygon(0 0, ${sw}px 0, ${sw + d}px 50%, ${sw}px 100%, 0 100%, ${d}px 50%)` }}>
-              {s.name}
-            </div>
-            <div style={{ ...abs(x, sy, sw, sh), background: T.white, border: `1px solid ${T.line}`, borderRadius: 10, boxSizing: "border-box", padding: "12px 14px", display: "flex", flexDirection: "column", gap: 6 }}>
-              {s.caps.map((c, j) => (
-                <CapLine key={j} c={c} />
-              ))}
-            </div>
-          </div>
+          <span key={i} style={{ ...abs(rx, st.y, 40, 40), ...center, borderRadius: 999, background: last ? T.orange : T.white, border: `2px solid ${T.orange}`, boxSizing: "border-box", color: last ? T.white : T.orange, boxShadow: last ? "0 0 0 6px rgba(255,97,0,0.12), 0 6px 16px rgba(255,97,0,0.28)" : "none" }}>
+            <Icon size={18} strokeWidth={2.1} />
+          </span>
         );
       })}
 
-      {/* governance and management: the layer our seven steps build */}
-      <div className={sans} style={{ ...abs(L0, fy, pw, fh), background: T.peach, borderRadius: 12, border: `1.5px solid ${T.orange}`, boxSizing: "border-box" }}>
-        <Label style={{ position: "absolute", left: 16, top: 12 }}>Data governance and management</Label>
+      {/* 1 · proposed data foundations */}
+      <div className={sans} style={abs(tx, S[0].y + 2, tw, S[0].h)}>
+        <div style={label}>Proposed data foundations</div>
+        <div style={{ marginTop: 9, display: "flex", gap: 8 }}>{["Trusted data", "Robust controls", "Strong governance"].map((t) => chip(t, 0))}</div>
       </div>
-      {FOUNDATION.map((f, i) => {
-        const { x, w } = foundX[i];
-        return (
-          <div key={f.name} className={sans} style={{ ...abs(x, fy + 38, w, fh - 50), borderLeft: i > 0 ? "1px solid rgba(199,68,0,0.25)" : undefined, paddingLeft: i > 0 ? 14 : 0, boxSizing: "border-box" }}>
-            <div className={serif} style={{ fontSize: 17, lineHeight: 1.15 }}>{f.name}</div>
-            <div style={{ marginTop: 4, fontSize: 14.5, fontWeight: 600, lineHeight: 1.3, color: T.deep }}>{f.items}</div>
-          </div>
-        );
-      })}
-
-      {/* security and platform services */}
-      <div className={sans} style={{ ...abs(L0, vy, pw, vh), background: T.cream, border: `1px solid ${T.line}`, borderRadius: 12, boxSizing: "border-box", padding: "10px 16px" }}>
-        <Label color={T.muted}>Security and platform services</Label>
-        <div style={{ marginTop: 6, display: "flex", gap: 22 }}>
-          {SERVICES.map((c, j) => (
-            <CapLine key={j} c={c} />
+      {/* 2 · a data-driven platform */}
+      <div className={sans} style={abs(tx, S[1].y + 2, tw, S[1].h)}>
+        <div style={label}>A data-driven platform</div>
+        <div style={{ marginTop: 9, display: "flex", gap: 8 }}>{["Capture", "Curate", "Consume"].map((t, i) => chip(t, i))}</div>
+      </div>
+      {/* 3 · broader business opportunities: three cards of one size */}
+      <div className={sans} style={abs(tx, S[2].y + 2, tw, S[2].h)}>
+        <div style={label}>Broader business opportunities</div>
+        <div style={{ marginTop: 10, display: "flex", gap: 12 }}>
+          {OPPS.map(({ t, s, icon: Icon }) => (
+            <div key={t} style={{ width: cardW, height: 104, boxSizing: "border-box", background: T.white, border: "1px solid #FFD2B8", borderRadius: 12, padding: "10px 12px", boxShadow: "0 4px 12px rgba(255,97,0,0.06)" }}>
+              <div style={{ display: "flex", alignItems: "flex-start", gap: 7, minHeight: 35 }}>
+                <Icon size={16} strokeWidth={2} color={T.orange} style={{ flexShrink: 0, marginTop: 1 }} />
+                <span className={serif} style={{ fontSize: 15, lineHeight: 1.15, color: T.ink }}>{t}</span>
+              </div>
+              <div style={{ marginTop: 6, fontSize: 12, lineHeight: 1.3, color: T.muted }}>{s}</div>
+            </div>
           ))}
         </div>
       </div>
-      <div className={sans} style={{ ...abs(L0, vy + vh + 6, pw), fontSize: 13, fontStyle: "italic", color: T.muted }}>
-        Adapted and simplified from the ACCT673 course diagram “A data driven platform”.
-      </div>
-
-      {/* what the platform enables: the one emphasised path, platform to use cases to profitability */}
-      <HLink x1={L0 + pw} x2={ox} y={linkY} color={T.orange} />
-      {USES.map((u, i) => (
-        <div key={u.name} className={sans} style={{ ...abs(ox, uy + i * (uh + ug), ow, uh), background: T.white, border: `1px solid ${T.line}`, borderRadius: 10, boxSizing: "border-box", padding: "0 14px", display: "flex", alignItems: "center", gap: 12 }}>
-          <span style={{ width: 34, height: 34, borderRadius: 999, background: T.orange, ...center, flexShrink: 0 }}>{u.icon}</span>
-          <div>
-            <div className={serif} style={{ fontSize: 19, lineHeight: 1.1 }}>{u.name}</div>
-            <div style={{ fontSize: 14, lineHeight: 1.3, marginTop: 2, color: T.muted }}>{u.text}</div>
-          </div>
+      {/* 4 · long-term strategic value: the culmination */}
+      <div className={sans} style={abs(tx, S[3].y + 2, tw, S[3].h)}>
+        <div style={{ ...label, color: T.orange }}>Long-term strategic value</div>
+        <div style={{ marginTop: 4, display: "flex", alignItems: "baseline", gap: 16, flexWrap: "wrap" }}>
+          <span className={serif} style={{ fontSize: 36, lineHeight: 1.05, color: T.deep }}>Competitive advantage</span>
         </div>
-      ))}
-      <VLink x={ox + ow / 2} y1={ub} y2={py} color={T.orange} />
-      <div className={sans} style={{ ...abs(ox, py, ow, vy + vh - py), background: T.orange, color: T.white, borderRadius: 12, boxSizing: "border-box", padding: "0 20px", ...colCenter }}>
-        <div className={serif} style={{ fontSize: 27, lineHeight: 1.1 }}>Sustainable profitability</div>
-        <div style={{ fontSize: 14, lineHeight: 1.35, marginTop: 8, color: "#FFF1E8" }}>Indicative S$213,000 a year,<br />mainly from cross-selling</div>
+        <div style={{ marginTop: 9, display: "flex", alignItems: "center", gap: 8, fontSize: 13.5, color: T.ink }}>
+          <span>Supporting</span>
+          {["Sustainable growth", "Sustainable profitability"].map((t) => (
+            <span key={t} style={{ fontSize: 13, fontWeight: 700, color: T.white, background: T.orange, borderRadius: 999, padding: "4px 12px", whiteSpace: "nowrap" }}>{t}</span>
+          ))}
+        </div>
       </div>
 
-      {/* one-line recommendation */}
-      <div className={sans} style={{ ...abs(L0, 608, R0 - L0, 32), background: T.white, border: `1px solid ${T.line}`, borderLeft: `5px solid ${T.orange}`, borderRadius: 10, boxSizing: "border-box", padding: "0 20px", display: "flex", alignItems: "center", gap: 16, fontSize: 15 }}>
-        <Label>Recommendation</Label>
-        <span>Start with a controlled pilot; scale only when data quality, business and responsible-AI criteria are met.</span>
+      {/* the closing statement, across the whole slide */}
+      <div className={serif} style={{ ...abs(L0, 620, R0 - L0, 28), textAlign: "center", fontSize: 21, fontStyle: "italic", lineHeight: 1.3, color: T.deep, whiteSpace: "nowrap" }}>
+        Building the foundations for hyperpersonalisation today creates the data capabilities for tomorrow’s innovations.
       </div>
     </Frame>
   );

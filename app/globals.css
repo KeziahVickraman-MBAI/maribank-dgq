@@ -159,3 +159,44 @@ body {
 }
 .deck-toolbar .show-group { display: inline-flex; align-items: center; gap: 2px; }
 .deck-toolbar .show-group .lbl { color: rgba(255, 255, 255, 0.75); padding: 0 4px 0 6px; }
+
+/* thank-you slide: the birthday cake bounces and confetti rises (components/slides/Covers.tsx, CakeOverlay) */
+.cake-bounce { transform-origin: 50% 96%; animation: cake-bounce 1.8s cubic-bezier(.4,0,.3,1) infinite; }
+.cake-shadow { transform-origin: 50% 50%; animation: cake-shadow 1.8s cubic-bezier(.4,0,.3,1) infinite; }
+.cake-confetti { opacity: 0; animation: cake-confetti 2.4s ease-out infinite; }
+@keyframes cake-bounce {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  14% { transform: translateY(0) scale(1.06, 0.93); }
+  42% { transform: translateY(-16px) scale(0.97, 1.04) rotate(-3deg); }
+  64% { transform: translateY(0) scale(1.05, 0.95); }
+  78% { transform: translateY(-4px) scale(1, 1); }
+}
+@keyframes cake-shadow {
+  0%, 64%, 100% { transform: rotate(-8deg) scale(1); opacity: 1; }
+  42% { transform: rotate(-8deg) scale(0.7); opacity: 0.6; }
+}
+@keyframes cake-confetti {
+  0% { transform: translate(0, 0) rotate(0); opacity: 0; }
+  12% { opacity: 1; }
+  100% { transform: translate(var(--dx), -110px) rotate(var(--rot)); opacity: 0; }
+}
+@media print, (prefers-reduced-motion: reduce) {
+  .cake-bounce, .cake-shadow { animation: none !important; }
+  .cake-confetti { display: none !important; }
+}
+
+/* agenda slide: the cards, coins and stars move gently (components/slides/Covers.tsx, AgendaIllustration) */
+.agenda-art g[class^="ag-"] { transform-box: fill-box; transform-origin: center; }
+.ag-float { animation: ag-float 6s ease-in-out infinite; }
+.ag-bob { animation: ag-bob 4s ease-in-out infinite; }
+.ag-spin { animation: ag-spin 8s ease-in-out infinite; }
+.ag-twinkle { animation: ag-twinkle 3s ease-in-out infinite; }
+.ag-shadow { animation: ag-shadow 6s ease-in-out infinite; }
+@keyframes ag-float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-14px) rotate(1.5deg); } }
+@keyframes ag-bob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-18px) rotate(-8deg); } }
+@keyframes ag-spin { 0%, 100% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(24deg) scale(1.15); } }
+@keyframes ag-twinkle { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: 0.55; } }
+@keyframes ag-shadow { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.94); } }
+@media print, (prefers-reduced-motion: reduce) {
+  .agenda-art g[class^="ag-"] { animation: none !important; }
+}

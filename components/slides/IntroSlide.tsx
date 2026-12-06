@@ -152,7 +152,7 @@ export function IntroSlide({
   return (
     <Frame bg={C.cream}>
       <SectionHeader num={c.num} label={c.label} />
-      <div className="font-serif" style={abs(62, 70, { width: 1100, fontSize: 38, lineHeight: 1.15, color: C.ink })}>
+      <div className="font-serif" style={abs(58, 69, { width: 1100, fontSize: 37.333, lineHeight: 1.17, color: C.ink })}>
         {INTRO.title}
       </div>
 
