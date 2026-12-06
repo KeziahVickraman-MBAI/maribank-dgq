@@ -11,7 +11,7 @@ import { C, Footer, Frame, abs, bySize, run0, shapes, textOf } from "./Covers";
 
 /** Wording that is on this slide only (not in the .pptx). */
 const INTRO = {
-  title: "MariBank’s business model and objectives are a natural fit for data-driven personalisation",
+  title: "MariBank’s business model and objectives are a natural fit for data-driven hyperpersonalisation",
   facts: [
     { icon: "link", text: "Digital bank under Sea Group, with ecosystem ties to Shopee, Garena and Monee." },
     { icon: "smile", text: "Focused on simple, accessible and rewarding financial services products." },
@@ -35,7 +35,12 @@ const INTRO = {
   /** Phrases set in bold in the sub-objectives. */
   subBold: ["customer acquisition", "Product uptake", "Engagement, loyalty and retention", "Cross-selling"],
   scope: "Singapore, Consumer Banking",
-  proposed: { label: "Proposed innovation", text: "Hyperpersonalisation to help the bank improve on some of its key objectives." },
+  proposed: {
+    label: "Proposed innovation",
+    text: "Hyperpersonalisation to help the bank improve on some of its key objectives.",
+    focusLead: "Key focus for today",
+    focus: "How can we prepare and manage data in MariBank to achieve this hyperpersonalisation?",
+  },
 };
 
 // ---------- reading the objectives and products from the deck -------------------
@@ -162,7 +167,7 @@ export function IntroSlide({
       </div>
 
       {/* left: Sea Group, and a bank with no branches */}
-      <div className="font-sans" style={abs(L.x, 356, { width: L.w, height: 296, background: "#FFFFFF", border: `1px solid ${C.rule}`, borderRadius: 16, boxSizing: "border-box" })}>
+      <div className="font-sans" style={abs(L.x, 356, { width: L.w, height: 312, background: "#FFFFFF", border: `1px solid ${C.rule}`, borderRadius: 16, boxSizing: "border-box" })}>
         <div style={abs(16, 16, { ...caps, color: C.deep })}>Part of {INTRO.group}</div>
         <svg style={abs(16, 40)} width={304} height={78} aria-hidden>
           {[0, 1, 2, 3].map((i) => (
@@ -366,9 +371,9 @@ export function IntroSlide({
 
       {/* the concluding sentence: what we propose, and a button on to the next slide */}
       <div
-        style={abs(R.x, 558, {
+        style={abs(R.x, 550, {
           width: R.w,
-          height: 94,
+          height: 118,
           borderRadius: 16,
           overflow: "hidden",
           background: `linear-gradient(100deg, ${C.peach} 0%, #FFF4EC 55%, #FFFFFF 100%)`,
@@ -376,14 +381,34 @@ export function IntroSlide({
           boxSizing: "border-box",
         })}
       >
-        <div style={abs(22, 15)}>
+        <div style={abs(22, 9)}>
           <HyperMark />
         </div>
-        <div className="font-sans" style={abs(110, 16, { ...caps, color: C.deep })}>
+        <div className="font-sans" style={abs(110, 12, { ...caps, color: C.deep })}>
           {INTRO.proposed.label}
         </div>
-        <div className="font-serif" style={abs(110, 34, { width: 560, fontSize: 20, lineHeight: 1.25, color: C.ink })}>
+        <div className="font-serif" style={abs(110, 29, { width: 470, fontSize: 18.5, lineHeight: 1.2, color: C.ink })}>
           {INTRO.proposed.text}
+        </div>
+        {/* what today's talk is about: the data that makes it possible */}
+        <div
+          className="font-sans"
+          style={abs(0, 82, {
+            width: R.w,
+            height: 36,
+            background: "rgba(255,255,255,0.78)",
+            borderTop: "1px solid #FFDCC8",
+            boxSizing: "border-box",
+            padding: "0 22px",
+            display: "flex",
+            alignItems: "center",
+            gap: 12,
+          })}
+        >
+          <span style={{ flexShrink: 0, borderRadius: 999, background: C.orange, color: "#FFFFFF", padding: "3px 10px", fontSize: 10.5, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" }}>
+            {INTRO.proposed.focusLead}
+          </span>
+          <span style={{ fontSize: 13.5, fontWeight: 600, color: C.ink, whiteSpace: "nowrap" }}>{INTRO.proposed.focus}</span>
         </div>
         {next && (
           <button
@@ -395,7 +420,7 @@ export function IntroSlide({
               all: "unset",
               position: "absolute",
               right: 22,
-              top: 23,
+              top: 18,
               width: 46,
               height: 46,
               borderRadius: 999,
