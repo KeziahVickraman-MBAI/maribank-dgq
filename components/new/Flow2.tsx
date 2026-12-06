@@ -10,7 +10,7 @@ import type { ReactNode } from "react";
 import { useDeckNav } from "@/components/deck/Journey";
 import { COUNTS, DIMENSIONS, RULES, RULE } from "@/data/dq";
 import { POPULATION, fmtInt, fmtMillions } from "@/data/config";
-import { Card, Frame, Gate, Label, T, X0, CW, abs, type NewProps } from "./ui";
+import { Badge, Card, Frame, Gate, Label, T, X0, CW, abs, type NewProps } from "./ui";
 import { Arrow, TOP, Table, Txt } from "./ReportUI";
 
 const sans = "font-sans";
@@ -19,6 +19,7 @@ const dot = (c: string, s = 9) => <span style={{ width: s, height: s, borderRadi
 
 /* ------------------------------------------------------------------ 8 · requirements and data domains */
 
+const REQ_FROM: number[][] = [[1], [5], [1, 7], [2, 3, 4], [5, 7], [5]];
 const REQ_Q: [string, string][] = [
   ["Who is the customer?", "Customer ID, NRIC/FIN token, linked accounts"],
   ["Can we contact the customer?", "Marketing consent by channel and purpose"],
@@ -46,7 +47,7 @@ export function ReqDomains(p: NewProps) {
   ];
   const gw = 34;
   const bw = (CW - 2 * gw) / 3;
-  const lw = 500;
+  const lw = 530;
   const rx = X0 + lw + 20;
   const rw = CW - lw - 20;
   const y1 = TOP + 128;
@@ -70,8 +71,8 @@ export function ReqDomains(p: NewProps) {
         x={X0}
         y={y1}
         w={lw}
-        cols={[{ h: "Business question", w: 2.1 }, { h: "Data needed", w: 2.6 }]}
-        rows={REQ_Q.map(([q, d]) => [<span key="q" className={serif} style={{ fontSize: 15, fontWeight: 400, lineHeight: 1.15 }}>{q}</span>, d])}
+        cols={[{ h: "Business question", w: 2.1 }, { h: "Data needed", w: 2.5 }, { h: "From domain", w: 1.05 }]}
+        rows={REQ_Q.map(([q, d], i) => [<span key="q" className={serif} style={{ fontSize: 15, fontWeight: 400, lineHeight: 1.15 }}>{q}</span>, d, <span key="f" style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>{REQ_FROM[i].map((n) => <Badge key={n} n={n} size={22} fill />)}</span>])}
         fs={13}
         headH={26}
         pad="5px 12px"
@@ -82,9 +83,9 @@ export function ReqDomains(p: NewProps) {
         x={rx}
         y={y1}
         w={rw}
-        cols={[{ h: "Data domain", w: 2.3 }, { h: "Example elements", w: 3.4 }, { h: "Freshness", w: 1.2 }]}
-        rows={DOMAINS.map((d) => [
-          <span key="n" className={serif} style={{ fontSize: 15, fontWeight: 400, lineHeight: 1.12 }}>{d.name}</span>,
+        cols={[{ h: "Data domain", w: 2.5 }, { h: "Example elements", w: 3.2 }, { h: "Freshness", w: 1.2 }]}
+        rows={DOMAINS.map((d, i) => [
+          <span key="n" style={{ display: "flex", alignItems: "center", gap: 9 }}><Badge n={i + 1} size={22} fill /><span className={serif} style={{ fontSize: 15, fontWeight: 400, lineHeight: 1.12 }}>{d.name}</span></span>,
           d.ex,
           <span key="f" style={{ fontWeight: 700, color: /real/i.test(d.fresh) ? T.deep : T.ink }}>{d.fresh}</span>,
         ])}
@@ -96,7 +97,7 @@ export function ReqDomains(p: NewProps) {
         rowStyle={(i) => ({ borderLeft: `5px solid ${KEDGE[DOMAINS[i].kind]}` })}
       />
       <Txt x={X0} y={TOP + 450} w={CW} size={12} color={T.muted} italic style={{ textAlign: "right" }}>
-        * Used conditionally, subject to consent and data-sharing arrangements. Eligibility means meeting the criteria for an invitation to apply, not formal credit approval.
+        Numbers show which domain supplies the data for each question. * Used conditionally, subject to consent and data-sharing arrangements.
       </Txt>
     </Frame>
   );
