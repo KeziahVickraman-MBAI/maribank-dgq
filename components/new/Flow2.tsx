@@ -34,7 +34,7 @@ const DOMAINS: { name: string; ex: string; fresh: string; kind: "internal" | "co
   { name: "Savings balances", ex: "End-of-day balance, salary and PayNow inflows", fresh: "End of day", kind: "internal" },
   { name: "In-app behaviour", ex: "Product page views, click-throughs, notification opens", fresh: "Real time", kind: "internal" },
   { name: "Responses and consent", ex: "Offer and campaign ID, holdout assignment, response; consent by channel", fresh: "Real time", kind: "internal" },
-  { name: "Shopee data*", ex: "Account-link flag, Instant Checkout use, purchase category", fresh: "Daily", kind: "cond" },
+  { name: "Shopee data (conditional)", ex: "Account-link flag, Instant Checkout use, purchase category", fresh: "Daily", kind: "cond" },
   { name: "Reference and external data", ex: "MCC list, currency list, product catalogue, bureau report", fresh: "On release", kind: "support" },
 ];
 const KEDGE = { internal: T.orange, cond: T.amber.edge, support: "#9A8F86" } as const;
@@ -45,12 +45,12 @@ export function ReqDomains(p: NewProps) {
     ["Customer use case: Daniel", "He holds no Mari Credit Card, but his debit card spend in JPY on airlines and hotels suggests it may suit him."],
     ["Data needed to power this", "Spending, products held, eligibility, consent and app usage, plus data to measure the offer’s effect."],
   ];
-  const gw = 34;
+  const gw = 48;
   const bw = (CW - 2 * gw) / 3;
-  const lw = 530;
+  const lw = 560;
   const rx = X0 + lw + 20;
   const rw = CW - lw - 20;
-  const y1 = TOP + 110;
+  const y1 = TOP + 128;
   return (
     <Frame p={p}>
       {chain.map(([h, t], i) => (
@@ -62,7 +62,7 @@ export function ReqDomains(p: NewProps) {
             </div>
             <div className={sans} style={{ fontSize: 13, lineHeight: 1.33, marginTop: 5 }}>{t}</div>
           </div>
-          {i < 2 && <Arrow style={{ position: "absolute", left: X0 + i * (bw + gw) + bw + 8, top: TOP + 28, fontSize: 26 }} />}
+          {i < 2 && <span className={serif} style={{ position: "absolute", left: X0 + i * (bw + gw) + bw, width: gw, top: TOP + 2 + 41 - 22, fontSize: 40, lineHeight: "44px", textAlign: "center", color: T.orange, fontWeight: 700 }}>→</span>}
         </div>
       ))}
       <Label style={{ position: "absolute", left: X0, top: y1 - 18 }}>Business question → data needed → <span style={{ color: T.ink }}>which domain supplies it</span></Label>
@@ -91,14 +91,11 @@ export function ReqDomains(p: NewProps) {
         ])}
         fs={13}
         headH={26}
-        pad="4px 12px"
+        pad="3px 12px"
         boldFirst={false}
         rowBg={(i) => (DOMAINS[i].kind === "cond" ? "#FFFBEF" : i % 2 ? T.white : "#FFFAF6")}
         rowStyle={(i) => ({ borderLeft: `5px solid ${KEDGE[DOMAINS[i].kind]}` })}
       />
-      <Txt x={X0} y={TOP + 446} w={CW} size={12} color={T.muted} italic style={{ textAlign: "right" }}>
-        * Used conditionally, subject to consent and data-sharing arrangements.
-      </Txt>
     </Frame>
   );
 }
