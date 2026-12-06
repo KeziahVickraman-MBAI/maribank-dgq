@@ -204,6 +204,17 @@ const CULTURE_GROUPS: { name: string; owner: string; blocks: string; actions: st
   { name: "Long-term sustainability", owner: "Head of Data, with HR", blocks: "Success stories, worker empowerment", actions: ["Share remediation successes and encourage defect reporting", "Stewards empowered to improve; sustained results recognised"] },
 ];
 
+/** One line under the culture blocks: the eight policy areas, with a link to the policy appendix slide. */
+function PolicyStrip({ y }: { y: number }) {
+  const { goId } = useDeckNav();
+  return (
+    <div className={sans} style={{ ...abs(X0, y, CW, 40), background: T.ink, color: T.white, borderRadius: 10, padding: "0 20px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 14, fontSize: 14.5, lineHeight: 1.25 }}>
+      <span style={{ flex: 1 }}>Eight policy areas make these controls mandatory, and each has a named owner.</span>
+      <button type="button" onClick={() => goId("new-app-policies", true)} className={sans} style={{ all: "unset", cursor: "pointer", fontSize: 13, fontWeight: 700, lineHeight: "24px", padding: "0 12px", borderRadius: 999, background: T.orange, color: T.white, whiteSpace: "nowrap" }}>See the policy areas →</button>
+    </div>
+  );
+}
+
 export function Culture(p: NewProps) {
   const gap = 14;
   const w = (CW - 3 * gap) / 4;
@@ -232,14 +243,15 @@ export function Culture(p: NewProps) {
           </div>
         );
       })}
-      <div style={{ ...abs(X0, TOP + h + 16, (CW - gap) / 2, 96), border: `1.5px solid ${T.orange}`, borderRadius: 12, padding: "14px 20px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+      <div style={{ ...abs(X0, TOP + h + 12, (CW - gap) / 2, 76), border: `1.5px solid ${T.orange}`, borderRadius: 12, padding: "14px 20px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
         <div className="font-serif" style={{ fontSize: 19, lineHeight: 1.1, color: T.deep }}>Reward ownership, not just pass rates</div>
         <div className={sans} style={{ fontSize: 14, lineHeight: 1.35, marginTop: 5 }}>Pass rates alone could discourage reporting defects. Incentives recognise ownership, open reporting, timely fixes and controls that keep working.</div>
       </div>
-      <div style={{ ...abs(X0 + (CW - gap) / 2 + gap, TOP + h + 16, (CW - gap) / 2, 96), border: `1.5px solid ${T.orange}`, borderRadius: 12, padding: "14px 20px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+      <div style={{ ...abs(X0 + (CW - gap) / 2 + gap, TOP + h + 12, (CW - gap) / 2, 76), border: `1.5px solid ${T.orange}`, borderRadius: 12, padding: "14px 20px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
         <div className="font-serif" style={{ fontSize: 19, lineHeight: 1.1, color: T.deep }}>Every issue has a home</div>
         <div className={sans} style={{ fontSize: 14, lineHeight: 1.35, marginTop: 5 }}>Each issue goes into a register, then to its owner, and is ranked by consequence. Material issues are reviewed every month.</div>
       </div>
+      <PolicyStrip y={TOP + h + 12 + 76 + 10} />
     </Frame>
   );
 }

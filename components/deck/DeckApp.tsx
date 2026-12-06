@@ -607,15 +607,16 @@ export function DeckApp() {
     const nOf = (id: string) => SLIDES.find((x) => x.id === id)?.n ?? NaN;
     const row = (a: string, b: string, title: string, sub: string): AgendaRow => ({ from: nOf(a), to: nOf(b), title, sub });
     return [
+      row("new-exec", "new-exec", "Executive summary", "The opportunity, the risk and the decisions"),
       row("p3", "p3", "Introduction to MariBank", "Value proposition, objectives and scope"),
       row("new-04", "new-04", "Our innovation", "Three components and our data journey"),
       row("p6", "p7", "Data strategy and financial value", "Current to target state, and what it is worth"),
       row("new-approach", "new-approach", "Our data management approach", "Three questions, and our running example, Daniel"),
-      row("new-req", "new-arch", "What data do I need?", "Requirements, inventory, gaps, CDEs, architecture"),
-      row("new-dqmethod", "new-results", "Is it good enough?", "Method, thresholds, results"),
-      row("new-pitfalls", "new-fix", "Remediation and prevention", "Pitfalls, root causes, fixes and controls"),
-      row("new-culture", "new-gov-roles", "Data governance and stakeholder responsibilities", "Culture, governance, owners, lines of defence"),
-      row("new-rollout", "new-conclusion", "Implementation and conclusion", "Rollout, recommendation"),
+      row("new-reqdom", "new-arch", "What data do I need?", "Requirements, domains, gaps, CDEs, architecture"),
+      row("new-test", "new-findings", "Is it good enough?", "How we test, and what a simulated month found"),
+      row("new-rootcause", "new-fix", "Remediation and prevention", "Root causes, fixes and controls"),
+      row("new-gov-lead", "new-map", "Data governance and stakeholder responsibilities", "Operating model, owners, culture, framework coverage"),
+      row("new-rollout", "new-conclusion", "Roadmap, decisions and conclusion", "Phases, decisions for management, recommendation"),
     ].filter((r) => Number.isFinite(r.from));
   }, [SLIDES]);
   const introLinks = useMemo(() => introLinksIn(SLIDES), [SLIDES]);

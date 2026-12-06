@@ -370,6 +370,7 @@ const OWNERS5 = [
 const CRIT = ["Regulatory data", "Information security / privacy", "Reporting level", "Reputational impact", "Financial impact", "Enterprise performance", "Operational risk", "Risk management"];
 
 export function Cdes(p: NewProps) {
+  const { goId } = useDeckNav();
   const gapW = 40;
   const fw = (CW - 4 * gapW) / 5;
   const funnel = [
@@ -395,11 +396,11 @@ export function Cdes(p: NewProps) {
         </div>
       ))}
       {/* how a field becomes a CDE */}
-      <Card tone="white" style={{ ...abs(X0, y1, lw, 372), padding: "12px 16px" }}>
+      <Card tone="white" style={{ ...abs(X0, y1, lw, 352), padding: "10px 16px" }}>
         <Label>The eight criteria</Label>
         <div style={{ marginTop: 6 }}>
           {CRIT.map((c, i) => (
-            <div key={c} className={sans} style={{ display: "flex", alignItems: "center", gap: 10, height: 26, borderTop: i ? `1px solid ${T.line}` : undefined, fontSize: 14, fontWeight: 600 }}>
+            <div key={c} className={sans} style={{ display: "flex", alignItems: "center", gap: 10, height: 24, borderTop: i ? `1px solid ${T.line}` : undefined, fontSize: 14, fontWeight: 600 }}>
               <span className="font-serif" style={{ fontSize: 17, color: T.orange, width: 18 }}>{i + 1}</span>
               {c}
             </div>
@@ -431,6 +432,12 @@ export function Cdes(p: NewProps) {
       <Txt x={rx} y={y1 + 338} w={rw} size={12} color={T.muted} italic style={{ textAlign: "right" }}>
         Orange bar: Tier 1 (failures go to the owner the same day). Grey bar: Tier 2 (monitored daily, reviewed weekly).
       </Txt>
+      <div className={sans} style={{ ...abs(X0, y1 + 358, CW, 32), background: T.ink, color: T.white, borderRadius: 8, padding: "0 16px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 12, fontSize: 13, lineHeight: 1.2 }}>
+        <span style={{ flex: 1 }}>Each CDE is documented once in a business glossary, data dictionary and CDE register; four critical reference tables are governed like CDEs.</span>
+        {([["Glossary and dictionary", "new-app-docs"], ["Reference data", "new-app-crd"]] as const).map(([l, to]) => (
+          <button key={to} type="button" onClick={() => goId(to, true)} className={sans} style={{ all: "unset", cursor: "pointer", fontSize: 12, fontWeight: 700, lineHeight: "20px", padding: "0 10px", borderRadius: 999, background: T.orange, color: T.white, whiteSpace: "nowrap" }}>{l} →</button>
+        ))}
+      </div>
     </Frame>
   );
 }
