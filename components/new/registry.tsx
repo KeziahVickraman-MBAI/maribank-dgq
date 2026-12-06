@@ -1,15 +1,16 @@
 import { AppArchitecture, AppCosts, AppLineage, AppLineageA2, AppLineageA3, AppRefData, AppRegister, AppRemediation, AppRemediationAmber, AppRules, AppScoring, AppShopee } from "./Appendix";
 import { DataSources, WhichData } from "./Foundation";
 import { HowDataFlows } from "./Flow";
-import { Approach, Architecture, Cdes, Documentation, Gaps, GapsDetail, Inventory, RefData, Requirements } from "./Report";
-import { Controls, DqMethod, Results } from "./ReportDQ";
+import { Architecture, Cdes, Documentation, Gaps, GapsDetail, Inventory, RefData, Requirements } from "./Report";
+import { Controls, DqMethod } from "./ReportDQ";
 import { HowWeTest, WhatTestShowed } from "./Quality";
 import { Answer, Classify, Culture, GlossaryDict, HaveGap, Policies, Remediate } from "./Story";
 import { GovLead, GovOwners, GovRoles } from "./Governance";
-import { Conclusion, Rollout } from "./Closing";
+import { Rollout } from "./Closing";
 import { AppRootCauses, FixPrevent, Pitfalls, RootCauses } from "./Pitfalls";
-import { HowWeTest as HowWeTestMerged, OwnersLines, ReqDomains } from "./Flow2";
+import { OwnersLines, ReqDomains } from "./Flow2";
 import { DanielSlide } from "@/components/slides/DanielSlide";
+import { DqDashboard, DqLifecycle, MethodSteps, PolicyCulture, ValueBack } from "./Methodology";
 import type { NewProps } from "./ui";
 import type { ReactElement } from "react";
 
@@ -17,7 +18,7 @@ import type { ReactElement } from "react";
 export const NEW_COMPONENTS: Record<string, (p: NewProps) => ReactElement> = {
   "new-reqdom": ReqDomains,
   "new-docs": Documentation,
-  "new-test": HowWeTestMerged,
+  "new-test": DqLifecycle,
   "new-owners-lines": OwnersLines,
   "new-policies": Policies,
   "new-app-inventory": Inventory,
@@ -26,7 +27,7 @@ export const NEW_COMPONENTS: Record<string, (p: NewProps) => ReactElement> = {
   "new-app-controls": Controls,
   "new-app-pitfalls": Pitfalls,
   "new-08b": DataSources,
-  "new-approach": Approach,
+  "new-approach": MethodSteps,
   "new-req": Requirements,
   "new-inventory": Inventory,
   "new-gaps": Gaps,
@@ -37,7 +38,7 @@ export const NEW_COMPONENTS: Record<string, (p: NewProps) => ReactElement> = {
   "new-arch": Architecture,
   "new-dqmethod": DqMethod,
   "new-controls": Controls,
-  "new-results": Results,
+  "new-results": DqDashboard,
   "new-pitfalls": Pitfalls,
   "new-rootcause": RootCauses,
   "new-fix": FixPrevent,
@@ -45,7 +46,8 @@ export const NEW_COMPONENTS: Record<string, (p: NewProps) => ReactElement> = {
   "new-daniel": DanielSlide,
   "new-have-gap": HaveGap,
   "new-rollout": Rollout,
-  "new-conclusion": Conclusion,
+  "new-conclusion": ValueBack,
+  "new-policy-culture": PolicyCulture,
   "new-glossary": GlossaryDict,
   "new-app-policies": Policies,
   "new-culture": Culture,

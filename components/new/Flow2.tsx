@@ -339,8 +339,10 @@ export function OwnersLines(p: NewProps) {
         ))}
       </div>
       <div className={sans} style={{ ...abs(X0, cy + 52 + 8, CW, 30), background: T.ink, color: T.white, borderRadius: 8, padding: "0 16px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 12, fontSize: 13.5, lineHeight: 1.25 }}>
-        <span style={{ flex: 1 }}>Owners per CDE group are listed once, on the critical data elements slide.</span>
-        <button type="button" onClick={() => goId("new-cde")} className={sans} style={{ all: "unset", cursor: "pointer", fontSize: 12, fontWeight: 700, lineHeight: "22px", padding: "0 12px", borderRadius: 999, background: T.orange, color: T.white, whiteSpace: "nowrap" }}>Go to slide {cdeN || ""} →</button>
+        <span style={{ flex: 1 }}>
+          <b style={{ color: T.orange }}>Finance</b> owns the FX rate table (RD02), sits on the Data Governance Committee, signs off restated campaign ROI, and uses ROI as a data consumer.
+        </span>
+        <button type="button" onClick={() => goId("new-cde")} className={sans} style={{ all: "unset", cursor: "pointer", fontSize: 12, fontWeight: 700, lineHeight: "22px", padding: "0 12px", borderRadius: 999, background: T.orange, color: T.white, whiteSpace: "nowrap" }}>Owners per CDE · slide {cdeN || ""} →</button>
       </div>
       <Txt x={X0} y={cy + 52 + 8 + 30 + 6} w={CW} size={12} color={T.muted} italic style={{ textAlign: "right" }}>
         Proposals, not current appointments. External providers (MyInfo, card schemes, Credit Bureau Singapore, Shopee if approved) are not accountable roles: MariBank owners stay accountable.

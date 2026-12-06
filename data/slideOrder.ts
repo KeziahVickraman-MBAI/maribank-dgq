@@ -54,15 +54,15 @@ export const ORDER: OrderEntry[] = [
   // How do I control it, and who performs the controls?
   { id: "new-gov-lead", status: "new", kind: "new", after: 15 }, // 17: operating model, with DCAM as the maturity yardstick
   { id: "new-owners-lines", status: "new", kind: "new", after: 15, replaces: ["p15"] }, // 18: ownership, roles and the three lines of defence
-  { id: "new-policies", status: "new", kind: "new", after: 15 }, // 19: the eight policy areas
-  { id: "new-culture", status: "new", kind: "new", after: 15 }, // 20: data culture
+  { id: "new-policy-culture", status: "new", kind: "new", after: 15 }, // 19: the eight policy areas and the twelve culture building blocks
+  // PARKED (merged into new-policy-culture): new-policies, new-culture
   // PARKED (merged into the slides above): new-req and new-inventory (new-reqdom), new-dqmethod and new-controls (new-test),
   //   new-pitfalls (new-results), new-gov-owners and new-gov-roles (new-owners-lines). Their full versions are appendix slides below.
   // PARKED earlier: new-flow, new-remediate, new-stakeholders, new-daniel, new-have-gap, new-08, new-glossary, new-09, new-classify, new-10, new-11
   // CUT: p12, p13, p14 (the three component summaries; their CDE-aligned copies are at the end of the appendix)
 
   // ---- roadmap, conclusion, thank you ------------------------------------------------------------------------
-  { id: "new-rollout", status: "new", kind: "new", after: 17, replaces: ["p16"] }, // phases and success criteria
+  // PARKED: { id: "new-rollout" } // the implementation roadmap, deadlines and decisions are out of the main body
   { id: "new-conclusion", status: "new", kind: "new", after: 17, replaces: ["p17"] }, // conclusion and recommendation
   // PARKED: { id: "new-answer" } // how the proposal answers project question 2; { id: "p16" }, { id: "p17" } replaced by the two slides above
   { id: "p18", status: "old", kind: "pptx", n: 18 }, // thank you

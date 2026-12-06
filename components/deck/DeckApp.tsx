@@ -610,11 +610,11 @@ export function DeckApp() {
       row("p3", "p3", "Introduction to MariBank", "Value proposition, objectives and scope"),
       row("new-04", "new-04", "Our innovation", "Three components and our data journey"),
       row("p6", "p7", "Data strategy and financial value", "Current to target state, and what it is worth"),
-      row("new-approach", "new-approach", "Our data management approach", "Three questions, and our running example, Daniel"),
+      row("new-approach", "new-approach", "Our data management approach", "Seven steps under three questions"),
       row("new-reqdom", "new-arch", "What data do I need?", "Requirements, gaps, CDEs, architecture"),
-      row("new-test", "new-fix", "Is it good enough?", "How we test, findings, root causes, fixes"),
-      row("new-gov-lead", "new-culture", "How do I control it, and who performs the controls?", "Data office, ownership, policies, culture"),
-      row("new-rollout", "new-conclusion", "Implementation and conclusion", "Roadmap, decisions, recommendation"),
+      row("new-test", "new-fix", "Is it good enough?", "DQ lifecycle, dashboard, root causes, fixes"),
+      row("new-gov-lead", "new-policy-culture", "How do I control it, and who performs the controls?", "Data office, ownership, policies, culture"),
+      row("new-conclusion", "new-conclusion", "Conclusion", "Back to the use cases and their value"),
     ].filter((r) => Number.isFinite(r.from));
   }, [SLIDES]);
   const introLinks = useMemo(() => introLinksIn(SLIDES), [SLIDES]);
@@ -630,7 +630,7 @@ export function DeckApp() {
     if (s.newId && NEW_COMPONENTS[s.newId]) {
       const Slide = NEW_COMPONENTS[s.newId];
       const meta = NEW_META[s.newId];
-      return <Slide key={i === cur ? `live-${visit}-${runN}` : "idle"} n={s.n} num={s.appendix ? appendixLetterAt(SLIDES, i) : meta.num} label={meta.label} concept={s.appendix ? undefined : meta.concept} title={meta.title} step={i === cur ? inner : (s.steps ?? 0)} run={runN} active={i === cur} setStep={setInner} />;
+      return <Slide key={i === cur ? `live-${visit}-${runN}` : "idle"} n={s.n} num={s.appendix ? appendixLetterAt(SLIDES, i) : meta.num} label={meta.label} concept={s.appendix ? undefined : meta.concept} guide={s.appendix ? undefined : meta.guide} title={meta.title} step={i === cur ? inner : (s.steps ?? 0)} run={runN} active={i === cur} setStep={setInner} />;
     }
     if (s.orig === COVER.strategy) return <StrategySlide slide={s} />;
     if (s.orig === COVER.value) return <ValueSlide slide={s} workings={workings} go={nav.go} />;

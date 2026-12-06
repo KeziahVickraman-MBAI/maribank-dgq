@@ -38,12 +38,14 @@ export interface NewProps {
   run: number;
   active: boolean;
   setStep: (s: number) => void;
+  /** The methodology step, management question and deliverable (main slides only), drawn in the footer. */
+  guide?: { step: string; ask: string; out?: string };
 }
 
 /** The frame every NEW slide sits in: section header, one-line takeaway title, footer. */
 export function Frame({ p, children }: { p: NewProps; children: ReactNode }) {
   return (
-    <SceneSlide num={p.num} label={p.label} title={p.title} page={p.n} concept={p.concept}>
+    <SceneSlide num={p.num} label={p.label} title={p.title} page={p.n} concept={p.concept} guide={p.guide}>
       {children}
     </SceneSlide>
   );

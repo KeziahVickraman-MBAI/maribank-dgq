@@ -9,7 +9,7 @@ import { SectionHeader } from "@/components/deck/SectionHeader";
 export const IN = 96;
 export const pt = (n: number) => (n * 4) / 3;
 
-export function SceneSlide({ num, label, title, page, concept, children }: { num: string; label: string; title: string; page: number; concept?: string; children: ReactNode }) {
+export function SceneSlide({ num, label, title, page, concept, guide, children }: { num: string; label: string; title: string; page: number; concept?: string; guide?: { step: string; ask: string; out?: string }; children: ReactNode }) {
   return (
     <div className="relative overflow-hidden bg-white text-ink" style={{ width: 1280, height: 720, lineHeight: 1.2 }}>
       <SectionHeader num={num} label={label} />
@@ -23,6 +23,17 @@ export function SceneSlide({ num, label, title, page, concept, children }: { num
         {title}
       </div>
       {children}
+      {guide ? (
+        <div className="absolute font-sans" style={{ left: 3.45 * IN, right: 1.05 * IN, top: 7.05 * IN, height: 0.3 * IN, display: "flex", alignItems: "center", gap: 10, fontSize: 12, lineHeight: 1.2, color: "#6F665F", whiteSpace: "nowrap" }}>
+          <span style={{ fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#FFFFFF", background: "#FF6100", borderRadius: 999, padding: "1px 8px" }}>{guide.step}</span>
+          <span style={{ fontWeight: 600, color: "#2B2420", overflow: "hidden", textOverflow: "ellipsis" }}>{guide.ask}</span>
+          {guide.out ? (
+            <span style={{ marginLeft: "auto", overflow: "hidden", textOverflow: "ellipsis" }}>
+              <b style={{ fontWeight: 700, color: "#C74400" }}>Deliverable</b> {guide.out}
+            </span>
+          ) : null}
+        </div>
+      ) : null}
       <DeckFooter page={page} />
     </div>
   );
