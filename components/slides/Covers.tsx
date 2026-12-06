@@ -109,7 +109,10 @@ export function TitleSlide({ slide }: { slide: DeckSlide }) {
   return (
     <Frame bg={C.orange} className="title-frame">
       {/* the photo's cream backdrop: a circle (centre 1405, 360; radius 705), drawn behind the photo so its edges can fade into it in full screen */}
-      <div aria-hidden className="title-photo" style={abs(1405 - 705, 360 - 705, { width: 1410, height: 1410, borderRadius: "50%", background: "#FFF8F5" })} />
+      {/* drawn as an SVG circle clipped to the slide: an oversized rounded div loses its curve in Chrome's PDF output */}
+      <svg aria-hidden className="title-photo" width={1280} height={720} viewBox="0 0 1280 720" style={abs(0, 0)}>
+        <circle cx={1405} cy={360} r={705} fill="#FFF8F5" />
+      </svg>
       {pic && (
         // eslint-disable-next-line @next/next/no-img-element
         <img className="title-photo" src={pic.src} alt={pic.alt || ""} draggable={false} style={abs(pic.x * IN, 0, { width: pic.w * IN, height: 720 })} />
