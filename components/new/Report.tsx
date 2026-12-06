@@ -274,8 +274,8 @@ const AV_COLS: Av[] = ["Available", "Partially available", "Capability gap", "Co
 
 const SOURCES: [string, string, string, string][] = [
   ["Collected by MariBank", "Data owner, at source", "Entry validation, mandatory fields, maker-checker where needed", "/slides/maribank-logo.png"],
-  ["Received from external sources (MyInfo, card schemes)", "Provider, once escalated", "Validated on receipt at Gate 1; scheme releases monitored", "/logos/myinfo.png"],
-  ["Purchased data (Credit Bureau Singapore)", "Bureau, to contracted levels", "Quality requirements in the contract; Head of Credit Risk accountable", "/logos/cbs.png"],
+  ["Received from external sources (MyInfo, card schemes)", "Provider, once escalated", "Validated on receipt; scheme releases monitored", "/logos/myinfo.png"],
+  ["Purchased data (Credit Bureau Singapore)", "Bureau, to contracted levels", "Quality requirements in the contract; an accountable executive named", "/logos/cbs.png"],
   ["Intra-group sharing (conditional: Shopee)", "Shopee, under the agreement", "Consent, sharing agreement and impact assessment; DPO confirms scope", "/slides/shopee-logo.png"],
 ];
 

@@ -20,25 +20,31 @@ export const SEE_MORE: Record<string, Chip[]> = {
     { id: "new-app-lineage-a2", label: "A2" },
     { id: "new-app-lineage-a3", label: "A3" },
   ],
-  "new-dqmethod": [{ id: "new-app-rules", label: "All 33 rules" }],
-  "new-results": [
+  "new-reqdom": [
+    { id: "new-app-inventory", label: "Full data inventory" },
+    { id: "new-app-req", label: "Requirements table" },
+  ],
+  "new-test": [
+    { id: "new-app-method", label: "One rule, six steps" },
+    { id: "new-app-controls", label: "Opt-out worked example" },
     { id: "new-app-rules", label: "All 33 rules" },
-    { id: "p20", label: "Failure scenarios" },
+  ],
+  "new-results": [
+    { id: "new-app-pitfalls", label: "The five pitfalls" },
+    { id: "new-app-rules", label: "All 33 rules" },
   ],
   "new-culture": [{ id: "new-app-policies", label: "Policy areas" }],
   "new-gaps": [
     { id: "new-app-gaps", label: "Detailed gap assessment" },
     { id: "new-app-shopee", label: "Shopee design rules" },
   ],
-  "new-pitfalls": [{ id: "new-app-rootcauses", label: "Root causes of all 12" }],
   "new-rootcause": [{ id: "new-app-rootcauses", label: "Root causes of all 12" }],
   "new-fix": [
     { id: "new-app-remediation", label: "Remediation, red rules" },
     { id: "new-app-remediation-amber", label: "Remediation, amber rules" },
     { id: "new-app-rootcauses", label: "Root causes of all 12" },
-    { id: "p21", label: "Controls and remediation" },
   ],
-  "new-gov-roles": [{ id: "p25", label: "RACI matrix" }],
+  "new-owners-lines": [{ id: "p25", label: "RACI matrix" }],
 };
 
 /** Every appendix slide that a chip links to gets a "← Back to the presentation" chip. */

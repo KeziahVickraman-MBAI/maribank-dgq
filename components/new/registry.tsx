@@ -8,12 +8,21 @@ import { Answer, Classify, Culture, GlossaryDict, HaveGap, Policies, Remediate }
 import { GovLead, GovOwners, GovRoles } from "./Governance";
 import { Conclusion, Rollout } from "./Closing";
 import { AppRootCauses, FixPrevent, Pitfalls, RootCauses } from "./Pitfalls";
+import { HowWeTest as HowWeTestMerged, OwnersLines, ReqDomains } from "./Flow2";
 import { DanielSlide } from "@/components/slides/DanielSlide";
 import type { NewProps } from "./ui";
 import type { ReactElement } from "react";
 
 /** NEW slide id (data/slideOrder.ts) -> its component. new-04 (overview copy) and new-12..14 (component copies) are drawn by DeckApp. */
 export const NEW_COMPONENTS: Record<string, (p: NewProps) => ReactElement> = {
+  "new-reqdom": ReqDomains,
+  "new-test": HowWeTestMerged,
+  "new-owners-lines": OwnersLines,
+  "new-app-inventory": Inventory,
+  "new-app-req": Requirements,
+  "new-app-method": DqMethod,
+  "new-app-controls": Controls,
+  "new-app-pitfalls": Pitfalls,
   "new-08b": DataSources,
   "new-approach": Approach,
   "new-req": Requirements,

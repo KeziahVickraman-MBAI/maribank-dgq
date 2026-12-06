@@ -611,10 +611,10 @@ export function DeckApp() {
       row("new-04", "new-04", "Our innovation", "Three components and our data journey"),
       row("p6", "p7", "Data strategy and financial value", "Current to target state, and what it is worth"),
       row("new-approach", "new-approach", "Our data management approach", "Three questions, and our running example, Daniel"),
-      row("new-req", "new-arch", "What data do I need?", "Requirements, inventory, gaps, CDEs, architecture"),
-      row("new-dqmethod", "new-results", "Is it good enough?", "Method, thresholds, results"),
-      row("new-pitfalls", "new-fix", "Remediation and prevention", "Pitfalls, root causes, fixes and controls"),
-      row("new-culture", "new-gov-roles", "Data governance and stakeholder responsibilities", "Culture, governance, owners, lines of defence"),
+      row("new-reqdom", "new-arch", "What data do I need?", "Requirements, gaps, CDEs, architecture"),
+      row("new-test", "new-results", "Is it good enough?", "How we test, what we found"),
+      row("new-rootcause", "new-fix", "Remediation and prevention", "Why it happens, how we fix it"),
+      row("new-gov-lead", "new-culture", "Data governance and stakeholder responsibilities", "Data office, ownership, culture"),
       row("new-rollout", "new-conclusion", "Implementation and conclusion", "Rollout, recommendation"),
     ].filter((r) => Number.isFinite(r.from));
   }, [SLIDES]);
