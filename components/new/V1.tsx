@@ -102,7 +102,7 @@ export function S07(p: NewProps) {
     <div style={{ ...abs(x, y, wd, h), display: "flex", flexDirection: "column", justifyContent: "flex-start", boxSizing: "border-box" }}>
       <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: T.orange, whiteSpace: "nowrap" }}>Key question {n}</div>
       <div className={serif} style={{ marginTop: 5, fontSize: 18.5, color: T.ink, lineHeight: 1.12, whiteSpace: "nowrap" }}>{q}</div>
-      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 2, borderRadius: 1, background: `linear-gradient(90deg, ${T.orange} 0%, ${T.orange} 35%, rgba(255,97,0,0.18) 100%)` }} />
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 2, borderRadius: 1, background: `linear-gradient(90deg, ${T.orange} 0%, ${T.orange} 35%, #FFE3D1 100%)` }} />
     </div>
   );
   return (
