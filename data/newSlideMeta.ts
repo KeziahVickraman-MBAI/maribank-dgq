@@ -100,7 +100,7 @@ export const NEW_META: Record<string, NewMeta> = {
   "new-13": { num: "", label: "Appendix: targeting summary", title: "Targeting decides who is contacted, so identity and consent carry the strictest rules", notes: ["Copy of the targeting summary slide, using the teammate’s CDEs and November results. Layout, S$ value (S$1.11m a year), example and accountable owner are unchanged.", "What goes wrong: R11 consent copy not updated within 24 h (99.40%, 18 withdrawals), R33 prompts after withdrawal (7 prompts to 5 customers), R12 feature-store consent against the consent platform (99.98%, 640 combinations blocked), R1 one Customer ID per NRIC/FIN token (99.93%, 140) and R26 duplicate response events (98.70%, ROI 72.8% reported against 58.4% corrected).", "The title is adapted from “identity and consent must be 100% right”: in the report’s thresholds consent rules allow no failures (100% / 100%), while identity uniqueness (R1) is green at 99.99%.", "The old slide’s “about 700 customers a week on 300,000” and “17 of 1,629 birthday prompts” have no equivalent in the teammate’s work and are replaced by her figures."] },
   "new-14": { num: "", label: "Appendix: customer experience summary", title: "The dashboard earns the least, but it shows our data errors to the customer", notes: ["Copy of the customer experience summary slide, using the teammate’s CDEs and November results. Layout, S$ value (S$0.24m a year), example and accountable owner are unchanged.", "What goes wrong: R19 MCC coverage (97.10%, 34,661 transactions without a category) for spending by category, and R7 date of birth conformity (99.80%, 400 records) for the birthday treat. Note the old slide describes the dashboard only; the birthday treat appears on the targeting slide and in the customer-experience demo.", "TODO: “Not marketing: no consent needed to show own data” has no equivalent in the teammate’s work and is kept from the old slide. The old “6.8% of merchant codes” and “2.8% hidden errors” figures are replaced by R18 and R19; a wrong mapping still passes R19, so the MCC map (RD01) also has a monthly sample check of 200 codes (v16 Table B5)."] },
   "new-approach": {
-    num: "",
+    num: "04",
     label: "Our data management approach",
     concept: "Data management approach · Data as an asset",
     title: "Realising the value of hyperpersonalisation requires a structured approach to data management",
@@ -128,7 +128,7 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-gaps": {
-    num: "04",
+    num: "05",
     label: "What data do we need, and how do we prepare it?",
     concept: "Gap assessment · Data acquisition",
     title: "MariBank’s existing data provides a starting point, with potential gaps to address",
@@ -139,7 +139,7 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-cde": {
-    num: "04",
+    num: "05",
     label: "What data do we need, and how do we prepare it?",
     concept: "Critical data elements · Tiering · Data ownership · Golden sources",
     title: "Prioritising critical data elements focuses resources on areas of greatest business impact",
@@ -172,7 +172,7 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-arch": {
-    num: "04",
+    num: "05",
     label: "What data do we need, and how do we prepare it?",
     concept: "Data architecture · Capture, Curate, Consume · Control points",
     title: "An integrated data architecture transforms trusted customer data into personalised recommendations",
@@ -210,7 +210,7 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-results": {
-    num: "05",
+    num: "06",
     label: "How do we ensure the data is fit for purpose?",
     concept: "DQ measurement and reporting · Dashboards · Prioritising by consequence",
     title: "A risk-based monitoring and reporting framework helps MariBank focus on the most critical data quality issues",
@@ -261,7 +261,7 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-gov-lead": {
-    num: "06",
+    num: "07",
     label: "How do we control the data, and who is responsible?",
     concept: "Data governance operating model · DCAM · Centralised vs federated",
     title: "A centrally coordinated, business-owned governance model is proposed for MariBank",
@@ -306,7 +306,7 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-rootcause": {
-    num: "05",
+    num: "06",
     label: "How do we ensure the data is fit for purpose?",
     concept: "Root cause analysis · Investigation evidence · Five root-cause categories · Business impact assessment",
     title: "An evidence-based investigation helps MariBank identify the root cause and business impact of data defects",
@@ -317,7 +317,7 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-fix": {
-    num: "05",
+    num: "06",
     label: "How do we ensure the data is fit for purpose?",
     concept: "Remediation · Preventive, detective and corrective controls",
     title: "MariBank should address immediate data defects while strengthening controls to prevent recurrence",
@@ -366,7 +366,7 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-conclusion": {
-    num: "07",
+    num: "08",
     label: "Conclusion",
     concept: "Data-driven platform (ACCT673) · Proposed target state",
     title: "A trusted data-driven platform provides the foundation for hyperpersonalisation and future innovation",
@@ -386,7 +386,7 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-docs": {
-    num: "04",
+    num: "05",
     label: "What data do we need, and how do we prepare it?",
     concept: "Business glossary · Data dictionary · CDE register · Data lifecycle",
     title: "Consistent data definitions and standards enable reliable use of data for hyperpersonalisation",
@@ -408,7 +408,7 @@ export const NEW_META: Record<string, NewMeta> = {
       "Source: report Section 09, Table 11. Everything on this slide is proposed, subject to a gap assessment.",
     ],
   },  "new-policy-culture": {
-    num: "06",
+    num: "07",
     label: "How do we control the data, and who is responsible?",
     concept: "Data policies · Data culture building blocks",
     title: "Hyperpersonalisation provides an opportunity to strengthen MariBank’s policies and embed a data-driven culture",
@@ -420,7 +420,7 @@ export const NEW_META: Record<string, NewMeta> = {
   },
 
   "new-reqdom": {
-    num: "04",
+    num: "05",
     label: "What data do we need, and how do we prepare it?",
     concept: "Data requirements · Data domains",
     title: "Business objectives and customer use cases should drive MariBank’s data requirements",
@@ -432,7 +432,7 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-test": {
-    num: "05",
+    num: "06",
     label: "How do we ensure the data is fit for purpose?",
     concept: "DQ lifecycle · Profiling · Classification · DQ rules · Controls vs thresholds",
     title: "Business requirements determine the data quality rules and controls embedded within our proposed architecture",
@@ -443,7 +443,7 @@ export const NEW_META: Record<string, NewMeta> = {
     ],
   },
   "new-owners-lines": {
-    num: "06",
+    num: "07",
     label: "How do we control the data, and who is responsible?",
     concept: "Data ownership · Stakeholder roles · Three lines of defence",
     title: "Effective hyperpersonalisation requires clear accountability for data quality, controls and AI-driven decisions",
