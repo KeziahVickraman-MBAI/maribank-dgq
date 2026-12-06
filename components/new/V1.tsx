@@ -85,14 +85,14 @@ export function S07(p: NewProps) {
   const colW = (i: number) => (i >= 5 ? w2 : w1);
   const qy = TOP + 10; // question headers: labels share one top line
   const qh = 52; // label plus one-line question
-  const cy = qy + qh + 18 + 15; // number track centre: an 18 px gap under the heading rule, then the 15 px marker radius
+  const cy = qy + qh + 24 + 15; // number track centre: a 24 px gap under the heading rule, then the 15 px marker radius
   const ny = cy + 36; // step names
-  const oy = ny + 80; // deliverables: step names are at most three lines
-  const oh = 76;
-  const fy = oy + oh + 20; // question 3: the foundation beneath every step
+  const oy = ny + 84; // deliverables: step names are at most three lines
+  const oh = 82;
+  const fy = oy + oh + 26; // question 3: the foundation beneath every step
   const qh3 = 52; // question 3 header
-  const ly = fy + qh3 + 10; // first foundation layer
-  const lh = 46; // layer height
+  const ly = fy + qh3 + 14; // first foundation layer
+  const lh = 48; // layer height
   const lg = 6; // gap between the two layers
   const colX = (i: number) => L0 + Math.min(i, 5) * (w1 + g) + Math.max(0, i - 5) * (w2 + g); // every column element shares this left edge
   const q1w = 5 * w1 + 4 * g;
@@ -260,7 +260,7 @@ export function S08(p: NewProps) {
   const qw = 166; // question column of the table
   const hy = TOP + 6; // column headings
   const ry = hy + 40; // cards
-  const bodyH = 636 - ry;
+  const bodyH = 662 - ry;
   const rh = bodyH / 6;
   const mid = ry + bodyH / 2;
   const card = { borderRadius: 14, boxSizing: "border-box" as const, boxShadow: "0 1px 2px rgba(60,30,10,0.04), 0 8px 22px rgba(60,30,10,0.06)" };
@@ -385,14 +385,14 @@ export function S09(p: NewProps) {
   const caps = { fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: T.deep, whiteSpace: "nowrap" as const };
   const shadow = "0 1px 2px rgba(60,30,10,0.04), 0 8px 20px rgba(60,30,10,0.06)";
   const hy = TOP + 14; // section A heading
-  const gy = hy + 30; // gap cards
-  const gh = 164;
-  const ky = gy + gh + 16; // the one connector
-  const py = ky + 18; // its statement
+  const gy = hy + 35; // gap cards
+  const gh = 172;
+  const ky = gy + gh + 20; // the one connector
+  const py = ky + 21; // its statement
   const ph = 30;
-  const h2 = py + ph + 22; // section B heading
-  const ay = h2 + 30; // acquisition cards
-  const ah = 136;
+  const h2 = py + ph + 27; // section B heading
+  const ay = h2 + 34; // acquisition cards
+  const ah = 144;
   const mid = X0 + CW / 2;
   return (
     <Frame p={p}>

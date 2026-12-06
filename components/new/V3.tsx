@@ -68,15 +68,15 @@ export function S12(p: NewProps) {
   const gateX = [cx[1] + cw[1] + G / 2, cx[3] + cw[3] + G / 2];
 
   const yIntro = TOP + 12; // Daniel introduces the journey
-  const yBand = yIntro + 46;
-  const yCol = yBand + 32;
-  const yColB = yCol + 292;
+  const yBand = yIntro + 50;
+  const yCol = yBand + 36;
+  const yColB = yCol + 310;
   const yFlow = yCol + 27; // flow arrows, level with the layer names
-  const nh = 70;
-  const yNode = yColB - 14 - nh;
+  const nh = 74;
+  const yNode = yColB - 16 - nh;
   const yThread = yNode + nh / 2;
-  const yFb = yColB + 18;
-  const yGov = yFb + 22;
+  const yFb = yColB + 22;
+  const yGov = yFb + 26;
 
   const nodes = NODES.map((nd, i) => {
     const pad = 14;
@@ -117,7 +117,6 @@ export function S12(p: NewProps) {
           follow the orange path below
         </span>
       </div>
-      <div className={sans} style={{ ...abs(R - 360, yIntro + 10, 360, 16), textAlign: "right", fontSize: 12.5, color: T.muted }}>Conceptual architecture, illustrative application</div>
 
       {/* Capture · Curate · Consume */}
       {bands.map(([name, a, b]) => (
@@ -310,13 +309,13 @@ export function S13(p: NewProps) {
 
   const yPh = 172; // below a two-line headline
   const hPh = 42;
-  const ySt = yPh + hPh + 10;
-  const rh = 27;
+  const ySt = yPh + hPh + 12;
+  const rh = 28;
   const stepsH = 4 * rh + 10; // one step wraps to two lines in phase 2
-  const yLoop = ySt + stepsH + 10;
-  const yLow = yLoop + 24; // lower half headings
-  const yCard = yLow + 24;
-  const hCard = 640 - yCard;
+  const yLoop = ySt + stepsH + 14;
+  const yLow = yLoop + 28; // lower half headings
+  const yCard = yLow + 26;
+  const hCard = 662 - yCard;
   const bw = 400; // rules chart
   const rx = L + bw + 22;
   const hw = (R - rx - 16) / 2;
@@ -397,7 +396,7 @@ export function S13(p: NewProps) {
         <div className={serif} style={{ fontSize: 17, lineHeight: 1.15 }}>
           <span style={{ color: T.deep }}>33 proposed rules</span> across seven dimensions
         </div>
-        <div style={{ marginTop: 8, display: "flex", flexDirection: "column", gap: 2 }}>
+        <div style={{ marginTop: 8, display: "flex", flexDirection: "column", gap: 3 }}>
           {DIMS.map(([d, n], i) => (
             <div key={d} style={{ display: "flex", alignItems: "center", gap: 10, height: 18 }}>
               <span style={{ width: 92, fontSize: 12.5, fontWeight: 600 }}>{d}</span>
@@ -432,7 +431,7 @@ export function S13(p: NewProps) {
             <span>Credit offer</span>
             <span style={{ fontWeight: 700, color: T.red.text }}>not sent</span>
           </div>
-          <div style={{ position: "absolute", left: 0, right: 0, top: 112, fontSize: 12.5, lineHeight: 1.35, color: T.ink }}>Held back for this customer only, where required income data is unavailable</div>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 115, fontSize: 12.5, lineHeight: 1.35, color: T.ink }}>Held back for this customer only, where required income data is unavailable</div>
         </div>
         <div style={{ fontSize: 12.5, fontWeight: 700, color: T.deep }}>Answers: is this record safe to use?</div>
       </div>
@@ -457,7 +456,7 @@ export function S13(p: NewProps) {
           {[INCOME.red, INCOME.green].map((v) => (
             <div key={v} style={{ position: "absolute", left: `${pos(v)}%`, top: 56, transform: "translateX(-50%)", fontSize: 11.5, fontWeight: 700, color: T.ink, whiteSpace: "nowrap" }}>{v}%</div>
           ))}
-          <div style={{ position: "absolute", left: 0, right: 0, top: 112, fontSize: 12.5, lineHeight: 1.35, color: T.ink }}>Below the red line, the data owner is alerted and remediation is triggered</div>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 115, fontSize: 12.5, lineHeight: 1.35, color: T.ink }}>Below the red line, the data owner is alerted and remediation is triggered</div>
         </div>
         <div style={{ fontSize: 12.5, fontWeight: 700, color: T.deep }}>Answers: is the data good enough?</div>
       </div>

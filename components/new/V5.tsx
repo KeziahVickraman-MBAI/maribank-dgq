@@ -26,11 +26,11 @@ type Node = { id: string; y: number; h: number; title: string; sub?: string; ton
 
 const NODES: Node[] = [
   { id: "board", y: 232, h: 34, title: "Board", tone: "plain", w: 200, icon: Landmark },
-  { id: "dgc", y: 278, h: 54, title: "Data Governance Committee", sub: "Cross-functional · sets priorities, resolves disputes", tone: "line", icon: Users },
-  { id: "hod", y: 344, h: 44, title: "Head of Data", tone: "dark" },
-  { id: "dmo", y: 400, h: 66, title: "Lean Data Management Office", sub: "Proactive oversight · governance ·\ndata policies and standards design", tone: "line", icon: Activity },
-  { id: "own", y: 478, h: 50, title: "Accountable business data owners", sub: "Set requirements and acceptable quality", tone: "peach", icon: BadgeCheck },
-  { id: "stw", y: 540, h: 50, title: "Business data stewards in each function", sub: "Business-facing data expertise", tone: "peach", icon: Handshake },
+  { id: "dgc", y: 280, h: 56, title: "Data Governance Committee", sub: "Cross-functional · sets priorities, resolves disputes", tone: "line", icon: Users },
+  { id: "hod", y: 350, h: 46, title: "Head of Data", tone: "dark" },
+  { id: "dmo", y: 410, h: 68, title: "Lean Data Management Office", sub: "Proactive oversight · governance ·\ndata policies and standards design", tone: "line", icon: Activity },
+  { id: "own", y: 492, h: 52, title: "Accountable business data owners", sub: "Set requirements and acceptable quality", tone: "peach", icon: BadgeCheck },
+  { id: "stw", y: 558, h: 52, title: "Business data stewards in each function", sub: "Business-facing data expertise", tone: "peach", icon: Handshake },
 ];
 
 /** Slide 17 connectors: a hairline that leaves its source from a small open dot and ends in a rounded chevron. */
@@ -83,10 +83,10 @@ function CeoSketch() {
 export function S17(p: NewProps) {
   const fw = 282; // historical column (58 to 340)
   const cx = 388; // org chart
-  const cw = 462;
-  const rx = 884; // CEO rationale
+  const cw = 428; // fits the longest title, "Business data stewards in each function"
+  const rx = cx + cw + 44; // CEO rationale: 860, the same 44-48 px gutter as the left
   const rw = R0 - rx;
-  const spine = cx + cw / 2; // 619: the reporting chain
+  const spine = cx + cw / 2; // the reporting chain
   const byId = Object.fromEntries(NODES.map((n) => [n.id, n]));
   const hod = byId.hod;
   return (
@@ -95,7 +95,7 @@ export function S17(p: NewProps) {
       {[
         { x: L0, w: fw, tx: L0, tw: fw, t: "Historical observations", c: T.muted, rule: "#DDD2C9" },
         { x: cx, w: cw, tx: cx, tw: cw, t: "Proposed governance operating model", c: T.ink, rule: T.orange },
-        { x: rx, w: rw, tx: rx - 24, tw: rw + 24, t: "Why the Head of Data reports to the CEO", c: T.ink, rule: T.orange },
+        { x: rx, w: rw, tx: rx, tw: rw, t: "Why the Head of Data reports to the CEO", c: T.ink, rule: T.orange },
       ].map((h) => (
         <div key={h.t}>
           {/* each header sits on a rule spanning exactly its column, so it reads as that column's title */}
@@ -159,7 +159,7 @@ export function S17(p: NewProps) {
       <Flow x1={cx + cw + 4} x2={rx - 4} y={hod.y + hod.h / 2} color={T.orange} />
 
       {/* CEO rationale */}
-      <div className={sans} style={{ ...abs(rx, 232, rw, 358), background: T.peach, borderRadius: 12, boxSizing: "border-box", padding: "14px 18px", display: "flex", flexDirection: "column" }}>
+      <div className={sans} style={{ ...abs(rx, 232, rw, 378), background: T.peach, borderRadius: 12, boxSizing: "border-box", padding: "14px 18px", display: "flex", flexDirection: "column" }}>
         <div style={{ background: T.white, border: `1.5px solid ${T.orange}`, borderRadius: 10, padding: "12px 14px", display: "flex", alignItems: "center", gap: 14 }}>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0 }}>
             <CeoSketch />
@@ -169,10 +169,10 @@ export function S17(p: NewProps) {
             Drives business innovation, which MariBank’s CEO is actively involved in, and coordinates across functions, with risk oversight
           </span>
         </div>
-        <div style={{ marginTop: 14, fontSize: 15, color: T.muted }}>Alternative reporting alignments</div>
+        <div style={{ marginTop: 18, fontSize: 15, color: T.muted }}>Alternative reporting alignments</div>
         <div style={{ marginTop: 8 }}>
           {ALT.map(([r, t]) => (
-            <div key={r} style={{ display: "flex", alignItems: "center", gap: 16, padding: "9px 0", borderBottom: "1px solid rgba(199,68,0,0.18)" }}>
+            <div key={r} style={{ display: "flex", alignItems: "center", gap: 16, padding: "11px 0", borderBottom: "1px solid rgba(199,68,0,0.18)" }}>
               <span className={serif} style={{ width: 56, flexShrink: 0, fontSize: 22, color: T.muted, lineHeight: 1 }}>{r}</span>
               <span style={{ fontSize: 14.5, lineHeight: 1.3 }}>{t}</span>
             </div>
@@ -181,14 +181,17 @@ export function S17(p: NewProps) {
       </div>
 
       {/* conditional federation */}
-      <div className={sans} style={{ ...abs(L0, 604, R0 - L0, 36), background: T.cream, border: `1px solid ${T.line}`, borderRadius: 10, boxSizing: "border-box", padding: "0 16px", display: "flex", alignItems: "center", gap: 10, fontSize: 14, whiteSpace: "nowrap" }}>
-        <Label style={{ whiteSpace: "nowrap", marginRight: 4 }}>Recommended approach</Label>
-        <span>
-          Taking the proposed governance model, we recommend <b>centralised coordination first</b>
-        </span>
-        <ArrowRight size={18} strokeWidth={2.5} color={T.orange} style={{ flexShrink: 0 }} />
-        <span>
-          <b>federate</b> only when DCAM-assessed readiness is shown
+      <div className={sans} style={{ ...abs(L0, 627, R0 - L0, 36), background: T.cream, border: `1px solid ${T.line}`, borderRadius: 10, boxSizing: "border-box", padding: "0 18px", display: "flex", alignItems: "center", gap: 10, fontSize: 13.5, lineHeight: 1, whiteSpace: "nowrap" }}>
+        <Label style={{ whiteSpace: "nowrap", lineHeight: 1, fontSize: 11.5 }}>Recommended approach</Label>
+        <span style={{ width: 1, height: 16, background: T.line, flexShrink: 0, margin: "0 4px" }} />
+        <span style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 10 }}>
+          <span>
+            Taking the proposed governance model, we recommend <b>centralised coordination first</b>
+          </span>
+          <ArrowRight size={16} strokeWidth={2.5} color={T.orange} style={{ flexShrink: 0, display: "block" }} />
+          <span>
+            <b>federate</b> only when DCAM-assessed readiness is shown
+          </span>
         </span>
       </div>
     </Frame>
@@ -253,9 +256,9 @@ export function S18(p: NewProps) {
   const lw = dx - 18 - L0; // three lines of defence
   const hy = TOP + 4; // section headings
   const y0 = hy + 30; // first row
-  const rh = 124;
-  const rg = 10;
-  const yEnd = y0 + 3 * rh + 2 * rg; // 586
+  const rh = 129;
+  const rg = 12;
+  const yEnd = y0 + 3 * rh + 2 * rg; // 609
   const soft = "linear-gradient(90deg, #FFF3EA 0%, #FFF9F5 100%)";
   const caps = { fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: T.deep, whiteSpace: "nowrap" as const };
   return (
@@ -412,8 +415,8 @@ export function S19(p: NewProps) {
   const caps = { fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: T.deep, whiteSpace: "nowrap" as const };
   const sub = { fontSize: 13.5, lineHeight: 1.3, color: T.muted };
   // policy table
-  const th = 30;
-  const rh = 37;
+  const th = 32;
+  const rh = 39;
   const c1 = 178;
   const c2 = 202;
   const tEnd = y0 + th + 8 * rh;
@@ -428,13 +431,13 @@ export function S19(p: NewProps) {
   const satW = aw / 3;
   const satX = (i: number) => Math.round(ax + satW * i + satW / 2);
   const hcx = satX(2); // hub sits above the third satellite; its label reads from the left
-  const hcy = 278;
-  const satY = 366; // satellite icon centres
+  const hcy = 284;
+  const satY = 378; // satellite icon centres
   const busY = hcy + hubR + 20; // the branch line, midway between hub and satellites
   const satTop = satY - satR;
-  const fy = 498; // foundations
+  const fy = 516; // foundations
   const fh = 54;
-  const ly = 562; // long-term sustainability
+  const ly = 584; // long-term sustainability
   const lh = 26;
   const recY = shy + 38;
   const recG = 10;
@@ -445,7 +448,7 @@ export function S19(p: NewProps) {
       <div className={sans} style={{ ...abs(L0, hy, lw, 18), ...caps }}>Policy areas to review or amend</div>
       <div className={sans} style={{ ...abs(L0, sy, lw), ...sub }}>Recommended for review, and amendment where necessary</div>
       <div className={sans} style={{ ...abs(rx, hy, R0 - rx, 18), ...caps }}>Shaping a data culture at MariBank</div>
-      <div style={{ ...abs(dx, hy, 1.5, 590 - hy), background: "#FFC7A6" }} />
+      <div style={{ ...abs(dx, hy, 1.5, 612 - hy), background: "#FFC7A6" }} />
 
       {/* policy table */}
       <div className={sans} style={{ ...abs(L0, y0, lw, th + 8 * rh), borderRadius: 12, overflow: "hidden", background: "#FFFBF8", border: "1px solid #F3E6DC", boxSizing: "border-box", color: T.ink }}>
@@ -551,7 +554,7 @@ export function S19(p: NewProps) {
       </div>
 
       {/* overall takeaway, across both sections, leading into the platform on the final slide */}
-      <div className={sans} style={{ ...abs(L0, 600, R0 - L0, 40), background: T.peach, borderRadius: 12, boxSizing: "border-box", padding: "0 20px", display: "flex", alignItems: "center", justifyContent: "center", gap: 12 }}>
+      <div className={sans} style={{ ...abs(L0, 622, R0 - L0, 40), background: T.peach, borderRadius: 12, boxSizing: "border-box", padding: "0 20px", display: "flex", alignItems: "center", justifyContent: "center", gap: 12 }}>
         <span className={serif} style={{ fontSize: 19, lineHeight: 1.2, color: T.deep, whiteSpace: "nowrap" }}>These data foundations will bring MariBank one step closer towards being a sustainable data-driven organisation</span>
       </div>
     </Frame>
@@ -661,7 +664,7 @@ function SkylineArtBody() {
 export function S20(p: NewProps) {
   // the illustration and the progression share one band, from under the headline to above the closing statement
   const top = 176;
-  const artH = 448; // 470 x 430 artwork; its ground line lands level with the last stage
+  const artH = 456; // 470 x 430 artwork; its ground line lands level with the last stage
   const artW = Math.round((artH * 470) / 430);
   const rx = 560; // the progression
   const tx = rx + 56; // text column, right of the markers
@@ -669,9 +672,9 @@ export function S20(p: NewProps) {
   // the four stages: each block starts on its marker; the gaps between blocks are equal
   const S = [
     { y: top + 2, h: 62 },
-    { y: top + 84, h: 62 },
-    { y: top + 166, h: 132 },
-    { y: top + 316, h: 86 },
+    { y: top + 90, h: 62 },
+    { y: top + 178, h: 132 },
+    { y: top + 334, h: 86 },
   ];
   const label = { fontSize: 11.5, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: T.deep, whiteSpace: "nowrap" as const, lineHeight: "16px" };
   const icons: LucideIcon[] = [Database, Layers, Lightbulb, TrendingUp];
@@ -682,7 +685,7 @@ export function S20(p: NewProps) {
   return (
     <Frame p={p}>
       {/* the skyline, on the slide's own white */}
-      <div style={abs(L0 - 14, top + 6, artW, artH)}>
+      <div style={abs(L0 - 14, top + 16, artW, artH)}>
         <svg width={artW} height={artH} viewBox="0 0 470 430" aria-hidden style={{ display: "block", overflow: "visible" }}>
           <SkylineArtBody />
         </svg>
@@ -740,7 +743,7 @@ export function S20(p: NewProps) {
       </div>
 
       {/* the closing statement, across the whole slide */}
-      <div className={serif} style={{ ...abs(L0, 620, R0 - L0, 28), textAlign: "center", fontSize: 21, fontStyle: "italic", lineHeight: 1.3, color: T.deep, whiteSpace: "nowrap" }}>
+      <div className={serif} style={{ ...abs(L0, 634, R0 - L0, 28), textAlign: "center", fontSize: 21, fontStyle: "italic", lineHeight: 1.3, color: T.deep, whiteSpace: "nowrap" }}>
         Building the foundations for hyperpersonalisation today creates the data capabilities for tomorrow’s innovations.
       </div>
     </Frame>

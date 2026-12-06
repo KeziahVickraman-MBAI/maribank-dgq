@@ -52,7 +52,7 @@ export function S10(p: NewProps) {
   const fx = L0; // funnel
   const fw = 300;
   const fy = hy + 34;
-  const bh = 47;
+  const bh = 50;
   const bgap = 4;
   const inset = 16; // each band narrows by this much on each side
   const band = (i: number) => {
@@ -65,8 +65,8 @@ export function S10(p: NewProps) {
   const rh = 52;
   const rx = fx + 4 * inset + 6;
   const rw = fw - 2 * (4 * inset + 6);
-  const ty = ry + rh + 12; // tiers
-  const th = 618 - ty; // leaves room for the escalation note beneath
+  const ty = ry + rh + 14; // tiers
+  const th = 640 - ty; // leaves room for the escalation note beneath
   const ax = fx + fw + 22; // annotations beside the funnel
   const aw = L0 + lw - ax;
   // part 2: accountability and trust
@@ -74,12 +74,13 @@ export function S10(p: NewProps) {
   const px2 = dx + 16;
   const pw = R0 - px2;
   const cols = "200px 166px 1fr";
-  const rowH = 26;
+  const rowH = 27;
   const tY = hy + 34;
   const tableH = 28 + CDE_GROUPS.length * rowH;
-  const refY = tY + tableH + 12;
-  const refH = 84;
-  const gsY = refY + refH + 12;
+  const refY = tY + tableH + 14;
+  const refH = 88;
+  const gsY = refY + refH + 14;
+  const BOT = 662; // content bottom, clear of the footer row
   return (
     <Frame p={p}>
       {/* ---------- part headings ---------- */}
@@ -93,7 +94,7 @@ export function S10(p: NewProps) {
           <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><span style={{ width: 7, height: 7, borderRadius: 99, background: "#B3A69B" }} />Tier 2</span>
         </span>
       </div>
-      <div style={{ ...abs(dx, hy, 1.5, 640 - hy), background: "#FFC7A6" }} />
+      <div style={{ ...abs(dx, hy, 1.5, BOT - hy), background: "#FFC7A6" }} />
 
       {/* ---------- the prioritisation funnel ---------- */}
       <svg aria-hidden style={{ ...abs(0, 0, 1280, 720), pointerEvents: "none" }} viewBox="0 0 1280 720">
@@ -120,7 +121,7 @@ export function S10(p: NewProps) {
 
       {/* beside the funnel: the eight criteria (1, 2 and 5 emphasised) and the overrides */}
       <div className={sans} style={{ ...abs(ax, fy + 2, aw), fontSize: 11.5, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: T.muted }}>Eight CDE selection criteria</div>
-      <div className={sans} style={{ ...abs(ax, fy + 22, aw), display: "flex", flexDirection: "column", gap: 4 }}>
+      <div className={sans} style={{ ...abs(ax, fy + 22, aw), display: "flex", flexDirection: "column", gap: 5 }}>
         {CRIT8.map((c, i) => {
           const key = i === 0 || i === 1 || i === 4;
           return (
@@ -151,7 +152,7 @@ export function S10(p: NewProps) {
           </div>
         );
       })}
-      <div className={sans} style={{ ...abs(L0, 622, lw, 18), display: "flex", alignItems: "center", gap: 7, fontSize: 12.5, color: T.muted }}>
+      <div className={sans} style={{ ...abs(L0, th + ty + 4, lw, 18), display: "flex", alignItems: "center", gap: 7, fontSize: 12.5, color: T.muted }}>
         <span style={{ width: 6, height: 6, borderRadius: 99, background: T.orange }} />
         Material or systematic Tier 2 defects warrant Tier 1 treatment.
       </div>
@@ -204,7 +205,7 @@ export function S10(p: NewProps) {
       </div>
 
       {/* golden sources are proposed until validated */}
-      <div className={sans} style={{ ...abs(px2, gsY, pw, 640 - gsY), borderLeft: `3px solid ${T.orange}`, boxSizing: "border-box", paddingLeft: 12, display: "flex", alignItems: "center", fontSize: 12.5, lineHeight: 1.35, color: T.ink }}>
+      <div className={sans} style={{ ...abs(px2, gsY, pw, BOT - gsY), borderLeft: `3px solid ${T.orange}`, boxSizing: "border-box", paddingLeft: 12, display: "flex", alignItems: "center", fontSize: 12.5, lineHeight: 1.35, color: T.ink }}>
         <span>
           <b style={{ color: T.deep }}>Golden sources are proposed until validated:</b> business sign-off, integrity checks, maintained source-to-target mappings and reconciliation.
         </span>
@@ -280,11 +281,11 @@ export function S11(p: NewProps) {
   const caps = { fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: T.deep, whiteSpace: "nowrap" as const };
   const iy = TOP + 14; // intro callout
   const ih = 32;
-  const labY = iy + ih + 16;
+  const labY = iy + ih + 20;
   const railY = labY + 22; // the shared connector above the three cards
   const y1 = railY + 10;
-  const ch = 238;
-  const ly = y1 + ch + 22; // lifecycle heading
+  const ch = 250;
+  const ly = y1 + ch + 28; // lifecycle heading
   const lg = 6; // even gap between chevrons
   const pt = 14; // chevron point depth, identical for all six
   const lw = Math.floor((R0 - ex - 5 * lg) / 6);
@@ -431,7 +432,7 @@ export function S11(p: NewProps) {
         <span style={caps}>Proposed lifecycle controls</span>
       </div>
       {LIFE.map(([ic, h, k, t], i) => (
-        <div key={h} style={abs(ex + i * (lw + lg), ly + 26, lw)}>
+        <div key={h} style={abs(ex + i * (lw + lg), ly + 28, lw)}>
           <div className={sans} style={{ background: i % 2 ? "#FFE9DA" : "#FFF1E7", color: T.deep, fontWeight: 700, fontSize: 15, height: lh, display: "flex", alignItems: "center", gap: 8, paddingLeft: pt + (i ? 4 : 0), boxSizing: "border-box", clipPath: chev(i === 0) }}>
             <Icon kind={ic} size={24} />
             {h}

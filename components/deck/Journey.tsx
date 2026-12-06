@@ -10,12 +10,13 @@ export const useDeckNav = () => useContext(DeckNav);
 const ORANGE = "#FF6100";
 const DEEP = "#C74400";
 
-/** One "See more" button, bottom right: a single link opens directly; several open a short list of appendix slides. */
+/** One "More in appendix" button, in the footer row beside the page number: a single link opens directly; several open a short list of appendix slides. */
 export function SeeMore({ chips, go }: { chips: Chip[]; go: (id: string) => void }) {
   const [open, setOpen] = useState(false);
-  const btn = { all: "unset", cursor: "pointer", boxSizing: "border-box", fontSize: 12, fontWeight: 600, lineHeight: "20px", padding: "0 10px", borderRadius: 999, border: `1px solid #FFD2B8`, color: DEEP, background: "#fff", whiteSpace: "nowrap" } as const;
+  const btn = { all: "unset", cursor: "pointer", boxSizing: "border-box", fontSize: 12, fontWeight: 600, lineHeight: "20px", padding: "0 10px", borderRadius: 999, border: "1px solid #E6DED7", color: "#8A817A", background: "#fff", whiteSpace: "nowrap" } as const;
+  // in the footer row, centred on its line (y 691) and just left of the page number
   return (
-    <div data-seemore style={{ position: "absolute", right: 57.6, top: 650, zIndex: 30 }}>
+    <div data-seemore style={{ position: "absolute", right: 82, top: 678, zIndex: 30 }}>
       {open && (
         <div className="font-sans" style={{ position: "absolute", right: 0, bottom: 26, minWidth: 220, background: "#fff", border: "1px solid #EADFD6", borderRadius: 10, boxShadow: "0 8px 24px rgba(43,36,32,0.14)", padding: 6 }}>
           {chips.map((c) => (
@@ -36,7 +37,7 @@ export function SeeMore({ chips, go }: { chips: Chip[]; go: (id: string) => void
         </div>
       )}
       <button type="button" className="font-sans" style={btn} onClick={() => setOpen((v) => !v)}>
-        {`See more in the appendix (${chips.length}) ${open ? "▾" : "▴"}`}
+        {`More in appendix ${open ? "▾" : "▴"}`}
       </button>
     </div>
   );

@@ -96,16 +96,16 @@ export function S14(p: NewProps) {
   const rh = 70;
   const rw3 = (CW - 2 * 14) / 3;
   // the illustrative application beneath
-  const ay = ry + rh + 16;
-  const dy = ay + 52; // dashboard card and issues
+  const ay = ry + rh + 22;
+  const dy = ay + 58; // dashboard card and issues
   const dw = 540;
   const gx = 18;
   const nameW = 140;
   const cw = 40;
-  const gr = 19; // grid row height
+  const gr = 20; // grid row height
   const ix = X0 + dw + 24;
   const iw = X0 + CW - ix;
-  const ih = 42;
+  const ih = 44;
   return (
     <Frame p={p}>
       <Journey on={[0]} />
@@ -132,7 +132,7 @@ export function S14(p: NewProps) {
       </div>
 
       {/* the dashboard, computed rule by rule */}
-      <div className={sans} style={{ ...abs(X0, dy, dw, 640 - dy), ...card }}>
+      <div className={sans} style={{ ...abs(X0, dy, dw, 662 - dy), ...card }}>
         <div style={{ ...abs(gx, 12, dw - 2 * gx, 30), display: "flex", alignItems: "center", gap: 10 }}>
           <span className="font-serif" style={{ fontSize: 17, lineHeight: 1, color: T.ink, marginRight: 4 }}>DQ dashboard</span>
           {[
@@ -198,7 +198,7 @@ export function S14(p: NewProps) {
         </div>
       ))}
       {/* why consequence, not frequency */}
-      <div className={sans} style={{ ...abs(ix, dy + 26 + 5 * ih + 8, iw, 640 - (dy + 26 + 5 * ih + 8)), background: "#FFF3EB", borderRadius: 12, boxSizing: "border-box", padding: "9px 14px", display: "flex", flexDirection: "column", justifyContent: "center", gap: 4, fontSize: 12.5, lineHeight: 1.35, color: T.ink }}>
+      <div className={sans} style={{ ...abs(ix, dy + 26 + 5 * ih + 8, iw, 662 - (dy + 26 + 5 * ih + 8)), background: "#FFF3EB", borderRadius: 12, boxSizing: "border-box", padding: "9px 14px", display: "flex", flexDirection: "column", justifyContent: "center", gap: 4, fontSize: 12.5, lineHeight: 1.35, color: T.ink }}>
         <div>
           <b style={{ color: T.deep }}>Consent ranks first</b> at {pct("R33", 4)} against a 100% threshold: very few failures, but each one can reach a customer.
         </div>
@@ -252,9 +252,9 @@ export function S15(p: NewProps) {
   const hw = (mw - 3 * hg) / 4;
   const bandY = Y + 30;
   const hopY = bandY + 30;
-  const hopH = 136;
-  const backY = hopY + hopH + 14;
-  const botY = Y + 30 + 272; // categories, below the approach panel
+  const hopH = 154;
+  const backY = hopY + hopH + 16;
+  const botY = Y + 30 + 304; // categories, below the approach panel
   const tone = (k: "symptom" | "cause" | "ok") => (k === "symptom" ? { fg: T.red.text, bg: T.red.bg } : k === "cause" ? { fg: T.white, bg: T.orange } : { fg: T.green.text, bg: T.green.bg });
   const hopX = (k: number) => mx + (3 - k) * (hw + hg); // the defect at the right (Consume), the source at the left
   return (
@@ -265,7 +265,7 @@ export function S15(p: NewProps) {
       <Tag x={X0} y={Y} kind="rec" />
       <div className={sans} style={{ ...abs(X0, Y + 30, lw, botY - 18 - Y - 30), background: "#FFF6F0", border: "1px solid #FBE2D2", borderRadius: 14, boxSizing: "border-box", padding: "12px 16px", display: "flex", flexDirection: "column" }}>
         {APPROACH.map((a, i) => (
-          <div key={a.h} style={{ display: "flex", gap: 11, alignItems: "flex-start", marginTop: i ? 10 : 0 }}>
+          <div key={a.h} style={{ display: "flex", gap: 11, alignItems: "flex-start", marginTop: i ? 16 : 0 }}>
             <span className="font-serif" style={{ fontSize: 24, lineHeight: 1, color: T.orange, width: 16, flexShrink: 0 }}>{i + 1}</span>
             <div>
               <div className="font-serif" style={{ fontSize: 16, lineHeight: 1.15, color: T.ink, whiteSpace: "nowrap" }}>{a.h}</div>
@@ -339,7 +339,7 @@ export function S15(p: NewProps) {
         const w = (CW - 4 * 10) / 5;
         const hl = c.hl === "this";
         return (
-          <div key={c.name} className={sans} style={{ ...abs(X0 + i * (w + 10), botY + 22, w, 52), borderRadius: 12, boxSizing: "border-box", padding: "7px 12px", background: hl ? T.orange : c.hl === "other" ? "#FFF1E7" : "#F6F0EA", border: hl ? "none" : `1px solid ${c.hl === "other" ? "#FFD2B8" : "#EDE3DA"}`, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+          <div key={c.name} className={sans} style={{ ...abs(X0 + i * (w + 10), botY + 24, w, 58), borderRadius: 12, boxSizing: "border-box", padding: "7px 12px", background: hl ? T.orange : c.hl === "other" ? "#FFF1E7" : "#F6F0EA", border: hl ? "none" : `1px solid ${c.hl === "other" ? "#FFD2B8" : "#EDE3DA"}`, display: "flex", flexDirection: "column", justifyContent: "center" }}>
             <div style={{ fontSize: 13, fontWeight: 700, lineHeight: 1.2, color: hl ? T.white : T.ink }}>{c.name}</div>
             <div style={{ fontSize: 11.5, lineHeight: 1.25, marginTop: 2, color: hl ? "#FFE9DA" : T.muted }}>{c.note}</div>
           </div>
@@ -347,7 +347,7 @@ export function S15(p: NewProps) {
       })}
 
       {/* potential business impact, and the fitness-for-purpose point */}
-      <div className={sans} style={{ ...abs(X0, botY + 86, CW, 30), display: "flex", alignItems: "center" }}>
+      <div className={sans} style={{ ...abs(X0, botY + 100, CW, 30), display: "flex", alignItems: "center" }}>
         <span style={{ ...capsSm, fontSize: 11, marginRight: 12 }}>Potential business impact</span>
         {IMPACT.map((t, i) => (
           <span key={t} style={{ display: "inline-flex", alignItems: "center" }}>
@@ -396,17 +396,17 @@ export function S16(p: NewProps) {
   const hy = Y + 28; // column headers
   const hh = 36;
   const lanes: { key: "tactical" | "strategic" | "verify"; n: number; label: string; sub: string; y: number; h: number }[] = [
-    { key: "tactical", n: 1, label: "Tactical remediation", sub: "Correct and contain the immediate defect", y: hy + hh + 6, h: 60 },
-    { key: "strategic", n: 2, label: "Strategic remediation", sub: "Address the underlying cause", y: hy + hh + 6 + 66, h: 60 },
-    { key: "verify", n: 3, label: "Control verification", sub: "Test the remediation and confirm it works", y: hy + hh + 6 + 132, h: 78 },
+    { key: "tactical", n: 1, label: "Tactical remediation", sub: "Correct and contain the immediate defect", y: hy + hh + 8, h: 64 },
+    { key: "strategic", n: 2, label: "Strategic remediation", sub: "Address the underlying cause", y: hy + hh + 8 + 72, h: 64 },
+    { key: "verify", n: 3, label: "Control verification", sub: "Test the remediation and confirm it works", y: hy + hh + 8 + 144, h: 82 },
   ];
   const mEnd = lanes[2].y + lanes[2].h;
   const px = X0 + mw + 20; // closing an issue
   const pw = X0 + CW - px;
-  const cy = mEnd + 16; // controls
-  const ch = 74;
+  const cy = mEnd + 20; // controls
+  const ch = 78;
   const cw3 = (CW - 2 * 14) / 3;
-  const ay = cy + ch + 10;
+  const ay = cy + ch + 12;
   return (
     <Frame p={p}>
       <Journey on={[3, 4, 5]} />
@@ -494,7 +494,7 @@ export function S16(p: NewProps) {
           <b style={{ color: T.deep }}>AI-enabled DQ management:</b> anomaly detection, predictive modelling and suggested corrections, all validated and approved by data owners. AI does not change consent, income or eligibility data.
         </span>
       </div>
-      <div className={sans} style={{ ...abs(X0, ay + 38, CW, 18), display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: T.ink }}>
+      <div className={sans} style={{ ...abs(X0, ay + 40, CW, 18), display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: T.ink }}>
         <ArrowRight size={14} color={T.orange} />
         <span>
           These practices work only with <b style={{ color: T.deep }}>accountable owners and organisational oversight</b>, which our governance proposals provide.

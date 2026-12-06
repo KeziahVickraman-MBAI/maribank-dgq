@@ -104,7 +104,6 @@ export function TitleSlide({ slide }: { slide: DeckSlide }) {
   const line1 = textOf(bySize(slide, 72, false));
   const line2 = textOf(bySize(slide, 72, true));
   const sub = textOf(bySize(slide, 24, true)).split("\n");
-  const desc = textOf(shapes(slide).find((e) => run0(e)?.sz === 15 && !textOf(e).includes("·")));
   // the course line over the title is dropped; the course code sits with the group name instead
   const label = `ACCT673 - ${textOf(bySize(slide, 12)) || "Group G"}`;
   return (
@@ -126,9 +125,6 @@ export function TitleSlide({ slide }: { slide: DeckSlide }) {
         {sub.map((l) => (
           <div key={l}>{l}</div>
         ))}
-      </div>
-      <div className="font-sans text-white" style={abs(64, 478, { width: 500, fontSize: 17, lineHeight: 1.45 })}>
-        {desc}
       </div>
       <Names list={names(slide)} top={580} label={label} />
     </Frame>
