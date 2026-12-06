@@ -31,6 +31,8 @@ export interface NewProps {
   n: number; // page number in the web deck
   num: string; // section number or appendix letter
   label: string;
+  /** The course concepts this slide applies, shown top right on the main slides. */
+  concept?: string;
   title: string;
   step: number;
   run: number;
@@ -41,7 +43,7 @@ export interface NewProps {
 /** The frame every NEW slide sits in: section header, one-line takeaway title, footer. */
 export function Frame({ p, children }: { p: NewProps; children: ReactNode }) {
   return (
-    <SceneSlide num={p.num} label={p.label} title={p.title} page={p.n}>
+    <SceneSlide num={p.num} label={p.label} title={p.title} page={p.n} concept={p.concept}>
       {children}
     </SceneSlide>
   );

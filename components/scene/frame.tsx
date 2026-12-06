@@ -9,10 +9,16 @@ import { SectionHeader } from "@/components/deck/SectionHeader";
 export const IN = 96;
 export const pt = (n: number) => (n * 4) / 3;
 
-export function SceneSlide({ num, label, title, page, children }: { num: string; label: string; title: string; page: number; children: ReactNode }) {
+export function SceneSlide({ num, label, title, page, concept, children }: { num: string; label: string; title: string; page: number; concept?: string; children: ReactNode }) {
   return (
     <div className="relative overflow-hidden bg-white text-ink" style={{ width: 1280, height: 720, lineHeight: 1.2 }}>
       <SectionHeader num={num} label={label} />
+      {concept ? (
+        <div className="absolute font-sans" style={{ right: 0.6 * IN, top: 0.32 * IN + 1, textAlign: "right", lineHeight: 1.3, whiteSpace: "nowrap" }}>
+          <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#6F665F" }}>Concepts applied</div>
+          <div style={{ fontSize: 13, fontWeight: 600, color: "#2B2420" }}>{concept}</div>
+        </div>
+      ) : null}
       <div className="absolute font-serif text-ink" style={{ left: 0.6 * IN, top: 0.72 * IN, width: 12.1 * IN, fontSize: pt(28), lineHeight: 1.17 }}>
         {title}
       </div>

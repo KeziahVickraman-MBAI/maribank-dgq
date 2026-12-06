@@ -56,16 +56,18 @@ export function GovLead(p: NewProps) {
       </Card>
 
       {/* start centralised, then federate */}
-      <Card tone="white" style={{ ...abs(X0, TOP + 246, lw, 160), padding: "16px 20px" }}>
+      <Card tone="white" style={{ ...abs(X0, TOP + 246, lw, 210), padding: "14px 20px" }}>
         <Label>Start centralised, then federate</Label>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 14 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 10 }}>
           <div className={sans} style={{ flex: 1, textAlign: "center", border: `1.5px dashed ${T.muted}`, borderRadius: 10, padding: "12px 6px", background: T.cream, fontSize: 14, fontWeight: 700, color: T.muted, lineHeight: 1.25 }}>Before: reactive support</div>
           <span className="font-serif" style={{ fontSize: 22, color: T.orange }}>→</span>
           <div className={sans} style={{ flex: 1, textAlign: "center", borderRadius: 10, padding: "12px 6px", background: T.ink, color: T.white, fontSize: 14, fontWeight: 700, lineHeight: 1.25 }}>Pilot: centralised</div>
           <span className="font-serif" style={{ fontSize: 22, color: T.orange }}>→</span>
           <div className={sans} style={{ flex: 1, textAlign: "center", border: `1.5px solid ${T.orange}`, borderRadius: 10, padding: "12px 6px", fontSize: 14, fontWeight: 700, color: T.deep, lineHeight: 1.25 }}>Later: federated</div>
         </div>
-        <div className={sans} style={{ fontSize: 14, color: T.muted, marginTop: 16 }}>Federate only once maturity has progressed.</div>
+        <div className={sans} style={{ fontSize: 13.5, lineHeight: 1.35, marginTop: 12, paddingTop: 10, borderTop: `1px solid ${T.line}` }}>
+          <b style={{ color: T.deep }}>Maturity yardstick: DCAM.</b> Federate only once ownership, documentation, stewardship and data quality are shown to hold (for example, two quarters within threshold), assessed periodically against DCAM without presuming a score.
+        </div>
       </Card>
 
       {/* who decides what */}
