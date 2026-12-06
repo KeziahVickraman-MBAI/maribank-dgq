@@ -412,7 +412,7 @@ export const NEW_META: Record<string, NewMeta> = {
     num: "04",
     label: "What data do I need?",
     concept: "Data requirements · Data domains",
-    title: "To make Daniel one good offer, the engine must answer six questions, drawing on six data domains",
+    title: "Working backwards from business objectives, six business questions define the data needed from six data domains",
     notes: [
       "We work backwards from the business objective to the data. The objectives are card spend, product uptake and campaign ROI, within the regulatory obligations. The use case is Daniel: no Mari Credit Card, but debit card spend in yen on airlines and hotels. To make that offer well, the engine has to answer six questions, from who the customer is to how effective the recommendation was, and each question needs specific data.",
       "On the right are the six data domains that supply it, plus reference data. The numbers link each question to its domain. Five domains are MariBank’s own; Shopee data is conditional and not needed to launch.",
