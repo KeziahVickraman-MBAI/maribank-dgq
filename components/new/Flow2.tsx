@@ -41,38 +41,38 @@ const KEDGE = { internal: T.orange, cond: T.amber.edge, support: "#9A8F86" } as 
 
 export function ReqDomains(p: NewProps) {
   const chain: [string, string][] = [
-    ["Business objectives", "KPIs such as card expenditure, product uptake and campaign ROI, and the regulatory obligations that apply."],
+    ["Business objectives", "KPIs such as card spend, product uptake and campaign ROI, and the regulatory obligations."],
     ["Customer use case: Daniel", "He holds no Mari Credit Card, but his debit card spend in JPY on airlines and hotels suggests it may suit him."],
-    ["Data needed to power this", "Spending behaviour, product holdings, eligibility, marketing consent and app usage, plus data to measure the offer’s effect."],
+    ["Data needed to power this", "Spending, products held, eligibility, consent and app usage, plus data to measure the offer’s effect."],
   ];
   const gw = 34;
   const bw = (CW - 2 * gw) / 3;
   const lw = 530;
   const rx = X0 + lw + 20;
   const rw = CW - lw - 20;
-  const y1 = TOP + 128;
+  const y1 = TOP + 110;
   return (
     <Frame p={p}>
       {chain.map(([h, t], i) => (
         <div key={h}>
-          <div style={{ ...abs(X0 + i * (bw + gw), TOP + 2, bw, 98), borderRadius: 12, padding: "10px 16px", boxSizing: "border-box", background: i === 2 ? T.ink : T.cream, color: i === 2 ? T.white : T.ink, borderTop: `4px solid ${T.orange}` }}>
+          <div style={{ ...abs(X0 + i * (bw + gw), TOP + 2, bw, 82), borderRadius: 12, padding: "10px 16px", boxSizing: "border-box", background: i === 2 ? T.ink : T.cream, color: i === 2 ? T.white : T.ink, borderTop: `4px solid ${T.orange}` }}>
             <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
               <span className={serif} style={{ fontSize: 22, lineHeight: 1, color: T.orange }}>{i + 1}</span>
               <span className={serif} style={{ fontSize: 17, lineHeight: 1.1 }}>{h}</span>
             </div>
             <div className={sans} style={{ fontSize: 13, lineHeight: 1.33, marginTop: 5 }}>{t}</div>
           </div>
-          {i < 2 && <Arrow style={{ position: "absolute", left: X0 + i * (bw + gw) + bw + 8, top: TOP + 40, fontSize: 26 }} />}
+          {i < 2 && <Arrow style={{ position: "absolute", left: X0 + i * (bw + gw) + bw + 8, top: TOP + 28, fontSize: 26 }} />}
         </div>
       ))}
-      <Label style={{ position: "absolute", left: X0, top: y1 - 18 }}>Business question → data needed</Label>
-      <Label style={{ position: "absolute", left: rx, top: y1 - 18 }}>Six data domains, plus supporting data</Label>
+      <Label style={{ position: "absolute", left: X0, top: y1 - 18 }}>Business question → data needed → <span style={{ color: T.ink }}>which domain supplies it</span></Label>
+      <Label style={{ position: "absolute", left: rx, top: y1 - 18 }}>Six data domains · <span style={{ color: T.ink }}>numbers match “From domain”</span></Label>
       <Table
         x={X0}
         y={y1}
         w={lw}
-        cols={[{ h: "Business question", w: 2.1 }, { h: "Data needed", w: 2.5 }, { h: "From domain", w: 1.05 }]}
-        rows={REQ_Q.map(([q, d], i) => [<span key="q" className={serif} style={{ fontSize: 15, fontWeight: 400, lineHeight: 1.15 }}>{q}</span>, d, <span key="f" style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>{REQ_FROM[i].map((n) => <Badge key={n} n={n} size={22} fill />)}</span>])}
+        cols={[{ h: "Business question", w: 2.1 }, { h: "Data needed", w: 2.2 }, { h: "From domain", w: 1.3 }]}
+        rows={REQ_Q.map(([q, d], i) => [<span key="q" className={serif} style={{ fontSize: 15, fontWeight: 400, lineHeight: 1.15 }}>{q}</span>, d, <span key="f" style={{ display: "flex", gap: 4 }}>{REQ_FROM[i].map((n) => <Badge key={n} n={n} size={24} fill />)}</span>])}
         fs={13}
         headH={26}
         pad="5px 12px"
@@ -85,7 +85,7 @@ export function ReqDomains(p: NewProps) {
         w={rw}
         cols={[{ h: "Data domain", w: 2.5 }, { h: "Example elements", w: 3.2 }, { h: "Freshness", w: 1.2 }]}
         rows={DOMAINS.map((d, i) => [
-          <span key="n" style={{ display: "flex", alignItems: "center", gap: 9 }}><Badge n={i + 1} size={22} fill /><span className={serif} style={{ fontSize: 15, fontWeight: 400, lineHeight: 1.12 }}>{d.name}</span></span>,
+          <span key="n" style={{ display: "flex", alignItems: "center", gap: 9 }}><Badge n={i + 1} size={24} fill /><span className={serif} style={{ fontSize: 15, fontWeight: 400, lineHeight: 1.12 }}>{d.name}</span></span>,
           d.ex,
           <span key="f" style={{ fontWeight: 700, color: /real/i.test(d.fresh) ? T.deep : T.ink }}>{d.fresh}</span>,
         ])}
@@ -96,8 +96,8 @@ export function ReqDomains(p: NewProps) {
         rowBg={(i) => (DOMAINS[i].kind === "cond" ? "#FFFBEF" : i % 2 ? T.white : "#FFFAF6")}
         rowStyle={(i) => ({ borderLeft: `5px solid ${KEDGE[DOMAINS[i].kind]}` })}
       />
-      <Txt x={X0} y={TOP + 450} w={CW} size={12} color={T.muted} italic style={{ textAlign: "right" }}>
-        Numbers show which domain supplies the data for each question. * Used conditionally, subject to consent and data-sharing arrangements.
+      <Txt x={X0} y={TOP + 446} w={CW} size={12} color={T.muted} italic style={{ textAlign: "right" }}>
+        * Used conditionally, subject to consent and data-sharing arrangements.
       </Txt>
     </Frame>
   );
