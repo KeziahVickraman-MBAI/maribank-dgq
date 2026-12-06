@@ -18,6 +18,7 @@ export const SEE_MORE: Record<string, Chip[]> = {
   "new-cde": [
     { id: "new-app-register", label: "CDE register" },
     { id: "new-app-scoring", label: "CDE scoring" },
+    { id: "new-app-docs", label: "Glossary and lifecycle" },
     { id: "new-app-crd", label: "Reference data tables" },
     { id: "new-app-refdata", label: "Escalation triggers" },
   ],
@@ -41,7 +42,12 @@ export const SEE_MORE: Record<string, Chip[]> = {
     { id: "new-app-remediation", label: "Remediation, red rules" },
     { id: "new-app-remediation-amber", label: "Remediation, amber rules" },
   ],
-  "new-owners-lines": [{ id: "p25", label: "RACI matrix" }],
+  "new-owners-lines": [
+    { id: "p25", label: "RACI matrix" },
+    { id: "new-app-owners", label: "Choosing data owners" },
+    { id: "new-app-policies", label: "Policy areas" },
+    { id: "new-app-culture", label: "Data culture" },
+  ],
 };
 
 /** Every appendix slide that a chip links to gets a "← Back to the presentation" chip. */

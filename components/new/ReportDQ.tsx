@@ -251,7 +251,6 @@ export function Results(p: NewProps) {
       })}
       <div className={sans} style={{ ...abs(X0 + 4 * 160 + 12, TOP + 4, CW - 4 * 160 - 12, 64), display: "flex", flexDirection: "column", justifyContent: "center", fontSize: 14, lineHeight: 1.35 }}>
         <span><b>The six red rules form 5 issues</b>, as the two consent rules relate to only 1 issue.</span>
-        <span style={{ color: T.muted, fontSize: 12.5 }}>Simulated scenario, 1–30 November 2026, not MariBank data.</span>
       </div>
 
       {/* the five issues, in priority order */}

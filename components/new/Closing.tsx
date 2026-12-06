@@ -4,7 +4,7 @@
  * Section 07: the rollout and the conclusion. Content follows the report's conclusion (Section 10) and its remediation dates;
  * the phases keep the deck's names, without month ranges or targets the report does not give.
  */
-import { Card, Frame, Label, T, X0, CW, abs, type NewProps } from "./ui";
+import { Frame, Label, T, X0, CW, abs, type NewProps } from "./ui";
 import { TOP } from "./ReportUI";
 
 const sans = "font-sans";
@@ -17,10 +17,11 @@ const PHASES: { n: string; name: string; text: string; fact: string }[] = [
   { n: "Phase 3", name: "Pilot", text: "Targeting, cross-sell and the dashboard for a controlled group, with a randomised holdout", fact: "The DMO coordinates, starting with the NBA pilot" },
   { n: "Phase 4", name: "Evaluate and scale", text: "More prompts and products; Shopee data only if consent and value are proven", fact: "Federate once maturity is shown" },
 ];
+/** The three success criteria, shortened to one line each (the full wording is in the speaker notes). */
 const CRITERIA: [string, string][] = [
-  ["Data quality", "Every Tier 1 rule green and the eleven zero-tolerance rules at 100%, with no consent incident."],
-  ["Business", "Uplift against the holdout group, judged against build, running and promotional costs."],
-  ["AI", "Human oversight working, with no fairness finding from the second line."],
+  ["Data quality", "Tier 1 rules green, with no consent incident."],
+  ["Business", "uplift against the holdout group, after costs."],
+  ["AI", "human oversight working, with no fairness finding."],
 ];
 
 /** What we ask management to decide: our proposal, drawn from the report's governance model, remediation priorities and recommendation. */
@@ -36,13 +37,9 @@ export function Rollout(p: NewProps) {
   const w = (CW - 3 * gap) / 4;
   const y0 = TOP + 6;
   const ph = 168;
-  const by = y0 + ph + 16;
-  const lw = 660;
-  const rx = X0 + lw + 20;
-  const rw = CW - lw - 20;
-  const dg = 10;
-  const dw = (lw - dg) / 2;
-  const dh = 104;
+  const by = y0 + ph + 18; // the decisions, on the same four columns as the phases
+  const dh = 136;
+  const gy = by + 24 + dh + 12; // the gate before scaling
   return (
     <Frame p={p}>
       {PHASES.map((ph_, i) => (
@@ -59,28 +56,29 @@ export function Rollout(p: NewProps) {
         </div>
       ))}
 
-      {/* decisions for management */}
+      {/* decisions for management: the ask */}
       <Label style={{ position: "absolute", left: X0, top: by }}>Decisions we ask of management · <span style={{ color: T.ink }}>our proposal</span></Label>
       {DECISIONS.map(([h, t], i) => (
-        <div key={h} style={{ ...abs(X0 + (i % 2) * (dw + dg), by + 24 + Math.floor(i / 2) * (dh + dg), dw, dh), background: i === 0 ? T.ink : T.peach, color: i === 0 ? T.white : T.ink, borderRadius: 12, padding: "10px 16px", boxSizing: "border-box", borderLeft: `5px solid ${T.orange}`, display: "flex", gap: 12 }}>
-          <div className="font-serif" style={{ fontSize: 30, lineHeight: 1, color: T.orange, width: 20, flexShrink: 0 }}>{i + 1}</div>
-          <div>
-            <div className="font-serif" style={{ fontSize: 17, lineHeight: 1.15 }}>{h}</div>
-            <div className={sans} style={{ fontSize: 13.5, lineHeight: 1.3, marginTop: 4 }}>{t}</div>
+        <div key={h} style={{ ...abs(X0 + i * (w + gap), by + 24, w, dh), background: T.ink, color: T.white, borderRadius: 12, padding: "12px 16px", boxSizing: "border-box", borderTop: `4px solid ${T.orange}` }}>
+          <div style={{ display: "flex", gap: 10, alignItems: "baseline" }}>
+            <span className="font-serif" style={{ fontSize: 28, lineHeight: 1, color: T.orange, flexShrink: 0 }}>{i + 1}</span>
+            <span className="font-serif" style={{ fontSize: 17, lineHeight: 1.18 }}>{h}</span>
           </div>
+          <div className={sans} style={{ fontSize: 13, lineHeight: 1.3, marginTop: 6, opacity: 0.9 }}>{t}</div>
         </div>
       ))}
 
-      {/* success criteria */}
-      <Label style={{ position: "absolute", left: rx, top: by }}>Success criteria before we scale</Label>
-      {CRITERIA.map(([h, t], i) => (
-        <Card key={h} tone="white" style={{ ...abs(rx, by + 24 + i * ((2 * dh + dg - 16) / 3 + 8), rw, (2 * dh + dg - 16) / 3), padding: "6px 14px", borderLeft: `5px solid ${T.orange}`, display: "flex", flexDirection: "column", justifyContent: "center" }}>
-          <div className="font-serif" style={{ fontSize: 16, lineHeight: 1.1, color: T.deep }}>{h}</div>
-          <div className={sans} style={{ fontSize: 13, lineHeight: 1.28, marginTop: 2 }}>{t}</div>
-        </Card>
-      ))}
-      <div className={sans} style={{ ...abs(X0, by + 24 + 2 * dh + dg + 10, CW), textAlign: "right", fontSize: 12, fontStyle: "italic", color: T.muted }}>
-        Phases and decisions are our proposal. Benefits are judged with the holdout group, not our assumptions; remediation dates are in the appendix.
+      {/* the gate before scaling: the three success criteria in one line each */}
+      <div className={sans} style={{ ...abs(X0, gy, CW, 50), background: T.peach, borderRadius: 10, borderLeft: `5px solid ${T.orange}`, padding: "0 16px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 20 }}>
+        <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep, lineHeight: 1.25, width: 116, flexShrink: 0 }}>Scale only when</span>
+        {CRITERIA.map(([h, t]) => (
+          <span key={h} style={{ flex: 1, fontSize: 13, lineHeight: 1.28 }}>
+            <b style={{ color: T.deep }}>{h}:</b> {t}
+          </span>
+        ))}
+      </div>
+      <div className={sans} style={{ ...abs(X0, gy + 50 + 8, CW), textAlign: "right", fontSize: 12, fontStyle: "italic", color: T.muted }}>
+        Benefits are judged with the holdout group, not our assumptions; remediation dates are in the appendix.
       </div>
     </Frame>
   );

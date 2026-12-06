@@ -88,7 +88,7 @@ export function GovLead(p: NewProps) {
           </div>
         );
       })}
-      {foot(TOP + 2 * 232 - 14 + 14, "Proposed. Reporting-line effects are tendencies, not certainties.")}
+      {foot(TOP + 2 * 232 - 14 + 14, "Reporting-line effects are tendencies, not certainties.")}
     </Frame>
   );
 }

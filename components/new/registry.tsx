@@ -25,6 +25,8 @@ export const NEW_COMPONENTS: Record<string, (p: NewProps) => ReactElement> = {
   "new-app-method": DqMethod,
   "new-app-controls": Controls,
   "new-app-pitfalls": Pitfalls,
+  "new-app-owners": GovOwners,
+  "new-app-culture": Culture,
   "new-08b": DataSources,
   "new-approach": Approach,
   "new-req": Requirements,

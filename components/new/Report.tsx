@@ -47,57 +47,61 @@ export function Approach(p: NewProps) {
   const { goId } = useDeckNav();
   const lw = 770;
   const cw = (lw - 14) / 2;
-  const hy = TOP; // the hinge: why the money depends on the data
+  const hy = TOP; // the hinge: why the money depends on the data, and what we recommend
   const hh = 56;
-  const y1 = hy + hh + 12;
-  const ch = 224;
-  const y2 = y1 + ch + 14;
-  const qh = 164;
-  const item = (label: string, to?: string) => {
+  const y1 = hy + hh + 8;
+  const ch = 222;
+  const y2 = y1 + ch + 10;
+  const qh = 180;
+  /** A concept in the data journey; `backup` marks one whose slide sits in the appendix (Back then returns here). */
+  const item = (label: string, to?: string, backup = false) => {
     const inner = (
       <>
         <span style={{ width: 7, height: 7, borderRadius: "50%", background: T.orange, flexShrink: 0 }} />
         {label}
       </>
     );
-    const st = { display: "flex", alignItems: "center", gap: 10, fontSize: 15, lineHeight: "22px", fontWeight: 600, color: T.ink } as const;
+    const st = { display: "flex", alignItems: "center", gap: 10, fontSize: 15, lineHeight: "20px", fontWeight: 600, color: T.ink } as const;
     return to ? (
-      <button key={label} type="button" onClick={() => goId(to)} className={sans} style={{ all: "unset", cursor: "pointer", ...st }}>{inner}</button>
+      <button key={label} type="button" onClick={() => goId(to, backup)} className={sans} style={{ all: "unset", cursor: "pointer", ...st }}>{inner}</button>
     ) : (
       <div key={label} className={sans} style={st}>{inner}</div>
     );
   };
-  const head = (icon: string, n: number, title: string, desc: string) => (
+  /** The question, then our answer to it in one line. */
+  const head = (icon: string, n: number, title: string, answer: string) => (
     <>
       <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
         <span className="font-serif" style={{ width: 22, fontSize: 32, lineHeight: 1, color: T.orange, textAlign: "left", flexShrink: 0 }}>{n}</span>
         <Icon kind={icon} size={38} />
         <div className="font-serif" style={{ fontSize: 22, lineHeight: 1.1 }}>{title}</div>
       </div>
-      <div className={sans} style={{ fontSize: 14, lineHeight: 1.3, marginTop: 8 }}>{desc}</div>
+      <div className={sans} style={{ fontSize: 14, lineHeight: 1.28, fontWeight: 700, color: T.deep, marginTop: 8 }}>{answer}</div>
     </>
   );
   return (
     <Frame p={p}>
-      {/* the hinge from the valuation to the method */}
-      <div style={{ ...abs(X0, hy, CW, hh), background: T.ink, color: T.white, borderRadius: 12, padding: "0 22px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 20 }}>
+      {/* the hinge from the valuation to the method, with the recommendation stated first */}
+      <div style={{ ...abs(X0, hy, CW, hh), background: T.ink, color: T.white, borderRadius: 12, padding: "0 22px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 18 }}>
         <span className="font-serif" style={{ fontSize: 34, lineHeight: 1, color: T.orange, whiteSpace: "nowrap" }}>S$213k</span>
-        <span className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", lineHeight: 1.25, width: 118, flexShrink: 0 }}>indicative net benefit a year</span>
-        <span className="font-serif" style={{ fontSize: 17.5, lineHeight: 1.25, fontStyle: "italic", borderLeft: "1px solid rgba(255,255,255,0.3)", paddingLeft: 20 }}>
-          is earned only if every offer rests on data the bank can trust. Wrong data means missed offers, lost customer trust and results that cannot be measured.
+        <span className="font-serif" style={{ fontSize: 16, lineHeight: 1.25, fontStyle: "italic", width: 300, flexShrink: 0 }}>
+          a year is earned only if every offer rests on data the bank can trust.
+        </span>
+        <span className={sans} style={{ fontSize: 14.5, lineHeight: 1.32, borderLeft: "1px solid rgba(255,255,255,0.3)", paddingLeft: 18 }}>
+          <b style={{ color: T.orange }}>Our recommendation:</b> fix the data foundations first, pilot with a holdout group, and scale only when the controls hold.
         </span>
       </div>
-      <Card tone="cream" style={{ ...abs(X0, y1, cw, ch), padding: "14px 18px" }}>
-        {head("db", 1, "What data do I need?", "Turn the business question into data requirements.")}
+      <Card tone="cream" style={{ ...abs(X0, y1, cw, ch), padding: "14px 18px 0" }}>
+        {head("db", 1, "What data do I need?", "24 critical data elements, each with one owner and one golden source.")}
         <div style={{ height: 8, borderTop: `1px solid ${T.line}`, marginTop: 8 }} />
         {item("Data requirements", "new-reqdom")}
         {item("Gap assessment", "new-gaps")}
         {item("Critical data elements", "new-cde")}
-        {item("Documentation and lifecycle", "new-docs")}
+        {item("Documentation and lifecycle", "new-app-docs", true)}
         {item("Architecture and lineage", "new-arch")}
       </Card>
-      <Card tone="cream" style={{ ...abs(X0 + cw + 14, y1, cw, ch), padding: "14px 18px" }}>
-        {head("check", 2, "Is it good enough?", "Test the data against rules, then fix what fails.")}
+      <Card tone="cream" style={{ ...abs(X0 + cw + 14, y1, cw, ch), padding: "14px 18px 0" }}>
+        {head("check", 2, "Is it good enough?", "33 rules test it. Judge each failure by its consequence, not its pass rate.")}
         <div style={{ height: 8, borderTop: `1px solid ${T.line}`, marginTop: 8 }} />
         {item("Data profiling", "new-test")}
         {item("DQ rules and thresholds", "new-test")}
@@ -106,19 +110,20 @@ export function Approach(p: NewProps) {
         {item("Remediation and prevention", "new-fix")}
       </Card>
       {/* question 3 is the foundation under both: governed throughout */}
-      <div style={{ ...abs(X0, y2, lw, qh), border: `1.5px dashed ${T.orange}`, borderRadius: 12, background: T.cream, padding: "14px 18px", boxSizing: "border-box" }}>
+      <div style={{ ...abs(X0, y2, lw, qh), border: `1.5px dashed ${T.orange}`, borderRadius: 12, background: T.cream, padding: "14px 18px 0", boxSizing: "border-box" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <span className="font-serif" style={{ width: 22, fontSize: 32, lineHeight: 1, color: T.orange, flexShrink: 0 }}>3</span>
           <Icon kind="shield" size={38} />
           <div className="font-serif" style={{ fontSize: 22, lineHeight: 1.1 }}>How do I control it, and who performs the controls?</div>
         </div>
         <div className={sans} style={{ position: "absolute", left: 18, top: -9, background: T.white, padding: "0 8px", fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep }}>Governed throughout</div>
-        <div style={{ display: "flex", gap: 24, marginTop: 10, borderTop: `1px solid ${T.line}`, paddingTop: 8 }}>
+        <div className={sans} style={{ fontSize: 14, lineHeight: 1.28, fontWeight: 700, color: T.deep, marginTop: 8 }}>Business owners are accountable; a lean data office and three lines of defence oversee.</div>
+        <div style={{ display: "flex", gap: 24, marginTop: 8, borderTop: `1px solid ${T.line}`, paddingTop: 7 }}>
           <div style={{ flex: 1 }}>
             <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep, marginBottom: 2 }}>How do I control it?</div>
             {item("DCAM", "new-gov-lead")}
-            {item("Data policies", "new-policies")}
-            {item("Data culture", "new-culture")}
+            {item("Data policies", "new-app-policies", true)}
+            {item("Data culture", "new-app-culture", true)}
           </div>
           <div style={{ flex: 1 }}>
             <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep, marginBottom: 2 }}>Who performs the controls?</div>
@@ -129,7 +134,7 @@ export function Approach(p: NewProps) {
         </div>
       </div>
       {/* Daniel */}
-      <div style={{ ...abs(X0 + lw + 22, y1, CW - lw - 22, ch + 14 + qh), background: T.orange, color: T.white, borderRadius: 14, padding: "16px 20px", boxSizing: "border-box" }}>
+      <div style={{ ...abs(X0 + lw + 22, y1, CW - lw - 22, ch + 10 + qh), background: T.orange, color: T.white, borderRadius: 14, padding: "16px 20px", boxSizing: "border-box" }}>
         <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" }}>Our running example</div>
         <div className="font-serif" style={{ fontSize: 38, lineHeight: 1.05, marginTop: 4 }}>
           Meet <span style={{ fontStyle: "italic" }}>Daniel</span>
@@ -153,8 +158,12 @@ export function Approach(p: NewProps) {
             {i < 2 && <div className="font-serif" style={{ textAlign: "center", fontSize: 16, lineHeight: "16px" }}>↓</div>}
           </div>
         ))}
-        <div className={sans} style={{ fontSize: 13.5, lineHeight: 1.35, marginTop: 10, fontWeight: 600 }}>He returns at each step: the data his offer needs, how it flows, and what happens when it is wrong.</div>
+        <div className={sans} style={{ fontSize: 13.5, lineHeight: 1.35, marginTop: 10, fontWeight: 600 }}>He returns when we follow one payment through the two gates, and again at the close.</div>
       </div>
+      {/* said once, here: what is proposed and what is simulated */}
+      <Txt x={X0} y={y2 + qh + 7} w={CW} size={12} color={T.muted} italic>
+        From here on, every owner, control and governance arrangement is our proposal, and availability and data quality figures are illustrative, from a simulated month, not MariBank data.
+      </Txt>
     </Frame>
   );
 }
@@ -340,7 +349,6 @@ export function Gaps(p: NewProps) {
           <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.25, marginTop: 3 }}>{how}</div>
         </Card>
       ))}
-      <Txt x={X0} y={y2 + 26 + 100 + 4} w={CW} size={12} color={T.muted} italic>Assessment is illustrative, subject to validation with MariBank.</Txt>
     </Frame>
   );
 }

@@ -7,7 +7,6 @@
  * example on the root-cause slide. Figures come from data/dq.ts and the report.
  */
 import type { ReactNode } from "react";
-import { useDeckNav } from "@/components/deck/Journey";
 import { COUNTS, DIMENSIONS, RULES, RULE, passRate } from "@/data/dq";
 import { POPULATION, fmtInt, fmtMillions } from "@/data/config";
 import { Badge, Card, Frame, Gate, Label, T, X0, CW, abs, type NewProps } from "./ui";
@@ -248,16 +247,8 @@ export function HowWeTest(p: NewProps) {
   );
 }
 
-/* ------------------------------------------------------------------ 17 · ownership and the three lines of defence */
+/* ------------------------------------------------------------------ ownership: roles and the three lines of defence, shown on the consent case */
 
-const PRINCIPLES: [string, string][] = [
-  ["Identify data elements", "24 CDEs, e.g. Customer ID, MCC, consent"],
-  ["Proximity to capture", "Savings balance → Head of Deposits"],
-  ["Authority to change", "Head of Cards changes card platform fields"],
-  ["Material transformation", "NBA product owner owns the derived flag"],
-  ["Resolve ambiguity", "Via the CDO function: FX rate table → Head of Finance"],
-  ["Document and hand over", "DMO records owners and overrides"],
-];
 const ROLES: [string, string, "dark" | "orange" | "peach" | "sand" | "white"][] = [
   ["Leads", "Head of Data / CDO function", "dark"],
   ["Coordinates", "Data Management Office", "dark"],
@@ -269,81 +260,62 @@ const ROLES: [string, string, "dark" | "orange" | "peach" | "sand" | "white"][] 
   ["Uses", "Data consumers", "white"],
   ["Both", "Consumer and provider", "white"],
 ];
-const LINES: [string, string, string][] = [
-  ["1st", "Direct responsibility", "Data owners, NBA product owner, stewards, Operations, data engineering, Technology"],
-  ["2nd", "Oversight and challenge", "DMO (oversight), independent Risk, Compliance, DPO"],
-  ["3rd", "Independent assurance", "Internal Audit, reporting to the Audit Committee"],
+/** The three lines of defence (report Table 10), each with its part in the consent withdrawal case (report Section 09). */
+const LINES: { n: string; head: string; who: string; does: string; consent: string }[] = [
+  { n: "1st", head: "Direct responsibility", who: "Data owners, NBA product owner, stewards, Operations, data engineering, Technology", does: "Operate controls, monitor data quality, resolve defects", consent: "Marketing is accountable for consent data; Operations and Technology run the consent record, suppression and send-time checks." },
+  { n: "2nd", head: "Oversight and challenge", who: "DMO in its oversight capacity, independent Risk, Compliance, DPO", does: "Set standards, review adherence, oversee remediation", consent: "The DMO, Risk, Compliance and the DPO challenge." },
+  { n: "3rd", head: "Independent assurance", who: "Internal Audit, reporting to the Audit Committee", does: "Assess governance and control effectiveness", consent: "Internal Audit provides assurance." },
 ];
 
 export function OwnersLines(p: NewProps) {
-  const { goId, numOf } = useDeckNav();
-  const g = 12;
-  const lw = 640;
-  const rx = X0 + lw + 22;
-  const rw = CW - lw - 22;
-  const pw = (lw - 2 * g) / 3;
-  const y1 = TOP + 22;
-  const ph = 98;
-  const y2 = y1 + 2 * ph + g + 12;
-  const rh = 78; // role tiles
-  const cy = y2 + 20 + rh + 10; // the consent case
+  const rh = 82; // role tiles
   const rwc = (CW - 8 * 8) / 9;
   const bg = { dark: T.ink, orange: T.orange, peach: T.peach, sand: T.sand, white: T.white } as const;
-  const cdeN = numOf("new-cde");
+  const ly = TOP + 24 + rh + 16; // the three lines of defence
+  const rowH = 76;
+  const grid = { display: "grid", gridTemplateColumns: "232px 1.15fr 0.95fr 1.4fr", columnGap: 18, alignItems: "center", padding: "0 16px", boxSizing: "border-box" } as const;
+  const sy = ly + 22 + 3 * (rowH + 8) + 4; // what makes it stick
   return (
     <Frame p={p}>
-      <Label style={{ position: "absolute", left: X0, top: TOP + 2 }}>Six principles for choosing a data owner</Label>
-      {PRINCIPLES.map(([h, t], i) => (
-        <Card key={h} tone="white" style={{ ...abs(X0 + (i % 3) * (pw + g), y1 + Math.floor(i / 3) * (ph + g), pw, ph), padding: "7px 12px" }}>
-          <div style={{ display: "flex", gap: 8, alignItems: "baseline" }}>
-            <span className={serif} style={{ fontSize: 21, lineHeight: 1, color: T.orange }}>{i + 1}</span>
-            <span className={serif} style={{ fontSize: 16, lineHeight: 1.12 }}>{h}</span>
-          </div>
-          <div className={sans} style={{ fontSize: 13.5, lineHeight: 1.28, marginTop: 4, color: T.deep }}>{t}</div>
-        </Card>
-      ))}
-      <Label style={{ position: "absolute", left: rx, top: TOP + 2 }}>Three lines of defence</Label>
-      {LINES.map(([n, h, who], i) => (
-        <div key={n} style={{ ...abs(rx, y1 + i * (2 * ph + g - 2 * 8) / 3 + i * 8, rw, (2 * ph + g - 16) / 3), background: i === 2 ? T.ink : i === 0 ? T.peach : T.sand, color: i === 2 ? T.white : T.ink, borderRadius: 10, padding: "0 14px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 12 }}>
-          <span className={serif} style={{ fontSize: 28, lineHeight: 1, color: T.orange, width: 46, flexShrink: 0 }}>{n}</span>
-          <div>
-            <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: i === 2 ? T.orange : T.deep }}>{h}</div>
-            <div className={sans} style={{ fontSize: 13.5, lineHeight: 1.28, fontWeight: 600, marginTop: 2 }}>{who}</div>
-          </div>
-        </div>
-      ))}
-      <Label style={{ position: "absolute", left: X0, top: y2 }}>Stakeholder roles: who does what</Label>
+      <Label style={{ position: "absolute", left: X0, top: TOP + 2 }}>Stakeholder roles: who does what</Label>
       {ROLES.map(([k, v, tone], i) => {
         const dark = tone === "dark" || tone === "orange";
         return (
-          <div key={k} style={{ ...abs(X0 + i * (rwc + 8), y2 + 20, rwc, rh), background: bg[tone], color: dark ? T.white : T.ink, borderRadius: 10, border: tone === "white" ? `1px solid ${T.line}` : "none", padding: "8px 10px", boxSizing: "border-box" }}>
+          <div key={k} style={{ ...abs(X0 + i * (rwc + 8), TOP + 24, rwc, rh), background: bg[tone], color: dark ? T.white : T.ink, borderRadius: 10, border: tone === "white" ? `1px solid ${T.line}` : "none", padding: "8px 10px", boxSizing: "border-box" }}>
             <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: tone === "orange" ? T.ink : tone === "dark" ? T.orange : T.deep }}>{k}</div>
             <div className={serif} style={{ fontSize: 14.5, lineHeight: 1.15, marginTop: 3 }}>{v}</div>
           </div>
         );
       })}
-      {/* the same issue seen by each line: consent withdrawal (report Section 09) */}
-      <div className={sans} style={{ ...abs(X0, cy, CW, 52), background: T.peach, borderRadius: 10, borderLeft: `5px solid ${T.orange}`, padding: "0 16px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 18 }}>
-        <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep, lineHeight: 1.25, width: 132, flexShrink: 0 }}>The consent case, line by line</span>
-        {(
-          [
-            ["1st", "Marketing is accountable for consent data; Operations and Technology run the consent record, suppression and send-time checks."],
-            ["2nd", "The DMO, Risk, Compliance and the DPO challenge."],
-            ["3rd", "Internal Audit provides assurance."],
-          ] as [string, string][]
-        ).map(([n, t], i) => (
-          <span key={n} style={{ flex: i === 0 ? 2.6 : 1, fontSize: 13, lineHeight: 1.28, display: "flex", gap: 8, alignItems: "baseline" }}>
-            <span className={serif} style={{ fontSize: 17, color: T.orange, flexShrink: 0 }}>{n}</span>
-            <span>{t}</span>
-          </span>
+
+      {/* the three lines of defence, each shown on the same issue: consent withdrawal */}
+      <div style={{ ...abs(X0, ly, CW, 18), ...grid }}>
+        {["Three lines of defence", "Who", "What they do", "In the consent case"].map((h, i) => (
+          <Label key={h} color={i === 3 ? T.ink : T.deep}>{h}</Label>
         ))}
       </div>
-      <div className={sans} style={{ ...abs(X0, cy + 52 + 8, CW, 30), background: T.ink, color: T.white, borderRadius: 8, padding: "0 16px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 12, fontSize: 13.5, lineHeight: 1.25 }}>
-        <span style={{ flex: 1 }}>Owners per CDE group are listed once, on the critical data elements slide.</span>
-        <button type="button" onClick={() => goId("new-cde")} className={sans} style={{ all: "unset", cursor: "pointer", fontSize: 12, fontWeight: 700, lineHeight: "22px", padding: "0 12px", borderRadius: 999, background: T.orange, color: T.white, whiteSpace: "nowrap" }}>Go to slide {cdeN || ""} →</button>
+      {LINES.map((l, i) => {
+        const dark = i === 2;
+        return (
+          <div key={l.n} className={sans} style={{ ...abs(X0, ly + 22 + i * (rowH + 8), CW, rowH), ...grid, background: dark ? T.ink : i === 0 ? T.peach : T.sand, color: dark ? T.white : T.ink, borderRadius: 10 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <span className={serif} style={{ fontSize: 30, lineHeight: 1, color: T.orange, width: 50, flexShrink: 0 }}>{l.n}</span>
+              <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", lineHeight: 1.25, color: dark ? T.orange : T.deep }}>{l.head}</span>
+            </div>
+            <div style={{ fontSize: 13.5, lineHeight: 1.28, fontWeight: 600 }}>{l.who}</div>
+            <div style={{ fontSize: 13.5, lineHeight: 1.28 }}>{l.does}</div>
+            <div style={{ fontSize: 13.5, lineHeight: 1.28, background: dark ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.7)", borderLeft: `3px solid ${T.orange}`, borderRadius: 8, padding: "7px 12px", alignSelf: "center" }}>{l.consent}</div>
+          </div>
+        );
+      })}
+
+      {/* the two parked concepts, named here and one click away */}
+      <div className={sans} style={{ ...abs(X0, sy, CW, 36), background: T.cream, borderRadius: 10, borderLeft: `5px solid ${T.orange}`, padding: "0 16px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 16, fontSize: 14, lineHeight: 1.25 }}>
+        <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep, whiteSpace: "nowrap" }}>What makes it stick</span>
+        <span>Eight policy areas make these controls mandatory, and a data culture makes them last.</span>
       </div>
-      <Txt x={X0} y={cy + 52 + 8 + 30 + 6} w={CW} size={12} color={T.muted} italic style={{ textAlign: "right" }}>
-        Proposals, not current appointments. External providers (MyInfo, card schemes, Credit Bureau Singapore, Shopee if approved) are not accountable roles: MariBank owners stay accountable.
+      <Txt x={X0} y={sy + 36 + 8} w={CW} size={12} color={T.muted} italic style={{ textAlign: "right" }}>
+        External providers (MyInfo, card schemes, Credit Bureau Singapore, Shopee if approved) are not accountable roles: MariBank owners stay accountable.
       </Txt>
     </Frame>
   );

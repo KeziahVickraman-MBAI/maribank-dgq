@@ -613,7 +613,7 @@ export function DeckApp() {
       row("new-approach", "new-approach", "Our data management approach", "Three questions, and our running example, Daniel"),
       row("new-reqdom", "new-arch", "What data do I need?", "Requirements, gaps, CDEs, architecture"),
       row("new-test", "new-fix", "Is it good enough?", "How we test, findings, root causes, fixes"),
-      row("new-gov-lead", "new-culture", "How do I control it, and who performs the controls?", "Data office, ownership, policies, culture"),
+      row("new-gov-lead", "new-owners-lines", "How do I control it, and who performs the controls?", "Data office, ownership, lines of defence"),
       row("new-rollout", "new-conclusion", "Implementation and conclusion", "Roadmap, decisions, recommendation"),
     ].filter((r) => Number.isFinite(r.from));
   }, [SLIDES]);

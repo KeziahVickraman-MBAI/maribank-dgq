@@ -44,7 +44,7 @@ export const ORDER: OrderEntry[] = [
   { id: "new-reqdom", status: "new", kind: "new", after: 8, replaces: ["p8"] }, // 8: requirements and data domains (Tables 1 and 2)
   { id: "new-gaps", status: "new", kind: "new", after: 8 }, // 9: gap assessment and acquisition (Tables 3 and 4)
   { id: "new-cde", status: "new", kind: "new", after: 8 }, // 10: CDEs; the only slide with owners per CDE group and golden sources
-  { id: "new-docs", status: "new", kind: "new", after: 8 }, // 11: glossary, dictionary, register and lifecycle, on the MCC of Daniel's payment
+  // PARKED behind a chip on the CDE slide (new-app-docs): glossary, dictionary, register and lifecycle
   { id: "new-arch", status: "new", kind: "new", after: 9, replaces: ["p9"] }, // 12: five layers; the only slide that explains Gate 1 and Gate 2
   // Is it good enough?
   { id: "new-test", status: "new", kind: "new", after: 10, replaces: ["p10"] }, // 13: how we test (six steps, 33 rules, control vs threshold)
@@ -54,8 +54,7 @@ export const ORDER: OrderEntry[] = [
   // How do I control it, and who performs the controls?
   { id: "new-gov-lead", status: "new", kind: "new", after: 15 }, // 17: operating model, with DCAM as the maturity yardstick
   { id: "new-owners-lines", status: "new", kind: "new", after: 15, replaces: ["p15"] }, // 18: ownership, roles and the three lines of defence
-  { id: "new-policies", status: "new", kind: "new", after: 15 }, // 19: the eight policy areas
-  { id: "new-culture", status: "new", kind: "new", after: 15 }, // 20: data culture
+  // PARKED behind chips on the ownership slide: the eight policy areas (new-app-policies) and data culture (new-app-culture)
   // PARKED (merged into the slides above): new-req and new-inventory (new-reqdom), new-dqmethod and new-controls (new-test),
   //   new-pitfalls (new-results), new-gov-owners and new-gov-roles (new-owners-lines). Their full versions are appendix slides below.
   // PARKED earlier: new-flow, new-remediate, new-stakeholders, new-daniel, new-have-gap, new-08, new-glossary, new-09, new-classify, new-10, new-11
@@ -79,6 +78,10 @@ export const ORDER: OrderEntry[] = [
   // PARKED: { id: "p23", status: "old", kind: "pptx", n: 23 }, // all 14 data quality rules (the 33-rule appendix replaces it)
   // CUT: { id: "p24", status: "old", kind: "pptx", n: 24 }, // "Financial assumptions behind the S$2.8m a year": old figures with no basis
   { id: "p25", status: "old", kind: "pptx", n: 25 }, // governance RACI
+  // governance backup, reached from the ownership slide
+  { id: "new-app-owners", status: "new", kind: "new", after: 25, appendix: true }, // proposed owners and the six principles for choosing an owner
+  { id: "new-app-policies", status: "new", kind: "new", after: 25, appendix: true }, // the eight policy areas
+  { id: "new-app-culture", status: "new", kind: "new", after: 25, appendix: true }, // data culture: four groups of building blocks
   // REMOVED (appendix trim): { id: "p26", status: "old", kind: "pptx", n: 26 }, // Shopee data sharing checklist: repeats the Shopee design rules (new-app-shopee)
   // full versions of the slides merged in the main flow. `after: 25` (the RACI slide, the last PowerPoint appendix slide still in the deck)
   // keeps the appendix divider from listing a removed PowerPoint slide in their place
@@ -90,6 +93,7 @@ export const ORDER: OrderEntry[] = [
   // ---- NEW appendix slides (lettered after the existing ones) -------------------------------------------------
   { id: "new-app-register", status: "new", kind: "new", after: 25, appendix: true, replaces: ["p22"] },
   { id: "new-app-scoring", status: "new", kind: "new", after: 25, appendix: true },
+  { id: "new-app-docs", status: "new", kind: "new", after: 25, appendix: true }, // glossary, dictionary, register and lifecycle (the MCC on Daniel's payment)
   { id: "new-app-lineage", status: "new", kind: "new", after: 25, appendix: true },
   { id: "new-app-lineage-a2", status: "new", kind: "new", after: 25, appendix: true },
   { id: "new-app-lineage-a3", status: "new", kind: "new", after: 25, appendix: true },
@@ -99,9 +103,7 @@ export const ORDER: OrderEntry[] = [
   { id: "new-app-rootcauses", status: "new", kind: "new", after: 25, appendix: true }, // root causes of all 12 red and amber rules (report Appendix J)
   { id: "new-app-remediation", status: "new", kind: "new", after: 25, appendix: true, replaces: ["p21"] },
   { id: "new-app-remediation-amber", status: "new", kind: "new", after: 25, appendix: true },
-  // MOVED to the main flow (new-policies): the eight policy areas
   { id: "new-app-gaps", status: "new", kind: "new", after: 25, appendix: true }, // the full gap assessment (report Table 3, Appendix E)
-  // MOVED to the main flow (new-docs): glossary, dictionary, register and lifecycle
   { id: "new-app-crd", status: "new", kind: "new", after: 25, appendix: true }, // the four reference tables RD01 to RD04, moved from section 04
   { id: "new-app-refdata", status: "new", kind: "new", after: 25, appendix: true },
   { id: "new-app-shopee", status: "new", kind: "new", after: 25, appendix: true, replaces: ["p26"] },
