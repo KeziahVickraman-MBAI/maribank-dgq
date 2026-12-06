@@ -425,9 +425,12 @@ export const NEW_META: Record<string, NewMeta> = {
     label: "Is it good enough?",
     concept: "Data profiling · DQ dimensions · DQ rules · Controls vs thresholds",
     title: "We test with 33 rules: a data control stops a bad record, and a DQ threshold shows when the data falls short",
+    steps: 2,
+    auto: { 0: 700, 1: 2400 },
     notes: [
       "We had no access to MariBank’s data, so we simulated one month to show the method: 200,000 customers, 120,000 cards, 1.2 million card transactions and 1.5 million prompts. The assessment has six steps, from profiling to reporting, and produces 33 rules across seven data quality dimensions, covering all 24 critical data elements.",
       "The distinction that matters most is on the right. A data control is preventive and works on one record: a customer with no income on file is held back from a credit offer. A data quality threshold is detective and works on the whole population: it tells the owner when the share of customers with income on file falls below the agreed line. The first asks whether this record is safe to use. The second asks whether the data is good enough.",
+      "The two small visuals play by themselves: first one record is stopped at Gate 2, then the population share settles below the red line. Press R to replay.",
       "Next: so what did the test find?",
       "Source: report Section 07, Figure 6 and Table 6. No actual MariBank data or record-level synthetic datasets were assessed. Eleven rules are zero tolerance. One rule followed through all six steps, the opt-out worked example and all 33 rules are in the appendix.",
     ],

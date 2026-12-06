@@ -8,7 +8,7 @@
  */
 import type { ReactNode } from "react";
 import { useDeckNav } from "@/components/deck/Journey";
-import { COUNTS, DIMENSIONS, RULES, RULE } from "@/data/dq";
+import { COUNTS, DIMENSIONS, RULES, RULE, passRate } from "@/data/dq";
 import { POPULATION, fmtInt, fmtMillions } from "@/data/config";
 import { Badge, Card, Frame, Gate, Label, T, X0, CW, abs, type NewProps } from "./ui";
 import { Arrow, TOP, Table, Txt } from "./ReportUI";
@@ -113,6 +113,8 @@ const TEST_STEPS: [string, string][] = [
 
 export function HowWeTest(p: NewProps) {
   const r8 = RULE("R8");
+  const s = p.step; // 0 start, 1 the record is stopped at Gate 2, 2 the population share settles below the red line
+  const pos = (v: number) => ((v - 97) / 3) * 100; // the scale runs from 97% to 100%
   const sg = 16;
   const sw = (CW - 5 * sg) / 6;
   const tiles: [string, string][] = [
@@ -179,28 +181,68 @@ export function HowWeTest(p: NewProps) {
       </Card>
 
       <Label style={{ position: "absolute", left: rx, top: y3 - 2 }}>Data control vs DQ threshold: the income example</Label>
+      {/* left: one record is stopped at Gate 2 (plays at step 1) */}
       <Card tone="white" style={{ ...abs(col(0), y3 + 22, hw, h3 - 22), padding: "12px 16px", borderTop: `4px solid ${T.ink}`, display: "flex", flexDirection: "column" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <Gate n={2} size={24} />
           <div className={serif} style={{ fontSize: 20, lineHeight: 1.1 }}>Data control</div>
         </div>
         <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep, marginTop: 8 }}>Preventive · one record</div>
-        <div className={sans} style={{ fontSize: 14, lineHeight: 1.38, marginTop: 4 }}>Stops the bad record before an offer goes out (Gate 2, see architecture).</div>
-        <div className={sans} style={{ fontSize: 13.5, lineHeight: 1.38, marginTop: 10, background: T.cream, borderRadius: 8, padding: "8px 10px" }}>
-          A customer has <b>no income on file</b>, so a credit offer is held back for that customer only.
+        <div style={{ position: "relative", height: 104, margin: "auto 0" }}>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 32, height: 2, background: T.line }} />
+          <div
+            key={`rec-${p.run}`}
+            className={sans}
+            style={{ position: "absolute", left: 0, top: 8, width: 128, height: 50, boxSizing: "border-box", borderRadius: 8, padding: "6px 9px", fontSize: 12.5, lineHeight: 1.3, border: `1.5px solid ${s >= 1 ? T.red.edge : T.ink}`, background: s >= 1 ? T.red.bg : T.white, transform: `translateX(${s >= 1 ? 46 : 0}px)`, transition: "transform 1.2s cubic-bezier(.4,0,.2,1), background .4s 1.1s, border-color .4s 1.1s" }}
+          >
+            <b>Customer record</b>
+            <br />
+            Income: not on file
+          </div>
+          <div style={{ position: "absolute", left: 180, top: 14, width: 34, display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
+            <Gate n={2} size={30} />
+            <span className={sans} style={{ fontSize: 12, fontWeight: 700, color: T.deep, whiteSpace: "nowrap" }}>Gate 2</span>
+          </div>
+          <div className={sans} style={{ position: "absolute", right: 0, top: 10, width: 78, height: 46, boxSizing: "border-box", border: `1.5px dashed ${T.muted}`, borderRadius: 8, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontSize: 12.5, fontWeight: 600, lineHeight: 1.25, color: T.muted, opacity: s >= 1 ? 0.55 : 1, transition: "opacity .4s 1.1s" }}>
+            <span>Credit offer</span>
+            <span style={{ fontSize: 12, fontWeight: 700, color: T.red.text, opacity: s >= 1 ? 1 : 0, transition: "opacity .4s 1.1s" }}>not sent</span>
+          </div>
+          <div className={sans} style={{ position: "absolute", left: 0, right: 0, top: 80, display: "flex", alignItems: "center", gap: 7, fontSize: 13.5, fontWeight: 700, color: T.red.text, opacity: s >= 1 ? 1 : 0, transition: "opacity .5s 1.2s" }}>
+            {dot(T.red.edge)}Held back, for this customer only
+          </div>
         </div>
-        <div className={sans} style={{ fontSize: 13.5, fontWeight: 700, marginTop: "auto" }}>It answers: is this record safe to use?</div>
+        <div className={sans} style={{ fontSize: 13.5, fontWeight: 700 }}>It answers: is this record safe to use?</div>
       </Card>
+      {/* right: the whole population is read against two lines (plays at step 2) */}
       <Card tone="white" style={{ ...abs(col(1), y3 + 22, hw, h3 - 22), padding: "12px 16px", borderTop: `4px solid ${T.orange}`, display: "flex", flexDirection: "column" }}>
         <div className={serif} style={{ fontSize: 20, lineHeight: 1.1, minHeight: 26, display: "flex", alignItems: "center" }}>DQ threshold</div>
         <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep, marginTop: 8 }}>Detective · whole population</div>
-        <div className={sans} style={{ fontSize: 14, lineHeight: 1.38, marginTop: 4 }}>Shows whether the data is fit for use, against lines agreed with the data owner.</div>
-        <div className={sans} style={{ fontSize: 13.5, lineHeight: 1.38, marginTop: 10, background: T.cream, borderRadius: 8, padding: "8px 10px" }}>
-          Share of customers with income on file: <b>green at {r8.green}% or more, red below {r8.red}%</b>, amber in between.
+        <div style={{ position: "relative", height: 104, margin: "auto 0" }}>
+          <div className={sans} style={{ position: "absolute", left: 0, top: 0, fontSize: 12.5, color: T.muted }}>Share of customers with income on file</div>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 30, height: 20, borderRadius: 10, overflow: "hidden", display: "flex", border: `1px solid ${T.line}`, boxSizing: "border-box" }}>
+            {(
+              [
+                ["Red", pos(r8.red), T.red],
+                ["Amber", pos(r8.green) - pos(r8.red), T.amber],
+                ["Green", 100 - pos(r8.green), T.green],
+              ] as [string, number, { text: string; bg: string; edge: string }][]
+            ).map(([name, w, c]) => (
+              <div key={name} className={sans} style={{ width: `${w}%`, background: c.bg, color: c.text, fontSize: 12, fontWeight: 700, lineHeight: "18px", textAlign: name === "Red" ? "left" : "center", paddingLeft: name === "Red" ? 10 : 0, boxSizing: "border-box" }}>{name}</div>
+            ))}
+          </div>
+          {[r8.red, r8.green].map((v) => (
+            <div key={v} className={sans} style={{ position: "absolute", left: `${pos(v)}%`, top: 53, transform: "translateX(-50%)", fontSize: 12, fontWeight: 700, color: T.ink, whiteSpace: "nowrap" }}>{v}%</div>
+          ))}
+          {/* the measured share slides in from 100% and settles below the red line */}
+          <div key={`mark-${p.run}`} style={{ position: "absolute", top: 22, left: `${s >= 2 ? pos(passRate(r8)) : 100}%`, width: 0, transition: "left 1.4s cubic-bezier(.4,0,.2,1)" }}>
+            <div style={{ position: "absolute", left: -6, top: 0, width: 0, height: 0, borderLeft: "6px solid transparent", borderRight: "6px solid transparent", borderTop: `8px solid ${T.ink}` }} />
+            <div style={{ position: "absolute", left: -1.5, top: 6, width: 3, height: 24, background: T.ink, borderRadius: 2 }} />
+          </div>
+          <div className={sans} style={{ position: "absolute", left: 0, right: 0, top: 80, display: "flex", alignItems: "center", gap: 7, fontSize: 13.5, fontWeight: 700, color: T.red.text, opacity: s >= 2 ? 1 : 0, transition: "opacity .5s 1.2s" }}>
+            {dot(T.red.edge)}Below the red line: the owner must fix it
+          </div>
         </div>
-        <div className={sans} style={{ fontSize: 13.5, fontWeight: 700, marginTop: "auto", display: "flex", alignItems: "center", gap: 7 }}>
-          {dot(T.red.edge)}It answers: is the data good enough?
-        </div>
+        <div className={sans} style={{ fontSize: 13.5, fontWeight: 700 }}>It answers: is the data good enough?</div>
       </Card>
     </Frame>
   );
