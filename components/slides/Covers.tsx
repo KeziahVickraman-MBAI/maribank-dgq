@@ -78,7 +78,7 @@ function Names({ list, top, label }: { list: string[]; top: number; label?: stri
   return (
     <div style={abs(64, top)} className="font-sans text-white">
       {label && <div style={{ fontSize: 13.5, fontWeight: 700, marginBottom: 8 }}>{label}</div>}
-      <div className="flex" style={{ gap: 44, fontSize: 17 }}>
+      <div className="flex flex-wrap" style={{ columnGap: 44, rowGap: 6, fontSize: 17, maxWidth: 600 }}>
         {list.map((n) => (
           <span key={n}>{n}</span>
         ))}
@@ -133,7 +133,7 @@ export function TitleSlide({ slide }: { slide: DeckSlide }) {
       <div className="font-sans text-white" style={abs(64, 446, { width: 500, fontSize: 17, lineHeight: 1.45 })}>
         {desc}
       </div>
-      <Names list={names(slide)} top={612} label={label} />
+      <Names list={names(slide)} top={590} label={label} />
     </Frame>
   );
 }
