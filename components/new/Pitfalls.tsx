@@ -173,10 +173,10 @@ const EVIDENCE: [string, string][] = [
 ];
 
 const HOPS: { stage: string; text: string; ev: string; verdict?: "break" | "ok" }[] = [
-  { stage: "Symptom", text: "Rule R19 turns red: 34,661 unmapped codes.", ev: "Dashboard: 97.10% vs target 99.5%" },
+  { stage: "Symptom", text: "Rule R19 turns red: valid codes are missing from the map.", ev: "Dashboard: coverage is below target" },
   { stage: "Features", text: "Spending profile: travel spend drops out.", ev: "Profile has no category for the new codes" },
   { stage: "Curate", text: "Category map: the new code is not in the map.", ev: "Evidence: version history; codes vs map", verdict: "break" },
-  { stage: "Capture", text: "Card platform at Gate 1: the transaction carries the code.", ev: "Passes the code check", verdict: "ok" },
+  { stage: "Capture", text: "Card platform: the transaction carries the code.", ev: "Passes the code check", verdict: "ok" },
   { stage: "Source", text: "Card scheme release: the new merchant code is issued.", ev: "Evidence: scheme release; the code is valid", verdict: "ok" },
 ];
 
@@ -201,9 +201,9 @@ export function RootCauses(p: NewProps) {
       {/* left: four kinds of evidence */}
       <Label style={{ position: "absolute", left: X0, top: TOP + 2 }}>Four kinds of evidence</Label>
       {EVIDENCE.map(([h, t], i) => (
-        <Card key={h} tone="cream" style={{ ...abs(X0, y0 + i * 92, lw, 82), padding: "10px 14px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-          <div className="font-serif" style={{ fontSize: 18, lineHeight: 1.1 }}>{h}</div>
-          <div className={sans} style={{ fontSize: 13.5, lineHeight: 1.3, color: T.muted, marginTop: 4 }}>{t}</div>
+        <Card key={h} tone="cream" style={{ ...abs(X0, y0 + i * 72, lw, 64), padding: "6px 14px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+          <div className="font-serif" style={{ fontSize: 16, lineHeight: 1.1 }}>{h}</div>
+          <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.25, color: T.muted, marginTop: 2 }}>{t}</div>
         </Card>
       ))}
 
@@ -218,8 +218,8 @@ export function RootCauses(p: NewProps) {
             <Card
               tone="white"
               style={{
-                ...abs(mx, y0 + i * 70, mw, 62),
-                padding: "7px 14px",
+                ...abs(mx, y0 + i * 58, mw, 52),
+                padding: "4px 14px",
                 display: "flex",
                 alignItems: "center",
                 gap: 14,
@@ -241,19 +241,19 @@ export function RootCauses(p: NewProps) {
               ) : null}
             </Card>
             {i < HOPS.length - 1 ? (
-              <span className="font-serif" style={{ position: "absolute", left: mx + 40, top: y0 + i * 70 + 62, fontSize: 14, lineHeight: "8px", color: T.orange, opacity: i < s ? 1 : 0.35 }}>↓</span>
+              <span className="font-serif" style={{ position: "absolute", left: mx + 40, top: y0 + i * 58 + 52, fontSize: 12, lineHeight: "6px", color: T.orange, opacity: i < s ? 1 : 0.35 }}>↓</span>
             ) : null}
           </div>
         );
       })}
-      <div className="font-serif" style={{ ...abs(mx, y0 + 5 * 70 + 2, mw), fontSize: 16, fontStyle: "italic", lineHeight: 1.25 }}>
+      <div className="font-serif" style={{ ...abs(mx, y0 + 4 * 58 + 56, mw), fontSize: 14, fontStyle: "italic", lineHeight: 1.25 }}>
         Start at the symptom and test each hop until the data is right again. The break is the hop in between.
       </div>
 
       {/* right: the verdict against the five root-cause categories */}
       <Label style={{ position: "absolute", left: rx, top: TOP + 2 }}>Verdict · (n) is the pitfall</Label>
       {(() => {
-        const hs = [54, 54, 92, 54, 54];
+        const hs = [46, 46, 80, 46, 46];
         let y = y0;
         return CATEGORIES.map((c, i) => {
           const top = y;
@@ -266,13 +266,35 @@ export function RootCauses(p: NewProps) {
           );
         });
       })()}
-      <div className={sans} style={{ ...abs(rx, y0 + 54 * 4 + 92 + 5 * 8 + 2, rw), fontSize: 12.5, lineHeight: 1.3, color: T.muted }}>
+      <div className={sans} style={{ ...abs(rx, y0 + 46 * 4 + 80 + 5 * 8 + 2, rw), fontSize: 12.5, lineHeight: 1.3, color: T.muted }}>
         Missing income (5) is a fitness-for-purpose gap: the data collected was fit for savings, not for credit.
       </div>
 
+      {/* defect to business consequence: unmapped merchant codes */}
+      <Label style={{ position: "absolute", left: X0, top: y0 + 4 * 58 + 100 }}>Defect to business consequence · <span style={{ color: T.ink }}>if Daniel’s airline carried a newly issued code</span></Label>
+      {(
+        [
+          ["Defect", "The new merchant code is missing from the category map."],
+          ["Customer data", "Daniel’s flight is not classed as travel and drops out of his profile."],
+          ["Engine", "The no-FX-fee card is never ranked for him."],
+          ["Consequence", "A good offer is missed, and insights understate travel."],
+        ] as [string, string][]
+      ).map(([h, t], i) => {
+        const cw2 = (lw + 16 + mw - 3 * 26) / 4;
+        const last = i === 3;
+        return (
+          <div key={h}>
+            <div className={sans} style={{ ...abs(X0 + i * (cw2 + 26), y0 + 4 * 58 + 120, cw2, 60), background: last ? T.ink : T.cream, color: last ? T.white : T.ink, borderRadius: 10, borderLeft: `5px solid ${T.orange}`, padding: "6px 10px", boxSizing: "border-box", fontSize: 12.5, lineHeight: 1.28 }}>
+              <b style={{ color: last ? T.orange : T.deep }}>{h}: </b>{t}
+            </div>
+            {i < 3 && <span className="font-serif" style={{ position: "absolute", left: X0 + i * (cw2 + 26) + cw2 + 5, top: y0 + 4 * 58 + 134, fontSize: 18, color: T.orange }}>→</span>}
+          </div>
+        );
+      })}
+
       {/* bottom line */}
       <div className="font-serif" style={{ ...abs(X0, END - 36, CW, 36), background: T.ink, color: T.white, borderRadius: 10, display: "flex", alignItems: "center", padding: "0 22px", fontSize: 17, boxSizing: "border-box" }}>
-        Most causes are program logic and data operations.
+        Each cause stays a hypothesis until its owner confirms it with evidence. Only then is the fix designed.
       </div>
     </Frame>
   );

@@ -5,9 +5,9 @@
  * order here: Section 03 (approach), 04 (requirements, inventory, gaps, acquisition), 05 (CDEs, documentation, reference
  * data, lifecycle) and 06 (architecture, flow, lineage, technology).
  */
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { useDeckNav } from "@/components/deck/Journey";
-import { Card, Chip, Frame, Label, T, X0, CW, abs, type NewProps } from "./ui";
+import { Badge, Card, Frame, Label, T, X0, CW, abs, type NewProps } from "./ui";
 import { Arrow, TOP, Table, Tag, Txt } from "./ReportUI";
 
 const sans = "font-sans";
@@ -27,6 +27,11 @@ const ICONS: Record<string, ReactNode> = {
   up: (<><path d="M12 20V6" /><path d="M6 12l6-6 6 6" /></>),
   link: (<><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></>),
   edit: (<><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="M13 7l4 4" /></>),
+  book: (<><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" /><path d="M5 17a3 3 0 0 1 3-3h11" /></>),
+  plus: (<><circle cx="12" cy="12" r="9" /><path d="M12 8v8M8 12h8" /></>),
+  lock: (<><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></>),
+  clock: (<><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>),
+  bin: (<><path d="M4 7h16" /><path d="M9 7V4h6v3" /><path d="M6 7l1 13h10l1-13" /></>),
 };
 function Icon({ kind, size = 44, dark = false }: { kind: string; size?: number; dark?: boolean }) {
   return (
@@ -42,6 +47,12 @@ export function Approach(p: NewProps) {
   const { goId } = useDeckNav();
   const lw = 770;
   const cw = (lw - 14) / 2;
+  const hy = TOP; // the hinge: why the money depends on the data
+  const hh = 56;
+  const y1 = hy + hh + 12;
+  const ch = 224;
+  const y2 = y1 + ch + 14;
+  const qh = 164;
   const item = (label: string, to?: string) => {
     const inner = (
       <>
@@ -49,7 +60,7 @@ export function Approach(p: NewProps) {
         {label}
       </>
     );
-    const st = { display: "flex", alignItems: "center", gap: 10, fontSize: 15, lineHeight: "23px", fontWeight: 600, color: T.ink } as const;
+    const st = { display: "flex", alignItems: "center", gap: 10, fontSize: 15, lineHeight: "22px", fontWeight: 600, color: T.ink } as const;
     return to ? (
       <button key={label} type="button" onClick={() => goId(to)} className={sans} style={{ all: "unset", cursor: "pointer", ...st }}>{inner}</button>
     ) : (
@@ -60,64 +71,71 @@ export function Approach(p: NewProps) {
     <>
       <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
         <span className="font-serif" style={{ width: 22, fontSize: 32, lineHeight: 1, color: T.orange, textAlign: "left", flexShrink: 0 }}>{n}</span>
-        <Icon kind={icon} />
+        <Icon kind={icon} size={38} />
         <div className="font-serif" style={{ fontSize: 22, lineHeight: 1.1 }}>{title}</div>
       </div>
-      <div className={sans} style={{ fontSize: 14.5, lineHeight: 1.35, marginTop: 10 }}>{desc}</div>
+      <div className={sans} style={{ fontSize: 14, lineHeight: 1.3, marginTop: 8 }}>{desc}</div>
     </>
   );
-  const kc = (t: string) => <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep, margin: "12px 0 4px", paddingTop: 10, borderTop: `1px solid ${T.line}` }}>{t}</div>;
   return (
     <Frame p={p}>
-      <Card tone="cream" style={{ ...abs(X0, TOP, cw, 250), padding: "16px 18px" }}>
-        {head("db", 1, "What data do I need?", "Understanding the business question and translating it into data requirements.")}
-        <div style={{ height: 10, borderTop: `1px solid ${T.line}`, marginTop: 10 }} />
-        {item("Data inventory", "new-inventory")}
+      {/* the hinge from the valuation to the method */}
+      <div style={{ ...abs(X0, hy, CW, hh), background: T.ink, color: T.white, borderRadius: 12, padding: "0 22px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 20 }}>
+        <span className="font-serif" style={{ fontSize: 34, lineHeight: 1, color: T.orange, whiteSpace: "nowrap" }}>S$213k</span>
+        <span className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", lineHeight: 1.25, width: 118, flexShrink: 0 }}>indicative net benefit a year</span>
+        <span className="font-serif" style={{ fontSize: 17.5, lineHeight: 1.25, fontStyle: "italic", borderLeft: "1px solid rgba(255,255,255,0.3)", paddingLeft: 20 }}>
+          is earned only if every offer rests on data the bank can trust. Wrong data means missed offers, lost customer trust and results that cannot be measured.
+        </span>
+      </div>
+      <Card tone="cream" style={{ ...abs(X0, y1, cw, ch), padding: "14px 18px" }}>
+        {head("db", 1, "What data do I need?", "Turn the business question into data requirements.")}
+        <div style={{ height: 8, borderTop: `1px solid ${T.line}`, marginTop: 8 }} />
+        {item("Data requirements", "new-reqdom")}
         {item("Gap assessment", "new-gaps")}
-        {item("CDE register", "new-cde")}
-        {item("Data catalogue", "new-app-docs")}
-        {item("Data flow and lineage", "new-arch")}
+        {item("Critical data elements", "new-cde")}
+        {item("Documentation and lifecycle", "new-docs")}
+        {item("Architecture and lineage", "new-arch")}
       </Card>
-      <Card tone="cream" style={{ ...abs(X0 + cw + 14, TOP, cw, 250), padding: "16px 18px" }}>
-        {head("check", 2, "Is it good enough?", "Data quality, and the rules that test it.")}
-        <div style={{ height: 10, borderTop: `1px solid ${T.line}`, marginTop: 10 }} />
-        {item("Data profiling and DQ rules", "new-dqmethod")}
-        {item("Thresholds and controls", "new-controls")}
-        {item("DQ dashboard", "new-results")}
-        {item("Remediation plan", "new-fix")}
+      <Card tone="cream" style={{ ...abs(X0 + cw + 14, y1, cw, ch), padding: "14px 18px" }}>
+        {head("check", 2, "Is it good enough?", "Test the data against rules, then fix what fails.")}
+        <div style={{ height: 8, borderTop: `1px solid ${T.line}`, marginTop: 8 }} />
+        {item("Data profiling", "new-test")}
+        {item("DQ rules and thresholds", "new-test")}
+        {item("Measurement and reporting", "new-results")}
+        {item("Root cause analysis", "new-rootcause")}
+        {item("Remediation and prevention", "new-fix")}
       </Card>
       {/* question 3 is the foundation under both: governed throughout */}
-      <div style={{ ...abs(X0, TOP + 268, lw, 204), border: `1.5px dashed ${T.orange}`, borderRadius: 12, background: T.cream, padding: "14px 18px", boxSizing: "border-box" }}>
+      <div style={{ ...abs(X0, y2, lw, qh), border: `1.5px dashed ${T.orange}`, borderRadius: 12, background: T.cream, padding: "14px 18px", boxSizing: "border-box" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <span className="font-serif" style={{ width: 22, fontSize: 32, lineHeight: 1, color: T.orange, flexShrink: 0 }}>3</span>
-          <Icon kind="shield" />
+          <Icon kind="shield" size={38} />
           <div className="font-serif" style={{ fontSize: 22, lineHeight: 1.1 }}>How do I control it, and who performs the controls?</div>
         </div>
         <div className={sans} style={{ position: "absolute", left: 18, top: -9, background: T.white, padding: "0 8px", fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep }}>Governed throughout</div>
-        <div className={sans} style={{ fontSize: 14.5, lineHeight: 1.35, marginTop: 10 }}>Data policy, data culture and lines of defence, underneath questions 1 and 2.</div>
-        <div style={{ display: "flex", gap: 24, marginTop: 8, borderTop: `1px solid ${T.line}`, paddingTop: 8 }}>
+        <div style={{ display: "flex", gap: 24, marginTop: 10, borderTop: `1px solid ${T.line}`, paddingTop: 8 }}>
           <div style={{ flex: 1 }}>
-            <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep }}>How do I control it?</div>
-            {item("DCAM")}
-            {item("Data policies", "new-app-policies")}
+            <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep, marginBottom: 2 }}>How do I control it?</div>
+            {item("DCAM", "new-gov-lead")}
+            {item("Data policies", "new-policies")}
             {item("Data culture", "new-culture")}
           </div>
           <div style={{ flex: 1 }}>
-            <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep }}>Who performs the controls?</div>
+            <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep, marginBottom: 2 }}>Who performs the controls?</div>
             {item("Data Management Office", "new-gov-lead")}
-            {item("Data owners and stakeholders", "new-gov-owners")}
-            {item("Three lines of defence", "new-gov-roles")}
+            {item("Data owners and stakeholders", "new-owners-lines")}
+            {item("Three lines of defence", "new-owners-lines")}
           </div>
         </div>
       </div>
       {/* Daniel */}
-      <div style={{ ...abs(X0 + lw + 22, TOP, CW - lw - 22, 470), background: T.orange, color: T.white, borderRadius: 14, padding: "20px 22px", boxSizing: "border-box" }}>
+      <div style={{ ...abs(X0 + lw + 22, y1, CW - lw - 22, ch + 14 + qh), background: T.orange, color: T.white, borderRadius: 14, padding: "16px 20px", boxSizing: "border-box" }}>
         <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" }}>Our running example</div>
-        <div className="font-serif" style={{ fontSize: 44, lineHeight: 1.05, marginTop: 8 }}>
+        <div className="font-serif" style={{ fontSize: 38, lineHeight: 1.05, marginTop: 4 }}>
           Meet <span style={{ fontStyle: "italic" }}>Daniel</span>
         </div>
-        <div className={sans} style={{ fontSize: 14.5, lineHeight: 1.4, marginTop: 12 }}>
-          A Mari Savings customer who does not hold a Mari Credit Card. His debit card spend in JPY at MCC 4511 (airlines) suggests he may benefit from the Mari Credit Card, which has charged no FX fees since 1 January 2026.
+        <div className={sans} style={{ fontSize: 14, lineHeight: 1.36, marginTop: 8 }}>
+          A Mari Savings customer with no Mari Credit Card. His debit card spend in JPY at an airline (MCC 4511) suggests the card, which has charged no FX fees since 1 January 2026, may suit him.
         </div>
         {[
           ["card", "His payment", "Mari Debit Card, JPY, MCC 4511"],
@@ -125,17 +143,17 @@ export function Approach(p: NewProps) {
           ["tag", "His offer", "Mari Credit Card, no FX fee"],
         ].map(([ic, a, b], i) => (
           <div key={a}>
-            <div className={sans} style={{ marginTop: i ? 0 : 16, background: i === 2 ? T.ink : T.white, color: i === 2 ? T.white : T.ink, borderRadius: 10, padding: "8px 12px", display: "flex", alignItems: "center", gap: 12 }}>
-              <Icon kind={ic} size={36} dark={i === 2} />
+            <div className={sans} style={{ marginTop: i ? 0 : 12, background: i === 2 ? T.ink : T.white, color: i === 2 ? T.white : T.ink, borderRadius: 10, padding: "6px 12px", display: "flex", alignItems: "center", gap: 12 }}>
+              <Icon kind={ic} size={34} dark={i === 2} />
               <div>
                 <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: i === 2 ? T.orange : T.deep }}>{a}</div>
-                <div style={{ fontSize: 14, fontWeight: 600, marginTop: 2 }}>{b}</div>
+                <div style={{ fontSize: 14, fontWeight: 600, marginTop: 1 }}>{b}</div>
               </div>
             </div>
-            {i < 2 && <div className="font-serif" style={{ textAlign: "center", fontSize: 18, lineHeight: "20px" }}>↓</div>}
+            {i < 2 && <div className="font-serif" style={{ textAlign: "center", fontSize: 16, lineHeight: "16px" }}>↓</div>}
           </div>
         ))}
-        <div className={sans} style={{ fontSize: 13, lineHeight: 1.35, marginTop: 12 }}>We follow his data through the next slides.</div>
+        <div className={sans} style={{ fontSize: 13.5, lineHeight: 1.35, marginTop: 10, fontWeight: 600 }}>He returns at each step: the data his offer needs, how it flows, and what happens when it is wrong.</div>
       </div>
     </Frame>
   );
@@ -274,7 +292,7 @@ const AV_COLS: Av[] = ["Available", "Partially available", "Capability gap", "Co
 
 const SOURCES: [string, string, string, string][] = [
   ["Collected by MariBank", "Data owner, at source", "Entry validation, mandatory fields, maker-checker where needed", "/slides/maribank-logo.png"],
-  ["Received from external sources (MyInfo, card schemes)", "Provider, once escalated", "Validated on receipt at Gate 1; scheme releases monitored", "/logos/myinfo.png"],
+  ["Received from external sources (MyInfo, card schemes)", "Provider, once escalated", "Validated on receipt; scheme releases monitored", "/logos/myinfo.png"],
   ["Purchased data (Credit Bureau Singapore)", "Bureau, to contracted levels", "Quality requirements in the contract; Head of Credit Risk accountable", "/logos/cbs.png"],
   ["Intra-group sharing (conditional: Shopee)", "Shopee, under the agreement", "Consent, sharing agreement and impact assessment; DPO confirms scope", "/slides/shopee-logo.png"],
 ];
@@ -437,45 +455,131 @@ export function Cdes(p: NewProps) {
 
 /* ------------------------------------------------------------------ 12 · documentation + lifecycle */
 
-const DOCS = [
-  { h: "Business glossary", k: "Business meaning", t: "A four-digit card-scheme code identifying the merchant’s business activity, used to classify customer expenditure.", f: "Proposed approval: Head of Cards" },
-  { h: "Data dictionary", k: "Technical specification", t: "Obtained from the card platform as received from the card scheme; based on ISO 18245; four-digit format; near-real-time availability; mapped to spending categories using reference table RD01.", f: "Proposed maintenance: data steward and reference data team" },
-  { h: "CDE register", k: "Rationale for control", t: "C18, classified as Tier 2 based on criteria 4, 5, 6, 7 and 8. Subject to DQ rules R18 (conformity) and R19 (mapping coverage), with documented thresholds, ownership and lineage.", f: "Proposed approval: Head of Cards" },
+/** The MCC (C18) documented three ways, as fields; wording follows the report's Section 05. */
+const DICT: [string, ReactNode][] = [
+  ["Source", "Card platform (card scheme)"],
+  ["Standard", "ISO 18245"],
+  ["Format", "four digits"],
+  ["Available", "Near real time"],
+  ["Mapping", "Reference table RD01"],
 ];
-const LIFE = [
-  ["Create", "Capture data at source, including verified MyInfo information during onboarding and consent through the relevant customer channel."],
-  ["Store", "Preserve required source records, tokenise sensitive identifiers and establish appropriate storage and access controls."],
-  ["Use", "Generate customer features and recommendations, recording relevant decision inputs and rule versions to support traceability."],
-  ["Share", "Provide authorised data and insights to relevant business teams. Shopee data sharing remains conditional upon approved arrangements."],
-  ["Retain", "Retain decision and consent records as required for business, regulatory and audit purposes."],
-  ["Dispose", "Securely dispose of data when retention obligations and legitimate purposes have ended. Withdrawal of consent stops marketing use; records may be kept where retention obligations remain."],
+const LIFE: [string, string, string, string][] = [
+  ["plus", "Create", "Capture at source", "Verified MyInfo at onboarding; consent through the customer channel."],
+  ["lock", "Store", "Protect the record", "Source records preserved, sensitive identifiers tokenised, storage and access controlled."],
+  ["gates", "Use", "Keep it traceable", "Decision inputs and rule versions recorded with each recommendation."],
+  ["link", "Share", "Authorised teams only", "Shopee data sharing stays conditional on approved arrangements."],
+  ["clock", "Retain", "Keep what is required", "Decision and consent records, for business, regulatory and audit purposes."],
+  ["bin", "Dispose", "Dispose securely", "When obligations end. Consent withdrawal stops marketing use; records may be kept where retention obligations remain."],
 ];
 
 export function Documentation(p: NewProps) {
-  const cw = (CW - 2 * 16) / 3;
+  const tw = 232; // the data element
+  const ag = 46; // arrow gap
+  const cg = 12;
+  const cx = X0 + tw + ag;
+  const cw = (CW - tw - ag - 2 * cg) / 3;
+  const y1 = TOP + 26;
+  const ch = 222;
+  const ly = y1 + ch + 16; // lifecycle label
   const lw = (CW - 5 * 6) / 6;
+  const head = (icon: string, title: string, kicker: string) => (
+    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+      <Icon kind={icon} size={36} />
+      <div>
+        <div className="font-serif" style={{ fontSize: 19, lineHeight: 1.1 }}>{title}</div>
+        <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.muted, marginTop: 2 }}>{kicker}</div>
+      </div>
+    </div>
+  );
+  const foot = (t: string) => <div className={sans} style={{ marginTop: "auto", borderTop: `1px solid ${T.line}`, paddingTop: 6, fontSize: 12, fontStyle: "italic", color: T.muted }}>{t}</div>;
+  const row = (k: string, v: ReactNode) => (
+    <div key={k} className={sans} style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 22, borderTop: `1px solid ${T.line}` }}>
+      <span style={{ width: 70, flexShrink: 0, fontSize: 12, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: T.deep }}>{k}</span>
+      <span style={{ fontSize: 12.5, lineHeight: 1.25, fontWeight: 600 }}>{v}</span>
+    </div>
+  );
+  const digits = (size: number, dark = false) => (
+    <span style={{ display: "inline-flex", gap: size > 20 ? 6 : 3 }}>
+      {"4511".split("").map((d, i) => (
+        <span key={i} className="font-serif" style={{ width: size, height: size * 1.2, borderRadius: size > 20 ? 6 : 3, background: dark ? T.white : T.peach, color: dark ? T.ink : T.deep, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: size * 0.78, lineHeight: 1 }}>{d}</span>
+      ))}
+    </span>
+  );
+  const cardStyle = (i: number): CSSProperties => ({ ...abs(cx + i * (cw + cg), y1, cw, ch), padding: "12px 16px 9px", display: "flex", flexDirection: "column", borderTop: `4px solid ${T.orange}` });
   return (
     <Frame p={p}>
-      <Txt x={X0} y={TOP - 4} w={CW} size={13.5}>
-        <b>One data element, three artefacts.</b> The Merchant Category Code (CDE C18) is how the engine classifies spending into travel, dining and household categories. A wrong classification could mean inappropriate recommendations or missed cross-selling.
-      </Txt>
-      {DOCS.map((d, i) => (
-        <Card key={d.h} tone="peach" style={{ ...abs(X0 + i * (cw + 16), TOP + 40, cw, 178), padding: "12px 16px" }}>
-          <div className={sans} style={{ fontSize: 15, fontWeight: 700, color: T.deep }}>{d.h}</div>
-          <Label style={{ marginTop: 6, color: T.muted }}>{d.k}</Label>
-          <div className={sans} style={{ fontSize: 13, lineHeight: 1.35, marginTop: 6 }}>{d.t}</div>
-          <div className={sans} style={{ position: "absolute", left: 16, right: 16, bottom: 10, borderTop: `1px solid ${T.line}`, paddingTop: 6, fontSize: 12, fontStyle: "italic", color: T.muted }}>{d.f}</div>
-        </Card>
-      ))}
-      <Label style={{ position: "absolute", left: X0, top: TOP + 238 }}>Proposed lifecycle controls</Label>
-      {LIFE.map(([h, t], i) => (
-        <div key={h} style={abs(X0 + i * (lw + 6), TOP + 262, lw)}>
-          <div className={sans} style={{ background: i === 5 ? T.ink : T.orange, color: T.white, fontWeight: 700, fontSize: 14, textAlign: "center", lineHeight: "32px", borderRadius: 4, clipPath: "polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%)" }}>{h}</div>
-          <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.32, marginTop: 8 }}>{t}</div>
+      <Label style={{ position: "absolute", left: X0, top: TOP + 4 }}>One data element</Label>
+      <Label style={{ position: "absolute", left: cx, top: TOP + 4 }}>Three artefacts · <span style={{ color: T.ink }}>one agreed definition</span></Label>
+
+      {/* the data element: the code on Daniel's payment */}
+      <div style={{ ...abs(X0, y1, tw, ch), background: T.ink, color: T.white, borderRadius: 12, padding: "14px 18px", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
+        <div className={sans} style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.orange }}>Daniel’s payment</div>
+        <div className={sans} style={{ fontSize: 13, marginTop: 3, opacity: 0.9 }}>Airline · Mari Debit Card · JPY</div>
+        <div style={{ marginTop: 16 }}>{digits(38, true)}</div>
+        <div className="font-serif" style={{ fontSize: 17, lineHeight: 1.15, marginTop: 14, whiteSpace: "nowrap" }}>Merchant Category Code</div>
+        <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.3, marginTop: 4, opacity: 0.9 }}>CDE C18: sorts spending into travel, dining and household.</div>
+      </div>
+      <span className="font-serif" style={{ position: "absolute", left: X0 + tw, width: ag, top: y1 + ch / 2 - 22, fontSize: 40, lineHeight: "44px", textAlign: "center", color: T.orange, fontWeight: 700 }}>→</span>
+
+      {/* 1 · business glossary: what it means */}
+      <Card tone="white" style={cardStyle(0)}>
+        {head("book", "Business glossary", "Business meaning")}
+        <div style={{ display: "flex", alignItems: "flex-start", gap: 6, marginTop: 14 }}>
+          {(
+            [
+              ["4511", "code", T.peach, T.deep],
+              ["Airlines", "activity", T.cream, T.ink],
+              ["Travel", "category", T.ink, T.white],
+            ] as [string, string, string, string][]
+          ).map(([v, cap, bgc, fg], i) => (
+            <div key={v} style={{ display: "contents" }}>
+              {i > 0 && <span className="font-serif" style={{ color: T.orange, fontSize: 18, lineHeight: "34px" }}>→</span>}
+              <div style={{ flex: 1, textAlign: "center" }}>
+                <div className="font-serif" style={{ background: bgc, color: fg, borderRadius: 8, fontSize: 16, lineHeight: "34px" }}>{v}</div>
+                <div className={sans} style={{ fontSize: 12, lineHeight: 1.2, color: T.muted, marginTop: 4 }}>{cap}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.3, marginTop: 10 }}>The card-scheme code for a merchant’s business activity, used to classify customer expenditure.</div>
+        {foot("Proposed approval: Head of Cards")}
+      </Card>
+
+      {/* 2 · data dictionary: how it is specified */}
+      <Card tone="white" style={cardStyle(1)}>
+        {head("db", "Data dictionary", "Technical specification")}
+        <div style={{ marginTop: 10, borderBottom: `1px solid ${T.line}` }}>
+          {DICT.map(([k, v]) => row(k, k === "Format" ? <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>{digits(15)} {v}</span> : v))}
+        </div>
+        {foot("Proposed maintenance: data steward and reference data team")}
+      </Card>
+
+      {/* 3 · CDE register: why it is controlled */}
+      <Card tone="white" style={cardStyle(2)}>
+        {head("shield", "CDE register", "Rationale for control")}
+        <div style={{ marginTop: 10, borderBottom: `1px solid ${T.line}` }}>
+          {row("CDE", <span><span className="font-serif" style={{ fontSize: 16, color: T.deep, fontWeight: 400 }}>C18</span> · Tier 2</span>)}
+          {row("Criteria", <span style={{ display: "inline-flex", gap: 3 }}>{[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <span key={n} style={{ opacity: n >= 4 ? 1 : 0.35, display: "inline-flex" }}><Badge n={n} size={18} fill={n >= 4} /></span>)}</span>)}
+          {row("DQ rules", "R18 conformity · R19 mapping coverage")}
+          {row("On file", "Thresholds, ownership, lineage")}
+        </div>
+        {foot("Proposed approval: Head of Cards")}
+      </Card>
+
+      {/* lifecycle */}
+      <Label style={{ position: "absolute", left: X0, top: ly }}>Proposed lifecycle controls</Label>
+      {LIFE.map(([ic, h, k, t], i) => (
+        <div key={h} style={abs(X0 + i * (lw + 6), ly + 22, lw)}>
+          <div className={sans} style={{ background: i === 5 ? T.ink : T.orange, color: T.white, fontWeight: 700, fontSize: 14.5, height: 38, display: "flex", alignItems: "center", gap: 8, paddingLeft: 10, boxSizing: "border-box", borderRadius: 4, clipPath: "polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%)" }}>
+            <Icon kind={ic} size={26} dark />
+            {h}
+          </div>
+          <div className="font-serif" style={{ fontSize: 15.5, lineHeight: 1.15, marginTop: 8, color: i === 5 ? T.ink : T.deep }}>{k}</div>
+          <div className={sans} style={{ fontSize: 12.5, lineHeight: 1.3, marginTop: 3, paddingRight: 10 }}>{t}</div>
         </div>
       ))}
-      <Txt x={X0} y={TOP + 262 + 170} w={CW} size={12.5}>
-        Each CDE is then built into the data flow documentation, with its lineage, quality rules and monitoring thresholds.
+      <Txt x={X0} y={ly + 22 + 38 + 122} w={CW} size={12} color={T.muted} italic>
+        A wrong classification could mean inappropriate recommendations or missed cross-selling. Each CDE is then built into the data flow documentation, with its lineage, quality rules and thresholds.
       </Txt>
     </Frame>
   );
@@ -530,12 +634,13 @@ export function RefData(p: NewProps) {
 
 /* ------------------------------------------------------------------ 14 · architecture (Figure 2) */
 
+/** icon, layer, what happens in it, and what happens to Daniel's payment there (report Section 06, illustrative flow). */
 const LAYERS: [string, string, string, string][] = [
-  ["db", "Data sources", "Core banking, card platform, CIF with MyInfo, consent and app events", "Capture"],
-  ["check", "Data acquisition", "Format and valid-value checks, NRIC/FIN tokenised, bad records set aside", "Capture"],
-  ["link", "Integration", "Raw data cleansed, matched to one Customer ID, built into Customer 360 and features", "Curate"],
-  ["gates", "Decide", "The NBA engine applies approved rules, ranks offers and can hold one back", "Consume"],
-  ["up", "Deliver", "Offers sent, every decision and response logged, people review exceptions", "Consume"],
+  ["db", "Data sources", "Core banking, card platform, CIF with MyInfo, consent and app events", "He pays an airline in JPY with his Mari Debit Card"],
+  ["check", "Data acquisition", "Format and valid-value checks, NRIC/FIN tokenised, bad records set aside", "MCC 4511 and JPY are checked against the ISO code lists"],
+  ["link", "Integration", "Raw data cleansed, matched to one Customer ID, built into Customer 360 and features", "Linked to his Customer ID, converted to SGD, classed as travel"],
+  ["gates", "Decide", "The NBA engine applies approved rules, ranks offers and can hold one back", "The card is weighed against other offers under approved rules"],
+  ["up", "Deliver", "Offers sent, every decision and response logged, people review exceptions", "He sees the no-FX-fee card offer; his tap or dismissal is logged"],
 ];
 
 export function Architecture(p: NewProps) {
@@ -551,20 +656,25 @@ export function Architecture(p: NewProps) {
   }
   const gateX = (after: number) => xs[after] + cw + gap;
   const y0 = TOP + 2;
-  const ch = 178;
+  const ch = 228;
   return (
     <Frame p={p}>
       {/* the three stages */}
       {[["Capture", 0, 1], ["Curate", 2, 2], ["Consume", 3, 4]].map(([t, a, b]) => (
         <div key={t as string} className={sans} style={{ ...abs(xs[a as number], y0, xs[b as number] + cw - xs[a as number], 26), background: T.peach, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: T.deep }}>{t}</div>
       ))}
-      {LAYERS.map(([ic, h, t], i) => (
-        <Card key={h} tone="cream" style={{ ...abs(xs[i], y0 + 36, cw, ch), padding: "14px 14px" }}>
+      {LAYERS.map(([ic, h, t, d], i) => (
+        <Card key={h} tone="cream" style={{ ...abs(xs[i], y0 + 36, cw, ch), padding: "12px 14px 0", display: "flex", flexDirection: "column", overflow: "hidden" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <Icon kind={ic} size={34} />
             <div className="font-serif" style={{ fontSize: 17, lineHeight: 1.05 }}><span style={{ color: T.orange }}>{i + 1}</span> {h}</div>
           </div>
-          <div className={sans} style={{ fontSize: 14.5, lineHeight: 1.35, marginTop: 12 }}>{t}</div>
+          <div className={sans} style={{ fontSize: 13, lineHeight: 1.32, marginTop: 8 }}>{t}</div>
+          {/* Daniel's payment at this layer */}
+          <div className={sans} style={{ margin: "auto -14px 0", background: T.peach, borderTop: `2px solid ${T.orange}`, padding: "6px 14px 8px", minHeight: 66, boxSizing: "border-box" }}>
+            <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.deep }}>Daniel</div>
+            <div style={{ fontSize: 13, lineHeight: 1.28, fontWeight: 600, marginTop: 1 }}>{d}</div>
+          </div>
         </Card>
       ))}
       {/* the two gates */}
@@ -574,25 +684,32 @@ export function Architecture(p: NewProps) {
           <span className={sans} style={{ fontSize: 12.5, lineHeight: 1.2, fontWeight: 600, color: T.white }}>{t}</span>
         </div>
       ))}
-      <Txt x={X0} y={y0 + 36 + ch + 10} w={CW} size={13} color={T.muted}>
+      <Txt x={X0} y={y0 + 36 + ch + 8} w={CW} size={13} color={T.muted}>
         <b style={{ color: T.deep }}>↺ Feedback:</b> responses and results return to Capture, and are validated before any controlled model retraining.
       </Txt>
       {/* governed throughout */}
-      <div className={sans} style={{ ...abs(X0, y0 + 36 + ch + 40, CW, 42), border: `1.5px dashed ${T.muted}`, borderRadius: 10, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 18, padding: "0 18px", fontSize: 13.5 }}>
+      <div className={sans} style={{ ...abs(X0, y0 + 36 + ch + 32, CW, 34), border: `1.5px dashed ${T.muted}`, borderRadius: 10, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 18, padding: "0 18px", fontSize: 13.5 }}>
         <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: T.deep, whiteSpace: "nowrap" }}>Governed throughout</span>
         {["Data governance", "Metadata", "Quality controls", "Security and access", "Audit and monitoring"].map((g) => <span key={g}>{g}</span>)}
       </div>
       {/* why two gates */}
-      {[
-        ["Gate 1", "When data arrives", "Checks incoming data against the quality rules before anything downstream uses it."],
-        ["Gate 2", "Just before dispatch", "Repeats the eligibility and current-consent check, because data that passed Gate 1 may no longer be fit: consent can be withdrawn."],
-      ].map(([g, h, t], i) => (
-        <Card key={g} tone="white" style={{ ...abs(X0 + i * (CW / 2 + 8), y0 + 36 + ch + 100, CW / 2 - 8, 84), padding: "10px 16px", borderLeft: `5px solid ${T.orange}`, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+      {(
+        [
+          ["Gate 1", "When data arrives", "Checks incoming data against the quality rules before anything downstream uses it.", null],
+          ["Gate 2", "Just before dispatch", "Repeats the eligibility and current-consent check, as consent can be withdrawn after Gate 1.", ["The baseline we test:", "reads a daily copy of consent.", "Proposed:", "checks the authoritative record at send time."]],
+        ] as [string, string, string, string[] | null][]
+      ).map(([g, h, t, bt], i) => (
+        <Card key={g} tone="white" style={{ ...abs(X0 + i * (CW / 2 + 8), y0 + 36 + ch + 74, CW / 2 - 8, 104), padding: "6px 16px", borderLeft: `5px solid ${T.orange}`, display: "flex", flexDirection: "column", justifyContent: "center" }}>
           <div className="font-serif" style={{ fontSize: 18, lineHeight: 1.1 }}><span style={{ color: T.orange }}>{g}</span> · {h}</div>
           <div className={sans} style={{ fontSize: 13.5, lineHeight: 1.3, marginTop: 4 }}>{t}</div>
+          {bt ? (
+            <div className={sans} style={{ fontSize: 13, lineHeight: 1.3, marginTop: 3 }}>
+              <b style={{ color: T.deep }}>{bt[0]}</b> {bt[1]} <b style={{ color: T.deep }}>{bt[2]}</b> {bt[3]}
+            </div>
+          ) : null}
         </Card>
       ))}
-      <Txt x={X0} y={y0 + 36 + ch + 196} w={CW} size={12} color={T.muted} italic style={{ textAlign: "right" }}>
+      <Txt x={X0} y={y0 + 36 + ch + 184} w={CW} size={12} color={T.muted} italic style={{ textAlign: "right" }}>
         A source system becomes a golden source only once its governance is validated: sign-off, mapped lineage, integrity checks and reconciliation.
       </Txt>
     </Frame>
