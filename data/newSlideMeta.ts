@@ -389,6 +389,8 @@ export const NEW_META: Record<string, NewMeta> = {
     label: "What data do I need?",
     concept: "Business glossary · Data dictionary · CDE register · Data lifecycle",
     title: "Each critical data element is defined once and controlled from creation to disposal",
+    steps: 1,
+    auto: { 0: 500 },
     notes: [
       "Take one element: the merchant category code, the 4511 on Daniel’s airline payment. It is documented three ways. The business glossary gives its business meaning. The data dictionary gives its technical specification: where it comes from, its format, its standard and how it is mapped. The CDE register records why it is controlled: its tier, the criteria it met, and the rules and thresholds that test it. One definition, agreed once, with a named approver.",
       "Underneath is the data lifecycle, from create to dispose, with the control we propose at each stage. For example, withdrawing consent stops marketing use, but records may be kept where retention obligations remain.",
