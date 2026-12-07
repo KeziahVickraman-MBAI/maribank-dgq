@@ -37,10 +37,7 @@ export const SEE_MORE: Record<string, Chip[]> = {
     { id: "new-app-rules", label: "All 33 rules" },
   ],
   "new-rootcause": [{ id: "new-app-rootcauses", label: "Pitfalls and root causes, all 12 rules" }],
-  "new-fix": [
-    { id: "new-app-remediation", label: "Remediation plan, five priority issues" },
-    { id: "new-app-remediation-amber", label: "Remediation, amber rules" },
-  ],
+  "new-fix": [{ id: "new-app-remediation", label: "Remediation plan, five priority issues" }],
   "new-owners-lines": [{ id: "p25", label: "RACI matrix" }],
 };
 

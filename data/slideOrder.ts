@@ -102,7 +102,7 @@ export const ORDER: OrderEntry[] = [
   { id: "new-app-rootcauses", status: "new", kind: "new", after: 19, appendix: true }, // root causes of all 12 red and amber rules (report Appendix J)
   // slide 16, remediation
   { id: "new-app-remediation", status: "new", kind: "new", after: 19, appendix: true, replaces: ["p21"] },
-  { id: "new-app-remediation-amber", status: "new", kind: "new", after: 19, appendix: true },
+  // REMOVED (not needed): { id: "new-app-remediation-amber", status: "new", kind: "new", after: 19, appendix: true }, // remediation, amber rules
   // slide 18, ownership
   { id: "p25", status: "old", kind: "pptx", n: 25 }, // governance RACI
   // PARKED: { id: "p20", status: "old", kind: "pptx", n: 20 }, // four failure scenarios (old figures), superseded by the findings and root-cause slides
