@@ -28,7 +28,6 @@ import { NEW_COMPONENTS } from "@/components/new/registry";
 import { componentCopy } from "@/components/new/copies";
 
 const DECK = deckData as unknown as DeckData;
-const PPTX_URL = "/Group-G-MariBank-Hyperpersonalisation.pptx";
 
 /**
  * A slide in the web deck: a slide from the .pptx (`orig` = its number in PowerPoint), a mockup scene, or a NEW slide
@@ -342,7 +341,7 @@ export function DeckApp() {
   const webRange = useCallback((a: number, b: number) => webRangeIn(SLIDES, a, b), [SLIDES]);
   const [step, setStep] = useState<number>(Infinity); // blocks shown on the current slide, -1 = header only
   const [revealAll, setRevealAll] = useState(true);
-  const [notes, setNotes] = useState(false);
+  const [notes] = useState(false); // speaker notes panel: no longer offered in the toolbar
   const [idle, setIdle] = useState(false);
   const [demoFor, setDemoFor] = useState<SceneSlug | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -510,15 +509,6 @@ export function DeckApp() {
     setInner(slide.steps ?? 0);
     setTimeout(() => window.print(), 50);
   }, [slide]);
-  const downloadPptx = useCallback(() => {
-    const a = document.createElement("a");
-    a.href = PPTX_URL;
-    a.download = "Group G - MariBank Hyperpersonalisation.pptx";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    say("Downloaded the deck as a PowerPoint file");
-  }, [say]);
   // --- keyboard ------------------------------------------------------------------
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -539,7 +529,7 @@ export function DeckApp() {
       else if ((e.key === "r" || e.key === "R") && slide.steps) {
         setInner(0);
         setRunN((r) => r + 1);
-      } else if (e.key === "n" || e.key === "N") setNotes((v) => !v);
+      }
       else if ((e.key === "f" || e.key === "F") && document.fullscreenEnabled) toggleFull();
       else if (e.key === "v" || e.key === "V") setReveal(!revealAll);
       else if (e.key === "p" || e.key === "P") doPrint();
@@ -686,17 +676,11 @@ export function DeckApp() {
         <button onClick={() => setReveal(!revealAll)} className={revealAll ? "" : "on"} title="Step through each block, or show every block at once (V)">
           {revealAll ? "Reveal: all at once" : "Reveal: one by one"}
         </button>
-        <button onClick={() => setNotes((v) => !v)} className={notes ? "on" : ""} title="Speaker notes (N)">
-          Notes
-        </button>
         {demoFor_(slide) && (
           <button onClick={() => setDemoFor(demoFor_(slide)!)} className="accent" title={`Open the ${SCENE_META[demoFor_(slide)!].short} scene (D)`}>
             ▢ Demo
           </button>
         )}
-        <button onClick={downloadPptx} title="Download the deck as a PowerPoint file (the group's .pptx, with speaker notes)">
-          ⤓ Download .pptx
-        </button>
         <span className="sep" />
         <button onClick={doPrint} title="Print or save as PDF, one slide per page (P)">
           ⎙ Print / PDF
